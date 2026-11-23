@@ -129,6 +129,10 @@ input.fill{width:90px;padding:4px 8px;border:1px solid var(--linea);border-radiu
 .fig figcaption{font-size:13px;color:var(--gris);margin-top:4px}
 svg text{font-family:var(--sans)}
 @media (max-width:860px){.wrap{grid-template-columns:1fr} nav.side{position:static;height:auto;border-right:0;border-bottom:1px solid var(--linea)} main{padding:24px 18px 60px} h1{font-size:28px}}
+
+/* Párrafos justificados (con división silábica en español para evitar huecos grandes) */
+main p, main li, .box p, .desarrollo p, .calc p, .q-lead, .verdict, .hint, figcaption{text-align:justify;hyphens:auto;-webkit-hyphens:auto}
+td p, th p, td, th, .kpi, label, .lbl, h1, h2, h3, .meta, .time, .formula, .src, header.top p, nav li{text-align:left;hyphens:manual}
 </style>
 </head>
 <body>
@@ -173,7 +177,7 @@ svg text{font-family:var(--sans)}
   <li>Lo mejor es usar <b>rendimientos diarios de 1 a 3 años</b> (el resumen del artículo dice de 1 a 4; ver 2.7). Los datos mensuales predicen la mitad de bien.</li>
   <li>El objetivo hacia el que se encoge <b>depende del tamaño</b>: cerca de 0,5 en las empresas pequeñas, 0,7 en las medianas y 0,9 en las grandes.</li>
   <li>Las <b>betas de industria casi no sirven</b> para predecir la beta de una empresa. Si la empresa no cotiza, son mejores los pares de tamaño parecido.</li>
-  <li>La <b>ecuación 7</b> es la versión de un solo paso: la β OLS ajustada por su error estándar, con 80% de peso, más un 20% de objetivo.</li>
+  <li>La <b>ecuación 7</b> es la versión de un solo paso: la β OLS (la beta de siempre, la que sale de la regresión; ver «Símbolos») ajustada por su error estándar, con 80% de peso, más un 20% de objetivo.</li>
 </ul>
 
 <!-- ================= IDEA EN UNA PÁGINA ================= -->
@@ -194,7 +198,7 @@ svg text{font-family:var(--sans)}
 <h3>Los símbolos que vas a encontrar</h3>
 <table>
   <tr><th>Símbolo</th><th>Qué es</th></tr>
-  <tr><td><b>OLS_BETA</b></td><td>La beta de mínimos cuadrados de siempre: la pendiente de regresar el exceso de rendimiento de la acción contra el del mercado</td></tr>
+  <tr><td><b>OLS_BETA</b> (β OLS)</td><td>La beta de siempre, la que reportan las fuentes de datos: la pendiente de regresar el exceso de rendimiento de la acción contra el del mercado. OLS viene del inglés <i>ordinary least squares</i>, mínimos cuadrados ordinarios, que es el método con el que se estima esa regresión. Es la beta sin ningún ajuste, el punto de partida de todo el artículo</td></tr>
   <tr><td><b>SE(OLS_BETA)</b></td><td>El error estándar de esa pendiente: qué tanto ruido tiene la estimación de una acción</td></tr>
   <tr><td><b>VCK_BETA</b></td><td>La beta de Vasicek (1973): la β OLS ya encogida una vez hacia el promedio de todas las acciones</td></tr>
   <tr><td><b>LW_BETA</b></td><td>La beta recomendada por Levi y Welch, encogida dos veces</td></tr>
@@ -245,7 +249,7 @@ svg text{font-family:var(--sans)}
 <!-- ================= PARTE 1 ================= -->
 <h2 id="p1"><span class="n">1</span>Por qué falla la beta histórica <span class="tag c">Conceptual</span></h2>
 
-<div class="q-lead">En la conclusión, los autores comparan dos acciones: una tiene una β OLS de un año, con datos diarios, de 0,0; la otra, de 1,5. Si tuvieras que apostar por la beta de cada una el año siguiente, ¿usarías esos números tal cual, o los moverías? ¿Hacia dónde?</div>
+<div class="q-lead">En la conclusión, los autores comparan dos acciones: una tiene una β OLS (la beta de regresión de siempre, sin ajustes) de un año, con datos diarios, de 0,0; la otra, de 1,5. Si tuvieras que apostar por la beta de cada una el año siguiente, ¿usarías esos números tal cual, o los moverías? ¿Hacia dónde?</div>
 
 <div class="box">
   <div class="lbl">Antes de empezar: repaso corto de la beta</div>
@@ -254,6 +258,7 @@ svg text{font-family:var(--sans)}
   <p><b>Cómo se calcula.</b> Es la pendiente de una regresión del exceso de rendimiento de la acción (su rendimiento menos la tasa libre de riesgo) contra el exceso de rendimiento del mercado. Equivale a la covarianza entre los dos dividida por la varianza del mercado:</p>
   <div class="formula">β = cov(r<sub>acción</sub> − r<sub>f</sub> , r<sub>mercado</sub> − r<sub>f</sub>) / var(r<sub>mercado</sub> − r<sub>f</sub>)</div>
   <p>Por ejemplo, si con datos diarios la covarianza es 0,00012 y la varianza del mercado es 0,00010, la beta es 0,00012 / 0,00010 = 1,2.</p>
+  <p><b>Por qué se llama β OLS.</b> Esa regresión se estima por <b>mínimos cuadrados ordinarios</b> (en inglés, <i>ordinary least squares</i>, OLS): el método busca la recta que hace más pequeña la suma de los errores al cuadrado entre los puntos y la recta. Por eso el artículo llama β OLS (u OLS_BETA) a la beta calculada así, sin ningún ajuste. Es la que reportan las fuentes de datos, y es la que el artículo va a corregir.</p>
   <p><b>Para qué sirve.</b> En el CAPM, el costo del patrimonio es la tasa libre de riesgo más la beta por la prima de mercado:</p>
   <div class="formula">Costo del patrimonio = r<sub>f</sub> + β × (E[r<sub>mercado</sub>] − r<sub>f</sub>)</div>
   <p>Con tasa libre de riesgo de 4%, prima de 5% y β = 1,2: 4% + 1,2 × 5% = 10%. Esa tasa se usa para descontar los flujos de caja de un proyecto o valorar una empresa.</p>
@@ -410,10 +415,7 @@ svg text{font-family:var(--sans)}
   <div class="formula">VCK_BETA<sub>i</sub> = [SE² / (SD² + SE²)] × PROMEDIO + [SD² / (SD² + SE²)] × OLS_BETA<sub>i</sub></div>
   <div class="fn"><b>SE</b>: error estándar de la β OLS de esa acción · <b>SD</b>: desviación estándar de las β OLS entre todas las acciones · <b>PROMEDIO</b>: β OLS promedio de todas las acciones (0,87 en la muestra del artículo, nota 4)</div>
   <p>La intuición: si la beta de la acción es muy precisa (SE pequeño), casi todo el peso va a la beta propia. Si es muy ruidosa (SE grande), se le cree menos y se acerca al promedio. Es lo que hace un buen estadístico bayesiano: combina el dato con lo que ya sabe de la población.</p>
-  <div class="box rojo">
-    <div class="lbl">Trampa: la ecuación 4 impresa tiene los pesos al revés</div>
-    <p>En la p. 433, la versión impresa pone SD² arriba en el peso del PROMEDIO y SE² arriba en el peso de la beta propia. Si lo aplicas así, una acción con SE = 0 (beta perfectamente medida) quedaría igual al promedio, lo cual no tiene sentido. La versión correcta es la de arriba: el error de la acción empuja hacia el promedio. Así la explica el propio texto cuando dice que Vasicek usa la información de incertidumbre de cada acción.</p>
-  </div>
+  <p class="src">Nota: en el artículo impreso (p. 433) los dos pesos de la ecuación 4 aparecen intercambiados. Aquí se usa el orden que corresponde al estimador de Vasicek (1973) y que reproduce los resultados del propio artículo.</p>
   <p><b>Un ejemplo con los números del artículo.</b> Con el promedio de 0,87 (nota 4) y la dispersión de 0,62 (ilustración de 2013):</p>
   <table>
     <tr><th>Acción</th><th class="r">β OLS</th><th class="r">SE</th><th class="r">Peso de la beta propia</th><th class="r">VCK_BETA</th></tr>
