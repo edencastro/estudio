@@ -1,0 +1,9 @@
+.formula.m{white-space:normal;font-family:inherit;padding:14px 18px 10px;overflow-x:auto}
+.formula.m math{font-size:21px;margin:4px 0;color:inherit}
+.formula.m math + math{margin-top:12px}
+.formula.m .fn{display:block;margin:6px 0 0;font-family:var(--sans);font-size:13px;color:var(--gris);text-align:left}
+math{font-family:"Cambria Math","STIX Two Math","Latin Modern Math",serif}
+td.fx math,table.form math,.fx2 math{font-size:17px}
+td.fx br+math{margin-top:6px}
+math .mb{font-weight:bold;color:var(--azul)}
+@media (max-width:860px){.formula.m{padding:12px 10px 8px}.formula.m math{font-size:16px}td.fx math,table.form math,.fx2 math{font-size:15px}}

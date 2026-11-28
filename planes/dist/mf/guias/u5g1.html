@@ -1,0 +1,255 @@
+<header class="gtop">
+ <div class="eyebrow">Unidad 5 · Renta fija · Guía 1</div>
+ <h1>Valoración de bonos</h1>
+ <p class="lead">Cuánto vale hoy un bono, por qué su precio en pantalla no es lo que pagas y cuánto termina rindiendo de verdad si lo vendes antes o reinviertes sus cupones.</p>
+ <div class="time">Unas 3 horas en total · 5 partes · Fuente: módulo de Renta Fija y Derivados (D. Marín), clase 1, bloques 1 y 2; BKM cap. 14.</div>
+ <div class="figs">
+  <div><b>$9.746.871</b><div class="k">Precio del bono de clase</div><div class="d">Nominal de $10 millones, cupón de 8%, 3 años, TIR de 9%</div></div>
+  <div><b>8,82%</b><div class="k">TIR de tenencia</div><div class="d">Compras al 8%, vendes a los 31 días al 7,90%: la tasa bajó y ganaste más</div></div>
+  <div><b>$5.965.739.795</b><div class="k">Valor de giro de un TES</div><div class="d">Lo que se transfiere de verdad: precio limpio más 57 días de cupón causado</div></div>
+ </div>
+</header>
+
+<h2 id="u5g1-objetivos" data-nav="Objetivos">Lo que vas a poder hacer</h2>
+<ol>
+ <li data-obj>Valorar un título de un solo flujo (un CDT, un cupón cero) con base 365 y calcular su precio si lo vendes antes del vencimiento.</li>
+ <li data-obj>Valorar un bono con cupones y anticipar, antes de calcular, si se negocia a la par, con descuento o con prima.</li>
+ <li data-obj>Pasar de precio limpio a precio sucio y calcular el valor de giro de una compraventa de TES.</li>
+ <li data-obj>Calcular la rentabilidad de tenencia y explicar por qué se aleja de la TIR de compra cuando la tasa de mercado se mueve.</li>
+ <li data-obj>Separar el retorno de un bono en sus tres fuentes y medir cuánto pesa la tasa de reinversión.</li>
+</ol>
+
+<h2 id="u5g1-cal" data-nav="Calentamiento">Calentamiento</h2>
+<p class="small">Unos 5 minutos · Preguntas de concepto. No hay cálculos: razona el porqué. Si fallas, la explicación te dice a qué volver.</p>
+<div class="quiz" data-q="cal"></div>
+
+<h2 id="u5g1-pre" data-nav="Pre-preguntas">Pre-preguntas</h2>
+<p>Respóndelas sin saber. No cuentan para nada: equivocarte aquí hace que lo que viene se fije mejor. Al final de cada parte vuelves a la tuya.</p>
+<div class="quiz" data-q="pre"></div>
+
+<h2 id="u5g1-idea" data-nav="La idea central">La idea central</h2>
+<p class="say">Un bono vale lo que valen hoy sus flujos descontados a la tasa que el mercado exige, y lo que rinde de verdad depende de a qué tasa lo vendas y a qué tasa reinviertas sus cupones.</p>
+<p>Esa frase tiene cuatro ideas, una por cada parte después de la primera:</p>
+<ol>
+ <li><b>Precio y tasa van al revés</b>, y la relación es curva: el cupón frente a la TIR te dice si el bono está a la par, con descuento o con prima (parte 2).</li>
+ <li><b>El precio en pantalla no es lo que pagas</b>: al precio limpio se le suma el cupón causado desde el último pago (parte 3).</li>
+ <li><b>La TIR de compra solo es una promesa</b>: si vendes antes y la tasa cambió, tu rentabilidad de tenencia es otra (parte 4).</li>
+ <li><b>Los cupones también rinden</b>, a la tasa a la que los reinviertas, y con el plazo eso pesa cada vez más (parte 5).</li>
+</ol>
+
+<h2 id="u5g1-simbolos" data-nav="Símbolos">Símbolos</h2>
+<div class="scroll"><table>
+ <tr><th>Símbolo</th><th>Qué es</th><th>En el bono de clase</th></tr>
+ <tr><td><i>VN</i></td><td>Valor nominal: lo que se paga al vencimiento y sobre lo que se calcula el cupón.</td><td class="r">$10.000.000</td></tr>
+ <tr><td><i>c</i></td><td>Tasa cupón (facial): la que fija el emisor.</td><td class="r">8% anual</td></tr>
+ <tr><td><i>C</i><sub><i>t</i></sub></td><td>Flujo del período <i>t</i>: cupón, y en el último, cupón más nominal.</td><td class="r">$800.000</td></tr>
+ <tr><td><i>y</i></td><td>TIR de mercado: la tasa a la que el mercado descuenta hoy.</td><td class="r">9% E.A.</td></tr>
+ <tr><td><i>n</i></td><td>Número de días hasta el flujo (en títulos de un solo pago) o de períodos.</td><td class="r">3 años</td></tr>
+ <tr><td><i>P</i></td><td>Precio: valor presente de todos los flujos.</td><td class="r">$9.746.870,53</td></tr>
+</table></div>
+
+<!-- ===================== PARTE 1 ===================== -->
+<div class="part"></div>
+<h2 id="u5g1-p1" data-nav="1. Un solo flujo">1. El bloque base: un solo flujo</h2>
+<div class="time">Unos 20 minutos</div>
+<div class="q-lead">Compras un CDT de $100 a un año al 8%. Al mes, las tasas bajan a 7,90% y quieres venderlo. ¿Te lo pagan a más o a menos de $100?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Antes de leer, decide: ¿más de $100, $100 o menos? Y piensa por qué el nivel de la tasa de mercado debería importarte si el CDT igual paga $108 al final.</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Todo título de renta fija es una promesa de flujos futuros. El caso más simple tiene <b>un solo flujo</b>: un CDT, un bono cupón cero o un papel comercial. Ahí la valoración es una sola operación: llevar el flujo a hoy, o el monto de hoy al futuro.</p>
+<div class="formula m"><math display="block"><mi mathvariant="italic">VP</mi><mo>=</mo><mfrac><mrow><mi mathvariant="italic">VF</mi></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi><mo stretchy="false">)</mo></mrow><mrow><mi>n</mi><mo>/</mo><mn>365</mn></mrow></msup></mrow></mfrac></math><math display="block"><mi mathvariant="italic">VF</mi><mo>=</mo><mi mathvariant="italic">VP</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi><mo stretchy="false">)</mo></mrow><mrow><mi>n</mi><mo>/</mo><mn>365</mn></mrow></msup></math><span class="fn">Base 365 días; i es una tasa efectiva anual (E.A.)</span></div>
+<p>En Colombia la tasa se expresa como efectiva anual y el exponente cuenta días sobre 365. Por eso no se divide la tasa por 12 ni se multiplica por la fracción del año: se eleva a la potencia <i>n</i>/365.</p>
+<h4>Ejemplo resuelto</h4>
+<p>El 10/10/2019 inviertes $100 a un año con tasa facial de 8%. Al vencimiento recibes 100 × (1,08)<sup>365/365</sup> = <b>$108</b>. Ese es el único flujo.</p>
+<p>El 10/11/2019 quieres vender. Faltan 335 días y el mercado ahora exige 7,90%. El comprador te paga el valor presente de los $108 a <b>su</b> tasa:</p>
+<div class="formula m"><math display="block"><mi mathvariant="italic">VP</mi><mo>=</mo><mfrac><mrow><mn>108</mn></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mn>0,079</mn><mo stretchy="false">)</mo></mrow><mrow><mn>335</mn><mo>/</mo><mn>365</mn></mrow></msup></mrow></mfrac><mo>=</mo><mrow class="mb"><mn>100,72</mn></mrow></math></div>
+<p>Te pagan más de $100 por dos razones que se suman: pasó un mes (te acercaste a los $108) y la tasa bajó (el mismo flujo, descontado a una tasa menor, vale más). Sin la baja de tasa, a los 31 días el título valdría 108/1,08<sup>335/365</sup>, un poco menos.</p>
+<p>La regla que vas a ver en todo el módulo nace aquí: <b>el flujo está fijo; lo que cambia es la tasa con que el mercado lo descuenta</b>, y con ella el precio.</p>
+</div>
+<div class="ej" data-e="e-vp"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p1"></div>
+
+<!-- ===================== PARTE 2 ===================== -->
+<div class="part"></div>
+<h2 id="u5g1-p2" data-nav="2. Bono con cupones">2. El precio de un bono con cupones</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">Un bono paga 8% de cupón y el mercado exige 9%. Sin hacer cuentas: ¿vale más o menos que su nominal?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Piensa en un inversionista que puede comprar bonos nuevos que pagan 9%. ¿Cuánto estaría dispuesto a pagar por uno que paga 8%?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Un bono con cupones es una cadena de bloques de la parte 1: cada cupón es un flujo y el último trae además el nominal. El precio es la suma de todos, cada uno descontado a la TIR de mercado.</p>
+<div class="formula m"><math display="block"><mi>P</mi><mo>=</mo><mo>∑</mo><mfrac><mrow><msub><mi>C</mi><mrow><mi>t</mi></mrow></msub></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>y</mi><mo stretchy="false">)</mo></mrow><mrow><mi>t</mi></mrow></msup></mrow></mfrac><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mfrac><mrow><mi mathvariant="italic">VN</mi></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>y</mi><mo stretchy="false">)</mo></mrow><mrow><mi>n</mi></mrow></msup></mrow></mfrac></math><span class="fn">Precio de un bono de cupón fijo; y es la TIR por período</span></div>
+<h4>Ejemplo resuelto: el bono de clase</h4>
+<p>Nominal de $10.000.000, cupón anual de 8% (paga $800.000 al año), 3 años, TIR de mercado de 9% E.A.</p>
+<div class="scroll"><table>
+ <tr><th>Año</th><th class="r">Flujo</th><th class="r">Factor 1/(1,09)<sup>t</sup></th><th class="r">Valor presente</th></tr>
+ <tr><td>1</td><td class="r">$800.000</td><td class="r">0,9174</td><td class="r">$733.944,95</td></tr>
+ <tr><td>2</td><td class="r">$800.000</td><td class="r">0,8417</td><td class="r">$673.343,99</td></tr>
+ <tr><td>3</td><td class="r">$10.800.000</td><td class="r">0,7722</td><td class="r">$8.339.581,58</td></tr>
+ <tr><td><b>Precio</b></td><td></td><td></td><td class="r"><b>$9.746.870,53</b></td></tr>
+</table></div>
+<p>El precio queda por debajo del nominal: el bono se negocia <b>con descuento</b>. No es mala suerte, es la compensación: quien lo compra recibe un cupón de 8% cuando el mercado da 9%, y el punto que falta se lo da el descuento, que se recupera al vencimiento.</p>
+<h4>A la par, con descuento o con prima</h4>
+<div class="scroll"><table>
+ <tr><th>Si el cupón es…</th><th>El bono se negocia…</th><th>Precio</th><th>Ejemplo de clase</th></tr>
+ <tr><td>menor que la TIR</td><td>con descuento</td><td><i>P</i> &lt; <i>VN</i></td><td>8% frente a 9%: $9.746.871</td></tr>
+ <tr><td>igual a la TIR</td><td>a la par</td><td><i>P</i> = <i>VN</i></td><td>9% frente a 9%: $10.000.000</td></tr>
+ <tr><td>mayor que la TIR</td><td>con prima</td><td><i>P</i> &gt; <i>VN</i></td><td>10% frente a 8% sobre $8.000.000: $8.412.336</td></tr>
+</table></div>
+<p>Con el paso del tiempo, si la TIR no cambia, el precio camina hacia el nominal: es el <b>pull to par</b>. El bono de clase, un año después y todavía a 9%, vale $9.824.089: subió sin que pasara nada en el mercado, solo porque el descuento se va devengando.</p>
+<h4>La relación es inversa y curva</h4>
+<p>Si la TIR sube, el precio baja; si baja, sube. Pero no en la misma magnitud: en un bono a 15 años con cupón de 7% que está a la par, subir la TIR 200 pb baja el precio −16,1%, y bajarla 200 pb lo sube 20,8%. Esa asimetría es la <b>convexidad</b>, y la vas a medir en la Guía 2.</p>
+</div>
+<div class="lab" data-lab="precioTasa"></div>
+<div class="ej" data-e="e-precio"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p2"></div>
+<div class="prerev" data-pre="0"></div>
+
+<!-- ===================== PARTE 3 ===================== -->
+<div class="part"></div>
+<h2 id="u5g1-p3" data-nav="3. Limpio y sucio">3. Precio limpio, precio sucio e interés acumulado</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">En la pantalla de Master Trader un TES aparece a 117,75. Lo compras y te debitan 119,31 por cada 100 de nominal. ¿Te cobraron de más?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Piensa en el vendedor: tuvo el bono desde el último cupón hasta hoy. ¿A quién le va a pagar el emisor el próximo cupón completo?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>El emisor paga el cupón completo a quien tenga el bono en la fecha de pago. Si el bono cambia de manos entre dos cupones, el vendedor ya <b>causó</b> parte de ese cupón y el comprador se lo paga en el precio. Por eso hay dos precios:</p>
+<div class="formula m"><math display="block"><mtext>Precio sucio</mtext><mo>=</mo><mtext>Precio limpio</mtext><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mtext>Interés acumulado</mtext></math><math display="block"><mtext>Interés acumulado</mtext><mo>=</mo><mi>C</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mfrac><mrow><mi>d</mi></mrow><mrow><mn>365</mn></mrow></mfrac></math><span class="fn">d: días corridos desde el último cupón (base 365)</span></div>
+<ul>
+ <li><b>Precio sucio</b>: el valor presente de los flujos en la fecha de liquidación. Es lo que se paga.</li>
+ <li><b>Interés acumulado</b>: el cupón causado y no pagado, proporcional a los días corridos.</li>
+ <li><b>Precio limpio</b>: el sucio menos el interés acumulado. Es lo que se cotiza en pantalla.</li>
+</ul>
+<h4>Ejemplo resuelto: el bono de clase 90 días después</h4>
+<p>El bono valía $9.746.870,53 justo después de un pago de cupón. Noventa días más tarde, con la TIR todavía en 9%:</p>
+<div class="formula m"><math display="block"><mtext>Precio sucio</mtext><mo>=</mo><mn>9.746.870,53</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msup><mrow><mo stretchy="false">(</mo><mn>1,09</mn><mo stretchy="false">)</mo></mrow><mrow><mn>90</mn><mo>/</mo><mn>365</mn></mrow></msup><mo>=</mo><mrow class="mb"><mn>9.956.200,84</mn></mrow></math><math display="block"><mtext>Interés acumulado</mtext><mo>=</mo><mn>800.000</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mfrac><mrow><mn>90</mn></mrow><mrow><mn>365</mn></mrow></mfrac><mo>=</mo><mrow class="mb"><mn>197.260,27</mn></mrow></math></div>
+<p>El precio limpio es $9.956.200,84 − $197.260,27 = <b>$9.758.940,57</b>. Fíjate en la forma: el precio sucio crece cada día y cae de golpe el día del cupón (el efecto <b>diente de sierra</b>); el limpio se mueve suave. Por eso se cotiza el limpio: si la pantalla mostrara el sucio, verías saltos que no dicen nada sobre el mercado.</p>
+<h4>Ejemplo integrador: el valor de giro de un TES</h4>
+<p>TES emitido el 24/07/2008, vence el 24/07/2024, cupón de 10% año vencido, nominal de $5.000 millones. Se negocia el 19/09/2018 a una TIR de 6,27% E.A. Quedan 6 cupones de 10 por cada 100 (el último con el principal: 110) y han corrido 57 días desde el cupón del 24/07/2018.</p>
+<div class="scroll"><table>
+ <tr><th>Concepto</th><th class="r">Por cada 100</th><th class="r">Sobre $5.000 millones</th></tr>
+ <tr><td>Precio sucio (valor presente de los flujos)</td><td class="r">119,3148</td><td class="r">$5.965.739.795</td></tr>
+ <tr><td>Interés acumulado = 10 × 57/365</td><td class="r">1,5616</td><td class="r">$78.082.192</td></tr>
+ <tr><td>Precio limpio</td><td class="r">117,7532</td><td class="r">$5.887.657.603</td></tr>
+</table></div>
+<p>El comprador gira $5.965.739.795: es el <b>valor de giro</b>. En pantalla, el TES se ve a 117,75. No te cobraron de más: le pagaste al vendedor los 57 días de cupón que ya eran suyos.</p>
+<div class="atento"><div class="lbl">Un detalle para el lector atento</div><p>El 119,3148 de la diapositiva cuenta años de 365 días exactos (el flujo de 2019 está a 1 − 57/365 años, el de 2020 a 2 − 57/365, y así). Si cuentas los días reales entre fechas, el 29 de febrero de 2020 entra y el precio sucio da 119,2837. Aquí se usa la convención de la clase; en un ejercicio, mira qué base pide el enunciado.</p></div>
+</div>
+<div class="lab" data-lab="diente"></div>
+<div class="ej" data-e="e-sucio"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p3"></div>
+<div class="prerev" data-pre="1"></div>
+
+<h2 id="u5g1-control" data-nav="Punto de control">Punto de control</h2>
+<p>Vas en la mitad. Cuatro preguntas sobre las partes 1 a 3: si aciertas tres o más, sigue.</p>
+<div class="quiz" data-q="pc"></div>
+
+<!-- ===================== PARTE 4 ===================== -->
+<div class="part"></div>
+<h2 id="u5g1-p4" data-nav="4. Tenencia">4. Rentabilidad de tenencia</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">Compraste el bono de clase a 9%. Un año después lo vendes. ¿Ganaste 9%?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Piensa qué te faltaría saber para responder. ¿Depende solo del cupón que recibiste?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>La TIR de compra es lo que rinde el bono <b>si lo mantienes al vencimiento y reinviertes los cupones a esa misma tasa</b>. Si vendes antes, lo que rindió depende del precio al que vendiste, y ese precio depende de la TIR del mercado en ese momento.</p>
+<h4>Sin flujos intermedios: la TIR de tenencia</h4>
+<p>Con un solo flujo, la rentabilidad del período se anualiza con los días que tuviste el título:</p>
+<div class="formula m"><math display="block"><mtext>TIR de tenencia</mtext><mo>=</mo><msup><mrow><mo stretchy="true">(</mo><mfrac><mrow><mtext>Venta</mtext></mrow><mrow><mtext>Compra</mtext></mrow></mfrac><mo stretchy="true">)</mo></mrow><mrow><mn>365</mn><mo>/</mo><mi>n</mi></mrow></msup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></math><span class="fn">n: días en tu poder</span></div>
+<p>El CDT de la parte 1 lo compraste en $100 y lo vendiste en $100,72 a los 31 días: (100,72/100)<sup>365/31</sup> − 1 = <b>8,82% E.A.</b> En la ventana de 31 días ganaste 0,72%. Superaste el 8% de compra porque la tasa bajó a 7,90% mientras lo tenías.</p>
+<h4>Con cupones: el rendimiento del período (HPY)</h4>
+<div class="formula m"><math display="block"><mtext>HPY</mtext><mo>=</mo><mfrac><mrow><msub><mi>P</mi><mrow><mn>1</mn></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msub><mi>P</mi><mrow><mn>0</mn></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mtext>Cupones</mtext></mrow><mrow><msub><mi>P</mi><mrow><mn>0</mn></mrow></msub></mrow></mfrac></math><span class="fn">P₀: precio de compra; P₁: precio de venta</span></div>
+<p>Vuelve al bono de clase, comprado en $9.746.871. Al año cobras $800.000 y vendes; quedan dos años. El resultado depende de la TIR de ese día:</p>
+<div class="scroll"><table>
+ <tr><th>TIR al vender</th><th class="r">Precio de venta</th><th class="r">HPY del año</th><th>Frente a 9%</th></tr>
+ <tr><td>Baja a 8%</td><td class="r">$10.000.000</td><td class="r">10,80%</td><td>Ganas más</td></tr>
+ <tr><td>Se queda en 9%</td><td class="r">$9.824.089</td><td class="r">9,00%</td><td>Igual: solo el pull to par</td></tr>
+ <tr><td>Sube a 10%</td><td class="r">$9.652.893</td><td class="r">7,24%</td><td>Ganas menos</td></tr>
+</table></div>
+<p>Si la tasa no se mueve, rindes exactamente la TIR de compra: el precio sube por el pull to par y eso, más el cupón, da 9%. Si se mueve, la diferencia la pone la ganancia o pérdida de capital. Ese es el <b>riesgo de tasa</b>: no es que el emisor no pague, es que el precio al que puedes salir cambia.</p>
+<div class="en-juego"><div class="lbl">En el juego</div><p>El portafolio que Riskbusters ejecutó al principio era solo acciones, y la Enmienda N°1 movió cerca de 30% a otras clases de activo. Un ETF de bonos no vence nunca, así que no tiene pull to par: su rentabilidad en dos semanas es casi toda la segunda columna de esta tabla. Si la TIR de su canasta baja, el ETF gana; si sube, pierde, aunque ningún emisor falle.</p></div>
+</div>
+<div class="lab" data-lab="tenencia"></div>
+<div class="ej" data-e="e-tirten"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p4"></div>
+<div class="prerev" data-pre="2"></div>
+
+<!-- ===================== PARTE 5 ===================== -->
+<div class="part"></div>
+<h2 id="u5g1-p5" data-nav="5. Fuentes de retorno">5. Las fuentes de retorno y la reinversión</h2>
+<div class="time">Unos 25 minutos</div>
+<div class="q-lead">Mantienes el bono de clase hasta el vencimiento y el emisor paga todo. ¿Puedes rendir algo distinto de 9%?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Los cupones llegan en los años 1 y 2. ¿Qué haces con ellos hasta el año 3, y a qué tasa?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>El retorno de un bono tiene tres fuentes:</p>
+<ol>
+ <li><b>Cupones</b>: los pagos prometidos. Se conocen desde la emisión.</li>
+ <li><b>Interés sobre el interés</b>: lo que rinden los cupones al reinvertirlos hasta el final del horizonte.</li>
+ <li><b>Ganancia o pérdida de capital</b>: la diferencia entre lo que recibes al final (el nominal o el precio de venta) y lo que pagaste.</li>
+</ol>
+<p>La TIR de 9% supone que los cupones se reinvierten al 9%. Si la tasa de reinversión es otra, el rendimiento realizado también:</p>
+<div class="formula m"><math display="block"><mtext>Rendimiento realizado</mtext><mo>=</mo><msup><mrow><mo stretchy="true">(</mo><mfrac><mrow><msub><mi mathvariant="italic">VF</mi><mrow><mtext>cupones</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi mathvariant="italic">VN</mi></mrow><mrow><msub><mi>P</mi><mrow><mn>0</mn></mrow></msub></mrow></mfrac><mo stretchy="true">)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>n</mi></mrow></msup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></math><span class="fn">VF de los cupones a la tasa de reinversión, al final del horizonte</span></div>
+<h4>Ejemplo resuelto: el bono de clase a vencimiento</h4>
+<div class="scroll"><table>
+ <tr><th>Fuente</th><th class="r">Reinviertes al 7%</th><th class="r">Al 9% (la TIR)</th><th class="r">Al 11%</th></tr>
+ <tr><td>Cupones</td><td class="r">$2.400.000</td><td class="r">$2.400.000</td><td class="r">$2.400.000</td></tr>
+ <tr><td>Interés sobre el interés</td><td class="r">$171.920</td><td class="r">$222.480</td><td class="r">$273.680</td></tr>
+ <tr><td>Ganancia de capital (nominal − precio)</td><td class="r">$253.129</td><td class="r">$253.129</td><td class="r">$253.129</td></tr>
+ <tr><td><b>Rendimiento realizado</b></td><td class="r"><b>8,85%</b></td><td class="r"><b>9,00%</b></td><td class="r"><b>9,15%</b></td></tr>
+</table></div>
+<p>A 3 años la diferencia es de décimas porque los cupones tienen poco tiempo para crecer. A 20 o 30 años, el interés sobre el interés llega a ser la fuente más grande de retorno, y la tasa de reinversión pesa tanto como la de compra.</p>
+<div class="box"><div class="lbl">Los dos riesgos van en sentido contrario</div><p>Si las tasas bajan, ganas en el precio de venta pero reinviertes los cupones más barato (riesgo de reinversión). Si suben, pierdes en precio pero reinviertes más caro. Esa compensación es la base de la inmunización, que verás en la Guía 2.</p></div>
+</div>
+<div class="lab" data-lab="reinv"></div>
+<div class="ej" data-e="e-reinv"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p5"></div>
+<div class="prerev" data-pre="3"></div>
+
+<!-- ===================== CIERRE ===================== -->
+<h2 id="u5g1-receta" data-nav="Receta">La receta</h2>
+<ol>
+ <li><b>Lee la ficha</b>: nominal, cupón y periodicidad, fechas, base de días y la TIR de mercado.</li>
+ <li><b>Anticipa</b>: compara cupón y TIR. ¿Debe salir a la par, con descuento o con prima?</li>
+ <li><b>Lista los flujos</b> que faltan y la fecha de cada uno; el último trae el nominal.</li>
+ <li><b>Descuenta</b> cada flujo a la TIR con su plazo (días/365 o períodos). La suma es el precio sucio.</li>
+ <li><b>Si estás entre cupones</b>, resta el interés acumulado para obtener el limpio; el valor de giro es el sucio por el nominal.</li>
+ <li><b>Para medir lo que rindió</b>, usa la TIR de tenencia (un flujo) o el HPY (con cupones), y si es a vencimiento, mira a qué tasa reinviertes.</li>
+</ol>
+
+<h2 id="u5g1-formulas" data-nav="Fórmulas">Fórmulas</h2>
+<div class="scroll"><table class="form">
+<tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
+<tr><td class="fx"><math displaystyle="true"><mi mathvariant="italic">VP</mi><mo>=</mo><mfrac><mrow><mi mathvariant="italic">VF</mi></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi><mo stretchy="false">)</mo></mrow><mrow><mi>n</mi><mo>/</mo><mn>365</mn></mrow></msup></mrow></mfrac></math></td><td>Valor de hoy de un solo flujo (CDT, cupón cero)</td><td>108/(1,079)<sup>335/365</sup> = 100,72</td><td><a href="#u5g1-p1">1.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>P</mi><mo>=</mo><mo>∑</mo><mfrac><mrow><msub><mi>C</mi><mrow><mi>t</mi></mrow></msub></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>y</mi><mo stretchy="false">)</mo></mrow><mrow><mi>t</mi></mrow></msup></mrow></mfrac><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mfrac><mrow><mi mathvariant="italic">VN</mi></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>y</mi><mo stretchy="false">)</mo></mrow><mrow><mi>n</mi></mrow></msup></mrow></mfrac></math></td><td>Precio de un bono con cupones</td><td>Bono de clase: $9.746.870,53</td><td><a href="#u5g1-p2">2.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>Sucio</mtext><mo>=</mo><mtext>Limpio</mtext><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>C</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mfrac><mrow><mi>d</mi></mrow><mrow><mn>365</mn></mrow></mfrac></math></td><td>Precio que se paga entre dos cupones</td><td>A 90 días: 9.758.940,57 + 197.260,27</td><td><a href="#u5g1-p3">3.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>Giro</mtext><mo>=</mo><mtext>Sucio</mtext><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mfrac><mrow><mi mathvariant="italic">VN</mi></mrow><mrow><mn>100</mn></mrow></mfrac></math></td><td>Valor de giro de una compraventa</td><td>119,3148 × 50.000.000 = $5.965.739.795</td><td><a href="#u5g1-p3">3.2</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msub><mtext>TIR</mtext><mrow><mtext>ten</mtext></mrow></msub><mo>=</mo><msup><mrow><mo stretchy="true">(</mo><mfrac><mrow><mtext>Venta</mtext></mrow><mrow><mtext>Compra</mtext></mrow></mfrac><mo stretchy="true">)</mo></mrow><mrow><mn>365</mn><mo>/</mo><mi>n</mi></mrow></msup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></math></td><td>Rentabilidad anual por tener un título de un solo flujo</td><td>(100,72/100)<sup>365/31</sup> − 1 = 8,82%</td><td><a href="#u5g1-p4">4.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>HPY</mtext><mo>=</mo><mfrac><mrow><msub><mi>P</mi><mrow><mn>1</mn></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msub><mi>P</mi><mrow><mn>0</mn></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mtext>Cupones</mtext></mrow><mrow><msub><mi>P</mi><mrow><mn>0</mn></mrow></msub></mrow></mfrac></math></td><td>Rendimiento del período con cupones</td><td>TIR baja a 8%: 10,80%</td><td><a href="#u5g1-p4">4.2</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>R</mi><mo>=</mo><msup><mrow><mo stretchy="true">(</mo><mfrac><mrow><msub><mi mathvariant="italic">VF</mi><mrow><mtext>cup</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi mathvariant="italic">VN</mi></mrow><mrow><msub><mi>P</mi><mrow><mn>0</mn></mrow></msub></mrow></mfrac><mo stretchy="true">)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>n</mi></mrow></msup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></math></td><td>Rendimiento realizado a vencimiento con reinversión</td><td>Reinvirtiendo al 7%: 8,85%</td><td><a href="#u5g1-p5">5.1</a></td></tr>
+</table></div>
+
+<h2 id="u5g1-dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
+<p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
+<div class="quiz" data-q="dom"></div>
+
+<h2 id="u5g1-abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
+<p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>
+<div class="ab" data-a="0"></div>
+<div class="ab" data-a="1"></div>
+<div class="ab" data-a="2"></div>
+
+<h2 id="u5g1-prof" data-nav="Profundización">Profundización · Lecturas para ir más allá</h2>
+<ul>
+ <li>BKM, cap. 14 (Bond Prices and Yields): secciones 14.2 a 14.4, sobre precio, rendimiento al vencimiento y rendimiento realizado.</li>
+ <li>Fabozzi, <i>Bond Markets, Analysis, and Strategies</i>: el capítulo de fuentes de retorno y rendimiento total.</li>
+ <li>AMV, guía de estudio de Renta Fija (REFI): valoración, convenciones de días y operaciones en Colombia.</li>
+</ul>
+
+<h2 id="u5g1-bib" data-nav="Bibliografía">Bibliografía</h2>
+<ul>
+ <li>Marín, D. (2026). <i>Mercados Financieros: Renta Fija y Derivados</i>. Notas de clase, MFAC, Universidad EAFIT.</li>
+ <li>Bodie, Z., Kane, A. y Marcus, A. J. (2018). <i>Investments</i> (11.ª ed.), cap. 14. McGraw-Hill.</li>
+ <li>Fabozzi, F. J. <i>Bond Markets, Analysis, and Strategies</i>. Pearson.</li>
+</ul>
+<div class="navp"><a href="#u4g2">← Unidad 4 · Guía 2</a><a href="#u5g2">Unidad 5 · Guía 2 →</a></div>
