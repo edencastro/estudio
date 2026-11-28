@@ -1,0 +1,290 @@
+[
+ {
+  "id": "e-vp",
+  "parte": "p1",
+  "titulo": "Ahora tú · Un solo flujo",
+  "enun": "Un CDT paga {VF|cop2} dentro de {d} días. Si hoy el mercado exige {i|pct2} E.A., ¿cuánto vale hoy?",
+  "params": {
+   "VF": {
+    "de": [
+     1000000,
+     50000000
+    ],
+    "paso": 500000
+   },
+   "d": {
+    "de": [
+     30,
+     720
+    ],
+    "paso": 1
+   },
+   "i": {
+    "de": [
+     0.05,
+     0.14
+    ],
+    "paso": 0.0025
+   }
+  },
+  "base": {
+   "VF": 108,
+   "d": 335,
+   "i": 0.079
+  },
+  "calc": {
+   "ex": "d/365",
+   "fac": "(1+i)**(d/365)",
+   "VP": "F.vp(VF,i,d)"
+  },
+  "resp": "VP",
+  "fmt": "cop2",
+  "tol": 0.0005,
+  "pasos": [
+   "El único flujo es {VF|cop2} dentro de {d} días, así que VP = VF/(1 + i)<sup>d/365</sup>.",
+   "Exponente: {d}/365 = {ex|n4}. Factor: (1 + {i|pct2})<sup>{ex|n4}</sup> = {fac|n4}.",
+   "VP = {VF|cop2} / {fac|n4} = <b>{VP|cop2}</b>."
+  ]
+ },
+ {
+  "id": "e-precio",
+  "parte": "p2",
+  "titulo": "Ahora tú · Precio de un bono",
+  "enun": "Un bono con nominal de {VN|cop} paga un cupón anual de {c|pct1} durante {n} años. Si la TIR de mercado es {y|pct2} E.A., ¿cuál es su precio? Antes de calcular, decide si saldrá a la par, con descuento o con prima.",
+  "params": {
+   "VN": {
+    "de": [
+     1000000,
+     20000000
+    ],
+    "paso": 1000000
+   },
+   "c": {
+    "de": [
+     0.04,
+     0.12
+    ],
+    "paso": 0.005
+   },
+   "n": {
+    "de": [
+     2,
+     6
+    ],
+    "paso": 1
+   },
+   "y": {
+    "de": [
+     0.04,
+     0.13
+    ],
+    "paso": 0.0025
+   }
+  },
+  "base": {
+   "VN": 5000000,
+   "c": 0.06,
+   "n": 4,
+   "y": 0.07
+  },
+  "si": "Math.abs(c-y)>0.002",
+  "calc": {
+   "cup": "VN*c",
+   "vpc": "F.precio(VN,c,n,y)-VN/(1+y)**n",
+   "vpn": "VN/(1+y)**n",
+   "P": "F.precio(VN,c,n,y)"
+  },
+  "texto": {
+   "tipo": "c>y?'con prima':'con descuento'",
+   "cmp": "c>y?'mayor':'menor'"
+  },
+  "resp": "P",
+  "fmt": "cop",
+  "tol": 0.0005,
+  "pasos": [
+   "Anticipa: el cupón ({c|pct1}) es {cmp} que la TIR ({y|pct2}), así que el bono debe salir {tipo}.",
+   "Cupón anual: {VN|cop} × {c|pct1} = {cup|cop}. Hay {n} cupones; el último viene con el nominal.",
+   "Valor presente de los cupones a {y|pct2}: {vpc|cop}. Valor presente del nominal: {VN|cop}/(1 + {y|pct2})<sup>{n}</sup> = {vpn|cop}.",
+   "Precio = {vpc|cop} + {vpn|cop} = <b>{P|cop}</b>, {tipo}, como anticipaste."
+  ]
+ },
+ {
+  "id": "e-sucio",
+  "parte": "p3",
+  "titulo": "Ahora tú · Precio limpio",
+  "enun": "Un bono de {VN|cop} con cupón anual de {c|pct1} y {n} años al vencimiento valía {P0|cop2} justo después de pagar su último cupón, con TIR de {y|pct2}. Pasaron {d} días y la TIR sigue igual. ¿Cuál es su precio limpio hoy?",
+  "params": {
+   "VN": {
+    "de": [
+     1000000,
+     20000000
+    ],
+    "paso": 1000000
+   },
+   "c": {
+    "de": [
+     0.05,
+     0.12
+    ],
+    "paso": 0.005
+   },
+   "n": {
+    "de": [
+     2,
+     5
+    ],
+    "paso": 1
+   },
+   "y": {
+    "de": [
+     0.05,
+     0.12
+    ],
+    "paso": 0.0025
+   },
+   "d": {
+    "de": [
+     15,
+     350
+    ],
+    "paso": 1
+   }
+  },
+  "base": {
+   "VN": 10000000,
+   "c": 0.08,
+   "n": 3,
+   "y": 0.09,
+   "d": 90
+  },
+  "calc": {
+   "P0": "F.precio(VN,c,n,y)",
+   "S": "F.sucio(F.precio(VN,c,n,y),y,d)",
+   "IA": "F.iacum(VN*c,d)",
+   "L": "F.sucio(F.precio(VN,c,n,y),y,d)-F.iacum(VN*c,d)"
+  },
+  "resp": "L",
+  "fmt": "cop2",
+  "tol": 0.0005,
+  "pasos": [
+   "Precio sucio: el valor de hace {d} días capitalizado a la TIR: {P0|cop2} × (1 + {y|pct2})<sup>{d}/365</sup> = {S|cop2}.",
+   "Interés acumulado: cupón × días/365 = {VN|cop} × {c|pct1} × {d}/365 = {IA|cop2}.",
+   "Precio limpio = {S|cop2} − {IA|cop2} = <b>{L|cop2}</b>."
+  ]
+ },
+ {
+  "id": "e-tirten",
+  "parte": "p4",
+  "titulo": "Ahora tú · TIR de tenencia",
+  "enun": "Compras un título de un solo flujo en {C|cop2} y lo vendes {d} días después en {V|cop2}. ¿Cuál fue tu TIR de tenencia, en E.A.?",
+  "params": {
+   "C": {
+    "de": [
+     1000000,
+     50000000
+    ],
+    "paso": 250000
+   },
+   "g": {
+    "de": [
+     0.002,
+     0.03
+    ],
+    "paso": 0.0005
+   },
+   "d": {
+    "de": [
+     15,
+     300
+    ],
+    "paso": 1
+   }
+  },
+  "base": {
+   "C": 100,
+   "g": 0.0072015887,
+   "d": 31
+  },
+  "calc": {
+   "V": "C*(1+g)",
+   "r": "g",
+   "T": "F.tirTen(C,C*(1+g),d)"
+  },
+  "resp": "T",
+  "fmt": "pct2",
+  "tol": 0.0005,
+  "pasos": [
+   "En {d} días ganaste {V|cop2}/{C|cop2} − 1 = {r|pct3}.",
+   "Anualiza con interés compuesto: (1 + {r|pct3})<sup>365/{d}</sup> − 1.",
+   "TIR de tenencia = <b>{T|pct2} E.A.</b>"
+  ]
+ },
+ {
+  "id": "e-reinv",
+  "parte": "p5",
+  "titulo": "Ahora tú · Reinversión",
+  "enun": "Compras un bono de {VN|cop} con cupón anual de {c|pct1} y {n} años, a una TIR de {y|pct2} (precio {P0|cop}). Lo mantienes al vencimiento y reinviertes cada cupón al {r|pct2} hasta el final. ¿Cuál es tu rendimiento realizado anual?",
+  "params": {
+   "VN": {
+    "de": [
+     1000000,
+     20000000
+    ],
+    "paso": 1000000
+   },
+   "c": {
+    "de": [
+     0.05,
+     0.12
+    ],
+    "paso": 0.005
+   },
+   "n": {
+    "de": [
+     2,
+     8
+    ],
+    "paso": 1
+   },
+   "y": {
+    "de": [
+     0.05,
+     0.12
+    ],
+    "paso": 0.0025
+   },
+   "r": {
+    "de": [
+     0.03,
+     0.14
+    ],
+    "paso": 0.0025
+   }
+  },
+  "base": {
+   "VN": 10000000,
+   "c": 0.08,
+   "n": 3,
+   "y": 0.09,
+   "r": 0.07
+  },
+  "si": "Math.abs(r-y)>0.004",
+  "calc": {
+   "P0": "F.precio(VN,c,n,y)",
+   "cup": "VN*c",
+   "vfc": "Array.from({length:n},(_,t)=>VN*c*(1+r)**(n-1-t)).reduce((a,b)=>a+b,0)",
+   "R": "F.rendReinv(F.precio(VN,c,n,y),VN,c,n,r)"
+  },
+  "texto": {
+   "cmp": "r<y?'menor':'mayor'"
+  },
+  "resp": "R",
+  "fmt": "pct2",
+  "tol": 0.0005,
+  "pasos": [
+   "Cada cupón de {cup|cop} se capitaliza al {r|pct2} hasta el año {n}. Su valor futuro total es {vfc|cop}.",
+   "Al final tienes {vfc|cop} + {VN|cop} de nominal, por {P0|cop} invertidos hoy.",
+   "Rendimiento realizado = (total/{P0|cop})<sup>1/{n}</sup> − 1 = <b>{R|pct2}</b>, {cmp} que la TIR de compra porque reinviertes a una tasa {cmp}."
+  ]
+ }
+]
