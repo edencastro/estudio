@@ -1,0 +1,754 @@
+{
+ "cal": [
+  {
+   "q": "Una matriz de covarianzas tiene autovalores 0,09 y 0,01. ¿Es definida positiva?",
+   "o": [
+    [
+     "Sí: los dos son positivos",
+     1,
+     "Correcto: basta que todos los autovalores sean positivos (Unidad 3, Guía 2, parte 3)."
+    ],
+    [
+     "No: uno es muy pequeño",
+     0,
+     "El tamaño no importa, importa el signo (Unidad 3, Guía 2, parte 3)."
+    ],
+    [
+     "No se sabe sin el determinante",
+     0,
+     "El determinante es el producto de los autovalores: 0,0009 &gt; 0 (Unidad 3, Guía 2, parte 3)."
+    ]
+   ]
+  },
+  {
+   "q": "Un ACP con la matriz de correlaciones de 6 índices da un primer autovalor de 3. ¿Qué porcentaje explica?",
+   "o": [
+    [
+     "50%",
+     1,
+     "Correcto: la traza es 6, y 3/6 = 50% (Unidad 3, Guía 2, parte 5)."
+    ],
+    [
+     "3%",
+     0,
+     "Se divide por la traza, no por 100 (Unidad 3, Guía 2, parte 5)."
+    ],
+    [
+     "33%",
+     0,
+     "Dividiste 1 por 3; es 3 dividido por 6 (Unidad 3, Guía 2, parte 5)."
+    ]
+   ]
+  },
+  {
+   "q": "Necesitas Σ⁻¹ y Σ tiene número de condición 10.000. ¿Qué esperas de los pesos que salgan de ella?",
+   "o": [
+    [
+     "Que sean muy sensibles a errores en Σ",
+     1,
+     "Correcto: la inversa divide por un autovalor casi nulo y amplifica errores (Unidad 3, Guía 2, parte 4)."
+    ],
+    [
+     "Que sean exactos y muy estables",
+     0,
+     "Un número de condición alto indica lo contrario (Unidad 3, Guía 2, parte 4)."
+    ],
+    [
+     "Que la inversa Σ⁻¹ no exista",
+     0,
+     "Existe mientras ningún autovalor sea cero, pero es inestable (Unidad 3, Guía 2, parte 4)."
+    ]
+   ]
+  },
+  {
+   "q": "Multiplicas un vector fila de 1 × 3 por un vector columna de 3 × 1. ¿Qué obtienes?",
+   "o": [
+    [
+     "Un número (1 × 1)",
+     1,
+     "Correcto: es un producto punto, como w′μ (Unidad 3, Guía 1, parte 3)."
+    ],
+    [
+     "Una matriz de 3 × 3",
+     0,
+     "Eso sale de columna por fila, (3 × 1)(1 × 3) (Unidad 3, Guía 1, parte 3)."
+    ],
+    [
+     "Nada: no se puede",
+     0,
+     "Las dimensiones encajan: 3 columnas y 3 filas (Unidad 3, Guía 1, parte 3)."
+    ]
+   ]
+  }
+ ],
+ "pre": [
+  {
+   "q": "Tienes un tercio en MSFT (volatilidad 27%), JPM (24%) y CVX (24%). ¿Qué fracción del riesgo de la cartera aporta MSFT?",
+   "o": [
+    [
+     "Algo más de un tercio",
+     1,
+     "Bien razonado."
+    ],
+    [
+     "Exactamente un tercio",
+     0,
+     "Con pesos iguales, los aportes no tienen que ser iguales."
+    ],
+    [
+     "Más de la mitad",
+     0,
+     "No es tan dominante: las volatilidades son parecidas."
+    ]
+   ],
+   "w": "Algo más de un tercio: {{rc1|pct1}}. Es la más volátil y la que más covaría con la cartera, pero las volatilidades son parecidas. Lo explica la <a href='#u4g1-p1'>parte 1</a>."
+  },
+  {
+   "q": "Un optimizador de mínima varianza con presupuesto y límites por activo encuentra un mínimo. ¿Puede haber otro portafolio factible con menos varianza?",
+   "o": [
+    [
+     "No: el problema es convexo",
+     1,
+     "Bien razonado."
+    ],
+    [
+     "Sí: puede haber otros valles",
+     0,
+     "La varianza no tiene varios valles."
+    ],
+    [
+     "Depende del punto de partida",
+     0,
+     "En un problema convexo no depende."
+    ]
+   ],
+   "w": "No: la varianza es convexa (su Hessiana 2Σ es semidefinida positiva) y el conjunto factible también, así que el mínimo local es global. Lo explica la <a href='#u4g1-p3'>parte 3</a>."
+  },
+  {
+   "q": "Un inversionista media-varianza con aversión al riesgo alta puede usar un activo libre de riesgo al 4%. ¿Pone todo en acciones?",
+   "o": [
+    [
+     "No: una parte va al activo libre",
+     1,
+     "Bien razonado."
+    ],
+    [
+     "Sí: las acciones rinden más",
+     0,
+     "El riesgo extra también cuenta en su utilidad."
+    ],
+    [
+     "Sí, si las acciones diversifican",
+     0,
+     "La diversificación no elimina todo el riesgo."
+    ]
+   ],
+   "w": "No: con A = {{A|n0}}, pone {{ws_rf|pct1}} en el activo libre. La CPO da w* = (1/A)Σ⁻¹(μ − r<sub>f</sub>1). Lo explica la <a href='#u4g1-p4'>parte 4</a>."
+  },
+  {
+   "q": "Un script le pasa al optimizador la función objetivo y también su gradiente. ¿Para qué el gradiente?",
+   "o": [
+    [
+     "Para saber hacia dónde mejorar",
+     1,
+     "Bien razonado."
+    ],
+    [
+     "Para verificar la respuesta final",
+     0,
+     "Lo usa en cada paso, no solo al final."
+    ],
+    [
+     "Para cumplir la restricción",
+     0,
+     "La restricción tiene su propio jacobiano."
+    ]
+   ],
+   "w": "El gradiente dice en qué dirección cambia más la función: el optimizador avanza contra él (al minimizar) en cada paso. Sin él, tendría que aproximarlo. Lo explica la <a href='#u4g1-p5'>parte 5</a>."
+  }
+ ],
+ "comp": {
+  "p1": [
+   {
+    "q": "f(x, y) = 3x²y + y³. ¿Cuánto vale ∂f/∂x?",
+    "o": [
+     [
+      "6xy (y queda fija)",
+      1,
+      "Correcto: y se trata como constante y y³ no depende de x (parte 1)."
+     ],
+     [
+      "3x² + 3y²",
+      0,
+      "Esa es la derivada respecto a y (parte 1)."
+     ],
+     [
+      "6xy + 3y²",
+      0,
+      "y³ no depende de x: su derivada parcial respecto a x es 0 (parte 1)."
+     ]
+    ]
+   },
+   {
+    "q": "Una acción tiene 40% de volatilidad pero correlación negativa con tu cartera, donde hoy pesa 0. Si le subes un poco el peso, ¿qué le pasa a la varianza?",
+    "o": [
+     [
+      "Baja: su varianza marginal es negativa",
+      1,
+      "Correcto: con peso 0, la derivada es 2Cov(acción, cartera), que es negativa (parte 1)."
+     ],
+     [
+      "Sube: la acción es muy volátil",
+      0,
+      "Su varianza entra con el peso al cuadrado, que es casi cero (parte 1)."
+     ],
+     [
+      "No cambia: el peso es chico",
+      0,
+      "La derivada no es cero: depende de la covarianza (parte 1)."
+     ]
+    ]
+   }
+  ],
+  "p2": [
+   {
+    "q": "Σ = [[0,04; 0,01], [0,01; 0,09]] y w = (0,5; 0,5). ¿Cuánto vale ∇(w′Σw)?",
+    "o": [
+     [
+      "(0,05; 0,10)",
+      1,
+      "Correcto: Σw = (0,025; 0,05) y el gradiente es 2Σw (parte 2)."
+     ],
+     [
+      "(0,025; 0,05)",
+      0,
+      "Ese es Σw; falta multiplicar por 2 (parte 2)."
+     ],
+     [
+      "(0,10; 0,20)",
+      0,
+      "Multiplicaste por 4 en lugar de por 2 (parte 2)."
+     ]
+    ]
+   },
+   {
+    "q": "La Hessiana de la varianza de un portafolio es 2Σ, constante. ¿Qué implica para la aproximación de Taylor?",
+    "o": [
+     [
+      "La de segundo orden es exacta",
+      1,
+      "Correcto: la varianza es cuadrática, no hay términos de orden mayor (parte 2)."
+     ],
+     [
+      "Hace falta la de tercer orden",
+      0,
+      "Las terceras derivadas de una cuadrática son cero (parte 2)."
+     ],
+     [
+      "La de primer orden ya es exacta",
+      0,
+      "Falta el término de la Hessiana, ½d′Hd (parte 2)."
+     ]
+    ]
+   }
+  ],
+  "p3": [
+   {
+    "q": "¿Cuál de estos conjuntos de portafolios NO es convexo?",
+    "o": [
+     [
+      "A lo sumo 2 de 5 acciones",
+      1,
+      "Correcto: mezclar dos portafolios de 2 acciones distintas da uno de 4 (parte 3)."
+     ],
+     [
+      "Pesos entre 0% y 40%",
+      0,
+      "Mezclar dos que cumplen los límites también los cumple (parte 3)."
+     ],
+     [
+      "Pesos que suman 100%",
+      0,
+      "La mezcla de dos que suman 1 también suma 1 (parte 3)."
+     ]
+    ]
+   },
+   {
+    "q": "f(x) = x⁴ tiene segunda derivada 12x². ¿Es convexa?",
+    "o": [
+     [
+      "Sí: 12x² ≥ 0 en todo x",
+      1,
+      "Correcto: basta que la segunda derivada no sea negativa (parte 3)."
+     ],
+     [
+      "No: en x = 0 es plana",
+      0,
+      "Ser plana en un punto no impide la convexidad (parte 3)."
+     ],
+     [
+      "No: crece demasiado rápido",
+      0,
+      "El crecimiento no importa; importa la curvatura (parte 3)."
+     ]
+    ]
+   }
+  ],
+  "p4": [
+   {
+    "q": "Un punto crítico tiene Hessiana [[2, 3], [3, 2]]. ¿Qué es?",
+    "o": [
+     [
+      "Un punto de silla: det H &lt; 0",
+      1,
+      "Correcto: det = 4 − 9 = −5; autovalores 5 y −1 (parte 4)."
+     ],
+     [
+      "Un mínimo: la diagonal es positiva",
+      0,
+      "La diagonal positiva no basta; el determinante es negativo (parte 4)."
+     ],
+     [
+      "Un máximo: los cruces son altos",
+      0,
+      "Para máximo la diagonal tendría que ser negativa (parte 4)."
+     ]
+    ]
+   },
+   {
+    "q": "La aversión al riesgo A sube de 10 a 20. ¿Qué pasa con las posiciones en acciones w*?",
+    "o": [
+     [
+      "Se reducen a la mitad",
+      1,
+      "Correcto: w* = (1/A)Σ⁻¹(μ − r<sub>f</sub>1) (parte 4)."
+     ],
+     [
+      "Se duplican todas",
+      0,
+      "A está en el denominador (parte 4)."
+     ],
+     [
+      "No cambian nada",
+      0,
+      "Cambian en escala; lo que no cambia es la proporción entre acciones (parte 4)."
+     ]
+    ]
+   }
+  ],
+  "p5": [
+   {
+    "q": "Tu ascenso de gradiente diverge: los pesos crecen sin control. ¿Qué cambias primero?",
+    "o": [
+     [
+      "Reduzco el tamaño de paso η",
+      1,
+      "Correcto: con η mayor que 2/λ<sub>máx</sub> el método se pasa del óptimo (parte 5)."
+     ],
+     [
+      "Aumento el tamaño de paso η",
+      0,
+      "Eso lo hace divergir más rápido (parte 5)."
+     ],
+     [
+      "Cambio el punto de partida",
+      0,
+      "En un problema convexo el inicio no es el problema (parte 5)."
+     ]
+    ]
+   },
+   {
+    "q": "Aplicas el método de Newton a la utilidad media-varianza. ¿Cuántos pasos necesita?",
+    "o": [
+     [
+      "Uno solo",
+      1,
+      "Correcto: la función es cuadrática y Newton salta a su óptimo (parte 5)."
+     ],
+     [
+      "Dos pasos",
+      0,
+      "Con una cuadrática basta uno (parte 5)."
+     ],
+     [
+      "Infinitos pasos",
+      0,
+      "Newton es exacto en una cuadrática (parte 5)."
+     ]
+    ]
+   }
+  ]
+ },
+ "pc": [
+  {
+   "q": "σ² = 0,04w₁² + 0,09w₂² + 0,02w₁w₂. ¿Cuánto vale ∂σ²/∂w₂ en (0,5; 0,5)?",
+   "p": "p1",
+   "o": [
+    [
+     "0,10",
+     1,
+     "Correcto: 0,18 × 0,5 + 0,02 × 0,5 = 0,10 (parte 1)."
+    ],
+    [
+     "0,09",
+     0,
+     "Falta el término cruzado, 0,02 × 0,5 (parte 1)."
+    ],
+    [
+     "0,05",
+     0,
+     "La derivada de 0,09w₂² es 0,18w₂ (parte 1)."
+    ]
+   ]
+  },
+  {
+   "q": "μ = (0,1; 0,2). ¿Cuánto vale ∇(μ′w)?",
+   "p": "p2",
+   "o": [
+    [
+     "(0,1; 0,2)",
+     1,
+     "Correcto: el gradiente de una función lineal es su vector de coeficientes (parte 2)."
+    ],
+    [
+     "(0,2; 0,4)",
+     0,
+     "El 2 aparece en la forma cuadrática, no en la lineal (parte 2)."
+    ],
+    [
+     "(0; 0)",
+     0,
+     "La función cambia con w: su gradiente no es cero (parte 2)."
+    ]
+   ]
+  },
+  {
+   "q": "f(x, y) = x² + y². Desde (1, 1), x sube 0,1. ¿Qué cambio predice el término lineal de Taylor?",
+   "p": "p2",
+   "o": [
+    [
+     "0,20",
+     1,
+     "Correcto: ∇f = (2; 2) y ∇f·d = 2 × 0,1 (parte 2)."
+    ],
+    [
+     "0,21",
+     0,
+     "Ese es el cambio exacto; incluye el término de la Hessiana, 0,01 (parte 2)."
+    ],
+    [
+     "0,10",
+     0,
+     "Falta multiplicar por la pendiente, 2 (parte 2)."
+    ]
+   ]
+  },
+  {
+   "q": "Maximizas la razón de Sharpe con un optimizador local. ¿Qué riesgo corres?",
+   "p": "p3",
+   "o": [
+    [
+     "No es convexo: revisa la convergencia",
+     1,
+     "Correcto: es un cociente; conviene revisar la convergencia y probar varios inicios (parte 3)."
+    ],
+    [
+     "Ninguno: siempre es convexo",
+     0,
+     "El Sharpe es un cociente y no es cóncavo en general (parte 3)."
+    ],
+    [
+     "Que la varianza salga negativa",
+     0,
+     "Eso depende de Σ, no del objetivo (parte 3)."
+    ]
+   ]
+  }
+ ],
+ "dom": [
+  {
+   "q": "Las contribuciones al riesgo de tres activos son 5%, 7% y 6%. ¿Cuál es la volatilidad del portafolio?",
+   "p": "p1",
+   "obj": 1,
+   "o": [
+    [
+     "18,0%",
+     1,
+     "Correcto: por Euler, las contribuciones suman la volatilidad (parte 1)."
+    ],
+    [
+     "10,5%",
+     0,
+     "Las contribuciones se suman, no se combinan como raíz de cuadrados (parte 1)."
+    ],
+    [
+     "6,0%",
+     0,
+     "Ese es el promedio; las contribuciones suman el total (parte 1)."
+    ]
+   ]
+  },
+  {
+   "q": "f(x, y) = x²y. ¿Cuánto vale ∂²f/∂x∂y?",
+   "p": "p1",
+   "obj": 1,
+   "o": [
+    [
+     "2x",
+     1,
+     "Correcto: ∂f/∂x = 2xy y luego respecto a y da 2x (parte 1)."
+    ],
+    [
+     "x²",
+     0,
+     "Esa es ∂f/∂y; falta derivar respecto a x (parte 1)."
+    ],
+    [
+     "2y",
+     0,
+     "Esa es ∂²f/∂x² (parte 1)."
+    ]
+   ]
+  },
+  {
+   "q": "Para un portafolio, Σw = (0,03; 0,02). ¿Cuánto vale el gradiente de la varianza?",
+   "p": "p2",
+   "obj": 2,
+   "o": [
+    [
+     "(0,06; 0,04)",
+     1,
+     "Correcto: ∇(w′Σw) = 2Σw (parte 2)."
+    ],
+    [
+     "(0,03; 0,02)",
+     0,
+     "Falta el factor 2 (parte 2)."
+    ],
+    [
+     "(0,015; 0,01)",
+     0,
+     "Dividiste por 2 en vez de multiplicar (parte 2)."
+    ]
+   ]
+  },
+  {
+   "q": "¿Cuál es la Hessiana de U(w) = μ′w − (A/2)w′Σw?",
+   "p": "p2",
+   "obj": 2,
+   "o": [
+    [
+     "−AΣ",
+     1,
+     "Correcto: la parte lineal no aporta y (A/2) × 2Σ = AΣ, con signo negativo (parte 2)."
+    ],
+    [
+     "−2AΣ",
+     0,
+     "El 2 de la Hessiana se cancela con el A/2 (parte 2)."
+    ],
+    [
+     "μ − AΣ",
+     0,
+     "Ese se parece al gradiente; la Hessiana no tiene μ (parte 2)."
+    ]
+   ]
+  },
+  {
+   "q": "Minimizas la varianza con presupuesto y límites, Σ definida positiva. Dos puntos de partida dan pesos distintos. ¿Qué concluyes?",
+   "p": "p3",
+   "obj": 3,
+   "o": [
+    [
+     "Algo falla: el óptimo es único",
+     1,
+     "Correcto: con Σ definida positiva el problema es estrictamente convexo (parte 3)."
+    ],
+    [
+     "Es normal: hay varios valles",
+     0,
+     "Una función convexa no tiene varios valles (parte 3)."
+    ],
+    [
+     "Es normal: depende del inicio",
+     0,
+     "En un problema convexo el inicio no cambia la respuesta (parte 3)."
+    ]
+   ]
+  },
+  {
+   "q": "¿Cuál de estas funciones de los pesos es cóncava?",
+   "p": "p3",
+   "obj": 3,
+   "o": [
+    [
+     "μ′w − (A/2)w′Σw",
+     1,
+     "Correcto: su Hessiana −AΣ es semidefinida negativa (parte 3)."
+    ],
+    [
+     "La varianza w′Σw",
+     0,
+     "Esa es convexa: Hessiana 2Σ (parte 3)."
+    ],
+    [
+     "La razón de Sharpe",
+     0,
+     "Es un cociente: no es cóncava en general (parte 3)."
+    ]
+   ]
+  },
+  {
+   "q": "f(x, y) = x² + y² − 2x − 4y. ¿Dónde está su punto crítico y qué es?",
+   "p": "p4",
+   "obj": 4,
+   "o": [
+    [
+     "En (1, 2), y es un mínimo",
+     1,
+     "Correcto: CPO 2x − 2 = 0 y 2y − 4 = 0; Hessiana 2I definida positiva (parte 4)."
+    ],
+    [
+     "En (2, 4), y es un mínimo",
+     0,
+     "Al derivar, 2x − 2 = 0 da x = 1 (parte 4)."
+    ],
+    [
+     "En (1, 2), y es un máximo",
+     0,
+     "La Hessiana 2I es definida positiva: es mínimo (parte 4)."
+    ]
+   ]
+  },
+  {
+   "q": "Con un solo activo riesgoso, w* = (μ − r<sub>f</sub>)/(Aσ²). Si μ = 10%, r<sub>f</sub> = 4%, σ = 20% y A = 3, ¿cuánto inviertes en él?",
+   "p": "p4",
+   "obj": 4,
+   "o": [
+    [
+     "50%",
+     1,
+     "Correcto: 0,06/(3 × 0,04) = 0,5 (parte 4)."
+    ],
+    [
+     "10%",
+     0,
+     "Usaste σ en lugar de σ² (parte 4)."
+    ],
+    [
+     "200%",
+     0,
+     "Olvidaste dividir por A (parte 4)."
+    ]
+   ]
+  },
+  {
+   "q": "Maximizas por ascenso de gradiente: x = (0,30; 0,40), ∇U = (0,02; −0,01) y η = 2. ¿Cuál es el siguiente punto?",
+   "p": "p5",
+   "obj": 5,
+   "o": [
+    [
+     "(0,34; 0,38)",
+     1,
+     "Correcto: x + η∇U = (0,30 + 0,04; 0,40 − 0,02) (parte 5)."
+    ],
+    [
+     "(0,26; 0,42)",
+     0,
+     "Ese paso va contra el gradiente: sirve para minimizar (parte 5)."
+    ],
+    [
+     "(0,32; 0,39)",
+     0,
+     "Olvidaste multiplicar por η = 2 (parte 5)."
+    ]
+   ]
+  },
+  {
+   "q": "Un optimizador no recibe el gradiente analítico y lo aproxima con diferencias finitas. ¿Qué cuesta eso?",
+   "p": "p5",
+   "obj": 5,
+   "o": [
+    [
+     "Más evaluaciones y menos precisión",
+     1,
+     "Correcto: necesita evaluar la función varias veces por paso y el gradiente queda aproximado (parte 5)."
+    ],
+    [
+     "Nada: es igual de exacto",
+     0,
+     "Las diferencias finitas tienen error de truncamiento y redondeo (parte 5)."
+    ],
+    [
+     "El problema deja de ser convexo",
+     0,
+     "La convexidad es de la función, no del método (parte 5)."
+    ]
+   ]
+  }
+ ],
+ "tarjetas": [
+  [
+   "Derivada parcial",
+   "Pendiente de f moviendo una sola variable; las otras quedan fijas."
+  ],
+  [
+   "Varianza marginal",
+   "∂σ²/∂w = 2Σw: depende de la covarianza de cada activo con la cartera."
+  ],
+  [
+   "Contribución al riesgo",
+   "w<sub>i</sub>(Σw)<sub>i</sub>/σ<sub>p</sub>; suman σ<sub>p</sub> (Euler). MSFT con pesos iguales: {{rc1|pct1}}."
+  ],
+  [
+   "Gradientes de portafolio",
+   "∇(μ′w) = μ y ∇(w′Σw) = 2Σw."
+  ],
+  [
+   "Hessiana",
+   "Matriz de segundas derivadas. La de la varianza es 2Σ."
+  ],
+  [
+   "Taylor de segundo orden",
+   "f(x + d) ≈ f(x) + ∇f′d + ½d′Hd. Exacta para funciones cuadráticas."
+  ],
+  [
+   "Conjunto convexo",
+   "Contiene el segmento entre dos de sus puntos. Presupuesto y límites por activo lo son."
+  ],
+  [
+   "Función convexa",
+   "Hessiana semidefinida positiva. Mínimo local = mínimo global."
+  ],
+  [
+   "CPO y CSO",
+   "∇f = 0; Hessiana definida positiva (mínimo), negativa (máximo) o indefinida (silla)."
+  ],
+  [
+   "Portafolio óptimo media-varianza",
+   "w* = (1/A)Σ⁻¹(μ − r<sub>f</sub>1); el resto en el activo libre."
+  ],
+  [
+   "Método de Newton",
+   "x − H⁻¹∇f: un solo paso si f es cuadrática."
+  ]
+ ],
+ "abiertas": [
+  {
+   "q": "Explica por qué dos acciones igual de volátiles pueden aportar riesgos muy distintos a una cartera.",
+   "a": "Porque lo que aporta una acción al riesgo depende de su derivada parcial, ∂σ²/∂w<sub>i</sub> = 2(Σw)<sub>i</sub>, que es la covarianza de la acción con toda la cartera, no solo su varianza. Una acción que se mueve con las demás suma riesgo; una poco correlacionada aporta menos, y una con correlación negativa puede restarlo. En el Caso 4, JPM y CVX tienen volatilidades parecidas, pero CVX aporta {{rc3|pct1}} del riesgo frente a {{rc2|pct1}} de JPM (parte 1)."
+  },
+  {
+   "q": "Explica por qué importa que el problema de mínima varianza sea convexo.",
+   "a": "Porque en un problema convexo (función convexa sobre un conjunto convexo) todo mínimo local es global. La varianza w′Σw es convexa porque su Hessiana 2Σ es semidefinida positiva, y el presupuesto y los límites por activo forman un conjunto convexo. Entonces el optimizador llega a la misma respuesta desde cualquier punto de partida y no se queda atrapado en un valle equivocado. Problemas como maximizar el Sharpe o limitar el número de activos no son convexos y exigen más cuidado (parte 3)."
+  },
+  {
+   "q": "Explica cómo se obtiene el portafolio que maximiza la utilidad media-varianza y por qué no conviene usarlo tal cual.",
+   "a": "Se escribe U(w) = r<sub>f</sub> + w′(μ − r<sub>f</sub>1) − (A/2)w′Σw, se iguala el gradiente a cero (CPO) y sale w* = (1/A)Σ⁻¹(μ − r<sub>f</sub>1). La Hessiana −AΣ es definida negativa, así que es un máximo global (CSO). Pero los pesos dependen de μ, que se estima con mucho error: con el Caso 4 el óptimo pone casi todo en JPM porque rindió {{mu_j|pct2}} en cuatro años, y vende CVX en corto. Por eso se ponen límites por activo o se usan estimaciones más robustas (parte 4)."
+  }
+ ],
+ "explica": {
+  "q": "Explica en tres o cuatro frases cómo se encuentra y se verifica el óptimo de una función de varias variables, con un ejemplo de portafolios.",
+  "a": "Se calcula el gradiente, el vector de derivadas parciales, y se iguala a cero (condición de primer orden). Luego se revisa la Hessiana: si es definida positiva es un mínimo, si es definida negativa un máximo, y si es indefinida un punto de silla (condición de segundo orden). Si la función es convexa (o cóncava al maximizar) y el conjunto también, el óptimo local es global. Por ejemplo, la utilidad media-varianza tiene gradiente (μ − r<sub>f</sub>1) − AΣw y Hessiana −AΣ, así que su máximo es w* = (1/A)Σ⁻¹(μ − r<sub>f</sub>1); cuando no hay fórmula, un optimizador camina con el gradiente hasta llegar (partes 2 a 5)."
+ }
+}

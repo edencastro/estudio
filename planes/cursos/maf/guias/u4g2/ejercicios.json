@@ -1,0 +1,69 @@
+[
+ {
+  "id": "e-lagrange", "parte": "p1", "titulo": "Ahora tú · Mínima varianza de dos activos con Lagrange",
+  "enun": "Dos activos tienen volatilidades {s1|pct0} y {s2|pct0} y correlación {r|n2}. ¿Qué peso lleva el activo 1 en la cartera de mínima varianza, con pesos que suman 1?",
+  "params": {"s1": {"de": [0.12, 0.45], "paso": 0.01}, "s2": {"de": [0.12, 0.45], "paso": 0.01}, "r": {"de": [-0.8, 0.8], "paso": 0.05}},
+  "base": {"s1": 0.27, "s2": 0.24, "r": 0.25},
+  "calc": {"v1": "s1*s1", "v2": "s2*s2", "cv": "r*s1*s2", "w1": "(s2*s2-r*s1*s2)/(s1*s1+s2*s2-2*r*s1*s2)", "w2": "1-(s2*s2-r*s1*s2)/(s1*s1+s2*s2-2*r*s1*s2)", "lam": "2*(Math.pow((s2*s2-r*s1*s2)/(s1*s1+s2*s2-2*r*s1*s2),2)*s1*s1+Math.pow(1-(s2*s2-r*s1*s2)/(s1*s1+s2*s2-2*r*s1*s2),2)*s2*s2+2*((s2*s2-r*s1*s2)/(s1*s1+s2*s2-2*r*s1*s2))*(1-(s2*s2-r*s1*s2)/(s1*s1+s2*s2-2*r*s1*s2))*r*s1*s2)"},
+  "resp": "w1", "fmt": "pct1", "tol": 0.002,
+  "pasos": [
+   "Las CPO del lagrangiano dan w₁ = (σ₂² − σ₁₂)/(σ₁² + σ₂² − 2σ₁₂), con σ₁² = {v1|n4}, σ₂² = {v2|n4} y σ₁₂ = {cv|n4}.",
+   "w₁ = <b>{w1|pct1}</b> y w₂ = {w2|pct1} (si alguno es negativo, es una venta en corto).",
+   "El multiplicador vale λ = 2σ²<sub>mín</sub> = {lam|n4}."
+  ]
+ },
+ {
+  "id": "e-minvar", "parte": "p2", "titulo": "Ahora tú · Mínima varianza sin correlaciones",
+  "enun": "Tres activos no correlacionados tienen varianzas {v1|n4}, {v2|n4} y {v3|n4}. ¿Cuánto pesa el activo 1 en la cartera de mínima varianza?",
+  "params": {"v1": {"de": [0.02, 0.12], "paso": 0.005}, "v2": {"de": [0.02, 0.12], "paso": 0.005}, "v3": {"de": [0.02, 0.12], "paso": 0.005}},
+  "base": {"v1": 0.075, "v2": 0.055, "v3": 0.057},
+  "calc": {"i1": "1/v1", "i2": "1/v2", "i3": "1/v3", "sm": "1/v1+1/v2+1/v3", "w1": "(1/v1)/(1/v1+1/v2+1/v3)", "vm": "1/(1/v1+1/v2+1/v3)"},
+  "resp": "w1", "fmt": "pct1", "tol": 0.002,
+  "pasos": [
+   "Con Σ diagonal, Σ⁻¹1 = (1/σ₁²; 1/σ₂²; 1/σ₃²) = ({i1|n2}; {i2|n2}; {i3|n2}), que suman {sm|n2}.",
+   "w₁ = {i1|n2}/{sm|n2} = <b>{w1|pct1}</b>.",
+   "La varianza mínima es 1/{sm|n2} = {vm|n4}, menor que la de cualquier activo solo."
+  ]
+ },
+ {
+  "id": "e-tangente", "parte": "p3", "titulo": "Ahora tú · Sobre la recta del tangente",
+  "enun": "El portafolio tangente rinde {mt|pct1} con volatilidad {st|pct1} y la tasa libre es {rf|pct1}. Quieres una volatilidad de {sx|pct0}. ¿Qué retorno esperado obtienes?",
+  "params": {"mt": {"de": [0.12, 0.4], "paso": 0.005}, "st": {"de": [0.12, 0.3], "paso": 0.005}, "rf": {"de": [0.02, 0.06], "paso": 0.005}, "sx": {"de": [0.05, 0.25], "paso": 0.01}},
+  "base": {"mt": 0.379, "st": 0.257, "rf": 0.04, "sx": 0.1},
+  "calc": {"sr": "(mt-rf)/st", "y": "sx/st", "rx": "rf+(mt-rf)/st*sx"},
+  "si": "mt>rf+0.03",
+  "resp": "rx", "fmt": "pct2", "tol": 0.0002,
+  "pasos": [
+   "Sharpe del tangente: ({mt|pct1} − {rf|pct1})/{st|pct1} = {sr|n3}.",
+   "Para volatilidad {sx|pct0} inviertes {y|pct1} en el tangente y el resto en el activo libre.",
+   "Retorno: {rf|pct1} + {sr|n3} × {sx|pct0} = <b>{rx|pct2}</b>."
+  ]
+ },
+ {
+  "id": "e-kkt", "parte": "p4", "titulo": "Ahora tú · Mínima varianza con un límite por activo",
+  "enun": "Dos activos tienen volatilidades {s1|pct0} y {s2|pct0} y correlación {r|n2}. Cada uno debe pesar entre {lo|pct0} y {hi|pct0}. ¿Cuánto pesa el activo 1 en la mínima varianza?",
+  "params": {"s1": {"de": [0.12, 0.45], "paso": 0.01}, "s2": {"de": [0.12, 0.45], "paso": 0.01}, "r": {"de": [-0.5, 0.8], "paso": 0.05}, "hi": {"de": [0.55, 0.8], "paso": 0.05}},
+  "base": {"s1": 0.4, "s2": 0.15, "r": 0.3, "hi": 0.6},
+  "calc": {"lo": "1-hi", "wl": "(s2*s2-r*s1*s2)/(s1*s1+s2*s2-2*r*s1*s2)", "wc": "Math.min(hi,Math.max(1-hi,(s2*s2-r*s1*s2)/(s1*s1+s2*s2-2*r*s1*s2)))"},
+  "resp": "wc", "fmt": "pct1", "tol": 0.002,
+  "pasos": [
+   "Sin límites, w₁ = (σ₂² − σ₁₂)/(σ₁² + σ₂² − 2σ₁₂) = {wl|pct1}.",
+   "Con dos activos, el mínimo de w₁ es 1 − {hi|pct0} = {lo|pct0} (porque w₂ ≤ {hi|pct0}) y el máximo es {hi|pct0}. Como la varianza es convexa en w₁, si el peso libre se sale del rango, el óptimo queda en el límite más cercano.",
+   "w₁ = <b>{wc|pct1}</b>. Si coincide con un límite, esa restricción está activa y su multiplicador es positivo."
+  ]
+ },
+ {
+  "id": "e-clasif", "parte": "p5", "titulo": "Ahora tú · Sharpe de un portafolio simulado",
+  "enun": "Un portafolio simulado tiene {w1|pct0} en MSFT, {w2|pct0} en JPM y el resto en CVX, con retornos esperados {m1|pct1}, {m2|pct1} y {m3|pct1}. Su volatilidad es {sp|pct1} y la tasa libre es 4%. ¿Cuál es su razón de Sharpe?",
+  "params": {"w1": {"de": [0.15, 0.6], "paso": 0.05}, "w2": {"de": [0.15, 0.6], "paso": 0.05}, "m1": {"de": [0.08, 0.2], "paso": 0.005}, "m2": {"de": [0.15, 0.35], "paso": 0.005}, "m3": {"de": [0.05, 0.15], "paso": 0.005}, "sp": {"de": [0.16, 0.22], "paso": 0.005}},
+  "base": {"w1": 0.35, "w2": 0.35, "m1": 0.149, "m2": 0.349, "m3": 0.103, "sp": 0.175},
+  "calc": {"w3": "1-w1-w2", "rp": "w1*m1+w2*m2+(1-w1-w2)*m3", "sr": "(w1*m1+w2*m2+(1-w1-w2)*m3-0.04)/sp"},
+  "si": "w1+w2<=0.85",
+  "resp": "sr", "fmt": "n3", "tol": 0.002,
+  "pasos": [
+   "El peso de CVX es {w3|pct0}; el retorno esperado es w′μ = {rp|pct2}.",
+   "Sharpe = ({rp|pct2} − 4%)/{sp|pct1} = <b>{sr|n3}</b>.",
+   "Compáralo con el máximo Sharpe con límites, 1,185: ningún portafolio factible puede superarlo."
+  ]
+ }
+]

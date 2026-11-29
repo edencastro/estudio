@@ -1,0 +1,271 @@
+<header class="gtop">
+ <div class="eyebrow">Unidad 4 · Cálculo multivariado y optimización · Guía 2</div>
+ <h1>Lagrange y la frontera eficiente</h1>
+ <p class="lead">Optimizar con restricciones: el portafolio de mínima varianza, la frontera eficiente de Markowitz, el portafolio tangente y lo que cambia cuando cada acción tiene que pesar entre 15% y 60%, como en el script del curso.</p>
+ <div class="time">Unas 3,5 horas en total · 5 partes · Fuente: programa de la asignatura (Unidades 4.2 y 4.3), script Portafolio_MSFT_JPM_CVX en R y Caso 4 (Datos 2026-2); Markowitz (1952) y Merton (1972).</div>
+ <div class="figs">
+  <div><b>{{mv_sd|pct2}}</b><div class="k">Mínima varianza</div><div class="d">La menor volatilidad posible con MSFT, JPM y CVX</div></div>
+  <div><b>{{sb_sr|n2}}</b><div class="k">Máximo Sharpe con límites</div><div class="d">Frente a {{t_sr|n2}} sin límites: el costo de exigir entre 15% y 60% por acción</div></div>
+  <div><b>{{acc|pct0}}</b><div class="k">Simulaciones aceptadas</div><div class="d">De los portafolios aleatorios que cumplen los límites, en la simulación de 10.000</div></div>
+ </div>
+</header>
+
+<h2 id="objetivos" data-nav="Objetivos">Lo que vas a poder hacer</h2>
+<ol>
+ <li data-obj>Plantear un problema con restricciones de igualdad con el método de Lagrange e interpretar el multiplicador.</li>
+ <li data-obj>Calcular el portafolio de mínima varianza de N activos y explicar su condición de óptimo.</li>
+ <li data-obj>Construir la frontera eficiente con un retorno objetivo y encontrar el portafolio tangente.</li>
+ <li data-obj>Explicar cómo cambian los óptimos con límites por activo (condiciones KKT) y leer los resultados del script del curso.</li>
+ <li data-obj>Interpretar la simulación de portafolios factibles y la clasificación de la frontera por nivel de riesgo.</li>
+</ol>
+
+<h2 id="cal" data-nav="Calentamiento">Calentamiento</h2>
+<p class="small">Unos 5 minutos · Preguntas de concepto sobre la Guía 1 de esta unidad. No hay cálculos: razona el porqué. Si fallas, la explicación te dice a qué volver.</p>
+<div class="quiz" data-q="cal"></div>
+
+<h2 id="pre" data-nav="Pre-preguntas">Pre-preguntas</h2>
+<p>Respóndelas sin saber. No cuentan para nada: equivocarte aquí hace que lo que viene se fije mejor. Al final de su parte vuelves a cada una.</p>
+<div class="quiz" data-q="pre"></div>
+
+<h2 id="idea" data-nav="La idea central">La idea central</h2>
+<p class="say">Con restricciones, en el óptimo el gradiente del objetivo ya no es cero: es una combinación de los gradientes de las restricciones. Los multiplicadores dicen cuánto cuesta cada restricción, y la frontera eficiente es el conjunto de óptimos cuando mueves el retorno que pides.</p>
+<ol>
+ <li><b>Lagrange</b>: ∇<i>f</i> = λ∇<i>g</i> en el óptimo (parte 1).</li>
+ <li><b>Mínima varianza</b>: todos los activos tienen la misma covarianza con el portafolio (parte 2).</li>
+ <li><b>Frontera</b>: dos restricciones dan una hipérbola; la recta desde la tasa libre la toca en el tangente (parte 3).</li>
+ <li><b>Límites por activo</b>: las restricciones de desigualdad solo importan si quedan activas (parte 4).</li>
+ <li><b>Simulación</b>: los portafolios al azar llenan la región bajo la frontera, sin pasarla (parte 5).</li>
+</ol>
+
+<h2 id="simbolos" data-nav="Símbolos">Símbolos</h2>
+<div class="scroll"><table>
+ <tr><th>Símbolo</th><th>Qué es</th><th>Ejemplo</th></tr>
+ <tr><td>ℒ</td><td>Lagrangiano: objetivo menos multiplicadores por restricciones.</td><td class="r"></td></tr>
+ <tr><td>λ, γ</td><td>Multiplicadores de Lagrange: precio sombra de cada restricción.</td><td class="r"></td></tr>
+ <tr><td><i>m</i></td><td>Retorno objetivo de la frontera.</td><td class="r">25%</td></tr>
+ <tr><td><i>a</i>, <i>b</i>, <i>c</i>, <i>d</i></td><td>Constantes de la frontera: <b>1</b>′Σ<sup>−1</sup><b>1</b>, <b>1</b>′Σ<sup>−1</sup><b>μ</b>, <b>μ</b>′Σ<sup>−1</sup><b>μ</b> y <i>ac</i> − <i>b</i><sup>2</sup>.</td><td class="r"><i>a</i> = {{a|n2}}</td></tr>
+ <tr><td>SR</td><td>Razón de Sharpe: (<i>E</i>(<i>R</i>) − <i>r</i><sub><i>f</i></sub>)/σ.</td><td class="r"></td></tr>
+ <tr><td>KKT</td><td>Condiciones de Karush-Kuhn-Tucker, para restricciones de desigualdad.</td><td class="r"></td></tr>
+</table></div>
+<p class="small">Convención del script del curso: <b>μ</b> = exp(media diaria × 252) − 1, con {{mu_m|pct2}}, {{mu_j|pct2}} y {{mu_c|pct2}} para MSFT, JPM y CVX; Σ = covarianza diaria × 252; <i>r</i><sub><i>f</i></sub> = 4%; límites de 15% a 60% por activo cuando se indican.</p>
+
+<!-- ===================== PARTE 1 ===================== -->
+<div class="part"></div>
+<h2 id="p1" data-nav="1. Lagrange">1. El método de Lagrange</h2>
+<div class="time">Unos 35 minutos · Procedimental</div>
+<div class="q-lead">Tienes que repartir todo tu dinero entre MSFT y JPM. ¿Qué mezcla tiene el menor riesgo, y cómo la encuentras sin probar todas?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Con <i>w</i><sub>2</sub> = 1 − <i>w</i><sub>1</sub>, la varianza queda en función de <i>w</i><sub>1</sub> sola. Deriva e iguala a cero. ¿Y si fueran 30 activos: seguirías despejando?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>1.1 La idea geométrica</h4>
+<p>Para minimizar <i>f</i>(<b>x</b>) sujeto a <i>g</i>(<b>x</b>) = 0, en el óptimo no se puede bajar <i>f</i> moviéndose a lo largo de la restricción. Eso pasa cuando la curva de nivel de <i>f</i> es tangente a la restricción, es decir, cuando sus gradientes son paralelos:</p>
+<div class="formula">∇<i>f</i>(<b>x</b>*) = λ∇<i>g</i>(<b>x</b>*)  ·  ℒ(<b>x</b>, λ) = <i>f</i>(<b>x</b>) − λ<i>g</i>(<b>x</b>)<span class="fn">Condición de Lagrange y el lagrangiano; ∇ℒ = 0 da las dos ecuaciones</span></div>
+<details class="porque"><summary>¿Por qué los gradientes tienen que ser paralelos?</summary><p>Porque el gradiente de <i>g</i> es perpendicular a la restricción. Si ∇<i>f</i> tuviera un pedazo a lo largo de la restricción, moverse en sentido contrario a ese pedazo bajaría <i>f</i> sin salir de <i>g</i> = 0. En el óptimo ese pedazo es cero: ∇<i>f</i> es perpendicular a la restricción, igual que ∇<i>g</i>.</p></details>
+<h4>1.2 Ejemplo resuelto: dos activos</h4>
+<p>Minimizar <b>w</b>′Σ<b>w</b> sujeto a <i>w</i><sub>1</sub> + <i>w</i><sub>2</sub> = 1. El lagrangiano es ℒ = <i>w</i><sub>1</sub><sup>2</sup>σ<sub>1</sub><sup>2</sup> + <i>w</i><sub>2</sub><sup>2</sup>σ<sub>2</sub><sup>2</sup> + 2<i>w</i><sub>1</sub><i>w</i><sub>2</sub>σ<sub>12</sub> − λ(<i>w</i><sub>1</sub> + <i>w</i><sub>2</sub> − 1). Las CPO:</p>
+<div class="formula">2<i>w</i><sub>1</sub>σ<sub>1</sub><sup>2</sup> + 2<i>w</i><sub>2</sub>σ<sub>12</sub> = λ  ·  2<i>w</i><sub>2</sub>σ<sub>2</sub><sup>2</sup> + 2<i>w</i><sub>1</sub>σ<sub>12</sub> = λ  ·  <i>w</i><sub>1</sub> + <i>w</i><sub>2</sub> = 1<span class="fn">Tres ecuaciones, tres incógnitas</span></div>
+<p>Igualando las dos primeras y usando la tercera: <i>w</i><sub>1</sub> = (σ<sub>2</sub><sup>2</sup> − σ<sub>12</sub>)/(σ<sub>1</sub><sup>2</sup> + σ<sub>2</sub><sup>2</sup> − 2σ<sub>12</sub>). Con MSFT y JPM: ({{s2|n4}} − {{s12|n4}})/({{s1|n4}} + {{s2|n4}} − 2 × {{s12|n4}}) = <b>{{l_w1|pct1}}</b> en MSFT y {{l_w2|pct1}} en JPM, con volatilidad {{l_sd|pct2}}. Es el mismo resultado que con Σ<sup>−1</sup> en la Unidad 3.</p>
+<h4>1.3 El multiplicador es un precio</h4>
+<p>λ = {{l_lam|n4}}, el doble de la varianza mínima. Su significado: cuánto cambiaría la varianza óptima si el presupuesto se relajara un poco (de 1 a 1 + ε). Por eso se llama <b>precio sombra</b>: mide cuánto «cuesta» la restricción en unidades del objetivo.</p>
+</div>
+<div class="trampa"><p>Olvidar la segunda condición. Lagrange encuentra puntos críticos sobre la restricción; para saber si es mínimo hay que mirar la curvatura sobre la restricción. Con la varianza no hay duda: es convexa y la restricción es lineal, así que el punto crítico es el mínimo global.</p></div>
+<div class="lab" data-lab="lagrange"></div>
+<div class="ej" data-e="e-lagrange"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p1"></div>
+<div class="prerev" data-pre="0"></div>
+
+<!-- ===================== PARTE 2 ===================== -->
+<div class="part"></div>
+<h2 id="p2" data-nav="2. Mínima varianza">2. Mínima varianza con N activos</h2>
+<div class="time">Unos 30 minutos · Procedimental</div>
+<div class="q-lead">Con MSFT, JPM y CVX, ¿cuál es la cartera de menor riesgo posible? ¿Qué tiene de especial frente a cualquier otra?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Si un activo tuviera más covarianza con la cartera que otro, ¿qué harías con sus pesos para bajar el riesgo? ¿Cuándo dejarías de moverlos?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>2.1 La solución</h4>
+<p>Con ℒ = <b>w</b>′Σ<b>w</b> − λ(<b>1</b>′<b>w</b> − 1), la CPO es 2Σ<b>w</b> = λ<b>1</b>, así que <b>w</b> = (λ/2)Σ<sup>−1</sup><b>1</b>. La restricción fija λ:</p>
+<div class="formula"><b>w</b><sub>mv</sub> = <i>Σ</i><sup>−1</sup><b>1</b>/(<b>1</b><sup>T</sup><i>Σ</i><sup>−1</sup><b>1</b>)  ·  σ<sup>2</sup><sub>mv</sub> = 1/(<b>1</b><sup>T</sup><i>Σ</i><sup>−1</sup><b>1</b>)<span class="fn">Portafolio de mínima varianza global</span></div>
+<p>Con el Caso 4: <b>{{mv1|pct1}}</b> en MSFT, <b>{{mv2|pct1}}</b> en JPM y <b>{{mv3|pct1}}</b> en CVX, con volatilidad <b>{{mv_sd|pct2}}</b> y retorno esperado {{mv_mu|pct2}}. Pesa más CVX, la que menos covaría con las otras, y menos MSFT, la más volátil.</p>
+<h4>2.2 La condición de óptimo, en palabras</h4>
+<p>La CPO 2Σ<b>w</b> = λ<b>1</b> dice que todas las componentes de Σ<b>w</b> son iguales: <b>cada activo tiene la misma covarianza con el portafolio</b>. Aquí, las tres valen {{mv_cov1|n4}}, que es justo σ<sup>2</sup><sub>mv</sub>. Si un activo tuviera más covarianza que otro, pasar peso del primero al segundo bajaría la varianza; en el óptimo ya no hay nada que ganar.</p>
+<details class="porque"><summary>¿Por qué esa covarianza común es igual a la varianza mínima?</summary><p>Porque σ<sup>2</sup><sub>mv</sub> = <b>w</b>′Σ<b>w</b> = <b>w</b>′(Σ<b>w</b>) = Σ<i>w</i><sub><i>i</i></sub> × (covarianza común) = covarianza común × 1, ya que los pesos suman 1.</p></details>
+<p>Con 30 o 500 activos la fórmula es la misma: basta invertir Σ. Por eso importan su número de condición y su rango (Unidad 3): con más activos que datos, Σ es singular y esta fórmula no se puede usar.</p>
+</div>
+<div class="trampa"><p>Esperar que la cartera de mínima varianza tenga el menor retorno. Aquí rinde {{mv_mu|pct2}}, más que MSFT y CVX solas: el retorno no entra en el problema, y el resultado sale de las covarianzas.</p></div>
+<div class="lab" data-lab="minvar"></div>
+<div class="ej" data-e="e-minvar"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p2"></div>
+
+<!-- ===================== PARTE 3 ===================== -->
+<div class="part"></div>
+<h2 id="p3" data-nav="3. Frontera">3. La frontera eficiente y el portafolio tangente</h2>
+<div class="time">Unos 40 minutos · Procedimental</div>
+<div class="q-lead">Quieres 25% de retorno esperado anual con MSFT, JPM y CVX. ¿Cuál es el menor riesgo con que puedes conseguirlo? ¿Y si además existe un activo libre al 4%?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Ahora hay dos restricciones: los pesos suman 1 y el retorno es 25%. ¿Cuántos multiplicadores necesitas? ¿Qué forma crees que tiene la curva de riesgo mínimo según el retorno pedido?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>3.1 Dos restricciones</h4>
+<p>Markowitz (1952) planteó: minimizar <b>w</b>′Σ<b>w</b> sujeto a <b>1</b>′<b>w</b> = 1 y <b>μ</b>′<b>w</b> = <i>m</i>. Con dos multiplicadores, la CPO es 2Σ<b>w</b> = λ<b>1</b> + γ<b>μ</b>, así que el óptimo es una combinación de Σ<sup>−1</sup><b>1</b> y Σ<sup>−1</sup><b>μ</b>. Resolviendo para λ y γ (Merton, 1972) sale la frontera:</p>
+<div class="formula">σ<sup>2</sup>(<i>m</i>) = (<i>a m</i><sup>2</sup> − 2<i>b m</i> + <i>c</i>)/<i>d</i><span class="fn">a = 1′Σ⁻¹1, b = 1′Σ⁻¹μ, c = μ′Σ⁻¹μ, d = ac − b²</span></div>
+<p>Es una hipérbola en el plano riesgo-retorno, con vértice en la mínima varianza (retorno <i>b</i>/<i>a</i> = {{mv_mu|pct2}}). La <b>frontera eficiente</b> es su rama de arriba: para cada riesgo, el mayor retorno. Con <i>a</i> = {{a|n2}}, <i>b</i> = {{b|n3}}, <i>c</i> = {{c|n3}} y <i>d</i> = {{d|n2}}:</p>
+<div class="scroll"><table>
+ <tr><th>Retorno pedido</th><th class="r">Volatilidad mínima</th></tr>
+ <tr><td>{{mv_mu|pct2}} (mínima varianza)</td><td class="r">{{mv_sd|pct2}}</td></tr>
+ <tr><td>25%</td><td class="r">{{f_sd25|pct2}}</td></tr>
+ <tr><td>30%</td><td class="r">{{f_sd30|pct2}}</td></tr>
+</table></div>
+<p>Para 25%, los pesos son {{w25_1|pct1}} en MSFT, {{w25_2|pct1}} en JPM y {{w25_3|pct1}} en CVX.</p>
+<h4>3.2 Separación en dos fondos</h4>
+<p>Como todo portafolio de la frontera es combinación de los mismos dos vectores, también es combinación de dos portafolios cualesquiera de la frontera. Por ejemplo, el de 25% es {{alpha25|pct1}} del de mínima varianza más el resto del tangente. Un inversionista no necesita optimizar de nuevo para cada retorno: le basta mezclar dos fondos.</p>
+<h4>3.3 El portafolio tangente</h4>
+<p>Si existe un activo libre de riesgo, las mezclas de él con un portafolio riesgoso forman una recta. La mejor recta es la más empinada: la que toca la frontera en el portafolio de <b>máxima razón de Sharpe</b>, el <b>tangente</b>:</p>
+<div class="formula"><b>w</b><sub>t</sub> = <i>Σ</i><sup>−1</sup>(<b>μ</b> − <i>r</i><sub><i>f</i></sub><b>1</b>)/<b>1</b><sup>T</sup><i>Σ</i><sup>−1</sup>(<b>μ</b> − <i>r</i><sub><i>f</i></sub><b>1</b>)<span class="fn">Portafolio tangente: la parte riesgosa de la Guía 1, normalizada</span></div>
+<p>Con el Caso 4 sin límites: {{t1|pct1}} en MSFT, <b>{{t2|pct1}}</b> en JPM y <b>{{t3|pct1}}</b> en CVX, con retorno {{t_mu|pct2}}, volatilidad {{t_sd|pct2}} y Sharpe <b>{{t_sr|n2}}</b>. Es la misma proporción que en el óptimo de la Guía 1: todos los inversionistas media-varianza tienen el mismo portafolio riesgoso, y la aversión al riesgo solo decide cuánto ponen en él (teorema de separación de Tobin).</p>
+<details class="porque"><summary>¿Por qué maximizar el Sharpe se vuelve un problema fácil?</summary><p>El Sharpe es un cociente y no es cóncavo (Guía 1, parte 3). Pero su máximo está en la frontera, y la frontera sale de un problema convexo. Equivalentemente, se minimiza la varianza pidiendo un exceso de retorno fijo y se normaliza al final: un problema cuadrático convexo.</p></details>
+</div>
+<div class="trampa"><p>Leer la parte de abajo de la hipérbola como eficiente. Esos portafolios tienen el mismo riesgo que otros de arriba, con menos retorno: ningún inversionista media-varianza los elegiría.</p></div>
+<div class="lab" data-lab="frontera"></div>
+<div class="ej" data-e="e-tangente"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p3"></div>
+<div class="prerev" data-pre="1"></div>
+
+<h2 id="control" data-nav="Punto de control">Punto de control</h2>
+<p>Vas en la mitad. Cuatro preguntas sobre Lagrange, mínima varianza y la frontera: si aciertas tres o más, sigue.</p>
+<div class="quiz" data-q="pc"></div>
+
+<!-- ===================== PARTE 4 ===================== -->
+<div class="part"></div>
+<h2 id="p4" data-nav="4. Con límites">4. Restricciones de desigualdad: los límites de 15% a 60%</h2>
+<div class="time">Unos 35 minutos · Conceptual</div>
+<div class="q-lead">El script del curso exige que cada acción pese entre 15% y 60%. ¿Cambia el portafolio de mínima varianza? ¿Y el de máximo Sharpe?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Mira los pesos sin límites de las partes 2 y 3. ¿Cuáles violan el rango de 15% a 60%?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>4.1 Condiciones de Karush-Kuhn-Tucker</h4>
+<p>Con restricciones de desigualdad <i>h</i><sub><i>j</i></sub>(<b>x</b>) ≥ 0, Lagrange se generaliza: cada desigualdad tiene un multiplicador μ<sub><i>j</i></sub> ≥ 0, y se cumple la <b>holgura complementaria</b>: μ<sub><i>j</i></sub><i>h</i><sub><i>j</i></sub>(<b>x</b>*) = 0.</p>
+<div class="scroll"><table>
+ <tr><th>Situación de la restricción</th><th>Multiplicador</th><th>Qué significa</th></tr>
+ <tr><td>Inactiva (holgada): el peso queda dentro del rango</td><td>0</td><td>Es como si no existiera</td></tr>
+ <tr><td>Activa: el peso queda pegado al límite</td><td>Positivo</td><td>Si la relajaras, el objetivo mejoraría</td></tr>
+</table></div>
+<details class="porque"><summary>¿Por qué el multiplicador de una restricción holgada es cero?</summary><p>Porque relajarla un poco no cambia nada: el óptimo ya estaba lejos del límite. Su precio sombra es cero. Solo las restricciones que «aprietan» tienen precio.</p></details>
+<h4>4.2 Los resultados del script con el Caso 4</h4>
+<div class="scroll"><table>
+ <tr><th>Portafolio</th><th class="r">MSFT</th><th class="r">JPM</th><th class="r">CVX</th><th class="r">Retorno</th><th class="r">Volatilidad</th><th class="r">Sharpe</th></tr>
+ <tr><td>Pesos iguales</td><td class="r">33,3%</td><td class="r">33,3%</td><td class="r">33,3%</td><td class="r">{{eq_mu|pct2}}</td><td class="r">{{eq_sd|pct2}}</td><td class="r">{{eq_sr|n3}}</td></tr>
+ <tr><td>Mínima varianza (con límites)</td><td class="r">{{mvb1|pct1}}</td><td class="r">{{mvb2|pct1}}</td><td class="r">{{mvb3|pct1}}</td><td class="r">{{mvb_mu|pct2}}</td><td class="r">{{mvb_sd|pct2}}</td><td class="r">{{mv_sr|n3}}</td></tr>
+ <tr><td>Máximo retorno (con límites)</td><td class="r">{{mx1|pct1}}</td><td class="r">{{mx2|pct1}}</td><td class="r">{{mx3|pct1}}</td><td class="r">{{mx_mu|pct2}}</td><td class="r">{{mx_sd|pct2}}</td><td class="r"></td></tr>
+ <tr><td>Máximo Sharpe (con límites)</td><td class="r">{{sb1|pct1}}</td><td class="r">{{sb2|pct1}}</td><td class="r">{{sb3|pct1}}</td><td class="r">{{sb_mu|pct2}}</td><td class="r">{{sb_sd|pct2}}</td><td class="r">{{sb_sr|n3}}</td></tr>
+ <tr><td>Tangente (sin límites)</td><td class="r">{{t1|pct1}}</td><td class="r">{{t2|pct1}}</td><td class="r">{{t3|pct1}}</td><td class="r">{{t_mu|pct2}}</td><td class="r">{{t_sd|pct2}}</td><td class="r">{{t_sr|n3}}</td></tr>
+</table></div>
+<p><b>Mínima varianza</b>: los pesos libres ({{mv1|pct1}}, {{mv2|pct1}}, {{mv3|pct1}}) ya están entre 15% y 60%. Ningún límite está activo, todos los multiplicadores son cero y el resultado es idéntico: el optimizador numérico del script llega a la fórmula cerrada.</p>
+<p><b>Máximo Sharpe</b>: el tangente libre quiere {{t2|pct1}} en JPM y vender CVX en corto. Con límites, JPM queda pegado a 60% y CVX cerca de 15%: esas restricciones están activas y el Sharpe baja de {{t_sr|n2}} a {{sb_sr|n2}}. Ese es el precio de la prudencia.</p>
+<p><b>Máximo retorno</b>: es un problema lineal; la solución está en una esquina: el máximo permitido (60%) en el activo de mayor retorno (JPM), el mínimo (15%) en el de menor (CVX) y el resto (25%) en MSFT. Aquí queda casi en el mismo punto que el de máximo Sharpe.</p>
+<h4>4.3 La frontera con límites</h4>
+<p>Con límites, la frontera va solo desde la mínima varianza ({{mvb_mu|pct2}}, {{mvb_sd|pct2}}) hasta el máximo retorno ({{mx_mu|pct2}}, {{mx_sd|pct2}}): un tramo corto de la hipérbola, porque los límites impiden concentrarse en JPM o vender CVX en corto. El script la construye con 15 portafolios: para 15 retornos objetivo igualmente espaciados, minimiza la varianza con las tres restricciones.</p>
+</div>
+<div class="trampa"><p>Concluir que los límites «empeoran» el portafolio. Bajan el Sharpe medido con los datos del pasado, pero protegen contra el error de estimación de μ: el tangente libre apuesta {{t2|pct1}} a que JPM siga rindiendo {{mu_j|pct2}} anual.</p></div>
+<div class="lab" data-lab="limites"></div>
+<div class="ej" data-e="e-kkt"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p4"></div>
+<div class="prerev" data-pre="2"></div>
+
+<!-- ===================== PARTE 5 ===================== -->
+<div class="part"></div>
+<h2 id="p5" data-nav="5. Simulación">5. Simulación de portafolios y clasificación por riesgo</h2>
+<div class="time">Unos 30 minutos · Conceptual</div>
+<div class="q-lead">El script genera 10.000 portafolios al azar que cumplen los límites y los grafica. ¿Alguno puede quedar por encima de la frontera eficiente?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Recuerda cómo se definió la frontera: para cada retorno, el mínimo riesgo posible. ¿Qué implica para un portafolio cualquiera que cumpla las mismas restricciones?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>5.1 Cómo se generan</h4>
+<p>El script genera pesos con una Dirichlet(1, 1, 1): tres exponenciales independientes divididas por su suma, que reparten el presupuesto de forma uniforme entre todos los portafolios sin cortos. Luego descarta los que no cumplen 15% ≤ <i>w</i><sub><i>i</i></sub> ≤ 60% (muestreo por rechazo). En la réplica de esta guía se acepta cerca de {{acc|pct0}} de los intentos.</p>
+<details class="porque"><summary>¿Por qué se rechazan tantos intentos?</summary><p>Porque la Dirichlet reparte los pesos entre 0% y 100%, y con frecuencia alguno queda por debajo de 15% o por encima de 60%. La región que cumple los límites es solo una parte del triángulo de todos los portafolios sin cortos; con más activos y límites más estrechos, esa parte se vuelve diminuta.</p></details>
+<h4>5.2 Qué muestran</h4>
+<p>Ningún portafolio simulado puede quedar a la izquierda de la frontera: la frontera es el mínimo riesgo para cada retorno entre todos los portafolios factibles, y los simulados son factibles. En la réplica, la menor volatilidad simulada es {{sim_sd_min|pct2}} (frente a {{mv_sd|pct2}} de la mínima varianza) y el mejor Sharpe simulado es {{sim_sr_max|n3}} (frente a {{sb_sr|n3}}). La simulación sirve para ver la región factible, no para optimizar: con 3 activos se acerca mucho, pero con 30 casi ningún portafolio al azar queda cerca de la frontera.</p>
+<h4>5.3 Clasificación por riesgo</h4>
+<p>El script ordena los 15 portafolios de la frontera por volatilidad y los clasifica con los percentiles 33 y 66: <b>conservador</b> hasta {{p33|pct2}}, <b>moderado</b> hasta {{p66|pct2}} y <b>agresivo</b> por encima. Quedan {{n_cons|n0}}, {{n_mod|n0}} y {{n_agr|n0}} en cada grupo. Fíjate en lo estrecho del rango: todos están entre {{mvb_sd|pct2}} y {{mx_sd|pct2}}, porque con estos límites la frontera es corta. La etiqueta es relativa a esta frontera, no al riesgo absoluto: un «conservador» aquí tiene una volatilidad parecida a la de un índice accionario.</p>
+</div>
+<div class="trampa"><p>Tomar el mejor de los 10.000 simulados como el óptimo. Es una aproximación que empeora con más activos; el óptimo sale de resolver el problema (partes 2 a 4).</p></div>
+<div class="lab" data-lab="simulacion"></div>
+<div class="ej" data-e="e-clasif"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p5"></div>
+<div class="prerev" data-pre="3"></div>
+
+<!-- ===================== CIERRE ===================== -->
+<h2 id="receta" data-nav="Receta">La receta</h2>
+<ol>
+ <li><b>Estima μ y Σ</b> con una convención clara y revisa que Σ sea definida positiva.</li>
+ <li><b>Mínima varianza</b>: Σ<sup>−1</sup><b>1</b> normalizado; verifica que todas las covarianzas con la cartera sean iguales.</li>
+ <li><b>Frontera</b>: para cada retorno objetivo, minimiza la varianza con dos restricciones (o usa <i>a</i>, <i>b</i>, <i>c</i>, <i>d</i>).</li>
+ <li><b>Tangente</b>: Σ<sup>−1</sup>(<b>μ</b> − <i>r</i><sub><i>f</i></sub><b>1</b>) normalizado.</li>
+ <li><b>Con límites</b>: resuelve numéricamente y mira qué restricciones quedaron activas.</li>
+ <li><b>Comunica</b> con la frontera, los portafolios principales y una clasificación por riesgo.</li>
+</ol>
+
+<h3>Errores frecuentes</h3>
+<div class="scroll"><table>
+ <tr><th>Error</th><th>Por qué está mal</th><th>Parte</th></tr>
+ <tr><td>Revisar solo la CPO de Lagrange</td><td>Hay que confirmar que es mínimo (convexidad)</td><td><a href="#p1">1</a></td></tr>
+ <tr><td>Creer que la mínima varianza tiene el menor retorno</td><td>El retorno no entra en ese problema</td><td><a href="#p2">2</a></td></tr>
+ <tr><td>Incluir la rama de abajo de la hipérbola</td><td>Es ineficiente</td><td><a href="#p3">3</a></td></tr>
+ <tr><td>Pensar que todos los límites cambian el óptimo</td><td>Solo los activos</td><td><a href="#p4">4</a></td></tr>
+ <tr><td>Usar el mejor simulado como óptimo</td><td>La simulación no optimiza</td><td><a href="#p5">5</a></td></tr>
+</table></div>
+
+<h2 id="atento" data-nav="Lector atento">Un detalle para el lector atento</h2>
+<ul>
+ <li><b>Dos convenciones mezcladas.</b> El script anualiza el retorno como exp(media diaria × 252) − 1 (efectivo anual), pero la matriz de covarianzas es la de los retornos logarítmicos por 252. Para MSFT, el retorno efectivo es {{mu_m|pct2}} y el logarítmico {{mul_m|pct2}}: {{dif_m|pct2}} de diferencia. No cambia las conclusiones de este caso, pero conviene saberlo: lo coherente sería usar retornos simples en las dos, o logarítmicos en las dos.</li>
+ <li><b>El bloque 11 aparece dos veces.</b> El encabezado «BLOQUE 11. PORTAFOLIO DE MÍNIMA VARIANZA CON RESTRICCIONES» está repetido seguido; es solo un detalle de formato.</li>
+ <li><b>Resultados que cambian con la fecha.</b> El script descarga «los últimos 4 años» desde Sys.Date(), así que da números distintos cada día. Esta guía usa la serie fija de la hoja de datos del curso (15 de agosto de 2022 a 12 de agosto de 2026). La simulación de la parte 5 es una réplica en Python con otra semilla: sus cifras se parecen a las del script, pero no son idénticas.</li>
+</ul>
+
+<h2 id="llevas" data-nav="Lo que te llevas">Lo que te llevas</h2>
+<ul class="llevas">
+ <li>Con restricciones de igualdad, en el óptimo ∇f = λ∇g; el multiplicador es el precio sombra de la restricción.</li>
+ <li>La mínima varianza es Σ⁻¹1/1′Σ⁻¹1: todos los activos tienen la misma covarianza con ella.</li>
+ <li>La frontera de Markowitz es una hipérbola; cualquier punto suyo mezcla dos fondos.</li>
+ <li>El portafolio tangente maximiza el Sharpe y es el mismo portafolio riesgoso para todos.</li>
+ <li>Con límites por activo, solo las restricciones activas cambian el óptimo (KKT).</li>
+ <li>La simulación muestra la región factible, pero no sustituye a la optimización.</li>
+</ul>
+
+<h2 id="formulas" data-nav="Fórmulas">Fórmulas</h2>
+<div class="scroll"><table class="form">
+<tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
+<tr><td class="fx">∇<i>f</i> = λ∇<i>g</i></td><td>Condición de Lagrange</td><td>λ = 2σ²<sub>mín</sub></td><td><a href="#p1">1.1</a></td></tr>
+<tr><td class="fx"><i>w</i><sub>1</sub> = (σ<sub>2</sub><sup>2</sup> − σ<sub>12</sub>)/(σ<sub>1</sub><sup>2</sup> + σ<sub>2</sub><sup>2</sup> − 2σ<sub>12</sub>)</td><td>Mínima varianza, dos activos</td><td>MSFT: {{l_w1|pct1}}</td><td><a href="#p1">1.2</a></td></tr>
+<tr><td class="fx"><b>w</b><sub>mv</sub> = <i>Σ</i><sup>−1</sup><b>1</b>/(<b>1</b><sup>T</sup><i>Σ</i><sup>−1</sup><b>1</b>)</td><td>Mínima varianza, N activos</td><td>σ = {{mv_sd|pct2}}</td><td><a href="#p2">2.1</a></td></tr>
+<tr><td class="fx">σ<sup>2</sup>(<i>m</i>) = (<i>a m</i><sup>2</sup> − 2<i>b m</i> + <i>c</i>)/<i>d</i></td><td>Frontera de Markowitz</td><td><i>m</i> = 25%: σ = {{f_sd25|pct2}}</td><td><a href="#p3">3.1</a></td></tr>
+<tr><td class="fx"><b>w</b><sub>t</sub> ∝ <i>Σ</i><sup>−1</sup>(<b>μ</b> − <i>r</i><sub><i>f</i></sub><b>1</b>)</td><td>Portafolio tangente</td><td>Sharpe {{t_sr|n2}}</td><td><a href="#p3">3.3</a></td></tr>
+<tr><td class="fx">μ<sub><i>j</i></sub><i>h</i><sub><i>j</i></sub>(<b>x</b>*) = 0</td><td>Holgura complementaria (KKT)</td><td>JPM en 60%: activa</td><td><a href="#p4">4.1</a></td></tr>
+</table></div>
+
+<h2 id="dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
+<p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
+<div class="quiz" data-q="dom"></div>
+
+<h2 id="explica" data-nav="Explícamelo">Explícamelo</h2>
+<p>Cierra la guía y explica la idea central en tres o cuatro frases, como se la contarías a un compañero. Claude te dice qué está bien, qué falta y a qué parte volver.</p>
+<div class="ab" data-a="x"></div>
+
+<h2 id="abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
+<p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>
+<div class="ab" data-a="0"></div>
+<div class="ab" data-a="1"></div>
+<div class="ab" data-a="2"></div>
+
+<h2 id="prof" data-nav="Profundización">Profundización · Lecturas para ir más allá</h2>
+<ul>
+ <li>Markowitz, H. (1952), «Portfolio Selection», <i>Journal of Finance</i>, 7(1): el artículo que inició la teoría de portafolios.</li>
+ <li>Merton, R. C. (1972), «An Analytic Derivation of the Efficient Portfolio Frontier», <i>Journal of Financial and Quantitative Analysis</i>, 7(4): la frontera con las constantes a, b, c y d.</li>
+ <li>DeMiguel, V., Garlappi, L. y Uppal, R. (2009), «Optimal Versus Naive Diversification: How Inefficient is the 1/N Portfolio Strategy?», <i>Review of Financial Studies</i>, 22(5): fuera de muestra, la cartera de pesos iguales es difícil de superar.</li>
+</ul>
+
+<h2 id="bib" data-nav="Bibliografía">Bibliografía</h2>
+<ul>
+ <li>Markowitz, H. (1952). Portfolio Selection. <i>Journal of Finance</i>, 7(1), 77-91.</li>
+ <li>Merton, R. C. (1972). An Analytic Derivation of the Efficient Portfolio Frontier. <i>Journal of Financial and Quantitative Analysis</i>, 7(4), 1851-1872.</li>
+ <li>Matemáticas Avanzadas para Finanzas (2026). Programa de la asignatura, script Portafolio_MSFT_JPM_CVX en R y Datos 2026-2 (Caso 4). MFAC, Universidad EAFIT.</li>
+</ul>
+<div class="navp"><a href="#u4g1">← Unidad 4 · Guía 1</a></div>
