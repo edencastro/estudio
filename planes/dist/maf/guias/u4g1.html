@@ -1,0 +1,269 @@
+<header class="gtop">
+ <div class="eyebrow">Unidad 4 · Cálculo multivariado y optimización · Guía 1</div>
+ <h1>Derivadas y óptimos</h1>
+ <p class="lead">Cómo cambia el riesgo de un portafolio cuando mueves un peso, hacia dónde baja más rápido, cuándo un mínimo local es el mejor posible y cómo se encuentra el portafolio que maximiza la utilidad de un inversionista.</p>
+ <div class="time">Unas 3 horas en total · 5 partes · Fuente: programa de la asignatura (Unidades 4.1 y 4.2) y script de portafolio MSFT, JPM y CVX en R; datos del Caso 4 (Datos 2026-2).</div>
+ <div class="figs">
+  <div><b>36,2%</b><div class="k">Contribución al riesgo</div><div class="d">Del riesgo de la cartera de pesos iguales que viene de MSFT, con un tercio del peso</div></div>
+  <div><b>2Σw</b><div class="k">El gradiente de la varianza</div><div class="d">Lo que el script del curso le entrega al optimizador</div></div>
+  <div><b>48,5%</b><div class="k">En el activo libre de riesgo</div><div class="d">Del portafolio óptimo de un inversionista con aversión al riesgo A = 10</div></div>
+ </div>
+</header>
+
+<h2 id="u4g1-objetivos" data-nav="Objetivos">Lo que vas a poder hacer</h2>
+<ol>
+ <li data-obj>Calcular derivadas parciales de la varianza de un portafolio e interpretarlas como riesgo marginal y contribución al riesgo.</li>
+ <li data-obj>Calcular el gradiente y la Hessiana de una función y usarlos para aproximar cambios.</li>
+ <li data-obj>Decidir si una función o un conjunto son convexos y qué implica para un problema de optimización.</li>
+ <li data-obj>Encontrar y clasificar puntos críticos con las condiciones de primer y segundo orden, y obtener el portafolio que maximiza la utilidad media-varianza.</li>
+ <li data-obj>Explicar cómo encuentran el óptimo los métodos numéricos (descenso de gradiente y Newton) que usa el software.</li>
+</ol>
+
+<h2 id="u4g1-cal" data-nav="Calentamiento">Calentamiento</h2>
+<p class="small">Unos 5 minutos · Preguntas de concepto sobre la Unidad 3. No hay cálculos: razona el porqué. Si fallas, la explicación te dice a qué volver.</p>
+<div class="quiz" data-q="cal"></div>
+
+<h2 id="u4g1-pre" data-nav="Pre-preguntas">Pre-preguntas</h2>
+<p>Respóndelas sin saber. No cuentan para nada: equivocarte aquí hace que lo que viene se fije mejor. Al final de su parte vuelves a cada una.</p>
+<div class="quiz" data-q="pre"></div>
+
+<h2 id="u4g1-idea" data-nav="La idea central">La idea central</h2>
+<p class="say">En un óptimo de una función suave, ninguna dirección mejora: el gradiente es cero. Si además la función es convexa (su Hessiana es semidefinida positiva), ese punto es el mejor de todos, y la varianza de un portafolio cumple esa condición.</p>
+<ol>
+ <li><b>Derivadas parciales</b>: cuánto cambia el riesgo al mover un solo peso (parte 1).</li>
+ <li><b>Gradiente y Hessiana</b>: todas las pendientes juntas y cómo cambian; con ellas se aproxima cualquier cambio (parte 2).</li>
+ <li><b>Convexidad</b>: si la función y el conjunto son convexos, el mínimo local es global (parte 3).</li>
+ <li><b>CPO y CSO</b>: gradiente cero y Hessiana con el signo correcto; dan el portafolio óptimo (parte 4).</li>
+ <li><b>Métodos numéricos</b>: el software camina contra el gradiente hasta llegar (parte 5).</li>
+</ol>
+
+<h2 id="u4g1-simbolos" data-nav="Símbolos">Símbolos</h2>
+<div class="scroll"><table>
+ <tr><th>Símbolo</th><th>Qué es</th><th>Ejemplo</th></tr>
+ <tr><td>∂<i>f</i>/∂<i>x</i></td><td>Derivada parcial: pendiente moviendo solo <i>x</i>.</td><td class="r"></td></tr>
+ <tr><td>∇<i>f</i></td><td>Gradiente: el vector de las derivadas parciales.</td><td class="r">2Σ<b>w</b></td></tr>
+ <tr><td><i>H</i></td><td>Hessiana: la matriz de las segundas derivadas.</td><td class="r">2Σ</td></tr>
+ <tr><td><i>U</i></td><td>Utilidad media-varianza: <i>E</i>(<i>R</i>) − (<i>A</i>/2)σ<sup>2</sup>.</td><td class="r"></td></tr>
+ <tr><td><i>A</i></td><td>Coeficiente de aversión al riesgo.</td><td class="r">10</td></tr>
+ <tr><td>CPO, CSO</td><td>Condiciones de primer y de segundo orden.</td><td class="r"></td></tr>
+</table></div>
+<p class="small">Convención del curso, la misma del script en R: retorno esperado <b>μ</b> = exp(media diaria × 252) − 1, Σ = covarianza diaria × 252 y tasa libre de riesgo de 4% efectiva anual. Con 1.001 retornos diarios, μ = (14,87%; 34,91%; 10,25%) para MSFT, JPM y CVX.</p>
+
+<!-- ===================== PARTE 1 ===================== -->
+<div class="part"></div>
+<h2 id="u4g1-p1" data-nav="1. Parciales">1. Derivadas parciales y riesgo marginal</h2>
+<div class="time">Unos 35 minutos · Procedimental</div>
+<div class="q-lead">Tienes un tercio en MSFT, JPM y CVX. ¿Qué acción está aportando más riesgo a tu cartera: la más volátil, o la que más se mueve con las otras dos?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Las tres pesan lo mismo. Si subes un poco el peso de una, ¿de qué depende cuánto sube la varianza de la cartera?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>1.1 La definición</h4>
+<p>La <b>derivada parcial</b> de una función de varias variables respecto a una de ellas es su pendiente cuando solo esa variable se mueve y las demás quedan fijas. Se calcula como una derivada de una variable, tratando las otras como constantes.</p>
+<div class="formula m"><math display="block"><mfrac><mrow><mtext>∂</mtext><mi>f</mi></mrow><mrow><mtext>∂</mtext><mi>x</mi></mrow></mfrac><mo>=</mo><msub><mtext>lím</mtext><mrow><mi>h</mi><mo>→</mo><mn>0</mn></mrow></msub><mspace width="0.35em"/><mfrac><mrow><mi>f</mi><mrow><mo stretchy="false">(</mo><mi>x</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>h</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>f</mi><mrow><mo stretchy="false">(</mo><mi>x</mi><mo>,</mo><mi>y</mi><mo stretchy="false">)</mo></mrow></mrow><mrow><mi>h</mi></mrow></mfrac></math><span class="fn">Derivada parcial respecto a x</span></div>
+<h4>1.2 Ejemplo resuelto: la varianza de dos activos</h4>
+<p>Con pesos libres en MSFT y JPM, σ<sup>2</sup>(<i>w</i><sub>1</sub>, <i>w</i><sub>2</sub>) = <i>w</i><sub>1</sub><sup>2</sup>σ<sub>1</sub><sup>2</sup> + <i>w</i><sub>2</sub><sup>2</sup>σ<sub>2</sub><sup>2</sup> + 2<i>w</i><sub>1</sub><i>w</i><sub>2</sub>σ<sub>12</sub>. Derivando respecto a <i>w</i><sub>1</sub> con <i>w</i><sub>2</sub> fijo:</p>
+<div class="formula m"><math display="block"><mfrac><mrow><mtext>∂</mtext><msup><mi>σ</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mtext>∂</mtext><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub></mrow></mfrac><mo>=</mo><mn>2</mn><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub><msubsup><mi>σ</mi><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mn>2</mn><msub><mi>w</mi><mrow><mn>2</mn></mrow></msub><msub><mi>σ</mi><mrow><mn>12</mn></mrow></msub></math><span class="fn">Varianza marginal del activo 1</span></div>
+<p>En (0,5; 0,5) con las covarianzas del Caso 4: ∂σ<sup>2</sup>/∂<i>w</i><sub>1</sub> = 2(0,5 × 0,0753 + 0,5 × 0,0168) = <b>0,0921</b> y ∂σ<sup>2</sup>/∂<i>w</i><sub>2</sub> = 0,0727. Subir un punto porcentual MSFT sube la varianza cerca de 0,01 × 0,0921; subir JPM, menos.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué aparece la covarianza en la derivada respecto a w<sub>1</sub>?</summary><p>Porque el término 2<i>w</i><sub>1</sub><i>w</i><sub>2</sub>σ<sub>12</sub> contiene a <i>w</i><sub>1</sub>: al subir el peso de MSFT también crece su interacción con JPM. Por eso el riesgo marginal de un activo depende de cómo se mueve con lo que ya tienes, no solo de su volatilidad.</p></details>
+<h4>1.3 Contribución al riesgo</h4>
+<p>Para la volatilidad, la derivada es ∂σ<sub><i>p</i></sub>/∂<b>w</b> = Σ<b>w</b>/σ<sub><i>p</i></sub> (el <b>riesgo marginal</b>). Como σ<sub><i>p</i></sub> es homogénea de grado 1 (si duplicas todos los pesos, se duplica), el teorema de Euler dice que σ<sub><i>p</i></sub> = Σ<i>w</i><sub><i>i</i></sub>∂σ<sub><i>p</i></sub>/∂<i>w</i><sub><i>i</i></sub>: la volatilidad se reparte exactamente en contribuciones.</p>
+<div class="scroll"><table>
+ <tr><th>Pesos iguales</th><th class="r">Volatilidad propia</th><th class="r">Riesgo marginal</th><th class="r">Contribución al riesgo</th></tr>
+ <tr><td>MSFT</td><td class="r">27,43%</td><td class="r">18,96%</td><td class="r">36,2%</td></tr>
+ <tr><td>JPM</td><td class="r">23,64%</td><td class="r">17,48%</td><td class="r">33,4%</td></tr>
+ <tr><td>CVX</td><td class="r">23,98%</td><td class="r">15,95%</td><td class="r">30,4%</td></tr>
+</table></div>
+<p>Con un tercio del peso, MSFT aporta 36,2% del riesgo de la cartera (17,46%). CVX es casi tan volátil como JPM pero aporta menos, porque se mueve menos con las otras dos. Así se construyen los portafolios de <b>paridad de riesgo</b>: se buscan pesos con contribuciones iguales.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Confundir el riesgo marginal con la volatilidad del activo. Una acción muy volátil pero poco correlacionada con tu cartera puede tener un riesgo marginal bajo, y bajarlo al agregarla.</p></div>
+<div class="lab" data-lab="marginal"></div>
+<div class="ej" data-e="e-parcial"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p1"></div>
+<div class="prerev" data-pre="0"></div>
+
+<!-- ===================== PARTE 2 ===================== -->
+<div class="part"></div>
+<h2 id="u4g1-p2" data-nav="2. Gradiente">2. Gradiente, Hessiana y aproximación de Taylor</h2>
+<div class="time">Unos 35 minutos · Procedimental</div>
+<div class="q-lead">Pasas 2 puntos porcentuales de MSFT a CVX. Antes de recalcular la matriz completa, ¿puedes estimar cuánto baja la varianza?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Con los riesgos marginales de la parte 1, haz una cuenta rápida: lo que quitas de MSFT por su pendiente, más lo que pones en CVX por la suya.</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>2.1 El gradiente</h4>
+<p>El <b>gradiente</b> ∇<i>f</i> junta todas las derivadas parciales en un vector. Apunta hacia donde la función sube más rápido, y su opuesto, hacia donde baja más rápido. Para las funciones de portafolio hay dos reglas que se usan siempre:</p>
+<div class="formula m"><math display="block"><mtext>∇</mtext><mrow><mo stretchy="false">(</mo><msup><mrow class="mb"><mi>μ</mi></mrow><mrow><mtext>T</mtext></mrow></msup><mrow class="mb"><mtext>w</mtext></mrow><mo stretchy="false">)</mo></mrow><mo>=</mo><mrow class="mb"><mi>μ</mi></mrow></math><math display="block"><mtext>∇</mtext><mrow><mo stretchy="false">(</mo><msup><mrow class="mb"><mtext>w</mtext></mrow><mrow><mtext>T</mtext></mrow></msup><mi>Σ</mi><mrow class="mb"><mtext>w</mtext></mrow><mo stretchy="false">)</mo></mrow><mo>=</mo><mn>2</mn><mi>Σ</mi><mrow class="mb"><mtext>w</mtext></mrow></math><span class="fn">Gradiente del retorno y de la varianza (Σ simétrica)</span></div>
+<p>Con pesos iguales en el Caso 4, ∇σ<sup>2</sup> = 2Σ<b>w</b> = (0,0662; 0,0611; 0,0557). Es la función <code>gradiente_min_var</code> del script del curso.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué el gradiente de w′Σw es 2Σw?</summary><p>Porque la derivada respecto a <i>w</i><sub><i>i</i></sub> de ΣΣ<i>w</i><sub><i>j</i></sub><i>w</i><sub><i>k</i></sub>σ<sub><i>jk</i></sub> recoge los términos de la fila <i>i</i> y de la columna <i>i</i>: Σ<sub><i>k</i></sub>σ<sub><i>ik</i></sub><i>w</i><sub><i>k</i></sub> + Σ<sub><i>j</i></sub><i>w</i><sub><i>j</i></sub>σ<sub><i>ji</i></sub>. Como Σ es simétrica, son iguales: 2(Σ<b>w</b>)<sub><i>i</i></sub>. Es el análogo de la derivada de <i>ax</i><sup>2</sup>, que es 2<i>ax</i>.</p></details>
+<h4>2.2 La Hessiana</h4>
+<p>La <b>Hessiana</b> <i>H</i> es la matriz de segundas derivadas, <i>H</i><sub><i>ij</i></sub> = ∂<sup>2</sup><i>f</i>/∂<i>x</i><sub><i>i</i></sub>∂<i>x</i><sub><i>j</i></sub>. Es simétrica cuando las segundas derivadas son continuas. La de la varianza es constante: <i>H</i> = 2Σ. Para <i>f</i>(<i>x</i>, <i>y</i>) = <i>x</i><sup>2</sup> + <i>xy</i> + 2<i>y</i><sup>2</sup> − 4<i>x</i>, el gradiente es (2<i>x</i> + <i>y</i> − 4; <i>x</i> + 4<i>y</i>), que en (1, 1) vale (−1; 5), y la Hessiana es [[2, 1], [1, 4]].</p>
+<h4>2.3 Ejemplo resuelto: aproximación de Taylor</h4>
+<p>Para un cambio pequeño <b>d</b> en las variables:</p>
+<div class="formula m"><math display="block"><mi>f</mi><mrow><mo stretchy="false">(</mo><mrow class="mb"><mtext>x</mtext></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mrow class="mb"><mtext>d</mtext></mrow><mo stretchy="false">)</mo></mrow><mo>≈</mo><mi>f</mi><mrow><mo stretchy="false">(</mo><mrow class="mb"><mtext>x</mtext></mrow><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mtext>∇</mtext><msup><mi>f</mi><mrow><mtext>T</mtext></mrow></msup><mrow class="mb"><mtext>d</mtext></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mtext>½</mtext><msup><mrow class="mb"><mtext>d</mtext></mrow><mrow><mtext>T</mtext></mrow></msup><mi>H</mi><mrow class="mb"><mtext>d</mtext></mrow></math><span class="fn">Aproximación de segundo orden; para una función cuadrática es exacta</span></div>
+<p>Con <b>d</b> = (−0,02; 0; 0,02): el término lineal es ∇σ<sup>2</sup>·<b>d</b> = 0,02 × (0,0557 − 0,0662) = <b>−2,10 × 10<sup>−4</sup></b>. El término cuadrático es ½<b>d</b><sup>T</sup>(2Σ)<b>d</b> = 0,47 × 10<sup>−4</sup>. La suma, −1,63 × 10<sup>−4</sup>, es exactamente el cambio real, porque la varianza es cuadrática. La volatilidad pasa de 17,46% a 17,42%.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Usar solo el término lineal para cambios grandes. Aquí, con apenas 2 puntos, ya sobrestima la baja en cerca de 30%; con cambios de 20 puntos el error crece y puede cambiar la conclusión.</p></div>
+<div class="lab" data-lab="taylor"></div>
+<div class="ej" data-e="e-grad"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p2"></div>
+
+<!-- ===================== PARTE 3 ===================== -->
+<div class="part"></div>
+<h2 id="u4g1-p3" data-nav="3. Convexidad">3. Convexidad de funciones y conjuntos</h2>
+<div class="time">Unos 30 minutos · Conceptual</div>
+<div class="q-lead">Un optimizador encuentra un portafolio de mínima varianza. ¿Puede existir otro, muy distinto, con menos riesgo que el software no vio?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Piensa en la forma de la varianza como función de los pesos: ¿es un tazón, una montaña o una superficie con varios valles?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>3.1 Conjuntos convexos</h4>
+<p>Un conjunto es <b>convexo</b> si el segmento entre dos de sus puntos queda dentro de él. Los portafolios que suman 1 y tienen cada peso entre 15% y 60%, como en el script del curso, forman un conjunto convexo: mezclar dos portafolios que cumplen los límites da otro que también los cumple. En cambio, «invertir en a lo sumo dos de las tres acciones» no es convexo: mezclar (50%; 50%; 0) con (0; 50%; 50%) da un portafolio con las tres.</p>
+<h4>3.2 Funciones convexas</h4>
+<p>Una función es <b>convexa</b> si el segmento entre dos puntos de su gráfica queda por encima de ella: <i>f</i>(<i>t</i><b>x</b> + (1 − <i>t</i>)<b>y</b>) ≤ <i>t f</i>(<b>x</b>) + (1 − <i>t</i>)<i>f</i>(<b>y</b>). Para una función con dos derivadas, es convexa si y solo si su Hessiana es semidefinida positiva en todo punto.</p>
+<div class="scroll"><table>
+ <tr><th>Función de los pesos</th><th>Hessiana</th><th>¿Convexa?</th></tr>
+ <tr><td>Varianza <b>w</b><sup>T</sup>Σ<b>w</b></td><td>2Σ, semidefinida positiva (autovalor mínimo 0,0724)</td><td>Sí</td></tr>
+ <tr><td>Retorno <b>μ</b><sup>T</sup><b>w</b></td><td>0</td><td>Sí, y cóncava: es lineal</td></tr>
+ <tr><td>Utilidad <b>μ</b><sup>T</sup><b>w</b> − (<i>A</i>/2)<b>w</b><sup>T</sup>Σ<b>w</b></td><td>−<i>A</i>Σ</td><td>Cóncava: se maximiza bien</td></tr>
+ <tr><td>Razón de Sharpe</td><td>No es semidefinida en todas partes</td><td>No: es un cociente</td></tr>
+</table></div>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué la convexidad garantiza que el mínimo local es global?</summary><p>Si hubiera un punto <b>y</b> mejor que un mínimo local <b>x</b>, en el segmento de <b>x</b> a <b>y</b> la función estaría por debajo de la recta que los une, y esa recta baja desde <i>f</i>(<b>x</b>). Entonces habría puntos tan cerca de <b>x</b> como quieras con valor menor que <i>f</i>(<b>x</b>): <b>x</b> no sería mínimo local. Contradicción.</p></details>
+<h4>3.3 Qué implica</h4>
+<p>Minimizar una función convexa sobre un conjunto convexo es un <b>problema convexo</b>: todo mínimo local es global y los algoritmos encuentran la respuesta sin importar desde dónde empiecen. El problema de mínima varianza del script lo es. Maximizar la razón de Sharpe no lo es directamente; por eso el script lo resuelve minimizando −Sharpe con cuidado y revisa si el optimizador convergió, y en la Guía 2 verás que con la frontera se vuelve un problema convexo.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Creer que agregar una restricción siempre mantiene el problema fácil. Las restricciones lineales (presupuesto, límites por activo) conservan la convexidad; las de cardinalidad («máximo 10 acciones») o de lotes enteros la rompen.</p></div>
+<div class="lab" data-lab="convexidad"></div>
+<div class="ej" data-e="e-convexa"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p3"></div>
+<div class="prerev" data-pre="1"></div>
+
+<h2 id="u4g1-control" data-nav="Punto de control">Punto de control</h2>
+<p>Vas en la mitad. Cuatro preguntas sobre derivadas parciales, gradiente y convexidad: si aciertas tres o más, sigue.</p>
+<div class="quiz" data-q="pc"></div>
+
+<!-- ===================== PARTE 4 ===================== -->
+<div class="part"></div>
+<h2 id="u4g1-p4" data-nav="4. CPO y CSO">4. Condiciones de primer y segundo orden</h2>
+<div class="time">Unos 35 minutos · Procedimental</div>
+<div class="q-lead">Un inversionista con aversión al riesgo A = 10 puede repartir entre MSFT, JPM, CVX y un activo libre de riesgo al 4%. ¿Cuánto pone en cada uno para maximizar su utilidad media-varianza?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Sin calcular: ¿crees que pondrá todo en acciones? ¿En cuál pondrá más, y por qué?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>4.1 Las condiciones</h4>
+<div class="scroll"><table>
+ <tr><th>Condición</th><th>Qué pide</th><th>Qué garantiza</th></tr>
+ <tr><td>Primer orden (CPO)</td><td>∇<i>f</i>(<b>x</b>*) = 0: un <b>punto crítico</b></td><td>Necesaria para un óptimo interior</td></tr>
+ <tr><td>Segundo orden (CSO)</td><td><i>H</i>(<b>x</b>*) definida positiva (mínimo) o negativa (máximo)</td><td>Suficiente para un óptimo local</td></tr>
+ <tr><td>Hessiana indefinida</td><td>Autovalores de los dos signos</td><td>Punto de silla: ni máximo ni mínimo</td></tr>
+</table></div>
+<p>En dos variables, con <i>H</i> = [[<i>a</i>, <i>b</i>], [<i>b</i>, <i>c</i>]]: si det <i>H</i> &gt; 0 y <i>a</i> &gt; 0 es mínimo; si det <i>H</i> &gt; 0 y <i>a</i> &lt; 0, máximo; si det <i>H</i> &lt; 0, silla.</p>
+<h4>4.2 Ejemplo resuelto sin finanzas</h4>
+<p>Para <i>f</i>(<i>x</i>, <i>y</i>) = <i>x</i><sup>3</sup> − 3<i>x</i> + <i>y</i><sup>2</sup>, la CPO da 3<i>x</i><sup>2</sup> − 3 = 0 y 2<i>y</i> = 0: puntos (1, 0) y (−1, 0). La Hessiana es [[6<i>x</i>, 0], [0, 2]]. En (1, 0) es [[6, 0], [0, 2]], definida positiva: mínimo local, con <i>f</i> = −2. En (−1, 0) es [[−6, 0], [0, 2]], indefinida: punto de silla. Y el mínimo no es global: con <i>x</i> muy negativo, <i>f</i> baja sin límite, porque la función no es convexa.</p>
+<h4>4.3 Ejemplo resuelto: el portafolio óptimo</h4>
+<p>Con pesos <b>w</b> en las acciones y el resto en el activo libre de riesgo, la utilidad es</p>
+<div class="formula m"><math display="block"><mi>U</mi><mrow><mo stretchy="false">(</mo><mrow class="mb"><mtext>w</mtext></mrow><mo stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>r</mi><mrow><mi>f</mi></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msup><mrow class="mb"><mtext>w</mtext></mrow><mrow><mtext>T</mtext></mrow></msup><mrow><mo stretchy="false">(</mo><mrow class="mb"><mi>μ</mi></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msub><mi>r</mi><mrow><mi>f</mi></mrow></msub><mrow class="mb"><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mfrac><mrow><mi>A</mi></mrow><mrow><mn>2</mn></mrow></mfrac><msup><mrow class="mb"><mtext>w</mtext></mrow><mrow><mtext>T</mtext></mrow></msup><mi>Σ</mi><mrow class="mb"><mtext>w</mtext></mrow></math><span class="fn">Utilidad media-varianza; el peso del activo libre es 1 − 1′w</span></div>
+<p>CPO: ∇<i>U</i> = (<b>μ</b> − <i>r</i><sub><i>f</i></sub><b>1</b>) − <i>A</i>Σ<b>w</b> = 0, así que</p>
+<div class="formula m"><math display="block"><msup><mrow class="mb"><mtext>w</mtext></mrow><mrow><mo>∗</mo></mrow></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>A</mi></mrow></mfrac><msup><mi>Σ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo stretchy="false">(</mo><mrow class="mb"><mi>μ</mi></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msub><mi>r</mi><mrow><mi>f</mi></mrow></msub><mrow class="mb"><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow></math><span class="fn">Portafolio óptimo de activos riesgosos</span></div>
+<p>CSO: la Hessiana es −<i>A</i>Σ, definida negativa porque Σ es definida positiva (Unidad 3): es un máximo, y global porque <i>U</i> es cóncava. Con <i>A</i> = 10 y los datos del Caso 4: MSFT <b>2,4%</b>, JPM <b>57,4%</b>, CVX <b>−8,3%</b> (venta en corto) y <b>48,5%</b> en el activo libre. El retorno esperado es 21,48% con volatilidad 13,22%, y la utilidad 0,1274, frente a 0,0697 si pusiera todo en JPM.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué el óptimo vende CVX en corto si su retorno esperado es positivo?</summary><p>Porque lo que importa es el retorno de CVX frente a lo que ya explican sus covarianzas con las otras: CVX rinde 10,25%, poco para el riesgo que comparte con JPM. Venderla en corto cubre parte del riesgo de la posición en JPM. Σ<sup>−1</sup> hace esa cuenta de una vez.</p></details>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Tomar estos pesos como recomendación. El óptimo pone casi todo el riesgo en JPM porque rindió 34,91% anual en estos cuatro años, y μ se estima con mucho error. Los pesos óptimos amplifican ese error; por eso en la práctica se ponen límites por activo, como el 15%–60% del script del curso.</p></div>
+<div class="lab" data-lab="optimo"></div>
+<div class="ej" data-e="e-cpo"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p4"></div>
+<div class="prerev" data-pre="2"></div>
+
+<!-- ===================== PARTE 5 ===================== -->
+<div class="part"></div>
+<h2 id="u4g1-p5" data-nav="5. Numéricos">5. Métodos numéricos: descenso de gradiente y Newton</h2>
+<div class="time">Unos 25 minutos · Conceptual</div>
+<div class="q-lead">El script del curso le pasa al optimizador la función objetivo y también su gradiente, 2Σw. ¿Para qué necesita el gradiente si ya tiene la función?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Imagina que estás en una montaña con niebla y quieres llegar al punto más bajo. ¿Qué información local te ayudaría a decidir hacia dónde caminar?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>5.1 Descenso (o ascenso) de gradiente</h4>
+<p>Cuando no hay fórmula cerrada, se empieza en un punto y se da un paso en la dirección del gradiente (para maximizar) o en la opuesta (para minimizar):</p>
+<div class="formula m"><math display="block"><msub><mrow class="mb"><mtext>x</mtext></mrow><mrow><mi>k</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mn>1</mn></mrow></msub><mo>=</mo><msub><mrow class="mb"><mtext>x</mtext></mrow><mrow><mi>k</mi></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>η</mi><mtext>∇</mtext><mi>U</mi><mrow><mo stretchy="false">(</mo><msub><mrow class="mb"><mtext>x</mtext></mrow><mrow><mi>k</mi></mrow></msub><mo stretchy="false">)</mo></mrow></math><span class="fn">Ascenso de gradiente con tamaño de paso η</span></div>
+<p>Para la utilidad de la parte 4, empezando en pesos iguales de 1/3 y con η = 1,0, el método llega a menos de 0,01 puntos porcentuales del óptimo en 19 pasos. Si el paso es demasiado grande (aquí, mayor que 2,16 = 2/λ<sub>máx</sub>(<i>A</i>Σ)), se pasa del óptimo y diverge.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué el paso máximo depende del mayor autovalor?</summary><p>Porque en la dirección del autovector con mayor autovalor la función es más curva: un paso grande en esa dirección sobrepasa el óptimo y queda más lejos que antes. Es la misma descomposición espectral de la Unidad 3, ahora aplicada a la Hessiana.</p></details>
+<h4>5.2 Método de Newton</h4>
+<p>Newton usa también la Hessiana: salta al óptimo de la aproximación cuadrática de Taylor (parte 2), <b>x</b><sub><i>k</i>+1</sub> = <b>x</b><sub><i>k</i></sub> − <i>H</i><sup>−1</sup>∇<i>f</i>. Como la utilidad media-varianza es cuadrática, Newton llega al óptimo exacto en un solo paso. En funciones que no son cuadráticas converge muy rápido cerca del óptimo, pero cada paso cuesta más, porque hay que resolver un sistema con la Hessiana.</p>
+<h4>5.3 Lo que hace el software</h4>
+<p>El script usa nloptr con la función objetivo, su gradiente y la restricción de presupuesto con su jacobiano (las derivadas de la restricción). Con el gradiente analítico, el optimizador no tiene que aproximarlo con diferencias finitas, que es más lento y menos preciso. Si el problema es convexo (parte 3), cualquier punto de partida lleva al mismo óptimo.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Confiar en un óptimo numérico sin revisar si el algoritmo convergió. El script del curso lo revisa en el bloque de máximo Sharpe; en problemas no convexos conviene además probar varios puntos de partida.</p></div>
+<div class="lab" data-lab="descenso"></div>
+<div class="ej" data-e="e-newton"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p5"></div>
+<div class="prerev" data-pre="3"></div>
+
+<!-- ===================== CIERRE ===================== -->
+<h2 id="u4g1-receta" data-nav="Receta">La receta</h2>
+<ol>
+ <li><b>Escribe la función objetivo</b> en notación matricial: retorno <b>μ</b><sup>T</sup><b>w</b>, varianza <b>w</b><sup>T</sup>Σ<b>w</b>.</li>
+ <li><b>Deriva</b>: ∇(<b>μ</b><sup>T</sup><b>w</b>) = <b>μ</b>, ∇(<b>w</b><sup>T</sup>Σ<b>w</b>) = 2Σ<b>w</b>; Hessiana 2Σ.</li>
+ <li><b>Revisa la convexidad</b> de la función y del conjunto factible.</li>
+ <li><b>CPO</b>: iguala el gradiente a cero y resuelve el sistema.</li>
+ <li><b>CSO</b>: revisa el signo de la Hessiana (autovalores o determinantes).</li>
+ <li><b>Si no hay fórmula</b>, usa un optimizador con el gradiente analítico y verifica que convergió.</li>
+</ol>
+
+<h3>Errores frecuentes</h3>
+<div class="scroll"><table>
+ <tr><th>Error</th><th>Por qué está mal</th><th>Parte</th></tr>
+ <tr><td>Medir el aporte al riesgo con la volatilidad propia</td><td>Importan las covarianzas con la cartera</td><td><a href="#u4g1-p1">1</a></td></tr>
+ <tr><td>Escribir ∇(w′Σw) = Σw</td><td>Falta el 2</td><td><a href="#u4g1-p2">2</a></td></tr>
+ <tr><td>Aproximar cambios grandes solo con el gradiente</td><td>Falta el término de la Hessiana</td><td><a href="#u4g1-p2">2</a></td></tr>
+ <tr><td>Creer que todo mínimo local es global</td><td>Solo si el problema es convexo</td><td><a href="#u4g1-p3">3</a></td></tr>
+ <tr><td>Quedarse con la CPO sin revisar la CSO</td><td>Puede ser un máximo o una silla</td><td><a href="#u4g1-p4">4</a></td></tr>
+ <tr><td>Usar pesos óptimos sin límites</td><td>Amplifican el error de estimación de μ</td><td><a href="#u4g1-p4">4</a></td></tr>
+</table></div>
+
+<h2 id="u4g1-llevas" data-nav="Lo que te llevas">Lo que te llevas</h2>
+<ul class="llevas">
+ <li>La derivada parcial de la varianza respecto a un peso depende de la covarianza del activo con toda la cartera.</li>
+ <li>Las contribuciones al riesgo w<sub>i</sub>(Σw)<sub>i</sub>/σ<sub>p</sub> suman la volatilidad total.</li>
+ <li>El gradiente de w′Σw es 2Σw y su Hessiana 2Σ; Taylor de segundo orden es exacto para la varianza.</li>
+ <li>Función convexa sobre conjunto convexo: todo mínimo local es global.</li>
+ <li>CPO: gradiente cero; CSO: Hessiana definida positiva para mínimo, negativa para máximo.</li>
+ <li>El portafolio que maximiza la utilidad media-varianza es (1/A)Σ⁻¹(μ − r<sub>f</sub>1).</li>
+ <li>Los optimizadores avanzan con el gradiente; Newton usa además la Hessiana.</li>
+</ul>
+
+<h2 id="u4g1-formulas" data-nav="Fórmulas">Fórmulas</h2>
+<div class="scroll"><table class="form">
+<tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
+<tr><td class="fx"><math displaystyle="true"><mfrac><mrow><mtext>∂</mtext><msup><mi>σ</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mtext>∂</mtext><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub></mrow></mfrac><mo>=</mo><mn>2</mn><msub><mi>w</mi><mrow><mn>1</mn></mrow></msub><msubsup><mi>σ</mi><mrow><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mn>2</mn><msub><mi>w</mi><mrow><mn>2</mn></mrow></msub><msub><mi>σ</mi><mrow><mn>12</mn></mrow></msub></math></td><td>Varianza marginal (dos activos)</td><td>MSFT en (0,5; 0,5): 0,0921</td><td><a href="#u4g1-p1">1.2</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msub><mi mathvariant="italic">RC</mi><mrow><mi>i</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>w</mi><mrow><mi>i</mi></mrow></msub><msub><mrow><mo stretchy="false">(</mo><mi>Σ</mi><mrow class="mb"><mtext>w</mtext></mrow><mo stretchy="false">)</mo></mrow><mrow><mi>i</mi></mrow></msub></mrow><mrow><msub><mi>σ</mi><mrow><mi>p</mi></mrow></msub></mrow></mfrac></math></td><td>Contribución al riesgo</td><td>MSFT: 36,2% del total</td><td><a href="#u4g1-p1">1.3</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>∇</mtext><mrow><mo stretchy="false">(</mo><msup><mrow class="mb"><mtext>w</mtext></mrow><mrow><mtext>T</mtext></mrow></msup><mi>Σ</mi><mrow class="mb"><mtext>w</mtext></mrow><mo stretchy="false">)</mo></mrow><mo>=</mo><mn>2</mn><mi>Σ</mi><mrow class="mb"><mtext>w</mtext></mrow></math></td><td>Gradiente de la varianza</td><td>(0,0662; 0,0611; 0,0557)</td><td><a href="#u4g1-p2">2.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>f</mi><mrow><mo stretchy="false">(</mo><mrow class="mb"><mtext>x</mtext></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mrow class="mb"><mtext>d</mtext></mrow><mo stretchy="false">)</mo></mrow><mo>≈</mo><mi>f</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mtext>∇</mtext><msup><mi>f</mi><mrow><mtext>T</mtext></mrow></msup><mrow class="mb"><mtext>d</mtext></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mtext>½</mtext><msup><mrow class="mb"><mtext>d</mtext></mrow><mrow><mtext>T</mtext></mrow></msup><mi>H</mi><mrow class="mb"><mtext>d</mtext></mrow></math></td><td>Aproximación de Taylor</td><td>Cambio de varianza: −1,63 × 10<sup>−4</sup></td><td><a href="#u4g1-p2">2.3</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msup><mrow class="mb"><mtext>w</mtext></mrow><mrow><mo>∗</mo></mrow></msup><mo>=</mo><mfrac><mrow><mn>1</mn></mrow><mrow><mi>A</mi></mrow></mfrac><msup><mi>Σ</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mrow><mo stretchy="false">(</mo><mrow class="mb"><mi>μ</mi></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msub><mi>r</mi><mrow><mi>f</mi></mrow></msub><mrow class="mb"><mn>1</mn></mrow><mo stretchy="false">)</mo></mrow></math></td><td>Portafolio que maximiza U</td><td>A = 10: JPM 57,4%</td><td><a href="#u4g1-p4">4.3</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msub><mrow class="mb"><mtext>x</mtext></mrow><mrow><mi>k</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mn>1</mn></mrow></msub><mo>=</mo><msub><mrow class="mb"><mtext>x</mtext></mrow><mrow><mi>k</mi></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msup><mi>H</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup><mtext>∇</mtext><mi>f</mi></math></td><td>Paso de Newton</td><td>Exacto en un paso si f es cuadrática</td><td><a href="#u4g1-p5">5.2</a></td></tr>
+</table></div>
+
+<h2 id="u4g1-dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
+<p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
+<div class="quiz" data-q="dom"></div>
+
+<h2 id="u4g1-explica" data-nav="Explícamelo">Explícamelo</h2>
+<p>Cierra la guía y explica la idea central en tres o cuatro frases, como se la contarías a un compañero. Claude te dice qué está bien, qué falta y a qué parte volver.</p>
+<div class="ab" data-a="x"></div>
+
+<h2 id="u4g1-abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
+<p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>
+<div class="ab" data-a="0"></div>
+<div class="ab" data-a="1"></div>
+<div class="ab" data-a="2"></div>
+
+<h2 id="u4g1-prof" data-nav="Profundización">Profundización · Lecturas para ir más allá</h2>
+<ul>
+ <li>Boyd, S. y Vandenberghe, L. (2004), <i>Convex Optimization</i>, capítulos 2 a 4: conjuntos y funciones convexas y problemas convexos; el capítulo 4 incluye la optimización de portafolios.</li>
+ <li>Maillard, S., Roncalli, T. y Teïletche, J. (2010), «The Properties of Equally Weighted Risk Contribution Portfolios», <i>Journal of Portfolio Management</i>, 36(4): paridad de riesgo a partir de las contribuciones de la parte 1.</li>
+ <li>Michaud, R. (1989), «The Markowitz Optimization Enigma: Is 'Optimized' Optimal?», <i>Financial Analysts Journal</i>, 45(1): por qué los pesos óptimos amplifican el error de estimación.</li>
+</ul>
+
+<h2 id="u4g1-bib" data-nav="Bibliografía">Bibliografía</h2>
+<ul>
+ <li>Boyd, S. y Vandenberghe, L. (2004). <i>Convex Optimization</i>. Cambridge University Press.</li>
+ <li>Matemáticas Avanzadas para Finanzas (2026). Programa de la asignatura, script Portafolio_MSFT_JPM_CVX en R y Datos 2026-2 (Caso 4). MFAC, Universidad EAFIT.</li>
+ <li>Bodie, Z., Kane, A. y Marcus, A. <i>Investments</i>, capítulos 6 y 7: utilidad media-varianza y asignación de capital.</li>
+</ul>
+<div class="navp"><a href="#u3g2">← Unidad 3 · Guía 2</a><a href="#u4g2">Unidad 4 · Guía 2 →</a></div>

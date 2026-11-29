@@ -79,7 +79,7 @@ def guia(gid, d, meta):
 INDEX = """<!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>__TITLE__</title>
-<link rel="stylesheet" href="motor.css"><style>__CSS__</style>
+__FUENTES__<link rel="stylesheet" href="motor.css"><style>__CSS__</style>
 </head><body>
 <div class="bar"><div class="in"><div class="mark">__MARK__</div><nav class="tabs" id="tabs" aria-label="Secciones del plan"></nav><span class="sync" id="sync" aria-live="polite"></span><button class="theme" id="theme" type="button">Modo oscuro</button></div></div>
 <div class="wrap">
@@ -151,12 +151,16 @@ def main(curso_dir, out, solo_validar=False):
         open(os.path.join(out, 'guias', gid + '.js'), 'w', encoding='utf-8').write(open(js, encoding='utf-8').read() if os.path.exists(js) else '')
         json.dump(datos, open(os.path.join(out, 'data', gid + '.json'), 'w', encoding='utf-8'), ensure_ascii=False)
     for f in ('motor.js', 'motor.css', 'finlib.js'): shutil.copy(os.path.join(MOTOR, f), out)
+    # paleta del curso: claro en :root y oscuro en los dos selectores del modo oscuro (van después de motor.css, así que ganan)
     pal = ''.join(f'--{k}:{v};' for k, v in C.get('paleta', {}).items())
-    css = open(os.path.join(MOTOR, 'mathml.css'), encoding='utf-8').read() + (f':root:not([data-theme="dark"]){{{pal}}}' if pal else '')
+    osc = ''.join(f'--{k}:{v};' for k, v in C.get('paleta_oscura', {}).items())
+    css = open(os.path.join(MOTOR, 'mathml.css'), encoding='utf-8').read()
+    if pal: css += f':root{{{pal}}}'
+    if osc: css += f':root[data-theme="dark"]{{{osc}}}@media (prefers-color-scheme:dark){{:root:not([data-theme="light"]){{{osc}}}}}'
     pub = {k: v for k, v in C.items() if k not in ('bibliografia',)}
     rep = {'__TITLE__': C['titulo'], '__MARK__': C['titulo'], '__SUB__': C['sub'], '__TITULO__': C['titulo'], '__LEAD__': C['lead'],
            '__MAPALEAD__': C.get('mapa_lead', ''), '__BIB__': ''.join(f'<li>{b}</li>' for b in C.get('bibliografia', [])),
-           '__CSS__': css, '__CURSO__': json.dumps(pub, ensure_ascii=False).replace('<', '\\u003c')}
+           '__CSS__': css, '__FUENTES__': (f'<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="{C["fuentes"]}">' if C.get('fuentes') else ''), '__CURSO__': json.dumps(pub, ensure_ascii=False).replace('<', '\\u003c')}
     h = INDEX
     for k, v in rep.items(): h = h.replace(k, v)
     open(os.path.join(out, 'index.html'), 'w', encoding='utf-8').write(h)

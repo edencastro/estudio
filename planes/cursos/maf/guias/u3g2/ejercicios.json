@@ -1,0 +1,69 @@
+[
+ {
+  "id": "e-eig", "parte": "p1", "titulo": "Ahora tú · Autovalores de una matriz de covarianzas",
+  "enun": "Σ = [[{a|n4}, {b|n4}], [{b|n4}, {d|n4}]]. ¿Cuál es su autovalor mayor?",
+  "params": {"a": {"de": [0.02, 0.1], "paso": 0.005}, "d": {"de": [0.02, 0.1], "paso": 0.005}, "b": {"de": [-0.03, 0.03], "paso": 0.0025}},
+  "base": {"a": 0.075, "d": 0.055, "b": 0.0175},
+  "calc": {"tr": "a+d", "dd": "a*d-b*b", "dis": "Math.sqrt((a-d)*(a-d)/4+b*b)", "l1": "(a+d)/2+Math.sqrt((a-d)*(a-d)/4+b*b)", "l2": "(a+d)/2-Math.sqrt((a-d)*(a-d)/4+b*b)"},
+  "si": "a*d-b*b>0.0002",
+  "resp": "l1", "fmt": "n4", "tol": 0.00006,
+  "pasos": [
+   "La ecuación característica es λ² − (traza)λ + det = 0, con traza {tr|n4} y det {dd|n4}.",
+   "λ = traza/2 ± √(((a − d)/2)² + b²) = {tr|n4}/2 ± {dis|n4}.",
+   "λ₁ = <b>{l1|n4}</b> y λ₂ = {l2|n4}. Verifica: suman {tr|n4}."
+  ]
+ },
+ {
+  "id": "e-markov", "parte": "p2", "titulo": "Ahora tú · Probabilidad a n semanas",
+  "enun": "Un régimen alcista pasa a bajista con probabilidad {p|n2} por semana, y uno bajista pasa a alcista con {q|n2}. Si hoy es alcista, ¿qué probabilidad hay de estar alcista dentro de {n|n0} semanas?",
+  "params": {"p": {"de": [0.05, 0.4], "paso": 0.05}, "q": {"de": [0.05, 0.5], "paso": 0.05}, "n": {"de": [2, 20], "paso": 1}},
+  "base": {"p": 0.1, "q": 0.3, "n": 10},
+  "calc": {"pi": "q/(p+q)", "l2": "1-p-q", "ln": "Math.pow(1-p-q,n)", "pr": "q/(p+q)+(1-q/(p+q))*Math.pow(1-p-q,n)"},
+  "resp": "pr", "fmt": "pct2", "tol": 0.0002,
+  "pasos": [
+   "Largo plazo: π<sub>alcista</sub> = q/(p + q) = {pi|pct2}. El segundo autovalor es 1 − p − q = {l2|n2}.",
+   "Al diagonalizar, la probabilidad es π + (1 − π) × λ₂ⁿ, con λ₂ⁿ = {ln|n4}.",
+   "Resultado: <b>{pr|pct2}</b>."
+  ]
+ },
+ {
+  "id": "e-pd", "parte": "p3", "titulo": "Ahora tú · ¿Es válida esta matriz de correlaciones?",
+  "enun": "Tres activos tienen correlaciones ρ₁₂ = {r12|n2}, ρ₁₃ = {r13|n2} y ρ₂₃ = {r23|n2}. Calcula el determinante de la matriz de correlaciones.",
+  "params": {"r12": {"de": [-0.5, 0.95], "paso": 0.05}, "r13": {"de": [-0.5, 0.95], "paso": 0.05}, "r23": {"de": [-0.5, 0.95], "paso": 0.05}},
+  "base": {"r12": 0.9, "r13": 0.9, "r23": 0},
+  "calc": {"m2": "1-r12*r12", "dt": "1+2*r12*r13*r23-r12*r12-r13*r13-r23*r23"},
+  "resp": "dt", "fmt": "n3", "tol": 0.002,
+  "pasos": [
+   "Menores de Sylvester: el primero es 1 y el segundo 1 − ρ₁₂² = {m2|n3}.",
+   "det = 1 + 2ρ₁₂ρ₁₃ρ₂₃ − ρ₁₂² − ρ₁₃² − ρ₂₃² = <b>{dt|n3}</b>.",
+   "Si los tres menores son positivos, la matriz es definida positiva; si el determinante es negativo, no es una matriz de correlaciones posible."
+  ]
+ },
+ {
+  "id": "e-espectral", "parte": "p4", "titulo": "Ahora tú · Reparto del riesgo y número de condición",
+  "enun": "Una matriz de covarianzas tiene autovalores {l1|n4}, {l2|n4} y {l3|n4}. ¿Qué porcentaje de la varianza total está en la primera dirección?",
+  "params": {"l1": {"de": [0.06, 0.2], "paso": 0.005}, "l2": {"de": [0.02, 0.06], "paso": 0.005}, "l3": {"de": [0.002, 0.02], "paso": 0.001}},
+  "base": {"l1": 0.0925, "l2": 0.06, "l3": 0.036},
+  "calc": {"tr": "l1+l2+l3", "s1": "l1/(l1+l2+l3)", "cn": "l1/l3", "v1": "Math.sqrt(l1)"},
+  "resp": "s1", "fmt": "pct1", "tol": 0.002,
+  "pasos": [
+   "La varianza total es la traza: {l1|n4} + {l2|n4} + {l3|n4} = {tr|n4}.",
+   "Primera dirección: {l1|n4}/{tr|n4} = <b>{s1|pct1}</b>; su volatilidad es √{l1|n4} = {v1|pct2}.",
+   "Número de condición: {l1|n4}/{l3|n4} = {cn|n1}. Cuanto más alto, más inestable es Σ⁻¹."
+  ]
+ },
+ {
+  "id": "e-pca", "parte": "p5", "titulo": "Ahora tú · Varianza explicada en un ACP",
+  "enun": "Un ACP con la matriz de correlaciones de {k|n0} índices da λ₁ = {a1|n2} y λ₂ = {a2|n2}. ¿Qué porcentaje de la varianza explican las dos primeras componentes juntas?",
+  "params": {"k": {"de": [5, 12], "paso": 1}, "a1": {"de": [1.5, 5], "paso": 0.05}, "a2": {"de": [0.6, 1.5], "paso": 0.05}},
+  "base": {"k": 5, "a1": 2.38, "a2": 1.05},
+  "calc": {"p1": "a1/k", "p2": "a2/k", "pt": "(a1+a2)/k"},
+  "si": "a1+a2<k-0.5",
+  "resp": "pt", "fmt": "pct1", "tol": 0.002,
+  "pasos": [
+   "Con correlaciones, la traza es el número de variables: {k|n0}.",
+   "CP1 explica {a1|n2}/{k|n0} = {p1|pct1} y CP2 {a2|n2}/{k|n0} = {p2|pct1}.",
+   "Juntas: <b>{pt|pct1}</b>."
+  ]
+ }
+]

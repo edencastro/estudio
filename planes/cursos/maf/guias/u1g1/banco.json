@@ -1,0 +1,180 @@
+{
+ "cal": [
+  {"q": "Un precio sube 10% un año y baja 10% el año siguiente. ¿Cómo queda frente al precio inicial?", "o": [
+   ["Queda 1% por debajo", 1, "Correcto: 1,10 × 0,90 = 0,99. El 10% de bajada se calcula sobre un precio más alto (Unidad 1, Guía 1, parte 6)."],
+   ["Queda igual que al inicio", 0, "Los cambios se multiplican, no se suman: 1,10 × 0,90 = 0,99 (Unidad 1, Guía 1, parte 6)."],
+   ["Queda 1% por encima", 0, "La bajada pesa más porque se calcula sobre 110, no sobre 100 (Unidad 1, Guía 1, parte 6)."]]},
+  {"q": "Dos personas prestan $1 millón por 2 años al 10%. Una cobra el 10% solo sobre el capital; la otra, sobre el saldo acumulado. ¿Quién recibe más al final?", "o": [
+   ["Las dos reciben $1,20 millones", 0, "Solo la primera: la segunda cobra en el año 2 interés sobre el interés del año 1 (Unidad 1, Guía 1, parte 1)."],
+   ["La que cobra sobre el saldo", 1, "Correcto: recibe 1,21 millones frente a 1,20. Es la diferencia entre interés compuesto y simple (Unidad 1, Guía 1, parte 1)."],
+   ["La que cobra sobre el capital", 0, "Al revés: cobrar sobre el saldo acumulado da más, porque el interés también gana interés (Unidad 1, Guía 1, parte 1)."]]},
+  {"q": "Te ofrecen $1.000.000 hoy o $1.000.000 dentro de un año, los dos sin ningún riesgo. ¿Qué tendría que pasar para que te diera igual cuál escoger?", "o": [
+   ["Que la tasa de interés fuera cero", 1, "Correcto: si el dinero no rinde nada y no pierde valor, esperar no cuesta (Unidad 1, Guía 1, parte 1)."],
+   ["Que la inflación fuera positiva", 0, "Con inflación, esperar cuesta todavía más: el millón futuro compra menos (Unidad 1, Guía 1, parte 1)."],
+   ["Que el banco pagara intereses", 0, "Si el dinero rinde, prefieres tenerlo hoy para invertirlo (Unidad 1, Guía 1, parte 1)."]]},
+  {"q": "La rentabilidad de un fondo pasó de 10% a 15% y un periodista escribe que «subió 5%». ¿Qué está mal?", "o": [
+   ["Nada: puntos y porcentaje son lo mismo", 0, "No lo son: subió 5 puntos porcentuales, que es un aumento de 50% sobre el 10% (Unidad 1, Guía 1, parte 5)."],
+   ["Confundió puntos con porcentaje: subió 50%", 1, "Correcto: 5 puntos sobre una base de 10% es un aumento de 50%. Los spreads de la parte 5 se miden en puntos (Unidad 1, Guía 1, parte 5)."],
+   ["Debió escribir que subió 15%", 0, "El 15% es el nivel nuevo, no el cambio (Unidad 1, Guía 1, parte 5)."]]}
+ ],
+ "pre": [
+  {"q": "Un crédito cobra 2% mensual sobre el saldo. ¿Su tasa efectiva anual es mayor, igual o menor que 24%?", "o": [
+   ["Mayor que 24%", 1, "Bien razonado."],
+   ["Exactamente 24%", 0, "Eso sería si los intereses no se capitalizaran."],
+   ["Menor que 24%", 0, "Es al revés."]], "w": "Mayor: (1,02)<sup>12</sup> − 1 = {{q_pre0|pct2}}. El 24% es la nominal (NAMV); la efectiva es más alta porque cada mes se cobra interés sobre el interés. Lo explica la <a href='#u1g1-p3'>parte 3</a>."},
+  {"q": "Te prestan $1.000.000 al 3% mes anticipado: te descuentan los intereses al desembolso. ¿Cuánto te cuesta de verdad el mes, en tasa vencida?", "o": [
+   ["Menos de 3%", 0, "Es al revés."],
+   ["Exactamente 3%", 0, "Pagas lo mismo pero recibes menos."],
+   ["Más de 3%", 1, "Bien razonado."]], "w": "Más: pagas $30.000 por usar $970.000, y 30.000/970.000 = {{q_pre1|pct2}}. Lo explica la <a href='#u1g1-p5'>parte 5</a>."},
+  {"q": "Un crédito se pacta a DTF + 4 puntos NATA y la DTF está en 10% E.A. ¿El costo efectivo anual es mayor, igual o menor que 14%?", "o": [
+   ["Menor que 14%", 0, "Es al revés."],
+   ["Mayor que 14%", 1, "Bien razonado."],
+   ["Exactamente 14%", 0, "Solo si el spread estuviera en E.A."]], "w": "Mayor: el spread se suma en NATA, y al volver a efectiva anual da {{q_pre2|pct2}}. Lo explica la <a href='#u1g1-p5'>parte 5</a>, paso a paso."},
+  {"q": "Inviertes en dólares al 4% anual y en el año el dólar sube 10% frente al peso. ¿Tu rentabilidad en pesos es mayor, igual o menor que 14%?", "o": [
+   ["Exactamente 14%", 0, "Faltaría el cruce entre los dos efectos."],
+   ["Menor que 14%", 0, "Es al revés."],
+   ["Mayor que 14%", 1, "Bien razonado."]], "w": "Mayor: 1,04 × 1,10 − 1 = {{q_pre3|pct2}}. El interés en dólares también se vende al dólar más caro. Lo explica la <a href='#u1g1-p6'>parte 6</a>."}
+ ],
+ "comp": {
+  "p1": [
+   {"q": "Un CDT duplica tu dinero en 9 años. Sin calcular con exactitud, ¿qué tasa efectiva anual implica?", "o": [
+    ["Cerca de 8% E.A.", 1, "Correcto: con la regla del 72, 72/9 = 8; la cuenta exacta da 2<sup>1/9</sup> − 1 = {{q_dob9|pct2}} (parte 1)."],
+    ["Cerca de 11,1% E.A.", 0, "Eso es 100%/9: interés simple. Con interés compuesto se necesita menos (parte 1)."],
+    ["Cerca de 9% E.A.", 0, "Duplicar en 9 años no es 1 punto por año: usa la regla del 72 o la raíz novena de 2 (parte 1)."]]},
+   {"q": "Una inversión dura 10 meses con una tasa de 12% E.A., y alguien calcula VF = VA × (1,12)<sup>10</sup>. ¿Qué hizo mal?", "o": [
+    ["Nada: el exponente es el número de períodos", 0, "Los períodos deben estar en la unidad de la tasa: la tasa es anual y el plazo es de 10/12 años (parte 1)."],
+    ["Usó meses con una tasa anual: era 10/12", 1, "Correcto: con una E.A., el exponente es la fracción de año, 10/12 (parte 1)."],
+    ["Debió usar 12% × 10/12 como tasa", 0, "Eso es interés simple; con efectiva anual la fracción va en el exponente (parte 1)."]]}
+  ],
+  "p2": [
+   {"q": "En un crédito de cuota fija a 5 años, la cuota del año 1 es casi todo interés. ¿Qué pasa con la composición de la cuota del año 5?", "o": [
+    ["Es casi todo abono a capital", 1, "Correcto: el saldo ya es pequeño y los intereses también; la misma cuota va casi entera a capital (parte 2)."],
+    ["Sigue siendo casi todo interés", 0, "Los intereses se calculan sobre el saldo, que ya bajó mucho (parte 2)."],
+    ["Es mitad interés y mitad capital", 0, "No hay una regla de mitades: la parte de interés va bajando con el saldo (parte 2)."]]},
+   {"q": "Para revisar un crédito, alguien escribe en Excel VNA(12%; −500; 138,7; 138,7; 138,7; 138,7; 138,7). ¿Qué pasa con el resultado?", "o": [
+    ["Es correcto: VNA incluye el período 0", 0, "VNA descuenta desde el período 1: el −500 queda descontado un año (parte 2)."],
+    ["Da cero, porque la TIR es 12%", 0, "Daría cero si el −500 fuera por fuera; adentro, todo queda dividido una vez de más (parte 2)."],
+    ["Queda dividido una vez de más por 1,12", 1, "Correcto: el −500 es del período 0 y va por fuera de VNA (parte 2)."]]}
+  ],
+  "p3": [
+   {"q": "El banco A presta a 14% NATV y el banco B a 13,8% NAMV. ¿Cuál cobra más?", "o": [
+    ["El A, aunque por muy poco", 1, "Correcto: A equivale a {{q_A|pct2}} E.A. y B a {{q_B|pct2}} E.A. (parte 3)."],
+    ["El B, porque capitaliza cada mes", 0, "Capitalizar más seguido sube la efectiva, pero la nominal de B es más baja; en E.A. gana A (parte 3)."],
+    ["Cobran lo mismo", 0, "Pasadas a E.A. no coinciden: {{q_A|pct2}} frente a {{q_B|pct2}} (parte 3)."]]},
+   {"q": "Un asesor te dice que 12% E.A. y 11,39% NAMV son la misma tasa. ¿Es posible?", "o": [
+    ["No: 12% siempre es más que 11,39%", 0, "Las dos se refieren a la misma efectiva: la nominal es más baja porque capitaliza cada mes (parte 3)."],
+    ["Sí: las dos dan 0,949% mensual", 1, "Correcto: (1,12)<sup>1/12</sup> − 1 = {{p3_mv|pct3}}, y por 12 da {{p3_namv|pct2}} NAMV (parte 3)."],
+    ["Solo si el plazo es de un año", 0, "La equivalencia de tasas no depende del plazo (parte 3)."]]}
+  ],
+  "p4": [
+   {"q": "Un modelo de valoración usa una tasa continua de 8% anual. ¿Qué tasa efectiva anual equivale?", "o": [
+    ["8,33% E.A.", 1, "Correcto: <i>e</i><sup>0,08</sup> − 1 = {{q_c8|pct2}} (parte 4)."],
+    ["7,70% E.A.", 0, "Esa es ln(1,08): el camino contrario, de efectiva a continua (parte 4)."],
+    ["8,00% E.A.", 0, "Una continua siempre equivale a una efectiva mayor (parte 4)."]]},
+   {"q": "Los retornos logarítmicos de tres días fueron 1%, −2% y 0,5%. ¿Cuál es el retorno logarítmico de los tres días?", "o": [
+    ["No se sabe sin los precios", 0, "Con retornos log basta sumar: el exponente de <i>e</i> se acumula (parte 4)."],
+    ["Algo distinto de la suma: hay que componer", 0, "Se componen los retornos simples; los logarítmicos se suman (parte 4)."],
+    ["−0,5%: los retornos log se suman", 1, "Correcto: 1% − 2% + 0,5% = −0,5%, porque <i>e</i><sup><i>a</i></sup> × <i>e</i><sup><i>b</i></sup> = <i>e</i><sup><i>a</i>+<i>b</i></sup> (parte 4)."]]}
+  ],
+  "p5": [
+   {"q": "Un pagaré cobra 3% trimestre anticipado. ¿Cuál es la tasa trimestral vencida equivalente?", "o": [
+    ["3,09% TV", 1, "Correcto: 0,03/(1 − 0,03) = {{q_ta3|pct2}} (parte 5)."],
+    ["2,91% TV", 0, "Aplicaste la fórmula al revés: 0,03/1,03 pasa de vencida a anticipada (parte 5)."],
+    ["3,00% TV", 0, "La anticipada siempre equivale a una vencida mayor (parte 5)."]]},
+   {"q": "Un analista convierte 12% NATA calculando 0,12/(1 − 0,12) = 13,64% y luego compone. ¿Qué hizo mal?", "o": [
+    ["Nada: así se quita lo anticipado", 0, "Esa fórmula es para tasas del período; 12% es nominal anual (parte 5)."],
+    ["Usó la fórmula sobre la nominal", 1, "Correcto: primero 12%/4 = 3% TA, luego 3%/0,97 = 3,09% TV (parte 5)."],
+    ["Debió restar el spread primero", 0, "No hay spread en este caso; el error es aplicar la fórmula a una nominal (parte 5)."]]}
+  ],
+  "p6": [
+   {"q": "Un fondo rinde 10% E.A. en un año con inflación de 10%. ¿Cuál fue tu rentabilidad real?", "o": [
+    ["0%: compras lo mismo que antes", 1, "Correcto: 1,10/1,10 − 1 = 0 (parte 6)."],
+    ["−1%: la inflación pesa más", 0, "Con tasas iguales, el cociente es exactamente 1 (parte 6)."],
+    ["Algo positivo por la composición", 0, "Componer al dividir da exactamente cero cuando las dos tasas son iguales (parte 6)."]]},
+   {"q": "Inviertes en dólares al 5% anual y en el año la TRM baja 5%. ¿Qué rentabilidad tienes en pesos?", "o": [
+    ["0%: los dos efectos se cancelan", 0, "No del todo: 1,05 × 0,95 = 0,9975 (parte 6)."],
+    ["−0,25%: levemente negativa", 1, "Correcto: 1,05 × 0,95 − 1 = {{q_usd|pct2}} (parte 6)."],
+    ["+0,25%: ganas el término cruzado", 0, "El término cruzado es 5% × (−5%), negativo (parte 6)."]]}
+  ]
+ },
+ "pc": [
+  {"q": "Necesitas $50 millones dentro de 3 años y puedes invertir al 9% E.A. ¿Cuánto debes invertir hoy?", "p": "p1", "o": [
+   ["$38,61 millones", 1, "Correcto: 50/(1,09)<sup>3</sup> = {{q_pc1|n2}} millones (parte 1)."],
+   ["$39,37 millones", 0, "Dividiste por 1,27: es interés simple de 3 años (parte 1)."],
+   ["$36,50 millones", 0, "Restaste 27% de los 50 millones; hay que dividir por (1,09)<sup>3</sup> (parte 1)."]]},
+  {"q": "¿Cuánto vale hoy una serie de 10 pagos anuales de $1 millón, si la tasa es 10% E.A.?", "p": "p2", "o": [
+   ["$10,00 millones", 0, "Sumaste los pagos sin descontarlos (parte 2)."],
+   ["$3,86 millones", 0, "Descontaste los 10 millones como si llegaran todos en el año 10 (parte 2)."],
+   ["$6,14 millones", 1, "Correcto: 1 × (1 − 1,1<sup>−10</sup>)/0,10 = {{q_pc2|n2}} millones (parte 2)."]]},
+  {"q": "Una tarjeta cobra 18% NAMV. ¿Cuál es su tasa efectiva anual?", "p": "p3", "o": [
+   ["19,25% E.A.", 0, "Capitalizaste cada trimestre: (1,045)<sup>4</sup> − 1. La tasa es mes vencido (parte 3)."],
+   ["19,56% E.A.", 1, "Correcto: (1 + 0,18/12)<sup>12</sup> − 1 = {{q_pc3|pct2}} (parte 3)."],
+   ["18,00% E.A.", 0, "Esa es la nominal; la efectiva es mayor porque se capitaliza (parte 3)."]]},
+  {"q": "Vas a recibir $10 millones en el año 2 y otros $10 millones en el año 4. Con una tasa de 10% E.A., ¿cuánto valen hoy?", "p": "p2", "o": [
+   ["$15,09 millones", 1, "Correcto: 10/1,1<sup>2</sup> + 10/1,1<sup>4</sup> = {{q_pc4|n2}} millones (parte 2)."],
+   ["$13,66 millones", 0, "Descontaste los dos pagos 4 años; cada uno va con su propio plazo (parte 2)."],
+   ["$20,00 millones", 0, "Sumaste los pagos sin descontarlos (parte 2)."]]}
+ ],
+ "dom": [
+  {"q": "Un semestre de maestría cuesta hoy $40 millones y su precio sube 8% cada año. ¿Cuánto costará dentro de 5 años?", "p": "p1", "obj": 1, "o": [
+   ["$58,77 millones", 1, "Correcto: 40 × (1,08)<sup>5</sup> = {{q_d1|n2}} millones (parte 1)."],
+   ["$56,00 millones", 0, "Sumaste 5 veces el 8% de 40: interés simple (parte 1)."],
+   ["$43,20 millones", 0, "Aplicaste solo un año de aumento (parte 1)."]]},
+  {"q": "Una acción pasó de $20.000 a $32.000 en 4 años. ¿Cuál fue su tasa de crecimiento anual compuesta?", "p": "p1", "obj": 1, "o": [
+   ["15,00% anual", 0, "Dividiste el 60% entre 4: es interés simple (parte 1)."],
+   ["12,47% anual", 1, "Correcto: (32.000/20.000)<sup>1/4</sup> − 1 = {{q_d2|pct2}} (parte 1)."],
+   ["11,75% anual", 0, "Esa es la tasa continua, ln(1,6)/4; la efectiva es (1,6)<sup>1/4</sup> − 1 (partes 1 y 4)."]]},
+  {"q": "Un crédito de $80 millones se paga en 3 cuotas anuales iguales al 15% E.A. ¿De cuánto es la cuota?", "p": "p2", "obj": 2, "o": [
+   ["$26,67 millones", 0, "Dividiste el capital entre 3 sin intereses (parte 2)."],
+   ["$38,67 millones", 0, "Sumaste un tercio del capital más el 15% de los 80 millones en todas las cuotas (parte 2)."],
+   ["$35,04 millones", 1, "Correcto: 80 × 0,15/(1 − 1,15<sup>−3</sup>) = {{q_d3|n2}} millones (parte 2)."]]},
+  {"q": "Necesitas la cuota mensual de un crédito de $80 millones a 36 meses con una tasa de 1,2% MV. ¿Qué escribes en Excel?", "p": "p2", "obj": 2, "o": [
+   ["PAGO(1,2%; 36; −80.000.000)", 1, "Correcto: tasa y número de pagos en meses (parte 2)."],
+   ["PAGO(14,4%; 36; −80.000.000)", 0, "14,4% es la nominal anual; con pagos mensuales va la tasa del mes (parte 2)."],
+   ["PAGO(1,2%; 3; −80.000.000)", 0, "Con tasa mensual, el plazo va en meses: 36 (parte 2)."]]},
+  {"q": "Un crédito de consumo cobra 30% NAMV. ¿Cuál es su tasa efectiva anual?", "p": "p3", "obj": 3, "o": [
+   ["30,00% E.A.", 0, "Esa es la nominal; la efectiva es mayor porque se capitaliza (parte 3)."],
+   ["34,49% E.A.", 1, "Correcto: (1 + 0,30/12)<sup>12</sup> − 1 = {{q_d5|pct2}} (parte 3)."],
+   ["33,55% E.A.", 0, "Capitalizaste cada trimestre; la tasa es mes vencido (parte 3)."]]},
+  {"q": "Un banco ofrece un CDT al 10% E.A. y quieres compararlo con otro que se anuncia en NATV. ¿Cuál es su equivalente NATV?", "p": "p3", "obj": 3, "o": [
+   ["10,00% NATV", 0, "La nominal trimestral equivalente es menor que la efectiva anual (parte 3)."],
+   ["2,41% NATV", 0, "Esa es la tasa del trimestre; la nominal se multiplica por 4 (parte 3)."],
+   ["9,65% NATV", 1, "Correcto: ((1,10)<sup>1/4</sup> − 1) × 4 = {{q_d6|pct2}} (parte 3)."]]},
+  {"q": "Un precio sube de 100 a 120 y luego vuelve a 100. ¿Qué pasa con sus retornos logarítmicos?", "p": "p4", "obj": 4, "o": [
+   ["+18,23% y −18,23%: suman cero", 1, "Correcto: ln(1,2) = {{q_d7u|pct2}} y ln(100/120) = −{{q_d7u|pct2}}. Los log se suman (parte 4)."],
+   ["+20% y −16,67%: suman cero", 0, "Esos son los retornos simples, y no suman cero: suman 3,33% (parte 4)."],
+   ["+20% y −20%: suman cero", 0, "Bajar de 120 a 100 no es −20% en simple ni en log (parte 4)."]]},
+  {"q": "Te ofrecen una tasa de 9,5% continua o una de 10% E.A. ¿Cuál rinde más?", "p": "p4", "obj": 4, "o": [
+   ["La de 9,5% continua", 0, "<i>e</i><sup>0,095</sup> − 1 = {{q_d8|pct2}} E.A., un poco menos que 10% (parte 4)."],
+   ["La de 10% E.A., por poco", 1, "Correcto: la continua equivale a {{q_d8|pct2}} E.A. (parte 4)."],
+   ["Son exactamente la misma", 0, "10% E.A. equivale a {{p4_ac|pct2}} continua, no a 9,5% (parte 4)."]]},
+  {"q": "Un crédito comercial se pacta a IBR + 2 puntos NAMV y el IBR está en 10% NAMV. ¿Cuál es su tasa efectiva anual?", "p": "p5", "obj": 5, "o": [
+   ["12,00% E.A.", 0, "12% es la nominal; falta capitalizar mes a mes (parte 5)."],
+   ["12,47% E.A.", 0, "Pasaste el IBR a efectiva y le sumaste el spread; el spread se suma en NAMV (parte 5)."],
+   ["12,68% E.A.", 1, "Correcto: (1 + 0,12/12)<sup>12</sup> − 1 = {{q_d9|pct2}} (parte 5)."]]},
+  {"q": "Un CDT rinde 11% E.A. y la inflación del año es 5,5%. ¿Cuál es su rentabilidad real?", "p": "p6", "obj": 6, "o": [
+   ["5,21% real", 1, "Correcto: 1,11/1,055 − 1 = {{q_d10|pct2}} (parte 6)."],
+   ["5,50% real", 0, "Restar es una aproximación; se dividen los factores (parte 6)."],
+   ["17,11% real", 0, "Multiplicaste los factores; para quitar la inflación se divide (parte 6)."]]}
+ ],
+ "tarjetas": [
+  ["Valor futuro con interés compuesto", "<i>VF</i> = <i>VA</i> × (1 + <i>i</i>)<sup><i>n</i></sup>. $350 millones al 7% por 10 años: {{p1_vf|cop}}."],
+  ["Tasa implícita entre dos montos", "<i>i</i> = (<i>VF</i>/<i>VA</i>)<sup>1/<i>n</i></sup> − 1. Con plazos en días: (<i>VF</i>/<i>VA</i>)<sup>base/días</sup> − 1."],
+  ["Regla del 72", "Años para duplicar ≈ 72/tasa en puntos. Al 7%: unos 10,3 años; exacto, {{p1_doble|n2}}."],
+  ["Cuota de una anualidad", "<i>C</i> = <i>VP</i> × <i>i</i>/(1 − (1 + <i>i</i>)<sup>−<i>n</i></sup>). $500 millones, 12%, 5 años: {{p2_pago|cop}}. En Excel: PAGO."],
+  ["Gradiente geométrico", "Pagos que crecen un porcentaje <i>g</i>: <i>VP</i> = <i>C</i><sub>1</sub>/(<i>i</i> − <i>g</i>) × (1 − ((1 + <i>g</i>)/(1 + <i>i</i>))<sup><i>n</i></sup>)."],
+  ["Tasa nominal", "Una tasa periódica multiplicada por los períodos del año. No se compone: se divide entre <i>m</i> para calcular. 1% mensual = 12% NAMV."],
+  ["De nominal a efectiva anual", "(1 + <i>j</i>/<i>m</i>)<sup><i>m</i></sup> − 1. 12% NAMV = {{p3_ea1|pct2}} E.A."],
+  ["Tasa continua", "<i>r</i> = ln(1 + <i>i</i>); al revés, <i>i</i> = <i>e</i><sup><i>r</i></sup> − 1. Se suma en el tiempo: es el retorno logarítmico."],
+  ["Anticipada y vencida", "<i>i</i><sub>V</sub> = <i>i</i><sub>A</sub>/(1 − <i>i</i><sub>A</sub>), con tasas del mismo período. 2% MV = {{p5_ma|pct3}} MA."],
+  ["DTF + spread NATA", "DTF a TV, a TA, a NATA; sumar el spread; volver a TA, a TV y a E.A. DTF 11% + 5: {{p5_ea|pct2}} E.A."],
+  ["IBR + spread", "El IBR se publica en NAMV: el spread se suma directo y luego se pasa a efectiva."],
+  ["Tasas compuestas", "(1 + <i>i</i><sub>total</sub>) = (1 + <i>i</i><sub>1</sub>)(1 + <i>i</i><sub>2</sub>). Real: (1 + <i>i</i>)/(1 + π) − 1. Nunca sumar ni restar."]
+ ],
+ "abiertas": [
+  {"q": "Explica por qué un 1% mensual no es lo mismo que un 12% efectivo anual, y cómo compararías dos créditos que anuncian sus tasas en formas distintas.", "a": "El 1% mensual se cobra sobre el saldo de cada mes, que ya incluye los intereses anteriores, así que al año se compone: (1,01)<sup>12</sup> − 1 = 12,68% E.A. El 12% que resulta de multiplicar 1% × 12 es una tasa nominal (NAMV), una forma de escribir la tasa que no se compone. Para comparar dos créditos hay que pasar las dos tasas a la misma medida: la efectiva anual (o la efectiva del mismo período), dividiendo cada nominal entre sus períodos, convirtiendo lo anticipado a vencido y componiendo (parte 3)."},
+  {"q": "Un banco te ofrece un crédito a DTF + 5 puntos NATA. Explica por qué no basta con sumar los 5 puntos a la DTF efectiva anual y cuáles son los pasos para conocer el costo real.", "a": "Porque el spread está pactado como nominal trimestre anticipado, y solo se pueden sumar tasas escritas en la misma forma. Hay que llevar la DTF de E.A. a trimestral vencida, de vencida a anticipada (TV/(1 + TV)) y de ahí a nominal (por 4); sumar los 5 puntos; y deshacer el camino: entre 4, de anticipada a vencida (TA/(1 − TA)) y componer cuatro trimestres. Con DTF de 11% da 16,88% E.A., no 16%: lo anticipado y la capitalización encarecen el crédito (parte 5)."},
+  {"q": "Inviertes pesos en un activo en dólares. Explica de qué dos fuentes sale tu rentabilidad en pesos, por qué no se suman y qué riesgo asumes.", "a": "La rentabilidad en pesos sale del interés o retorno en dólares y de la variación de la TRM. Los dos efectos se aplican uno sobre otro: el interés en dólares también se convierte a la TRM final, así que los factores se multiplican: (1 + i<sub>USD</sub>)(1 + d) − 1, que incluye el término cruzado. Sumarlos subestima la ganancia cuando el dólar sube. El riesgo es cambiario: si la TRM baja lo suficiente, pierdes en pesos aunque ganes en dólares (parte 6)."}
+ ],
+ "explica": {"q": "Explica en tres o cuatro frases por qué dos montos en fechas distintas no se pueden comparar directamente y qué hay que hacer antes de comparar dos tasas de interés.", "a": "Un peso de hoy vale más que uno futuro porque se puede invertir; la tasa de interés une los dos montos con VF = VA(1 + i)<sup>n</sup>, y solo se pueden sumar o comparar montos llevados a la misma fecha. Las tasas se escriben de muchas formas (nominal o efectiva, mensual o anual, vencida o anticipada, discreta o continua), así que antes de compararlas hay que pasarlas a una efectiva vencida del mismo período. Y cuando dos efectos se aplican uno sobre otro, como el dólar y el interés o la inflación y la rentabilidad, sus factores se multiplican (partes 1, 3, 5 y 6)."}
+}

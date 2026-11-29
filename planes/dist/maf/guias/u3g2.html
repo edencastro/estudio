@@ -1,0 +1,280 @@
+<header class="gtop">
+ <div class="eyebrow">Unidad 3 · Álgebra lineal · Guía 2</div>
+ <h1>Autovalores, matrices definidas positivas y componentes principales</h1>
+ <p class="lead">Las direcciones en que una matriz solo estira: con ellas se calculan potencias de una matriz de transición, se revisa si una matriz de covarianzas tiene sentido y se resume el riesgo de muchos activos en unos pocos factores.</p>
+ <div class="time">Unas 3 horas en total · 5 partes · Fuente: programa de la asignatura (Unidad 3.2); Trefethen y Bau (1997), lecciones 24 y 25; Datos 2026-2 (Caso 4 e índices bursátiles).</div>
+ <div class="figs">
+  <div><b>47,7%</b><div class="k">Un factor global</div><div class="d">De la varianza de cinco índices bursátiles la explica la primera componente principal</div></div>
+  <div><b>−0,273</b><div class="k">Una matriz imposible</div><div class="d">Autovalor de una «matriz de correlaciones» que da varianza negativa a un portafolio</div></div>
+  <div><b>75%</b><div class="k">El largo plazo</div><div class="d">Del tiempo en régimen alcista, leído del autovector de una matriz de transición ilustrativa</div></div>
+ </div>
+</header>
+
+<h2 id="u3g2-objetivos" data-nav="Objetivos">Lo que vas a poder hacer</h2>
+<ol>
+ <li data-obj>Calcular los autovalores y autovectores de una matriz de 2 × 2 e interpretarlos en una matriz de covarianzas.</li>
+ <li data-obj>Diagonalizar una matriz para calcular sus potencias y encontrar la distribución de largo plazo de una cadena de Markov.</li>
+ <li data-obj>Decidir si una matriz es definida positiva y detectar una matriz de correlaciones inconsistente.</li>
+ <li data-obj>Escribir una matriz de covarianzas como QΛQ′ y leer en ella cuánto riesgo hay en cada dirección.</li>
+ <li data-obj>Hacer e interpretar un análisis de componentes principales de varios índices bursátiles.</li>
+</ol>
+
+<h2 id="u3g2-cal" data-nav="Calentamiento">Calentamiento</h2>
+<p class="small">Unos 5 minutos · Preguntas de concepto sobre la Guía 1 de esta unidad. No hay cálculos: razona el porqué. Si fallas, la explicación te dice a qué volver.</p>
+<div class="quiz" data-q="cal"></div>
+
+<h2 id="u3g2-pre" data-nav="Pre-preguntas">Pre-preguntas</h2>
+<p>Respóndelas sin saber. No cuentan para nada: equivocarte aquí hace que lo que viene se fije mejor. Al final de su parte vuelves a cada una.</p>
+<div class="quiz" data-q="pre"></div>
+
+<h2 id="u3g2-idea" data-nav="La idea central">La idea central</h2>
+<p class="say">Una matriz simétrica se entiende por sus autovalores y autovectores: las direcciones en que solo estira y cuánto estira en cada una. En una matriz de covarianzas, esas direcciones son portafolios y los autovalores son sus varianzas.</p>
+<ol>
+ <li><b>Av = λv</b>: un autovector solo cambia de tamaño al multiplicarlo por A (parte 1).</li>
+ <li><b>A = VΛV⁻¹</b>: con los autovectores, las potencias de A se vuelven potencias de números (parte 2).</li>
+ <li><b>Definida positiva</b>: todos los autovalores positivos, que es lo mismo que ningún portafolio con varianza negativa (parte 3).</li>
+ <li><b>Σ = QΛQ′</b>: el riesgo se reparte en direcciones perpendiculares (parte 4).</li>
+ <li><b>Componentes principales</b>: pocas direcciones explican la mayor parte del riesgo de muchos activos (parte 5).</li>
+</ol>
+
+<h2 id="u3g2-simbolos" data-nav="Símbolos">Símbolos</h2>
+<div class="scroll"><table>
+ <tr><th>Símbolo</th><th>Qué es</th><th>Ejemplo</th></tr>
+ <tr><td>λ, <b>v</b></td><td>Autovalor y autovector: <i>A</i><b>v</b> = λ<b>v</b>.</td><td class="r">λ = 3, <b>v</b> = (1, 1)</td></tr>
+ <tr><td>Λ</td><td>Matriz diagonal con los autovalores.</td><td class="r"></td></tr>
+ <tr><td><i>V</i>, <i>Q</i></td><td>Matriz con los autovectores como columnas; <i>Q</i> si son ortonormales.</td><td class="r"></td></tr>
+ <tr><td>tr(<i>A</i>)</td><td>Traza: suma de la diagonal. Es igual a la suma de los autovalores.</td><td class="r"></td></tr>
+ <tr><td><i>P</i></td><td>Matriz de transición de una cadena de Markov.</td><td class="r">2 × 2</td></tr>
+ <tr><td>CP<sub><i>k</i></sub></td><td>Componente principal número <i>k</i>.</td><td class="r"></td></tr>
+</table></div>
+
+<!-- ===================== PARTE 1 ===================== -->
+<div class="part"></div>
+<h2 id="u3g2-p1" data-nav="1. Autovalores">1. Autovalores y autovectores</h2>
+<div class="time">Unos 35 minutos · Procedimental</div>
+<div class="q-lead">Con la matriz de covarianzas de Microsoft y JPMorgan, ¿hay algún portafolio de las dos que tenga el máximo riesgo posible para su tamaño? ¿Y uno con el mínimo?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Piensa en vectores de pesos de longitud 1, como (1, 0), (0, 1) o (0,71; 0,71). ¿Cuál crees que tiene más varianza? ¿Por qué no sería simplemente todo en MSFT?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>1.1 La definición</h4>
+<p>Un <b>autovector</b> de una matriz cuadrada <i>A</i> es un vector <b>v</b> ≠ 0 que, al multiplicarlo por <i>A</i>, no cambia de dirección: solo se estira o se encoge. El factor es el <b>autovalor</b> λ:</p>
+<div class="formula m"><math display="block"><mi>A</mi><mrow class="mb"><mtext>v</mtext></mrow><mo>=</mo><mi>λ</mi><mrow class="mb"><mtext>v</mtext></mrow></math><math display="block"><mtext>det</mtext><mrow><mo stretchy="false">(</mo><mi>A</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>λ</mi><mi>I</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></math><span class="fn">Definición y ecuación característica</span></div>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué los autovalores salen de det(A − λI) = 0?</summary><p>Porque <i>A</i><b>v</b> = λ<b>v</b> es lo mismo que (<i>A</i> − λ<i>I</i>)<b>v</b> = 0. Para que tenga una solución distinta de cero, <i>A</i> − λ<i>I</i> tiene que aplastar algún vector a cero: tiene que ser singular, y eso pasa cuando su determinante es cero (Guía 1, parte 4).</p></details>
+<h4>1.2 Ejemplo resuelto</h4>
+<p>Con <i>A</i> = [[2, 1], [1, 2]]: det(<i>A</i> − λ<i>I</i>) = (2 − λ)<sup>2</sup> − 1 = 0, así que 2 − λ = ±1 y λ = 3 o λ = 1. Para λ = 3, (<i>A</i> − 3<i>I</i>)<b>v</b> = 0 da <i>v</i><sub>1</sub> = <i>v</i><sub>2</sub>: el autovector es (1, 1), o normalizado (0,707; 0,707). Para λ = 1 sale (1, −1). Comprueba: <i>A</i>(1, 1) = (3, 3) = 3 × (1, 1).</p>
+<p>Dos atajos para 2 × 2 que sirven para verificar: la suma de los autovalores es la <b>traza</b> (2 + 2 = 4 = 3 + 1) y su producto es el <b>determinante</b> (4 − 1 = 3 = 3 × 1). Para una matriz de correlaciones de 2 × 2 con correlación ρ, los autovalores son 1 + ρ y 1 − ρ.</p>
+<h4>1.3 En una matriz de covarianzas</h4>
+<p>Con Σ = [[0,0753, 0,0168], [0,0168, 0,0559]] (MSFT y JPM), los autovalores son <b>0,0850</b> y <b>0,0461</b>, que suman la traza 0,1311 y multiplican el determinante 0,0039. Los autovectores son (0,866; 0,501) y (−0,501; 0,866).</p>
+<p>La lectura financiera: entre todos los vectores de pesos de longitud 1, el de mayor varianza es el primer autovector, y su varianza es el primer autovalor (volatilidad 29,16%); el de menor varianza es el segundo (volatilidad 21,48%). El primero es una posición larga en las dos, con más MSFT; el segundo es largo en JPM y corto en MSFT. Ninguno es «todo en MSFT», porque la covarianza positiva hace que juntas se muevan más.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué los autovectores de Σ son perpendiculares?</summary><p>Porque Σ es simétrica, y toda matriz simétrica real tiene autovalores reales y autovectores perpendiculares entre sí (teorema espectral). Aquí, 0,866 × (−0,501) + 0,501 × 0,866 = 0.</p></details>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Leer un autovector como pesos de un portafolio sin más: está normalizado para tener longitud 1, no para que sus componentes sumen 1. Para usarlo como portafolio hay que dividirlo por su suma, y si la suma es cero (como en (1, −1)), es una posición de costo cero.</p></div>
+<div class="lab" data-lab="autovalores"></div>
+<div class="ej" data-e="e-eig"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p1"></div>
+<div class="prerev" data-pre="0"></div>
+
+<!-- ===================== PARTE 2 ===================== -->
+<div class="part"></div>
+<h2 id="u3g2-p2" data-nav="2. Diagonalizar">2. Diagonalización, potencias y cadenas de Markov</h2>
+<div class="time">Unos 35 minutos · Procedimental</div>
+<div class="q-lead">Si esta semana el mercado está en régimen alcista, ¿qué probabilidad hay de que siga alcista dentro de 10 semanas? ¿Y si hoy está bajista?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Supón que de una semana a otra un mercado alcista sigue alcista con probabilidad 0,9 y uno bajista pasa a alcista con 0,3 (números ilustrativos). ¿Crees que dentro de 10 semanas importa mucho cómo empezó?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>2.1 Diagonalizar</h4>
+<p>Si una matriz de <i>n</i> × <i>n</i> tiene <i>n</i> autovectores independientes, se puede escribir con ellos:</p>
+<div class="formula m"><math display="block"><mi>A</mi><mo>=</mo><mi>V</mi><mi>Λ</mi><msup><mi>V</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math><math display="block"><msup><mi>A</mi><mrow><mi>n</mi></mrow></msup><mo>=</mo><mi>V</mi><msup><mi>Λ</mi><mrow><mi>n</mi></mrow></msup><msup><mi>V</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math><span class="fn">V tiene los autovectores como columnas; Λ, los autovalores en la diagonal</span></div>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué A<sup>2</sup> = VΛ<sup>2</sup>V<sup>−1</sup>?</summary><p>Porque <i>A</i><sup>2</sup> = <i>V</i>Λ<i>V</i><sup>−1</sup><i>V</i>Λ<i>V</i><sup>−1</sup>, y en el medio <i>V</i><sup>−1</sup><i>V</i> = <i>I</i>. Lo mismo se repite para cualquier potencia, y elevar una matriz diagonal es elevar cada número de la diagonal.</p></details>
+<h4>2.2 Ejemplo resuelto: régimen alcista y bajista</h4>
+<p>La matriz de transición tiene en cada fila el estado de hoy y en cada columna el de la semana siguiente (números ilustrativos):</p>
+<div class="scroll"><table>
+ <tr><th>Hoy \ próxima semana</th><th class="r">Alcista</th><th class="r">Bajista</th></tr>
+ <tr><td>Alcista</td><td class="r">0,90</td><td class="r">0,10</td></tr>
+ <tr><td>Bajista</td><td class="r">0,30</td><td class="r">0,70</td></tr>
+</table></div>
+<p>En dos semanas, <i>P</i><sup>2</sup>: desde alcista, la probabilidad de seguir alcista es 0,9 × 0,9 + 0,1 × 0,3 = <b>0,84</b>; desde bajista, la de estar alcista es 0,3 × 0,9 + 0,7 × 0,3 = 0,48. Para 10 semanas no hace falta multiplicar diez veces: los autovalores de <i>P</i> son <b>1</b> y <b>0,6</b> (traza 1,6 y determinante 0,6), y la diagonalización da</p>
+<div class="formula m"><math display="block"><mi>a</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mn>0,75</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mn>0,25</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msup><mn>0,6</mn><mrow><mi>n</mi></mrow></msup></math><span class="fn">Probabilidad de estar alcista en n semanas si hoy es alcista</span></div>
+<div class="formula m"><math display="block"><mi>b</mi><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mn>0,75</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>0,75</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msup><mn>0,6</mn><mrow><mi>n</mi></mrow></msup></math><span class="fn">Probabilidad de estar alcista en n semanas si hoy es bajista</span></div>
+<p>Con <i>n</i> = 10: 0,7515 desde alcista y 0,7455 desde bajista. Casi lo mismo: el estado inicial se olvida a la velocidad de 0,6<sup><i>n</i></sup>, que en 10 semanas ya es 0,006.</p>
+<h4>2.3 La distribución de largo plazo es un autovector</h4>
+<p>El autovalor 1 siempre está en una matriz de transición, y su autovector (de <i>P</i><sup>T</sup>), normalizado para sumar 1, es la <b>distribución estacionaria</b>: π = (0,75; 0,25). A largo plazo el mercado pasa 75% del tiempo en régimen alcista. Cada régimen dura en promedio 1/(probabilidad de salir): 10 semanas el alcista y 3,3 el bajista.</p>
+<p>Las matrices de transición de calificaciones de crédito (de AAA a incumplimiento) se manejan igual: elevarlas a una potencia da las probabilidades de migración a varios años.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Creer que el segundo autovalor no importa porque el primero es 1. El segundo decide la velocidad: con 0,6 el pasado se olvida en semanas; con 0,98 tardaría años.</p></div>
+<div class="lab" data-lab="markov"></div>
+<div class="ej" data-e="e-markov"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p2"></div>
+<div class="prerev" data-pre="1"></div>
+
+<!-- ===================== PARTE 3 ===================== -->
+<div class="part"></div>
+<h2 id="u3g2-p3" data-nav="3. Definida positiva">3. Matrices definidas positivas</h2>
+<div class="time">Unos 30 minutos · Conceptual</div>
+<div class="q-lead">Un analista supone que el activo A tiene correlación 0,9 con B y 0,9 con C, y que B y C no están correlacionados. ¿Puede existir esa matriz de correlaciones?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Si A se mueve casi igual que B y casi igual que C, ¿qué deberían hacer B y C entre ellos?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>3.1 La definición</h4>
+<p>Una matriz simétrica <i>A</i> es <b>definida positiva</b> si <b>x</b><sup>T</sup><i>A</i><b>x</b> &gt; 0 para todo <b>x</b> ≠ 0, y <b>semidefinida positiva</b> si es ≥ 0. Como <b>w</b><sup>T</sup>Σ<b>w</b> es la varianza de un portafolio, toda matriz de covarianzas real es semidefinida positiva: ninguna varianza puede ser negativa.</p>
+<h4>3.2 Cómo se revisa</h4>
+<div class="scroll"><table>
+ <tr><th>Criterio</th><th>Definida positiva si…</th><th>Caso 4 (MSFT, JPM, CVX)</th></tr>
+ <tr><td>Autovalores</td><td>Todos son positivos</td><td>0,0928, 0,0597 y 0,0362</td></tr>
+ <tr><td>Menores principales (Sylvester)</td><td>Los determinantes de las submatrices de arriba a la izquierda son positivos</td><td>0,0753, 0,0039 y 0,0002</td></tr>
+</table></div>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué basta con que los autovalores sean positivos?</summary><p>Porque cualquier vector se escribe como combinación de los autovectores, que son perpendiculares. Entonces <b>x</b><sup>T</sup><i>A</i><b>x</b> = Σλ<sub><i>i</i></sub><i>c</i><sub><i>i</i></sub><sup>2</sup>, una suma de cuadrados multiplicados por los autovalores: si todos los λ son positivos, la suma es positiva.</p></details>
+<h4>3.3 Ejemplo resuelto: la matriz del reto</h4>
+<p>La matriz [[1; 0,9; 0,9], [0,9; 1; 0], [0,9; 0; 1]] tiene autovalores 2,273, 1 y <b>−0,273</b>. Uno es negativo: no es una matriz de correlaciones posible. El portafolio de su autovector, (−0,707; 0,50; 0,50), tendría varianza −0,273, que no existe. Por Sylvester se ve igual: el primer menor es 1 y el segundo 0,19, pero el determinante completo es −0,62.</p>
+<p>La intuición: si A se parece mucho a B y mucho a C, B y C tienen que parecerse algo entre sí. Las correlaciones no se pueden escoger por separado.</p>
+<p>Esto pasa en la práctica cuando se arma una matriz con supuestos de expertos, con correlaciones de estrés o con datos de períodos distintos para cada par. La salida usual es buscar la matriz válida más cercana: por ejemplo, subir los autovalores negativos a un número chico y volver a escalar la diagonal a 1. Con este ejemplo las correlaciones quedan en 0,73, 0,73 y 0,06.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Revisar solo que cada correlación esté entre −1 y 1. Esa condición es necesaria pero no suficiente: cada número puede ser válido y el conjunto no.</p></div>
+<div class="lab" data-lab="definida"></div>
+<div class="ej" data-e="e-pd"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p3"></div>
+<div class="prerev" data-pre="2"></div>
+
+<h2 id="u3g2-control" data-nav="Punto de control">Punto de control</h2>
+<p>Vas en la mitad. Cuatro preguntas sobre autovalores, potencias y matrices definidas positivas: si aciertas tres o más, sigue.</p>
+<div class="quiz" data-q="pc"></div>
+
+<!-- ===================== PARTE 4 ===================== -->
+<div class="part"></div>
+<h2 id="u3g2-p4" data-nav="4. Espectral">4. Descomposición espectral de una matriz de covarianzas</h2>
+<div class="time">Unos 30 minutos · Conceptual</div>
+<div class="q-lead">La matriz de covarianzas de MSFT, JPM y CVX tiene nueve números. ¿Se puede contar el mismo riesgo con tres portafolios independientes entre sí?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Piensa en qué tendrían que cumplir tres portafolios para que sus retornos no estén correlacionados. ¿Cuál de los tres crees que tendría más varianza?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>4.1 El teorema espectral</h4>
+<p>Toda matriz simétrica se escribe con una matriz <i>Q</i> de autovectores ortonormales (<i>Q</i><sup>T</sup><i>Q</i> = <i>I</i>) y la diagonal de autovalores:</p>
+<div class="formula m"><math display="block"><mi>Σ</mi><mo>=</mo><mi>Q</mi><mi>Λ</mi><msup><mi>Q</mi><mrow><mtext>T</mtext></mrow></msup><mo>=</mo><msub><mi>λ</mi><mrow><mn>1</mn></mrow></msub><msub><mrow class="mb"><mtext>q</mtext></mrow><mrow><mn>1</mn></mrow></msub><msubsup><mrow class="mb"><mtext>q</mtext></mrow><mrow><mn>1</mn></mrow><mrow><mtext>T</mtext></mrow></msubsup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msub><mi>λ</mi><mrow><mn>2</mn></mrow></msub><msub><mrow class="mb"><mtext>q</mtext></mrow><mrow><mn>2</mn></mrow></msub><msubsup><mrow class="mb"><mtext>q</mtext></mrow><mrow><mn>2</mn></mrow><mrow><mtext>T</mtext></mrow></msubsup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msub><mi>λ</mi><mrow><mn>3</mn></mrow></msub><msub><mrow class="mb"><mtext>q</mtext></mrow><mrow><mn>3</mn></mrow></msub><msubsup><mrow class="mb"><mtext>q</mtext></mrow><mrow><mn>3</mn></mrow><mrow><mtext>T</mtext></mrow></msubsup></math><span class="fn">Descomposición espectral: Σ como suma de capas de riesgo</span></div>
+<p>Los portafolios <b>q</b><sub><i>k</i></sub> no están correlacionados entre sí (Cov = <b>q</b><sub><i>i</i></sub><sup>T</sup>Σ<b>q</b><sub><i>j</i></sub> = 0) y la varianza de cada uno es su autovalor.</p>
+<h4>4.2 El Caso 4</h4>
+<div class="scroll"><table>
+ <tr><th>Autovector</th><th class="r">MSFT</th><th class="r">JPM</th><th class="r">CVX</th><th class="r">Autovalor</th><th class="r">% de la varianza total</th></tr>
+ <tr><td><b>q</b><sub>1</sub></td><td class="r">0,711</td><td class="r">0,550</td><td class="r">0,439</td><td class="r">0,0928</td><td class="r">49,2%</td></tr>
+ <tr><td><b>q</b><sub>2</sub></td><td class="r">−0,669</td><td class="r">0,334</td><td class="r">0,664</td><td class="r">0,0597</td><td class="r">31,6%</td></tr>
+ <tr><td><b>q</b><sub>3</sub></td><td class="r">0,219</td><td class="r">−0,766</td><td class="r">0,605</td><td class="r">0,0362</td><td class="r">19,2%</td></tr>
+</table></div>
+<p>La varianza total (la traza, 0,1886) se reparte así: <b>q</b><sub>1</sub> es largo en los tres, un factor de «mercado», y lleva 49,2%. <b>q</b><sub>2</sub> es corto en MSFT y largo en JPM y CVX: tecnología frente a sectores cíclicos, 31,6%. <b>q</b><sub>3</sub> enfrenta a JPM con CVX: banca frente a energía, 19,2%. Con tres acciones de sectores distintos el primer factor no domina tanto; con cinco índices sí (parte 5).</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué la suma de los autovalores es la varianza total?</summary><p>Porque la traza no cambia al rotar: tr(<i>Q</i>Λ<i>Q</i><sup>T</sup>) = tr(Λ<i>Q</i><sup>T</sup><i>Q</i>) = tr(Λ). La suma de las varianzas de los tres activos es igual a la suma de las varianzas de los tres portafolios <b>q</b>.</p></details>
+<h4>4.3 Usos inmediatos</h4>
+<p><b>La inversa sale gratis</b>: Σ<sup>−1</sup> = <i>Q</i>Λ<sup>−1</sup><i>Q</i><sup>T</sup>; invertir es dividir por cada autovalor. Si alguno es casi cero, la inversa explota. Por eso la cercanía a la singularidad se mide con el <b>número de condición</b> λ<sub>máx</sub>/λ<sub>mín</sub>, que no depende de la escala: aquí 2,56, muy cómodo. En la Guía 1 viste que el determinante sí depende de la escala.</p>
+<p><b>Simulación</b>: para generar retornos con covarianza Σ se multiplica un vector de normales independientes por <i>Q</i>Λ<sup>1/2</sup> (o por la matriz de Cholesky). Así se simulan los portafolios de la Unidad 4.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Interpretar el signo de un autovector como una predicción. El signo es arbitrario: (−<b>q</b>) también es autovector. Lo que importa son los signos relativos entre los activos.</p></div>
+<div class="lab" data-lab="espectral"></div>
+<div class="ej" data-e="e-espectral"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p4"></div>
+
+<!-- ===================== PARTE 5 ===================== -->
+<div class="part"></div>
+<h2 id="u3g2-p5" data-nav="5. Componentes">5. Componentes principales de cinco índices</h2>
+<div class="time">Unos 35 minutos · Conceptual</div>
+<div class="q-lead">El S&amp;P 500, el FTSE 100, el Ibovespa, el COLCAP y el Nikkei se mueven cada semana. ¿Cuántos «motores» hacen falta para explicar la mayor parte de esos movimientos?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Crees que el COLCAP se mueve más parecido al Ibovespa o al S&amp;P 500? ¿Qué te dice eso de cuántos factores hay?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>5.1 El método</h4>
+<p>El <b>análisis de componentes principales</b> (ACP o PCA) aplica la parte 4 a la matriz de correlaciones de los retornos estandarizados: los autovectores son las <b>cargas</b> de cada componente y los autovalores, la varianza que explica cada una. Como en la matriz de correlaciones la traza es el número de variables, el porcentaje explicado por la componente <i>k</i> es λ<sub><i>k</i></sub>/5. Se usa la correlación y no la covarianza para que un índice más volátil no domine solo por eso.</p>
+<p>Datos: 268 retornos semanales logarítmicos, de enero de 2021 a febrero de 2026, en moneda local. Se usan semanas porque los mercados cierran a horas distintas: el Nikkei cierra antes de que abra Nueva York, y con datos diarios la correlación con el S&amp;P 500 sale artificialmente baja.</p>
+<div class="scroll"><table>
+ <tr><th>Correlación</th><th class="r">UKX</th><th class="r">IBOV</th><th class="r">COLCAP</th><th class="r">NKY</th></tr>
+ <tr><td>SPX</td><td class="r">0,55</td><td class="r">0,34</td><td class="r">0,15</td><td class="r">0,53</td></tr>
+ <tr><td>UKX</td><td class="r"></td><td class="r">0,38</td><td class="r">0,28</td><td class="r">0,41</td></tr>
+ <tr><td>IBOV</td><td class="r"></td><td class="r"></td><td class="r">0,37</td><td class="r">0,23</td></tr>
+ <tr><td>COLCAP</td><td class="r"></td><td class="r"></td><td class="r"></td><td class="r">0,12</td></tr>
+</table></div>
+<h4>5.2 Resultados</h4>
+<div class="scroll"><table>
+ <tr><th>Componente</th><th class="r">Autovalor</th><th class="r">% explicado</th><th class="r">SPX</th><th class="r">UKX</th><th class="r">IBOV</th><th class="r">COLCAP</th><th class="r">NKY</th></tr>
+ <tr><td>CP1</td><td class="r">2,38</td><td class="r">47,7%</td><td class="r">0,51</td><td class="r">0,51</td><td class="r">0,42</td><td class="r">0,31</td><td class="r">0,45</td></tr>
+ <tr><td>CP2</td><td class="r">1,05</td><td class="r">21,1%</td><td class="r">−0,34</td><td class="r">−0,06</td><td class="r">0,43</td><td class="r">0,71</td><td class="r">−0,44</td></tr>
+ <tr><td>CP3 a CP5</td><td class="r">0,61 a 0,40</td><td class="r">12,3% a 8,0%</td><td colspan="5">Sin una lectura clara</td></tr>
+</table></div>
+<p><b>CP1 es un factor global</b>: todas las cargas tienen el mismo signo y explica 47,7% de la varianza. Una semana en que CP1 sube es una semana en que casi todas las bolsas suben; su correlación con el S&amp;P 500 es 0,79. El COLCAP es el que menos carga en él (0,31).</p>
+<p><b>CP2 separa a Latinoamérica</b>: carga positiva en el COLCAP (0,71) y el Ibovespa (0,43) y negativa en el Nikkei y el S&amp;P 500. Es un factor regional (monedas, materias primas, flujos hacia emergentes), y explica otro 21,1%. Entre las dos llegan a 68,7%.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Cuántas componentes conservar?</summary><p>Dos reglas usuales: la de Kaiser conserva las que tienen autovalor mayor que 1 (cada una explica más que una variable sola), y aquí son 2; la del codo mira el gráfico de autovalores y corta donde se aplana. Las dos coinciden en este caso.</p></details>
+<p>Para un inversionista colombiano la lectura es útil: el COLCAP aporta diversificación frente a los desarrollados (cargas bajas en CP1), pero comparte un factor regional con Brasil. En renta fija, el mismo análisis aplicado a las tasas de distintos plazos da los tres factores clásicos de la curva: nivel, pendiente y curvatura.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Darle nombre a todas las componentes. Las primeras suelen tener una lectura económica; las últimas, con poca varianza, suelen ser ruido de la muestra y cambian mucho si cambias el período.</p></div>
+<div class="lab" data-lab="pca"></div>
+<div class="ej" data-e="e-pca"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p5"></div>
+<div class="prerev" data-pre="3"></div>
+
+<!-- ===================== CIERRE ===================== -->
+<h2 id="u3g2-receta" data-nav="Receta">La receta</h2>
+<ol>
+ <li><b>Autovalores</b>: resuelve det(<i>A</i> − λ<i>I</i>) = 0 (en 2 × 2) o usa eigen en R; verifica con la traza y el determinante.</li>
+ <li><b>Autovectores</b>: resuelve (<i>A</i> − λ<i>I</i>)<b>v</b> = 0 para cada λ y normaliza.</li>
+ <li><b>Potencias</b>: diagonaliza y eleva los autovalores; el autovalor 1 de una matriz de transición da el largo plazo.</li>
+ <li><b>Validez de Σ</b>: todos los autovalores ≥ 0; si alguno es negativo, corrige la matriz antes de optimizar.</li>
+ <li><b>Riesgo por direcciones</b>: Σ = <i>Q</i>Λ<i>Q</i><sup>T</sup>; el porcentaje de cada dirección es λ<sub><i>k</i></sub>/traza.</li>
+ <li><b>ACP</b>: estandariza, usa la matriz de correlaciones, ordena autovalores, interpreta las cargas de las primeras componentes.</li>
+</ol>
+
+<h3>Errores frecuentes</h3>
+<div class="scroll"><table>
+ <tr><th>Error</th><th>Por qué está mal</th><th>Parte</th></tr>
+ <tr><td>Usar un autovector como pesos sin normalizar la suma</td><td>Tiene longitud 1, no suma 1</td><td><a href="#u3g2-p1">1</a></td></tr>
+ <tr><td>Ignorar el segundo autovalor de una matriz de transición</td><td>Decide la velocidad de convergencia</td><td><a href="#u3g2-p2">2</a></td></tr>
+ <tr><td>Validar correlaciones una por una</td><td>El conjunto puede no ser definido positivo</td><td><a href="#u3g2-p3">3</a></td></tr>
+ <tr><td>Leer el signo de un autovector como predicción</td><td>El signo es arbitrario</td><td><a href="#u3g2-p4">4</a></td></tr>
+ <tr><td>Hacer ACP con covarianzas de variables en escalas distintas</td><td>Domina la de mayor varianza</td><td><a href="#u3g2-p5">5</a></td></tr>
+ <tr><td>Usar retornos diarios de mercados con horarios distintos</td><td>Subestima la correlación</td><td><a href="#u3g2-p5">5</a></td></tr>
+</table></div>
+
+<h2 id="u3g2-llevas" data-nav="Lo que te llevas">Lo que te llevas</h2>
+<ul class="llevas">
+ <li>Un autovector solo se estira al multiplicarlo por la matriz; el autovalor dice cuánto.</li>
+ <li>La suma de los autovalores es la traza y su producto, el determinante.</li>
+ <li>Diagonalizar convierte potencias de matrices en potencias de números; el autovalor 1 da el largo plazo de una cadena de Markov.</li>
+ <li>Una matriz de covarianzas válida tiene todos los autovalores ≥ 0: si no, algún portafolio tendría varianza negativa.</li>
+ <li>Σ = QΛQ′ reparte el riesgo en portafolios no correlacionados cuyas varianzas son los autovalores.</li>
+ <li>En cinco índices, un factor global explica casi la mitad del riesgo semanal y un factor latinoamericano otra quinta parte.</li>
+</ul>
+
+<h2 id="u3g2-formulas" data-nav="Fórmulas">Fórmulas</h2>
+<div class="scroll"><table class="form">
+<tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>det</mtext><mrow><mo stretchy="false">(</mo><mi>A</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>λ</mi><mi>I</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mn>0</mn></math></td><td>Autovalores</td><td>[[2, 1], [1, 2]]: 3 y 1</td><td><a href="#u3g2-p1">1.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mo>∑</mo><msub><mi>λ</mi><mrow><mi>i</mi></mrow></msub><mo>=</mo><mtext>tr</mtext><mrow><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo></mrow></math><br><math displaystyle="true"><mi>Π</mi><msub><mi>λ</mi><mrow><mi>i</mi></mrow></msub><mo>=</mo><mtext>det</mtext><mrow><mo stretchy="false">(</mo><mi>A</mi><mo stretchy="false">)</mo></mrow></math></td><td>Verificación de autovalores</td><td>MSFT y JPM: 0,1311</td><td><a href="#u3g2-p1">1.2</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msup><mi>A</mi><mrow><mi>n</mi></mrow></msup><mo>=</mo><mi>V</mi><msup><mi>Λ</mi><mrow><mi>n</mi></mrow></msup><msup><mi>V</mi><mrow><mo>−</mo><mn>1</mn></mrow></msup></math></td><td>Potencias de una matriz</td><td><i>P</i><sup>10</sup>: 0,7515</td><td><a href="#u3g2-p2">2.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msup><mrow class="mb"><mi>π</mi></mrow><mrow><mtext>T</mtext></mrow></msup><mi>P</mi><mo>=</mo><msup><mrow class="mb"><mi>π</mi></mrow><mrow><mtext>T</mtext></mrow></msup></math></td><td>Distribución estacionaria</td><td>π = (0,75; 0,25)</td><td><a href="#u3g2-p2">2.3</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msup><mrow class="mb"><mtext>x</mtext></mrow><mrow><mtext>T</mtext></mrow></msup><mi>A</mi><mrow class="mb"><mtext>x</mtext></mrow><mo>&gt;</mo><mn>0</mn></math></td><td>Definida positiva</td><td>Autovalor mínimo −0,273: no lo es</td><td><a href="#u3g2-p3">3.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>Σ</mi><mo>=</mo><mi>Q</mi><mi>Λ</mi><msup><mi>Q</mi><mrow><mtext>T</mtext></mrow></msup></math></td><td>Descomposición espectral</td><td>Caso 4: 49,2% en la primera dirección</td><td><a href="#u3g2-p4">4.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mfrac><mrow><msub><mi>λ</mi><mrow><mtext>máx</mtext></mrow></msub></mrow><mrow><msub><mi>λ</mi><mrow><mtext>mín</mtext></mrow></msub></mrow></mfrac></math></td><td>Número de condición</td><td>Caso 4: 2,56</td><td><a href="#u3g2-p4">4.3</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mfrac><mrow><msub><mi>λ</mi><mrow><mi>k</mi></mrow></msub></mrow><mrow><mi>p</mi></mrow></mfrac></math></td><td>% explicado por la componente <i>k</i> (correlaciones)</td><td>CP1 de cinco índices: 47,7%</td><td><a href="#u3g2-p5">5.1</a></td></tr>
+</table></div>
+
+<h2 id="u3g2-dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
+<p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
+<div class="quiz" data-q="dom"></div>
+
+<h2 id="u3g2-explica" data-nav="Explícamelo">Explícamelo</h2>
+<p>Cierra la guía y explica la idea central en tres o cuatro frases, como se la contarías a un compañero. Claude te dice qué está bien, qué falta y a qué parte volver.</p>
+<div class="ab" data-a="x"></div>
+
+<h2 id="u3g2-abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
+<p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>
+<div class="ab" data-a="0"></div>
+<div class="ab" data-a="1"></div>
+<div class="ab" data-a="2"></div>
+
+<h2 id="u3g2-prof" data-nav="Profundización">Profundización · Lecturas para ir más allá</h2>
+<ul>
+ <li>Litterman, R. y Scheinkman, J. (1991), «Common Factors Affecting Bond Returns», <i>Journal of Fixed Income</i>, 1(1): el ACP de la curva de rendimientos y los factores de nivel, pendiente y curvatura.</li>
+ <li>Higham, N. J. (2002), «Computing the nearest correlation matrix», <i>IMA Journal of Numerical Analysis</i>, 22(3): cómo corregir una matriz de correlaciones que no es definida positiva.</li>
+ <li>Trefethen, L. N. y Bau, D. (1997), <i>Numerical Linear Algebra</i>, lecciones 24 y 25: el problema de autovalores y los algoritmos con que se resuelve.</li>
+</ul>
+
+<h2 id="u3g2-bib" data-nav="Bibliografía">Bibliografía</h2>
+<ul>
+ <li>Trefethen, L. N. y Bau, D. (1997). <i>Numerical Linear Algebra</i>. SIAM.</li>
+ <li>Matemáticas Avanzadas para Finanzas (2026). Programa de la asignatura y Datos 2026-2 (Caso 4 e índices). MFAC, Universidad EAFIT.</li>
+ <li>Jolliffe, I. T. (2002). <i>Principal Component Analysis</i>, 2.ª ed. Springer.</li>
+</ul>
+<div class="navp"><a href="#u3g1">← Unidad 3 · Guía 1</a><a href="#u4g1">Unidad 4 · Guía 1 →</a></div>
