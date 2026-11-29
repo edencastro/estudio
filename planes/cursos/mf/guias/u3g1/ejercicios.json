@@ -250,7 +250,7 @@
   },
   "resp": "R",
   "fmt": "n2",
-  "tol": 0.002,
+  "tol": 0.005,
   "pasos": [
    "Exposición de la pata corta: {Vc|n1} × {bc|n2} = {ex|n2} millones por cada unidad de rendimiento del mercado.",
    "La pata larga debe tener la misma: V × {bl|n2} = {ex|n2}, así que V = <b>{R|n2} millones</b>.",

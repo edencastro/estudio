@@ -1,0 +1,750 @@
+{
+ "cal": [
+  {
+   "q": "La tasa del Banco de la República sube de forma inesperada. ¿Por qué suelen caer a la vez casi todas las acciones colombianas?",
+   "o": [
+    [
+     "Porque es un factor de mercado que afecta a todas",
+     1,
+     "Correcto: es riesgo sistemático (Unidad 2, Guía 2, parte 4)."
+    ],
+    [
+     "Porque las acciones pagan intereses fijos",
+     0,
+     "Las acciones no pagan intereses; el efecto es por el mercado (Unidad 2, Guía 2, parte 4)."
+    ],
+    [
+     "Porque es un riesgo propio de cada emisor",
+     0,
+     "Afecta a todas: no es propio (Unidad 2, Guía 2, parte 4)."
+    ]
+   ]
+  },
+  {
+   "q": "Una acción con beta 1,2 sube 12% en un año en que el mercado sube 10%. ¿Escoger esa acción agregó valor?",
+   "o": [
+    [
+     "No: su beta ya explica ese 12%",
+     1,
+     "Correcto: el rendimiento anormal es cero (Unidad 3, Guía 2, parte 2)."
+    ],
+    [
+     "Sí: le ganó 2 puntos al mercado",
+     0,
+     "Con beta 1,2 se esperaba 12% (Unidad 3, Guía 2, parte 2)."
+    ],
+    [
+     "Sí: toda subida por encima de cero es valor",
+     0,
+     "Hay que comparar con lo que explica el mercado (Unidad 3, Guía 2, parte 2)."
+    ]
+   ]
+  },
+  {
+   "q": "Una empresa reparte un dividendo de $100 y su acción vale $2.000. ¿Qué te dice el dividend yield de 5% sobre si está barata?",
+   "o": [
+    [
+     "Poco: falta saber si el dividendo crecerá",
+     1,
+     "Correcto: el rendimiento total incluye la valorización (Unidad 2, Guía 2, parte 1)."
+    ],
+    [
+     "Que está barata, porque 5% es alto",
+     0,
+     "Un yield alto puede anticipar un recorte del dividendo (Unidad 2, Guía 2, parte 1)."
+    ],
+    [
+     "Que su rendimiento anual será exactamente 5%",
+     0,
+     "Falta la valorización o desvalorización (Unidad 2, Guía 2, parte 1)."
+    ]
+   ]
+  },
+  {
+   "q": "Un bono paga flujos fijos. Si la tasa con que se descuentan sube, ¿qué le pasa a su precio?",
+   "o": [
+    [
+     "Baja, porque el valor presente es menor",
+     1,
+     "Correcto: es la base de toda valoración por flujos (Unidad 5, Guía 1, parte 1)."
+    ],
+    [
+     "Sube, porque rinde más",
+     0,
+     "Rinde más porque cuesta menos (Unidad 5, Guía 1, parte 1)."
+    ],
+    [
+     "No cambia, porque los flujos son fijos",
+     0,
+     "Cambia la tasa con que se descuentan (Unidad 5, Guía 1, parte 1)."
+    ]
+   ]
+  }
+ ],
+ "pre": [
+  {
+   "q": "Tu portafolio le ganó 2 puntos al índice 60/40. Tenías 70% en acciones, que le ganaron 2,4 puntos al índice total. ¿Qué parte de los 2 puntos viene de la asignación?",
+   "o": [
+    [
+     "Cerca de 0,6 puntos",
+     1,
+     "Bien razonado."
+    ],
+    [
+     "Los 2 puntos completos",
+     0,
+     "También escogiste mejores acciones."
+    ],
+    [
+     "Ninguna: todo es selección",
+     0,
+     "Tener más acciones también aportó."
+    ]
+   ],
+   "w": "Asignación: 0,10 × 2,4% + (−0,10) × (−3,6%) = 0,6%. Selección: 0,70 × 2% = 1,4%. Lo explica la <a href='#u4g2-p2'>parte 2</a>."
+  },
+  {
+   "q": "Dividendo de $330 el próximo año, crecimiento de 4% y tasa exigida de 12%. Si el crecimiento sube a 5%, ¿cuánto sube el valor?",
+   "o": [
+    [
+     "Cerca de 14%",
+     1,
+     "Bien razonado."
+    ],
+    [
+     "Cerca de 1%",
+     0,
+     "Cambia el denominador k − g."
+    ],
+    [
+     "Cerca de 25%",
+     0,
+     "Revisa: 0,08/0,07 − 1."
+    ]
+   ],
+   "w": "330/0,08 = 4.125 y 330/0,07 = 4.714: 14% más. El modelo es muy sensible a k − g. Lo explica la <a href='#u4g2-p3'>parte 3</a>."
+  },
+  {
+   "q": "Una empresa tiene capitalización de 10.000, deuda de 4.000 y caja de 1.000. Su EBITDA es 2.000. ¿Cuál es su EV/EBITDA?",
+   "o": [
+    [
+     "6,5 veces",
+     1,
+     "Bien razonado."
+    ],
+    [
+     "5,0 veces",
+     0,
+     "Falta sumar la deuda neta."
+    ],
+    [
+     "7,0 veces",
+     0,
+     "Falta restar la caja."
+    ]
+   ],
+   "w": "EV = 10.000 + 4.000 − 1.000 = 13.000; 13.000/2.000 = 6,5. Lo explica la <a href='#u4g2-p4'>parte 4</a>."
+  },
+  {
+   "q": "Una empresa reinvierte 40% de su utilidad a un ROE de 10%, y sus accionistas exigen 12%. ¿Crecer le suma o le resta valor?",
+   "o": [
+    [
+     "Le resta valor",
+     1,
+     "Bien razonado."
+    ],
+    [
+     "Le suma valor",
+     0,
+     "Reinvierte por debajo de lo exigido."
+    ],
+    [
+     "Ni suma ni resta",
+     0,
+     "Solo si el ROE fuera igual a k."
+    ]
+   ],
+   "w": "Si el ROE (10%) es menor que k (12%), cada peso reinvertido vale menos de un peso: PVGO negativo. Lo explica la <a href='#u4g2-p5'>parte 5</a>."
+  }
+ ],
+ "comp": {
+  "p1": [
+   {
+    "q": "¿Por dónde empieza un análisis bottom-up?",
+    "o": [
+     [
+      "Por un filtro de empresas individuales",
+      1,
+      "Correcto: el screening de compañías."
+     ],
+     [
+      "Por el ciclo económico global",
+      0,
+      "Así empieza el top-down."
+     ],
+     [
+      "Por la rotación entre sectores",
+      0,
+      "Ese es el tercer nivel del top-down."
+     ]
+    ]
+   },
+   {
+    "q": "¿Qué variable mira el nivel de industria del top-down?",
+    "o": [
+     [
+      "El ciclo de la industria y su competencia",
+      1,
+      "Correcto."
+     ],
+     [
+      "La aversión al riesgo global",
+      0,
+      "Esa es del nivel macro global."
+     ],
+     [
+      "Las proyecciones de caja de una firma",
+      0,
+      "Esa es del nivel de empresa."
+     ]
+    ]
+   }
+  ],
+  "p2": [
+   {
+    "q": "Tu índice tiene 50% en acciones y tú 40%, por un mes de pesimismo. ¿Qué decisión es esa?",
+    "o": [
+     [
+      "Asignación táctica",
+      1,
+      "Correcto: desviación de corto plazo."
+     ],
+     [
+      "Asignación estratégica",
+      0,
+      "Esa es el reparto de largo plazo."
+     ],
+     [
+      "Selección de títulos",
+      0,
+      "No escogiste títulos, sino clases."
+     ]
+    ]
+   },
+   {
+    "q": "Tenías el mismo peso en acciones que el índice, pero tus acciones rindieron 3 puntos más. ¿De dónde viene el exceso?",
+    "o": [
+     [
+      "Todo de selección",
+      1,
+      "Correcto: sin diferencia de pesos no hay asignación."
+     ],
+     [
+      "Todo de asignación",
+      0,
+      "Los pesos eran iguales."
+     ],
+     [
+      "Mitad de cada una",
+      0,
+      "Sin diferencia de pesos, la asignación es cero."
+     ]
+    ]
+   }
+  ],
+  "p3": [
+   {
+    "q": "Dividendo de $200 el próximo año, g de 5% y k de 10%. ¿Cuánto vale la acción?",
+    "o": [
+     [
+      "$4.000",
+      1,
+      "Correcto: 200/0,05."
+     ],
+     [
+      "$2.000",
+      0,
+      "Usaste k sin restar g."
+     ],
+     [
+      "$1.333",
+      0,
+      "Sumaste k y g en vez de restar."
+     ]
+    ]
+   },
+   {
+    "q": "¿Qué pasa con el modelo de Gordon si g se acerca a k?",
+    "o": [
+     [
+      "El valor se dispara hacia infinito",
+      1,
+      "Correcto: el denominador tiende a cero."
+     ],
+     [
+      "El valor se acerca a cero",
+      0,
+      "Al contrario: crece sin límite."
+     ],
+     [
+      "El valor no cambia",
+      0,
+      "Es muy sensible a k − g."
+     ]
+    ]
+   }
+  ],
+  "p4": [
+   {
+    "q": "¿Por qué no se divide la capitalización entre el EBITDA?",
+    "o": [
+     [
+      "Mezcla el patrimonio con una métrica de la firma",
+      1,
+      "Correcto: el EBITDA paga a accionistas y acreedores."
+     ],
+     [
+      "Porque el EBITDA ya incluye los impuestos",
+      0,
+      "El EBITDA es antes de impuestos; no es la razón."
+     ],
+     [
+      "Porque la capitalización cambia todos los días",
+      0,
+      "El EV también; el problema es el universo."
+     ]
+    ]
+   },
+   {
+    "q": "Los pares cotizan a un P/E de 12 y tu empresa tiene una UPA de $250. ¿Cuál es su valor relativo?",
+    "o": [
+     [
+      "$3.000",
+      1,
+      "Correcto: 12 × 250."
+     ],
+     [
+      "$262",
+      0,
+      "Sumaste en vez de multiplicar."
+     ],
+     [
+      "$20,83",
+      0,
+      "Dividiste en vez de multiplicar."
+     ]
+    ]
+   }
+  ],
+  "p5": [
+   {
+    "q": "ROE de 20% y retención de 50%. ¿Cuál es el crecimiento sostenible?",
+    "o": [
+     [
+      "10%",
+      1,
+      "Correcto: 20% × 0,5."
+     ],
+     [
+      "20%",
+      0,
+      "Falta multiplicar por la retención."
+     ],
+     [
+      "40%",
+      0,
+      "Se multiplica, no se divide."
+     ]
+    ]
+   },
+   {
+    "q": "¿Cuándo el crecimiento crea valor para el accionista?",
+    "o": [
+     [
+      "Cuando el ROE supera la tasa exigida k",
+      1,
+      "Correcto: cada peso reinvertido vale más de un peso."
+     ],
+     [
+      "Siempre que las utilidades crezcan",
+      0,
+      "Crecer con ROE menor que k destruye valor."
+     ],
+     [
+      "Cuando el P/E es mayor que el de los pares",
+      0,
+      "El P/E no dice si el crecimiento crea valor."
+     ]
+    ]
+   }
+  ]
+ },
+ "pc": [
+  {
+   "q": "¿Qué propone la clase frente a top-down y bottom-up?",
+   "p": "p1",
+   "o": [
+    [
+     "Un enfoque híbrido: macro más fundamentos",
+     1,
+     "Correcto (parte 1)."
+    ],
+    [
+     "Usar solo top-down, que es más completo",
+     0,
+     "La clase combina los dos (parte 1)."
+    ],
+    [
+     "Usar solo bottom-up, que es cuantitativo",
+     0,
+     "La clase combina los dos (parte 1)."
+    ]
+   ]
+  },
+  {
+   "q": "¿Cuál es la diferencia entre la asignación estratégica y la táctica?",
+   "p": "p2",
+   "o": [
+    [
+     "Largo plazo frente a desviaciones de corto plazo",
+     1,
+     "Correcto (parte 2)."
+    ],
+    [
+     "Acciones frente a bonos",
+     0,
+     "Las dos reparten entre todas las clases (parte 2)."
+    ],
+    [
+     "Títulos frente a clases de activos",
+     0,
+     "Eso separa la selección de la asignación (parte 2)."
+    ]
+   ]
+  },
+  {
+   "q": "Con rf de 4%, beta de 1,5 y prima de mercado de 6%, ¿cuál es k?",
+   "p": "p3",
+   "o": [
+    [
+     "13%",
+     1,
+     "Correcto: 4% + 1,5 × 6% (parte 3)."
+    ],
+    [
+     "10%",
+     0,
+     "Falta multiplicar la prima por la beta (parte 3)."
+    ],
+    [
+     "15%",
+     0,
+     "Revisa: 1,5 × 6% = 9% (parte 3)."
+    ]
+   ]
+  },
+  {
+   "q": "¿Qué base filosófica tienen los modelos relativos de valoración?",
+   "p": "p3",
+   "o": [
+    [
+     "Un activo vale lo que el mercado paga por similares",
+     1,
+     "Correcto (parte 3)."
+    ],
+    [
+     "Todo activo tiene un valor intrínseco estimable",
+     0,
+     "Esa es la base de los absolutos (parte 3)."
+    ],
+    [
+     "El precio de mercado siempre es el valor justo",
+     0,
+     "Ninguna familia supone eso (parte 3)."
+    ]
+   ]
+  }
+ ],
+ "dom": [
+  {
+   "q": "En el top-down, ¿qué pregunta responde el análisis macro global?",
+   "p": "p1",
+   "obj": 1,
+   "o": [
+    [
+     "¿En qué regiones y clases de activos invertir?",
+     1,
+     "Correcto."
+    ],
+    [
+     "¿En cuáles empresas del sector invertir?",
+     0,
+     "Esa es la del nivel de empresa."
+    ],
+    [
+     "¿Qué ventaja competitiva tiene la firma?",
+     0,
+     "Esa es del bottom-up."
+    ]
+   ]
+  },
+  {
+   "q": "¿Qué analiza el segundo paso del bottom-up?",
+   "p": "p1",
+   "obj": 1,
+   "o": [
+    [
+     "La ventaja competitiva de la firma",
+     1,
+     "Correcto."
+    ],
+    [
+     "El entorno geopolítico de la región",
+     0,
+     "Eso es del top-down."
+    ],
+    [
+     "La rotación sectorial del ciclo",
+     0,
+     "Eso es del top-down."
+    ]
+   ]
+  },
+  {
+   "q": "Índice: 50% acciones (rinden 8%) y 50% bonos (4%). Tú: 60% acciones y 40% bonos, con los mismos rendimientos por clase. ¿Cuánto aporta la asignación?",
+   "p": "p2",
+   "obj": 2,
+   "o": [
+    [
+     "0,4%",
+     1,
+     "Correcto: 0,1 × 2% + (−0,1) × (−2%)."
+    ],
+    [
+     "0,8%",
+     0,
+     "Revisa: el índice rinde 6%."
+    ],
+    [
+     "0%",
+     0,
+     "Los pesos son distintos: hay asignación."
+    ]
+   ]
+  },
+  {
+   "q": "¿Con qué herramientas se apoya la asignación táctica, según la clase?",
+   "p": "p2",
+   "obj": 2,
+   "o": [
+    [
+     "Market timing, técnico, dividend yield y valor relativo",
+     1,
+     "Correcto."
+    ],
+    [
+     "Solo modelos de optimización de largo plazo",
+     0,
+     "Esos alimentan la estratégica."
+    ],
+    [
+     "Solo el análisis fundamental de cada empresa",
+     0,
+     "Eso es selección de títulos."
+    ]
+   ]
+  },
+  {
+   "q": "Dividendo de $500 el próximo año, g de 3% y k de 11%. ¿Cuánto vale la acción?",
+   "p": "p3",
+   "obj": 3,
+   "o": [
+    [
+     "$6.250",
+     1,
+     "Correcto: 500/0,08."
+    ],
+    [
+     "$4.545",
+     0,
+     "Te faltó restar g."
+    ],
+    [
+     "$3.571",
+     0,
+     "Sumaste g en vez de restarla."
+    ]
+   ]
+  },
+  {
+   "q": "¿Por qué hay que hacer análisis de sensibilidad en un DCF?",
+   "p": "p3",
+   "obj": 3,
+   "o": [
+    [
+     "Porque pequeños cambios en k o g mueven mucho el valor",
+     1,
+     "Correcto: el denominador k − g es pequeño."
+    ],
+    [
+     "Porque el DCF ignora el riesgo de la empresa",
+     0,
+     "El riesgo entra en k."
+    ],
+    [
+     "Porque los dividendos se conocen con certeza",
+     0,
+     "Al contrario: son estimaciones."
+    ]
+   ]
+  },
+  {
+   "q": "¿Qué múltiplo no depende de la estructura de capital?",
+   "p": "p4",
+   "obj": 4,
+   "o": [
+    [
+     "El múltiplo EV/EBITDA",
+     1,
+     "Correcto: es de la firma completa."
+    ],
+    [
+     "El múltiplo P/E",
+     0,
+     "La deuda cambia la utilidad neta."
+    ],
+    [
+     "El dividend yield",
+     0,
+     "Depende de la política de dividendos."
+    ]
+   ]
+  },
+  {
+   "q": "¿Qué diferencia un P/E trailing de uno forward?",
+   "p": "p4",
+   "obj": 4,
+   "o": [
+    [
+     "Utilidad pasada frente a utilidad estimada",
+     1,
+     "Correcto: E₀ frente a E₁."
+    ],
+    [
+     "Precio de cierre frente a precio de apertura",
+     0,
+     "Cambia la utilidad, no el precio."
+    ],
+    [
+     "Utilidad neta frente a EBITDA",
+     0,
+     "Los dos usan la utilidad por acción."
+    ]
+   ]
+  },
+  {
+   "q": "Retención de 40%, ROE de 10% y k de 12%. ¿Cuál es el P/E forward justificado?",
+   "p": "p5",
+   "obj": 5,
+   "o": [
+    [
+     "7,5",
+     1,
+     "Correcto: 0,6/(0,12 − 0,04)."
+    ],
+    [
+     "5,0",
+     0,
+     "Usaste la retención en vez del reparto."
+    ],
+    [
+     "8,3",
+     0,
+     "Te faltó restar g."
+    ]
+   ]
+  },
+  {
+   "q": "Una empresa tiene un PVGO negativo. ¿Qué significa?",
+   "p": "p5",
+   "obj": 5,
+   "o": [
+    [
+     "Que reinvierte a un ROE menor que k",
+     1,
+     "Correcto: crecer le resta valor."
+    ],
+    [
+     "Que sus utilidades van a caer",
+     0,
+     "Pueden crecer y aun así destruir valor."
+    ],
+    [
+     "Que su P/E es mayor que el de sus pares",
+     0,
+     "El PVGO negativo baja el P/E."
+    ]
+   ]
+  }
+ ],
+ "tarjetas": [
+  [
+   "Top-down",
+   "Macro global → país → industria → empresa. Cualitativo; responde dónde invertir."
+  ],
+  [
+   "Bottom-up",
+   "Screening → ventaja competitiva → estados financieros → valoración. Cuantitativo."
+  ],
+  [
+   "SAA, TAA y selección",
+   "Estratégica: reparto de largo plazo. Táctica: desviaciones de corto plazo. Selección: títulos dentro de cada clase."
+  ],
+  [
+   "Atribución",
+   "Asignación: Σ (w_p − w_b)(R_b,i − R_b). Selección: Σ w_p (R_p,i − R_b,i)."
+  ],
+  [
+   "Modelo de Gordon",
+   "P0 = D1/(k − g), con g < k. Muy sensible a k − g."
+  ],
+  [
+   "CAPM",
+   "k = rf + β (E(RM) − rf)."
+  ],
+  [
+   "Absolutos frente a relativos",
+   "Valor intrínseco por flujos descontados frente a precio de comparables."
+  ],
+  [
+   "Consistencia de múltiplos",
+   "Firma con firma (EV/EBITDA), patrimonio con patrimonio (P/E, P/BV)."
+  ],
+  [
+   "EV",
+   "Capitalización + deuda − caja."
+  ],
+  [
+   "P/E justificado",
+   "(1 − b)/(k − g), con g = ROE × b."
+  ],
+  [
+   "PVGO",
+   "P0 − E1/k. Positivo solo si ROE > k."
+  ]
+ ],
+ "abiertas": [
+  {
+   "q": "Explica cómo separarías el exceso de rendimiento de un portafolio frente a su índice en asignación y selección, con un ejemplo.",
+   "a": "La asignación mide lo que aportó tener pesos distintos a los del índice en cada clase: (w_p − w_b) × (R_b,i − R_b). La selección mide lo que aportó escoger títulos que rindieron distinto a los del índice dentro de cada clase: w_p × (R_p,i − R_b,i). Con un índice 60/40 que rinde 7,6% y un portafolio 70/30 que rinde 9,6%, la asignación aporta 0,6% (más acciones, que le ganaron al índice) y la selección 1,4% (acciones propias 2 puntos mejores, con peso de 70%). Suman los 2 puntos."
+  },
+  {
+   "q": "Explica las dos familias de modelos de valoración, en qué se basa cada una y cuándo prefieres cada una.",
+   "a": "Los absolutos (DCF, DDM) suponen que todo activo tiene un valor intrínseco igual al valor presente de sus flujos, descontados a una tasa que refleja su riesgo; necesitan la vida del activo, los flujos y la tasa. Los relativos (múltiplos) suponen que el valor intrínseco es casi imposible de estimar y que un activo vale lo que el mercado paga por similares; necesitan comparables y una métrica estandarizada. Los absolutos sirven cuando los flujos se pueden proyectar; los relativos, cuando hay buenos comparables. El analista profesional usa los dos."
+  },
+  {
+   "q": "Explica por qué un P/E bajo no basta para decir que una acción está barata.",
+   "a": "El P/E justificado es (1 − b)/(k − g): depende del crecimiento y del riesgo. Una empresa que reinvierte a un ROE menor que k crece pero destruye valor (PVGO negativo) y merece un P/E bajo; con ROE de 10% y k de 12%, el P/E justificado es 7,5, mientras que con ROE de 15% es 10. Además, el P/E no sirve con utilidades negativas, depende de decisiones contables y lo mueve la deuda. Hay que compararlo con el justificado y con pares de crecimiento y riesgo similares, y complementarlo con EV/EBITDA y P/BV."
+  }
+ ]
+}

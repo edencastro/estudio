@@ -15,8 +15,8 @@
   FIN.fmt = (x, f) => {
     if (typeof x === 'string') return x;
     switch (f) {
-      case 'cop': return '$' + FIN.num(x, 0);
-      case 'cop2': return '$' + FIN.num(x, 2);
+      case 'cop': return (x < 0 ? '−$' : '$') + FIN.num(Math.abs(x), 0);
+      case 'cop2': return (x < 0 ? '−$' : '$') + FIN.num(Math.abs(x), 2);
       case 'pct0': return FIN.num(x * 100, 0) + '%';
       case 'pct1': return FIN.num(x * 100, 1) + '%';
       case 'pct': case 'pct2': return FIN.num(x * 100, 2) + '%';

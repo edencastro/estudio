@@ -1,0 +1,251 @@
+<header class="gtop">
+ <div class="eyebrow">Unidad 4 · Análisis técnico y fundamental · Guía 2</div>
+ <h1>Análisis fundamental y asignación</h1>
+ <p class="lead">Cómo se decide en qué invertir mirando la economía, las industrias y las empresas: el enfoque top-down y el bottom-up, la asignación estratégica y la táctica, y las dos familias de valoración, la absoluta (flujos descontados) y la relativa (múltiplos).</p>
+ <div class="time">Unas 2 horas y media en total · 5 partes · Fuente: Renta variable, clase 4b (J. Restrepo); BKM caps. 17, 18 y 24; Damodaran.</div>
+ <div class="figs">
+  <div><b>{{P0|cop}}</b><div class="k">Valor por el modelo de dividendos</div><div class="d">Dividendo de $330, k = 12% y g = 4%</div></div>
+  <div><b>{{ev_ebitda|n1}} veces</b><div class="k">EV/EBITDA</div><div class="d">Valor de la firma: capitalización + deuda − caja</div></div>
+  <div><b>{{PVGO|cop}}</b><div class="k">Valor de las oportunidades de crecimiento</div><div class="d">Crecer con un ROE de 10% y k de 12% destruye valor</div></div>
+ </div>
+</header>
+
+<h2 id="objetivos" data-nav="Objetivos">Lo que vas a poder hacer</h2>
+<ol>
+ <li data-obj>Distinguir el análisis top-down del bottom-up y saber qué variables mira cada nivel.</li>
+ <li data-obj>Distinguir la asignación estratégica, la táctica y la selección de títulos, y separar el exceso de rendimiento en asignación y selección.</li>
+ <li data-obj>Valorar una acción con el modelo de dividendos descontados y una tasa del CAPM, y medir su sensibilidad.</li>
+ <li data-obj>Usar múltiplos de forma consistente (patrimonio con patrimonio, firma con firma) para estimar un valor relativo.</li>
+ <li data-obj>Explicar de qué depende el P/E, calcular un P/E justificado y el valor de las oportunidades de crecimiento.</li>
+</ol>
+
+<h2 id="cal" data-nav="Calentamiento">Calentamiento</h2>
+<p class="small">Unos 5 minutos · Preguntas de concepto. Si fallas, la explicación te dice a qué guía y parte volver.</p>
+<div class="quiz" data-q="cal"></div>
+
+<h2 id="pre" data-nav="Pre-preguntas">Pre-preguntas</h2>
+<p>Respóndelas sin saber. Al final de cada parte vuelves a la tuya.</p>
+<div class="quiz" data-q="pre"></div>
+
+<h2 id="idea" data-nav="La idea central">La idea central</h2>
+<p class="say">El análisis fundamental busca el valor de lo que compras en los flujos que generará y en el riesgo de esos flujos; la asignación decide cuánto pones en cada clase de activo antes de escoger los títulos.</p>
+<p>Después de la primera parte, sobre top-down y bottom-up, vienen cuatro ideas:</p>
+<ol>
+ <li><b>Primero se reparte entre clases de activos y luego se escogen títulos</b>, y el resultado se puede separar en lo que aportó cada decisión (parte 2).</li>
+ <li><b>El valor absoluto es el valor presente de los flujos</b>, y es muy sensible a la tasa y al crecimiento supuestos (parte 3).</li>
+ <li><b>El valor relativo compara con empresas parecidas</b>, con múltiplos cuyo numerador y denominador deben ser del mismo universo (parte 4).</li>
+ <li><b>Un P/E alto o bajo no dice si una acción está cara o barata</b>: depende del crecimiento, del riesgo y de si ese crecimiento crea valor (parte 5).</li>
+</ol>
+
+<h2 id="simbolos" data-nav="Símbolos">Símbolos</h2>
+<div class="scroll"><table>
+ <tr><th>Símbolo</th><th>Qué es</th><th>Ejemplo de la guía</th></tr>
+ <tr><td><i>k</i></td><td>Rendimiento exigido por el accionista (costo del patrimonio).</td><td class="r">12%</td></tr>
+ <tr><td><i>g</i></td><td>Crecimiento perpetuo de los dividendos.</td><td class="r">4%</td></tr>
+ <tr><td><i>D</i><sub>1</sub>, <i>E</i><sub>1</sub></td><td>Dividendo y utilidad por acción del próximo año.</td><td class="r">$330 y $550</td></tr>
+ <tr><td><i>b</i></td><td>Tasa de retención: la parte de la utilidad que no se reparte.</td><td class="r">40%</td></tr>
+ <tr><td>EV</td><td>Valor de la firma: capitalización + deuda − caja.</td><td class="r">{{EV|n0}}</td></tr>
+ <tr><td>PVGO</td><td>Valor presente de las oportunidades de crecimiento.</td><td class="r">{{PVGO|cop}}</td></tr>
+</table></div>
+
+<!-- ===================== PARTE 1 ===================== -->
+<div class="part"></div>
+<h2 id="p1" data-nav="1. Top-down y bottom-up">1. Top-down y bottom-up</h2>
+<div class="time">Unos 20 minutos</div>
+<div class="q-lead">Dos analistas llegan a la misma acción de un banco colombiano. Uno empezó por las tasas de interés del mundo; el otro, por el ROE del banco. ¿Cuál tiene razón?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Qué ve cada uno que el otro podría pasar por alto?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<div class="scroll"><table>
+ <tr><th>Top-down (cualitativo)</th><th>Bottom-up (cuantitativo)</th></tr>
+ <tr><td>1. Economía global y macro: PIB, inflación, tasas de interés, ciclo económico</td><td>1. La empresa individual: el punto de partida es un filtro (screening) de compañías</td></tr>
+ <tr><td>2. Países y regiones: entorno geopolítico, oportunidades regionales</td><td>2. Ventaja competitiva: modelo de negocio, administración, foso (moat)</td></tr>
+ <tr><td>3. Sectores e industrias: rotación sectorial, crecimiento de la industria</td><td>3. Estados financieros: crecimiento de utilidades, márgenes, ROE</td></tr>
+ <tr><td>4. Selección de emisores atractivos dentro del sector</td><td>4. Valoración: flujos descontados (DCF o DDM) y múltiplos (P/E, P/BV, EV/EBITDA)</td></tr>
+</table></div>
+<p>Los dos terminan en la construcción del portafolio. La clase propone un <b>enfoque híbrido</b>: macro más fundamentos para buscar alfa. Para la pregunta inicial: ninguno solo. El de tasas puede ver que el ciclo va a golpear a todo el sector; el del ROE puede ver que este banco es mejor que sus pares.</p>
+<h4>Qué mira cada nivel del top-down</h4>
+<div class="scroll"><table>
+ <tr><th>Nivel</th><th>Pregunta</th><th>Variables</th></tr>
+ <tr><td>Macro global</td><td>¿En qué regiones y clases de activos?</td><td>Tasas de interés globales, liquidez, precios de materias primas, aversión al riesgo</td></tr>
+ <tr><td>Macro país</td><td>¿En qué países?</td><td>Ciclo económico, tasa de cambio, expectativas de inflación, tasas y política monetaria propias</td></tr>
+ <tr><td>Industria</td><td>¿En qué industrias?</td><td>Competitividad, productividad, índices de confianza, ciclo de la industria, materias primas, competencia, tecnología, hábitos de consumo, asuntos ambientales y regulatorios</td></tr>
+ <tr><td>Empresa</td><td>¿En cuáles empresas?</td><td>Proyecciones de flujo de caja, proyectos, información eventual</td></tr>
+</table></div>
+<p>BKM dedica el cap. 17 al análisis macroeconómico y de industria: el ciclo económico, los indicadores líderes y la sensibilidad de cada sector al ciclo.</p>
+</div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p1"></div>
+
+<!-- ===================== PARTE 2 ===================== -->
+<div class="part"></div>
+<h2 id="p2" data-nav="2. SAA y TAA">2. Asignación estratégica, táctica y selección</h2>
+<div class="time">Unos 35 minutos</div>
+<div class="q-lead">Tu portafolio rindió 9,6% y tu índice de referencia 60/40, 7,6%. Tenías más acciones que el índice y además escogiste mejores acciones. ¿Cuánto de los 2 puntos se debe a cada decisión?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Separa las dos preguntas: ¿cuánto ganaste por tener más acciones? ¿Y cuánto por escoger mejores acciones dentro de las acciones?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>La clase explica la importancia del top-down con una cascada de decisiones:</p>
+<ol>
+ <li><b>Base de activos invertibles</b>: el patrimonio total que el inversionista está dispuesto a invertir.</li>
+ <li><b>Asignación estratégica (SAA)</b>: el reparto objetivo de largo plazo entre clases de activos. Se apoya en escenarios macro (risk-on o risk-off), análisis fundamental y modelos cuantitativos de optimización.</li>
+ <li><b>Asignación táctica (TAA)</b>: desviaciones de corto plazo frente a la estratégica, según las condiciones del mercado. Usa market timing, análisis técnico, dividend yield y valor relativo. El ejemplo de la clase es el spread entre los ETF de Brasil (EWZ) y México (EWW).</li>
+ <li><b>Selección de títulos</b>: los títulos individuales dentro de cada clase.</li>
+</ol>
+<h4>Atribución del desempeño</h4>
+<p>El exceso de rendimiento frente al índice se separa en lo que aportó cada decisión (BKM cap. 24):</p>
+<div class="formula">Asignación = Σ (<i>w</i><sub>p,i</sub> − <i>w</i><sub>b,i</sub>) × (<i>R</i><sub>b,i</sub> − <i>R</i><sub>b</sub>)  ·  Selección = Σ <i>w</i><sub>p,i</sub> × (<i>R</i><sub>p,i</sub> − <i>R</i><sub>b,i</sub>)<span class="fn">w: pesos; R: rendimientos; p: portafolio; b: índice; i: clase de activo</span></div>
+<h4>Ejemplo resuelto</h4>
+<div class="scroll"><table>
+ <tr><th>Clase</th><th>Peso índice</th><th>Peso portafolio</th><th>Rendimiento índice</th><th>Rendimiento portafolio</th></tr>
+ <tr><td>Acciones</td><td class="r">60%</td><td class="r">70%</td><td class="r">10%</td><td class="r">12%</td></tr>
+ <tr><td>Bonos</td><td class="r">40%</td><td class="r">30%</td><td class="r">4%</td><td class="r">4%</td></tr>
+ <tr><td><b>Total</b></td><td></td><td></td><td class="r"><b>{{Rb|pct1}}</b></td><td class="r"><b>{{Rp|pct1}}</b></td></tr>
+</table></div>
+<ul>
+ <li><b>Asignación</b>: tener 10 puntos más en acciones, que rindieron 2,4 puntos sobre el índice total, aporta 0,10 × 2,4% = {{asig_a|pct2}}; tener 10 puntos menos en bonos, que rindieron 3,6 puntos menos, aporta −0,10 × (−3,6%) = {{asig_b|pct2}}. Total: <b>{{asig|pct1}}</b>.</li>
+ <li><b>Selección</b>: tus acciones rindieron 2 puntos más que las del índice, con un peso de 70%: 0,70 × 2% = <b>{{sel|pct1}}</b>. En bonos no hubo diferencia.</li>
+ <li>Suma: {{asig|pct1}} + {{sel|pct1}} = {{exc|pct1}}, todo el exceso.</li>
+</ul>
+<p class="small">BKM escribe la asignación como Σ (<i>w</i><sub>p,i</sub> − <i>w</i><sub>b,i</sub>) × <i>R</i><sub>b,i</sub>; da el mismo total, porque los pesos de más y de menos suman cero.</p>
+<div class="en-juego"><div class="lbl">En el juego</div><p>La política de inversión de Riskbusters fijaba una asignación estratégica multiactivo, pero hasta el 10 de septiembre el portafolio estuvo casi entero en ocho acciones: una desviación enorme frente a la estratégica, más grande que cualquier ajuste táctico razonable. El rebalanceo de cumplimiento de ese día agregó renta fija, materias primas, divisas y una put. En la atribución del informe, esa brecha entre lo diseñado y lo ejecutado es la que hay que explicar primero, antes que la selección de cada acción.</p></div>
+</div>
+<div class="lab" data-lab="atrib"></div>
+<div class="ej" data-e="e-atrib"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p2"></div>
+<div class="prerev" data-pre="0"></div>
+
+<!-- ===================== PARTE 3 ===================== -->
+<div class="part"></div>
+<h2 id="p3" data-nav="3. Valoración absoluta">3. Valoración absoluta: flujos descontados</h2>
+<div class="time">Unos 35 minutos</div>
+<div class="q-lead">Una empresa pagará un dividendo de $330 el próximo año, que crecerá 4% al año para siempre. Si exiges 12%, ¿cuánto vale la acción? ¿Y si el crecimiento fuera 5%?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Un punto más de crecimiento, ¿cambia el valor en 1% o en mucho más?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Hay dos grandes familias de modelos de valoración, y el analista profesional usa las dos (Damodaran; CFA Institute):</p>
+<div class="scroll"><table>
+ <tr><th></th><th>Absolutos</th><th>Relativos</th></tr>
+ <tr><td>Qué hacen</td><td>Relacionan el valor con la capacidad de generar flujos de caja y su riesgo: el valor presente de los flujos futuros esperados</td><td>Miran el precio de activos comparables frente a una variable común: utilidades, flujos, valor en libros o ventas</td></tr>
+ <tr><td>Base filosófica</td><td>Todo activo tiene un valor intrínseco que se puede estimar</td><td>El valor intrínseco es casi imposible de estimar: un activo vale lo que el mercado paga por activos similares</td></tr>
+ <tr><td>Qué necesitan</td><td>La vida del activo, sus flujos y la tasa de descuento</td><td>Un activo idéntico o un grupo comparable, y una medida estandarizada (precio sobre utilidades o valor en libros)</td></tr>
+ <tr><td>Sobre la eficiencia</td><td>El mercado comete errores de precio y los corrige con la nueva información</td><td>Los errores entre activos similares son más fáciles de detectar y se corrigen más rápido</td></tr>
+</table></div>
+<h4>El modelo de dividendos con crecimiento constante</h4>
+<p>Si el dividendo crece a una tasa <i>g</i> constante y menor que <i>k</i>, el valor presente de todos los dividendos se reduce a (BKM cap. 18):</p>
+<div class="formula"><i>P</i><sub>0</sub> = <i>D</i><sub>1</sub>/(<i>k</i> − <i>g</i>)  ·  <i>k</i> = <i>r</i><sub>f</sub> + <i>β</i> × (<i>E</i>(<i>R</i><sub>M</sub>) − <i>r</i><sub>f</sub>)<span class="fn">Modelo de Gordon; la tasa exigida sale del CAPM · BKM caps. 9 y 18</span></div>
+<p>Con una tasa libre de riesgo de 6%, beta de 1,2 y prima de mercado de 5%: <i>k</i> = 6% + 1,2 × 5% = 12%. Entonces <i>P</i><sub>0</sub> = 330/(0,12 − 0,04) = <b>{{P0|cop}}</b>.</p>
+<p>Para la pregunta inicial: con <i>g</i> = 5%, <i>P</i><sub>0</sub> = 330/0,07 = {{P0_g5|cop}}, es decir, {{dg|pct1}} más por un solo punto de crecimiento. Y si <i>k</i> sube a 13%, el valor cae a {{P0_k13|cop}} ({{dk|pct1}}). El modelo es muy sensible a la diferencia <i>k</i> − <i>g</i>: pequeños errores en los supuestos dan valores muy distintos.</p>
+<p>En un DCF completo se proyectan los flujos de caja libres año a año durante un período explícito y se agrega un valor terminal con esta misma fórmula. La sensibilidad al valor terminal es la misma.</p>
+</div>
+<div class="ej" data-e="e-ddm"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p3"></div>
+<div class="prerev" data-pre="1"></div>
+
+<h2 id="control" data-nav="Punto de control">Punto de control</h2>
+<p>Vas en la mitad. Cuatro preguntas sobre las partes 1 a 3: si aciertas tres o más, sigue.</p>
+<div class="quiz" data-q="pc"></div>
+
+<!-- ===================== PARTE 4 ===================== -->
+<div class="part"></div>
+<h2 id="p4" data-nav="4. Múltiplos">4. Valoración relativa: múltiplos</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">Una empresa tiene una capitalización de 10.000, deuda de 4.000 y caja de 1.000 (miles de millones). Su EBITDA es 2.000. ¿Divides 10.000 entre 2.000?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>El EBITDA es para pagarles a los accionistas y a los acreedores. ¿El numerador debería incluir solo a los accionistas?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Los <b>múltiplos</b> estandarizan el precio frente a una medida de valor económico, para comparar empresas. La regla clave: <b>el numerador y el denominador deben pertenecer al mismo universo</b>. Valor de la firma con métricas de la firma; valor del patrimonio con métricas del accionista. Si no, el múltiplo no es comparable entre empresas.</p>
+<div class="scroll"><table>
+ <tr><th>Múltiplo</th><th>Universo</th><th>Nota</th></tr>
+ <tr><td>P/E (razón precio-utilidad, RPG)</td><td>Patrimonio</td><td>Trailing (sobre la utilidad pasada, <i>E</i><sub>0</sub>) o forward (sobre la estimada, <i>E</i><sub>1</sub>)</td></tr>
+ <tr><td>Precio/valor en libros (P/BV)</td><td>Patrimonio</td><td>Útil en bancos, cuyos activos están cerca de su valor de mercado</td></tr>
+ <tr><td>Precio/ventas</td><td>Mezcla: cuidado</td><td>Las ventas pagan a todos; con mucha deuda engaña</td></tr>
+ <tr><td>Precio/flujo de caja libre operacional</td><td>Patrimonio, si el flujo es del accionista</td><td>Menos manipulable que la utilidad contable</td></tr>
+ <tr><td>EV/EBITDA</td><td>Firma</td><td>No depende de la estructura de capital</td></tr>
+ <tr><td>Dividend yield</td><td>Patrimonio</td><td>Dividendo sobre precio</td></tr>
+</table></div>
+<div class="formula">EV = Capitalización + Deuda − Caja  ·  Precio objetivo = Múltiplo de pares × Métrica propia<span class="fn">Valor de la firma y valoración relativa</span></div>
+<h4>Ejemplo resuelto</h4>
+<ul>
+ <li>Para la pregunta inicial: no. EV = 10.000 + 4.000 − 1.000 = {{EV|n0}}, y EV/EBITDA = 13.000/2.000 = <b>{{ev_ebitda|n1}} veces</b>. Dividir la capitalización entre el EBITDA mezcla universos: daría 5 veces y haría ver más barata a la empresa con más deuda.</li>
+ <li>Si las empresas comparables cotizan a un P/E de 9 y la utilidad por acción de esta es $400, su valor relativo es 9 × 400 = <b>{{p_obj|cop}}</b>.</li>
+</ul>
+<p>La utilidad por acción (UPA, EPS en inglés) es la utilidad neta sobre el número de acciones en circulación. Un split o una recompra cambian la UPA sin cambiar la empresa: por eso se compara siempre con el precio por acción del mismo momento.</p>
+<div class="en-juego"><div class="lbl">En el juego</div><p>El filtro de calidad de Riskbusters (MAI-R) usaba justamente estos múltiplos en su dominio de Valoración, con 25% del puntaje: P/E, P/B y EV/EBITDA, al lado de ROE, margen operativo y deuda/patrimonio. Un puntaje bajo en Valoración no excluía la acción, pero la marcaba para un tamaño reducido o con cobertura.</p></div>
+</div>
+<div class="ej" data-e="e-ev"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p4"></div>
+<div class="prerev" data-pre="2"></div>
+
+<!-- ===================== PARTE 5 ===================== -->
+<div class="part"></div>
+<h2 id="p5" data-nav="5. ¿Basta el P/E?">5. ¿Basta el P/E?</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">Dos empresas tienen la misma utilidad, el mismo riesgo y reparten 60%. Una cotiza a un P/E de 7,5 y la otra de 10. ¿La primera está barata?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Qué hace cada una con el 40% que no reparte? ¿Le rinde más o menos que lo que exigen sus accionistas?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>La clase pregunta si el P/E es suficiente. No lo es, porque un P/E depende del crecimiento y del riesgo. Del modelo de dividendos sale el <b>P/E justificado</b>:</p>
+<div class="formula"><i>P</i><sub>0</sub>/<i>E</i><sub>1</sub> = (1 − <i>b</i>)/(<i>k</i> − <i>g</i>)  ·  <i>g</i> = ROE × <i>b</i><span class="fn">b: tasa de retención · BKM cap. 18</span></div>
+<p>Empresa A: ROE de 10%, retiene 40%. <i>g</i> = 10% × 0,4 = 4% y P/E = 0,6/(0,12 − 0,04) = <b>{{pe_j|n1}}</b>. Empresa B: ROE de 15%. <i>g</i> = 15% × 0,4 = 6% y P/E = 0,6/0,06 = <b>{{pe2|n1}}</b>. Para la pregunta inicial: ninguna está mal valorada; la B vale más porque reinvierte a un ROE mayor.</p>
+<h4>El valor de las oportunidades de crecimiento</h4>
+<p>El precio se puede separar en lo que valdría la empresa si repartiera todo y no creciera (<i>E</i><sub>1</sub>/<i>k</i>) más el valor de crecer (PVGO):</p>
+<div class="formula"><i>P</i><sub>0</sub> = <i>E</i><sub>1</sub>/<i>k</i> + PVGO<span class="fn">BKM cap. 18</span></div>
+<ul>
+ <li>Empresa A (utilidad de $550): sin crecer valdría 550/0,12 = {{P_nog|cop}}. Con crecimiento vale {{P_ddm|cop}}: <b>PVGO = {{PVGO|cop}}</b>. Crecer le resta valor, porque reinvierte a 10% cuando sus accionistas exigen 12%.</li>
+ <li>Empresa B: vale {{P2|cop}} y su <b>PVGO = +{{PVGO2|cop}}</b>, porque su ROE de 15% supera el 12% exigido.</li>
+</ul>
+<p>La lección: el crecimiento solo crea valor si el ROE supera a <i>k</i>. Un P/E bajo puede ser una empresa que destruye valor al crecer, no una ganga.</p>
+<div class="atento"><div class="lbl">Un detalle para el lector atento</div><p>Otras razones por las que el P/E solo no basta: no sirve con utilidades negativas; depende de decisiones contables (depreciación, provisiones, partidas extraordinarias); y la deuda lo mueve, porque cambia la utilidad neta sin cambiar el negocio. Por eso se complementa con EV/EBITDA, P/BV y flujo de caja libre, y se compara solo entre empresas con crecimiento y riesgo parecidos.</p></div>
+</div>
+<div class="lab" data-lab="gordon"></div>
+<div class="ej" data-e="e-pe"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p5"></div>
+<div class="prerev" data-pre="3"></div>
+
+<!-- ===================== CIERRE ===================== -->
+<h2 id="receta" data-nav="Receta">La receta</h2>
+<ol>
+ <li><b>Empieza arriba y abajo</b>: el escenario macro y de industria (top-down) y la calidad de la empresa (bottom-up).</li>
+ <li><b>Fija la asignación estratégica</b> y desvíate tácticamente solo con una razón; luego escoge títulos.</li>
+ <li><b>Mide el resultado por decisión</b>: asignación y selección frente al índice de referencia.</li>
+ <li><b>Valora en absoluto</b>: <i>k</i> con el CAPM, <i>P</i><sub>0</sub> = <i>D</i><sub>1</sub>/(<i>k</i> − <i>g</i>), y prueba la sensibilidad a <i>k</i> y <i>g</i>.</li>
+ <li><b>Valora en relativo</b>: múltiplos de pares, con numerador y denominador del mismo universo.</li>
+ <li><b>No te quedes con el P/E</b>: compáralo con el justificado y pregunta si el ROE supera a <i>k</i>.</li>
+</ol>
+
+<h2 id="formulas" data-nav="Fórmulas">Fórmulas</h2>
+<div class="scroll"><table class="form">
+<tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
+<tr><td class="fx">Selección = Σ <i>w</i><sub>p,i</sub> × (<i>R</i><sub>p,i</sub> − <i>R</i><sub>b,i</sub>)</td><td>Aporte de escoger títulos</td><td>0,70 × 2% = {{sel|pct1}}</td><td><a href="#p2">2.1</a></td></tr>
+<tr><td class="fx"><i>P</i><sub>0</sub> = <i>D</i><sub>1</sub>/(<i>k</i> − <i>g</i>)</td><td>Valor por dividendos con crecimiento constante</td><td>330/0,08 = {{P0|cop}}</td><td><a href="#p3">3.1</a></td></tr>
+<tr><td class="fx"><i>k</i> = <i>r</i><sub>f</sub> + <i>β</i> × (<i>E</i>(<i>R</i><sub>M</sub>) − <i>r</i><sub>f</sub>)</td><td>Rendimiento exigido (CAPM)</td><td>6% + 1,2 × 5% = 12%</td><td><a href="#p3">3.2</a></td></tr>
+<tr><td class="fx">EV = Capitalización + Deuda − Caja</td><td>Valor de la firma</td><td>10.000 + 4.000 − 1.000 = {{EV|n0}}</td><td><a href="#p4">4.1</a></td></tr>
+<tr><td class="fx"><i>P</i><sub>0</sub>/<i>E</i><sub>1</sub> = (1 − <i>b</i>)/(<i>k</i> − <i>g</i>)</td><td>P/E justificado</td><td>0,6/0,08 = {{pe_j|n1}}</td><td><a href="#p5">5.1</a></td></tr>
+<tr><td class="fx"><i>P</i><sub>0</sub> = <i>E</i><sub>1</sub>/<i>k</i> + PVGO</td><td>Valor sin crecer más el valor de crecer</td><td>4.583 + (−458) = {{P_ddm|cop}}</td><td><a href="#p5">5.2</a></td></tr>
+</table></div>
+
+<h2 id="dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
+<p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
+<div class="quiz" data-q="dom"></div>
+
+<h2 id="abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
+<p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>
+<div class="ab" data-a="0"></div>
+<div class="ab" data-a="1"></div>
+<div class="ab" data-a="2"></div>
+
+<h2 id="prof" data-nav="Profundización">Profundización · Lecturas para ir más allá</h2>
+<ul>
+ <li>BKM, cap. 17 (Macroeconomic and Industry Analysis): ciclo económico, indicadores líderes y rotación sectorial.</li>
+ <li>BKM, cap. 18 (Equity Valuation Models): modelo de dividendos, P/E justificado, PVGO y flujos de caja libres.</li>
+ <li>BKM, cap. 24 (Portfolio Performance Evaluation): atribución del desempeño en asignación y selección.</li>
+ <li>Damodaran, A., <i>Investment Valuation</i> (3.ª ed.): la fuente de la clase para las dos familias de modelos y los múltiplos.</li>
+</ul>
+
+<h2 id="bib" data-nav="Bibliografía">Bibliografía</h2>
+<ul>
+ <li>Restrepo, J. (2026). <i>Mercados Financieros</i>, clase 4b. Notas de clase, MFAC, Universidad EAFIT.</li>
+ <li>Bodie, Z., Kane, A. y Marcus, A. J. (2018). <i>Investments</i> (11.ª ed.), caps. 9, 17, 18 y 24. McGraw-Hill.</li>
+ <li>Damodaran, A. (2012). <i>Investment Valuation</i> (3.ª ed.). Wiley.</li>
+</ul>
+<div class="navp"><a href="#u4g1">← Unidad 4 · Guía 1</a><a href="#u5g1">Unidad 5 · Guía 1 →</a></div>

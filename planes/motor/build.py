@@ -18,7 +18,7 @@ def num(x, d=2):
     return ('−' if x < 0 and q != 0 else '') + e + (',' + f if f else '')
 def fmt(x, f):
     if isinstance(x, str): return x
-    return {'cop': lambda: '$' + num(x, 0), 'cop2': lambda: '$' + num(x, 2), 'pct0': lambda: num(x * 100, 0) + '%',
+    return {'cop': lambda: ('−$' if x < 0 else '$') + num(abs(x), 0), 'cop2': lambda: ('−$' if x < 0 else '$') + num(abs(x), 2), 'pct0': lambda: num(x * 100, 0) + '%',
             'pct1': lambda: num(x * 100, 1) + '%', 'pct': lambda: num(x * 100, 2) + '%', 'pct2': lambda: num(x * 100, 2) + '%',
             'pct3': lambda: num(x * 100, 3) + '%', 'pb': lambda: num(x * 1e4, 0) + ' pb', 'n0': lambda: num(x, 0), 'int': lambda: num(x, 0),
             'n1': lambda: num(x, 1), 'n2': lambda: num(x, 2), 'n3': lambda: num(x, 3), 'n4': lambda: num(x, 4)}.get(f or 'n2', lambda: num(x, 2))()
