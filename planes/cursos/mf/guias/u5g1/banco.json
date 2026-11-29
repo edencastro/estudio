@@ -122,10 +122,10 @@
    ["99,70", 1, "Correcto: 98,50 + 6 × 73/365 = 98,50 + 1,20."],
    ["104,50", 0, "Sumaste el cupón completo; solo va la parte causada."],
    ["97,30", 0, "Restaste el interés acumulado; se suma al limpio."]]},
-  {"q": "En una compraventa de TES, ¿cómo se obtiene el valor de giro?", "p": "p3", "obj": 3, "o": [
-   ["Precio sucio por el nominal, sobre 100", 1, "Correcto: es lo que se transfiere, cupón causado incluido."],
-   ["Precio limpio por el nominal, sobre 100", 0, "Le faltaría el cupón causado, que es del vendedor."],
-   ["Precio limpio más la comisión de bolsa", 0, "La comisión no hace parte del valor de giro del título."]]},
+  {"q": "Compras un TES de nominal $100 millones a precio limpio de 98, con 2 puntos de cupón causado. ¿Cuánto giras?", "p": "p3", "obj": 3, "o": [
+   ["$100 millones: el sucio por el nominal", 1, "Correcto: el valor de giro incluye el cupón causado."],
+   ["$98 millones: el limpio por el nominal", 0, "Le faltaría el cupón causado, que es del vendedor."],
+   ["$96 millones: el limpio menos el causado", 0, "El cupón causado se suma, no se resta."]]},
   {"q": "Compras en 100 un título de un solo flujo y lo vendes en 100,50 a los 45 días. ¿TIR de tenencia?", "p": "p4", "obj": 4, "o": [
    ["4,13% E.A.", 1, "Correcto: (1,005)<sup>365/45</sup> − 1."],
    ["4,06% E.A.", 0, "Eso es 0,5% × 365/45, interés simple."],

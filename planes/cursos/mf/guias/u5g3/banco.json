@@ -190,22 +190,22 @@
     ]
    },
    {
-    "q": "¿Qué es la tasa par a 5 años?",
+    "q": "La tasa par a 5 años es 9%. Te ofrecen un bono a 5 años con cupón de 10%. ¿Dónde estará su precio?",
     "o": [
      [
-      "El cupón con el que un bono a 5 años vale 100",
+      "Por encima de 100: paga más que la tasa par",
       1,
-      "Correcto."
+      "Correcto: con cupón igual a la tasa par valdría 100."
      ],
      [
-      "La tasa de un cero cupón a 5 años",
+      "En 100, porque todo bono nuevo vale 100",
       0,
-      "Esa es la tasa cero."
+      "Vale 100 solo si el cupón es la tasa par."
      ],
      [
-      "La tasa implícita entre los años 4 y 5",
+      "Por debajo de 100, por pagar más cupón",
       0,
-      "Esa es una forward."
+      "Más cupón que la par lo hace valer más, no menos."
      ]
     ]
    }
@@ -254,22 +254,22 @@
   ],
   "p3": [
    {
-    "q": "¿Qué parámetro de Nelson-Siegel controla la «joroba» de mediano plazo?",
+    "q": "Ajustas Nelson-Siegel y la curva tiene una joroba hacia los 3 años. Si sube β₂, ¿qué pasa?",
     "o": [
      [
-      "β₂, la curvatura",
+      "La joroba de mediano plazo se acentúa",
       1,
-      "Correcto; λ dice a qué plazo."
+      "Correcto: β₂ es la curvatura."
      ],
      [
-      "β₀, el nivel",
+      "Sube la tasa de muy largo plazo",
       0,
-      "β₀ es la tasa de largo plazo."
+      "Esa la controla β₀."
      ],
      [
-      "β₁, la pendiente",
+      "Cambia la pendiente del corto plazo",
       0,
-      "β₁ separa la tasa corta de la larga."
+      "Esa la controla β₁."
      ]
     ]
    },
@@ -296,22 +296,22 @@
   ],
   "p4": [
    {
-    "q": "Según la teoría de la prima de liquidez, ¿por qué la curva suele ser ascendente?",
+    "q": "Los inversionistas esperan tasas cortas estables, pero la curva es ascendente. ¿Qué lo explica, según la prima de liquidez?",
     "o": [
      [
-      "Porque se exige más por plazos más largos",
+      "Que exigen un premio por prestar a más plazo",
       1,
-      "Correcto."
+      "Correcto: se pide más por plazos más largos."
      ],
      [
-      "Porque siempre se esperan alzas de tasas",
+      "Que en el fondo esperan subidas de tasas",
       0,
-      "Eso sería solo teoría de expectativas."
+      "Dijimos que esperan tasas estables; las subidas serían la teoría de expectativas."
      ],
      [
-      "Porque los bancos prefieren plazos largos",
+      "Que el banco central fija las tasas largas",
       0,
-      "Los bancos prefieren plazos cortos."
+      "El banco central ancla la parte corta, no la larga."
      ]
     ]
    },
@@ -358,22 +358,22 @@
     ]
    },
    {
-    "q": "En una compraventa por Master Trader, ¿qué significa entrega contra pago?",
+    "q": "Vendes TES por Master Trader con entrega contra pago. ¿Qué riesgo te quita eso?",
     "o": [
      [
-      "Títulos y dinero se transfieren al mismo tiempo",
+      "Entregar los títulos y no recibir el dinero",
       1,
-      "Correcto: DVP."
+      "Correcto: títulos y dinero se transfieren al mismo tiempo."
      ],
      [
-      "El comprador paga y luego recibe los títulos",
+      "Que el precio del TES cambie antes de calzar",
       0,
-      "Eso dejaría riesgo de contraparte."
+      "Ese es riesgo de mercado; no lo elimina."
      ],
      [
-      "El vendedor entrega y espera el pago a T+3",
+      "Que el comprador se arrepienta de la compra",
       0,
-      "Se hace simultáneamente."
+      "Una vez calzada, la operación es firme."
      ]
     ]
    }
@@ -467,24 +467,24 @@
  ],
  "dom": [
   {
-   "q": "¿Qué suele anticipar una curva invertida?",
+   "q": "La tasa a 10 años cae por debajo de la de 1 año. ¿Qué está esperando el mercado?",
    "p": "p1",
    "obj": 1,
    "o": [
     [
-     "Desaceleración o recortes de tasas",
+     "Una desaceleración y recortes de tasas",
      1,
-     "Correcto."
+     "Correcto: una curva invertida suele anticiparlos."
     ],
     [
-     "Fuerte crecimiento e inflación",
+     "Más inflación en el largo plazo",
      0,
-     "Eso empinaría la curva."
+     "Eso empinaría la curva, no la invertiría."
     ],
     [
-     "Una subida de la prima por plazo",
+     "Que el banco central suba más su tasa",
      0,
-     "Esa prima empina la curva."
+     "Eso subiría las tasas futuras, no las bajaría."
     ]
    ]
   },
@@ -599,24 +599,24 @@
    ]
   },
   {
-   "q": "¿Qué ancla la parte corta de la curva colombiana?",
+   "q": "El Banco de la República sube su tasa 1 punto por sorpresa. ¿Qué parte de la curva de TES reacciona más directo?",
    "p": "p4",
    "obj": 4,
    "o": [
     [
-     "La tasa de intervención del Banco de la República",
+     "La corta, anclada a la tasa de intervención",
      1,
-     "Correcto."
+     "Correcto: la parte corta sigue de cerca al banco central."
     ],
     [
-     "La calificación crediticia del país",
+     "La larga, porque sigue al banco central",
      0,
-     "Pesa más en los plazos largos."
+     "La larga depende más de expectativas y primas; puede moverse menos."
     ],
     [
-     "Los flujos de los fondos de pensiones",
+     "Ninguna: la curva la fija Hacienda",
      0,
-     "Ellos prefieren plazos largos."
+     "Hacienda emite los TES, pero las tasas las fija el mercado."
     ]
    ]
   },
@@ -665,24 +665,24 @@
    ]
   },
   {
-   "q": "¿Qué protege un bono IBR?",
+   "q": "Compras un bono IBR y el Banco de la República sube tasas. ¿Qué pasa con tu cupón y tu precio?",
    "p": "p5",
    "obj": 5,
    "o": [
     [
-     "Frente a los movimientos de las tasas de mercado",
+     "El cupón sube con el IBR y el precio casi no cae",
      1,
-     "Correcto: el cupón se recalcula."
+     "Correcto: el IBR protege frente a los movimientos de tasas."
     ],
     [
-     "Frente a la inflación certificada",
+     "El cupón queda fijo y el precio cae mucho",
      0,
-     "Eso lo hacen el IPC y la UVR."
+     "Eso le pasaría a un bono tasa fija."
     ],
     [
-     "Frente al riesgo de crédito del emisor",
+     "El cupón sube con la inflación y el precio cae",
      0,
-     "El margen está fijo; no protege del crédito."
+     "Ese sería un bono UVR."
     ]
    ]
   }

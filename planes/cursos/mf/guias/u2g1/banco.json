@@ -73,10 +73,10 @@
     ["Porque el prestamista puede pedir las acciones en cualquier momento", 0, "Eso es un riesgo, pero la pérdida ilimitada viene del precio."]]}
   ],
   "p5": [
-   {"q": "En una OPA, ¿quién compra y quién vende?", "o": [
-    ["Compra el oferente y venden los accionistas que acepten", 1, "Correcto: es una subasta inversa, de muchos vendedores a un comprador."],
-    ["Compra el público y vende la empresa emisora", 0, "Esa es una OPI."],
-    ["Compra el público y vende el Estado como mayoritario", 0, "Esa es una democratización."]]},
+   {"q": "Aceptas vender tus acciones en una OPA. ¿Quién te paga?", "o": [
+    ["El oferente, que compra a todos los que acepten", 1, "Correcto: es una subasta inversa, de muchos vendedores a un comprador."],
+    ["El público, que compra en la subasta", 0, "En la OPA hay un solo comprador; el público vende."],
+    ["El Estado, como en una democratización", 0, "En la democratización el Estado vende; aquí vende quien acepte."]]},
    {"q": "¿Cuál de estas operaciones lleva dinero nuevo a la empresa?", "o": [
     ["Una OPI de acciones nuevas", 1, "Correcto: es mercado primario."],
     ["Un martillo de un paquete de acciones", 0, "El dinero va a quien vende el paquete."],
@@ -138,10 +138,10 @@
    ["Una democratización", 1, "Correcto: busca que la propiedad quede en muchas manos."],
    ["Una OPA de un comprador", 0, "En la OPA un agente compra; aquí el Estado vende."],
    ["Una OPI de acciones nuevas", 0, "En la OPI vende el emisor acciones nuevas; aquí vende un accionista."]]},
-  {"q": "¿Cuál de estas operaciones exige autorización previa de la Superintendencia Financiera para proteger a los accionistas minoritarios?", "p": "p5", "obj": 5, "o": [
-   ["La OPA", 1, "Correcto: garantiza que todos reciban la misma oferta."],
-   ["El martillo", 0, "Es un proceso competitivo de venta, pero su razón de ser no es proteger a minoritarios ante un cambio de control."],
-   ["El split", 0, "Un split lo decide la asamblea y no cambia el control."]]}
+  {"q": "Un grupo quiere comprar el control de una empresa listada. ¿Por qué la ley lo obliga a hacer una OPA autorizada?", "p": "p5", "obj": 5, "o": [
+   ["Para que los minoritarios reciban la misma oferta", 1, "Correcto: si no, el comprador pagaría la prima solo al accionista de control."],
+   ["Para que el precio salga de una subasta de martillo", 0, "El martillo es un proceso de venta; no protege ante un cambio de control."],
+   ["Para que la asamblea apruebe antes un split", 0, "Un split no cambia el control ni protege a nadie."]]}
  ],
  "tarjetas": [
   ["Dividendo", "Porción de la utilidad que la asamblea reparte, en efectivo o en acciones. DPA: dividendo por acción."],

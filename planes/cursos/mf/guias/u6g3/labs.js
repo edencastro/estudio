@@ -25,7 +25,7 @@ window.LABS.u6g3 = (() => {
     paridad(el, H) {
       const F = H.FIN;
       el.innerHTML = `<div class="lbl">Laboratorio · Paridad put-call</div><div class="pred"><b>Predice antes de mover:</b> si el strike es igual al forward, ¿qué relación hay entre la call y la put?</div>
-        <div class="ctrls">${sl('pp-k', 'Strike', 3900, 4300, 10, 4100)}${sl('pp-c', 'Prima de la call', 30, 300, 1, 120)}${sl('pp-m', 'Prima de la put en el mercado', 10, 300, 1, 95)}</div><div class="o"></div><p class="verdict"></p><p class="small">Spot de $4.000, tasa en pesos de 10% y en dólares de 4%, 6 meses: forward de $4.113,77 y DF de 0,9535. Opciones europeas; sin costos de transacción.</p>`;
+        <div class="ctrls">${sl('pp-k', 'Strike', 3900, 4300, 10, 4080)}${sl('pp-c', 'Prima de la call', 30, 300, 1, 125)}${sl('pp-m', 'Prima de la put en el mercado', 10, 300, 1, 85)}</div><div class="o"></div><p class="verdict"></p><p class="small">Spot de $4.000, tasa en pesos de 10% y en dólares de 4%, 6 meses: forward de $4.113,77 y DF de 0,9535. Opciones europeas; sin costos de transacción.</p>`;
       bind(el, H, (id, v) => '$' + F.num(v, 0), () => {
         const K = +H.$('#pp-k', el).value, C = +H.$('#pp-c', el).value, Pm = +H.$('#pp-m', el).value, Fw = 4000 * (1.10 / 1.04) ** .5, DF = 1 / 1.10 ** .5, Pt = C - (Fw - K) * DF, gap = Pm - Pt;
         H.$('.o', el).innerHTML = kp([['Put por paridad', Pt > 0 ? F.fmt(Pt, 'cop2') : 'Negativa', 1], ['(F − K) × DF', F.num((Fw - K) * DF, 2)], ['Mercado − paridad', F.num(gap, 2)], ['Por USD 1 millón', F.num(Math.abs(gap), 2) + ' millones']]);

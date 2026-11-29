@@ -170,22 +170,22 @@
  "comp": {
   "p1": [
    {
-    "q": "¿Quién asume el riesgo de crédito en un derivado estandarizado?",
+    "q": "Un banco tiene un forward OTC con una empresa y un futuro compensado en la cámara. ¿En cuál le preocupa más que su contraparte quiebre?",
     "o": [
      [
-      "La cámara de riesgo central de contraparte",
+      "En el forward OTC: nadie se interpone",
       1,
-      "Correcto: y define los márgenes."
+      "Correcto: en el estandarizado el riesgo lo asume la cámara."
      ],
      [
-      "Cada una de las partes del contrato",
+      "En el futuro, porque la cámara puede fallar",
       0,
-      "Eso pasa en los OTC."
+      "La cámara está diseñada para absorber incumplimientos."
      ],
      [
-      "El banco central del país",
+      "En los dos por igual: el riesgo no cambia",
       0,
-      "No es su función."
+      "En el futuro la cámara asume el riesgo de crédito."
      ]
     ]
    },
@@ -212,12 +212,12 @@
   ],
   "p2": [
    {
-    "q": "Spot de $4.000, r_COP de 12%, r_USD de 5% y plazo de 1 año. ¿Cuál es el forward?",
+    "q": "Spot de $4.000, r_COP de 11,5%, r_USD de 4,5% y plazo de 1 año. ¿Cuál es el forward?",
     "o": [
      [
-      "$4.266,67",
+      "$4.267,94",
       1,
-      "Correcto: 4.000 × 1,12/1,05."
+      "Correcto: 4.000 × 1,115/1,045."
      ],
      [
       "$4.280,00",
@@ -225,7 +225,7 @@
       "Usaste la resta de tasas: 4.000 × 1,07."
      ],
      [
-      "$3.750,00",
+      "$3.748,88",
       0,
       "Invertiste el cociente de tasas."
      ]
@@ -381,23 +381,23 @@
  },
  "pc": [
   {
-   "q": "¿Qué ofrece un derivado OTC frente a uno estandarizado?",
+   "q": "Un importador debe pagar USD 1.370.000 en 73 días. ¿Por qué preferiría un forward OTC a futuros estandarizados?",
    "p": "p1",
    "o": [
     [
-     "Condiciones a la medida",
+     "Porque ajusta el monto y el plazo a su medida",
      1,
-     "Correcto, a cambio de más riesgo de contraparte (parte 1)."
+     "Correcto: el OTC se negocia a la medida (parte 1)."
     ],
     [
-     "Menos riesgo de contraparte",
+     "Porque el forward no tiene riesgo de contraparte",
      0,
-     "Tiene más (parte 1)."
+     "Tiene más: no hay una cámara en medio (parte 1)."
     ],
     [
-     "Más transparencia de precios",
+     "Porque el forward siempre sale más barato",
      0,
-     "Eso lo dan los estandarizados (parte 1)."
+     "El precio lo fija el no arbitraje, no el tipo de contrato (parte 2)."
     ]
    ]
   },
@@ -467,46 +467,46 @@
  ],
  "dom": [
   {
-   "q": "¿Cuáles son los tres usos de los derivados?",
+   "q": "Un fondo compra dólares forward sin tener pagos en dólares, porque cree que la TRM subirá. ¿Para qué usa el derivado?",
    "p": "p1",
    "obj": 1,
    "o": [
     [
-     "Cobertura, especulación y arbitraje",
+     "Para especular: no tiene exposición que cubrir",
      1,
-     "Correcto."
+     "Correcto: los usos son cobertura, especulación y arbitraje."
     ],
     [
-     "Ahorro, crédito y pagos",
+     "Para cubrirse del riesgo cambiario",
      0,
-     "Esas son funciones bancarias."
+     "No tiene pagos en dólares: no hay riesgo que cubrir."
     ],
     [
-     "Emisión, colocación y custodia",
+     "Para arbitrar un precio desalineado",
      0,
-     "Esas son del mercado primario."
+     "No hay dos precios que se contradigan: es una apuesta."
     ]
    ]
   },
   {
-   "q": "¿Qué contrato firman dos entidades colombianas para operar derivados OTC?",
+   "q": "Dos bancos colombianos van a operar forwards OTC por primera vez. ¿Por qué firman antes un contrato marco?",
    "p": "p1",
    "obj": 1,
    "o": [
     [
-     "El contrato marco de Asobancaria",
+     "Para fijar de una vez las reglas de todas sus operaciones",
      1,
-     "Correcto."
+     "Correcto: el contrato marco de Asobancaria fija las condiciones generales."
     ],
     [
-     "El ISDA Master Agreement",
+     "Para que una cámara garantice cada operación",
      0,
-     "Ese es con contrapartes internacionales."
+     "El contrato marco no pone una cámara en medio."
     ],
     [
-     "El reglamento de la CRCC",
+     "Para fijar hoy el precio de todos sus forwards",
      0,
-     "Eso aplica a lo compensado en cámara."
+     "Cada forward tiene su precio; el marco fija las reglas."
     ]
    ]
   },
@@ -621,24 +621,24 @@
    ]
   },
   {
-   "q": "¿Un forward tiene flujos intermedios antes del vencimiento?",
+   "q": "Compraste un forward y a mitad del plazo el dólar sube mucho. ¿Cuánto dinero recibes ese día?",
    "p": "p4",
    "obj": 4,
    "o": [
     [
-     "No: todo se liquida al vencimiento",
+     "Nada: todo se liquida al vencimiento",
      1,
-     "Correcto; los futuros sí ajustan cada día."
+     "Correcto: el forward no tiene flujos intermedios."
     ],
     [
-     "Sí: se ajusta cada día como un futuro",
+     "La ganancia acumulada hasta ese día",
      0,
-     "Eso es el futuro (Guía 2)."
+     "Eso pasaría con un futuro, que se ajusta cada día."
     ],
     [
-     "Sí: paga intereses cada mes",
+     "La mitad de la ganancia, por el plazo corrido",
      0,
-     "No paga intereses."
+     "El forward no tiene pagos parciales."
     ]
    ]
   },

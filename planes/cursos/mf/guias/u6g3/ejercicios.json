@@ -1,40 +1,252 @@
 [
- {"id": "e-ben", "parte": "p2", "titulo": "Ahora tú · Beneficio de una opción",
+ {
+  "id": "e-ben",
+  "parte": "p2",
+  "titulo": "Ahora tú · Beneficio de una opción",
   "enun": "Compras una {tipo} sobre el dólar con strike de {K|cop}, prima de {pr|cop} y nocional de USD {N|n0}. Al vencimiento el dólar está en {ST|cop}. ¿Cuál es tu beneficio neto total, en pesos?",
-  "params": {"K": {"de": [3700, 4500], "paso": 10}, "pr": {"de": [40, 250], "paso": 5}, "x": {"de": [-0.08, 0.08], "paso": 0.0025}, "s": {"lista": [1, -1]}, "N": {"lista": [100000, 500000, 1000000]}},
-  "base": {"K": 4150, "pr": 160, "x": 0.0120482, "s": 1, "N": 1000000},
-  "calc": {"ST": "Math.round(K*(1+x))", "pay": "Math.max(s*(Math.round(K*(1+x))-K),0)", "u": "Math.max(s*(Math.round(K*(1+x))-K),0)-pr", "be": "K+s*pr", "R": "(Math.max(s*(Math.round(K*(1+x))-K),0)-pr)*N"},
-  "texto": {"tipo": "s>0?'call':'put'", "ej": "Math.max(s*(Math.round(K*(1+x))-K),0)>0?'Ejerces la opción.':'No ejerces: la opción vence fuera del dinero.'"},
-  "resp": "R", "fmt": "cop", "tol": 0.0005,
-  "pasos": ["Payoff por dólar: {pay|n0}. {ej}",
-            "Beneficio por dólar: {pay|n0} − {pr|n0} = {u|n0}. Punto de equilibrio: {be|cop}.",
-            "Total: {u|n0} × {N|n0} = <b>{R|cop}</b>."]},
- {"id": "e-vt", "parte": "p3", "titulo": "Ahora tú · Valor temporal",
+  "params": {
+   "K": {
+    "de": [
+     3700,
+     4500
+    ],
+    "paso": 10
+   },
+   "pr": {
+    "de": [
+     40,
+     250
+    ],
+    "paso": 5
+   },
+   "x": {
+    "de": [
+     -0.08,
+     0.08
+    ],
+    "paso": 0.0025
+   },
+   "s": {
+    "lista": [
+     1,
+     -1
+    ]
+   },
+   "N": {
+    "lista": [
+     100000,
+     500000,
+     1000000
+    ]
+   }
+  },
+  "base": {
+   "K": 4150,
+   "pr": 160,
+   "x": 0.0120482,
+   "s": 1,
+   "N": 1000000
+  },
+  "calc": {
+   "ST": "Math.round(K*(1+x))",
+   "pay": "Math.max(s*(Math.round(K*(1+x))-K),0)",
+   "u": "Math.max(s*(Math.round(K*(1+x))-K),0)-pr",
+   "be": "K+s*pr",
+   "R": "(Math.max(s*(Math.round(K*(1+x))-K),0)-pr)*N"
+  },
+  "texto": {
+   "tipo": "s>0?'call':'put'",
+   "ej": "Math.max(s*(Math.round(K*(1+x))-K),0)>0?'Ejerces la opción.':'No ejerces: la opción vence fuera del dinero.'"
+  },
+  "resp": "R",
+  "fmt": "cop",
+  "tol": 0.0005,
+  "pasos": [
+   "Payoff por dólar: {pay|n0}. {ej}",
+   "Beneficio por dólar: {pay|n0} − {pr|n0} = {u|n0}. Punto de equilibrio: {be|cop}.",
+   "Total: {u|n0} × {N|n0} = <b>{R|cop}</b>."
+  ]
+ },
+ {
+  "id": "e-vt",
+  "parte": "p3",
+  "titulo": "Ahora tú · Valor temporal",
   "enun": "El dólar está en {S|cop}. Una {tipo} con strike de {K|cop} cuesta {pr|cop}. ¿Cuánto de esa prima es valor temporal?",
-  "params": {"S": {"de": [3700, 4500], "paso": 10}, "d": {"de": [-300, 300], "paso": 10}, "t": {"de": [20, 150], "paso": 5}, "s": {"lista": [1, -1]}},
-  "base": {"S": 4250, "d": -100, "t": 60, "s": 1},
-  "calc": {"K": "S+d", "vi": "Math.max(s*(-d),0)", "pr": "Math.max(s*(-d),0)+t", "R": "t"},
-  "texto": {"tipo": "s>0?'call':'put'", "est": "Math.max(s*(-d),0)>0?'Está dentro del dinero.':'Está fuera del dinero o en el dinero: toda la prima es valor temporal.'"},
-  "resp": "R", "fmt": "cop", "tol": 0.0005,
-  "pasos": ["Valor intrínseco: {vi|cop}. {est}",
-            "Valor temporal: {pr|cop} − {vi|cop} = <b>{R|cop}</b>."]},
- {"id": "e-pc", "parte": "p4", "titulo": "Ahora tú · Paridad put-call",
+  "params": {
+   "S": {
+    "de": [
+     3700,
+     4500
+    ],
+    "paso": 10
+   },
+   "d": {
+    "de": [
+     -300,
+     300
+    ],
+    "paso": 10
+   },
+   "t": {
+    "de": [
+     20,
+     150
+    ],
+    "paso": 5
+   },
+   "s": {
+    "lista": [
+     1,
+     -1
+    ]
+   }
+  },
+  "base": {
+   "S": 4250,
+   "d": -100,
+   "t": 60,
+   "s": 1
+  },
+  "calc": {
+   "K": "S+d",
+   "vi": "Math.max(s*(-d),0)",
+   "pr": "Math.max(s*(-d),0)+t",
+   "R": "t"
+  },
+  "texto": {
+   "tipo": "s>0?'call':'put'",
+   "est": "Math.max(s*(-d),0)>0?'Está dentro del dinero.':'Está fuera del dinero o en el dinero: toda la prima es valor temporal.'"
+  },
+  "resp": "R",
+  "fmt": "cop",
+  "tol": 0.0005,
+  "pasos": [
+   "Valor intrínseco: {vi|cop}. {est}",
+   "Valor temporal: {pr|cop} − {vi|cop} = <b>{R|cop}</b>."
+  ]
+ },
+ {
+  "id": "e-pc",
+  "parte": "p4",
+  "titulo": "Ahora tú · Paridad put-call",
   "enun": "El spot del dólar es {S|cop2}, la tasa en pesos {rc|pct1} y en dólares {ru|pct1}, a {m} meses. Una call europea con strike de {K|cop} vale {C|cop}. ¿Cuánto debe valer la put con el mismo strike y plazo?",
-  "params": {"S": {"de": [3700, 4500], "paso": 10}, "rc": {"de": [0.05, 0.13], "paso": 0.005}, "ru": {"de": [0.02, 0.06], "paso": 0.005}, "m": {"lista": [3, 6, 12]}, "d": {"de": [-150, 150], "paso": 25}, "C": {"de": [60, 250], "paso": 5}},
-  "base": {"S": 4000, "rc": 0.1, "ru": 0.04, "m": 6, "d": 100, "C": 120},
-  "calc": {"K": "S+d", "Fw": "S*((1+rc)/(1+ru))**(m/12)", "DF": "1/(1+rc)**(m/12)", "X": "(S*((1+rc)/(1+ru))**(m/12)-S-d)/(1+rc)**(m/12)", "R": "C-(S*((1+rc)/(1+ru))**(m/12)-S-d)/(1+rc)**(m/12)"},
+  "params": {
+   "S": {
+    "de": [
+     3700,
+     4500
+    ],
+    "paso": 10
+   },
+   "rc": {
+    "de": [
+     0.05,
+     0.13
+    ],
+    "paso": 0.005
+   },
+   "ru": {
+    "de": [
+     0.02,
+     0.06
+    ],
+    "paso": 0.005
+   },
+   "m": {
+    "lista": [
+     3,
+     6,
+     12
+    ]
+   },
+   "d": {
+    "de": [
+     -150,
+     150
+    ],
+    "paso": 25
+   },
+   "C": {
+    "de": [
+     60,
+     250
+    ],
+    "paso": 5
+   }
+  },
+  "base": {
+   "S": 4000,
+   "rc": 0.1,
+   "ru": 0.04,
+   "m": 6,
+   "d": 80,
+   "C": 125
+  },
+  "calc": {
+   "K": "S+d",
+   "Fw": "S*((1+rc)/(1+ru))**(m/12)",
+   "DF": "1/(1+rc)**(m/12)",
+   "X": "(S*((1+rc)/(1+ru))**(m/12)-S-d)/(1+rc)**(m/12)",
+   "R": "C-(S*((1+rc)/(1+ru))**(m/12)-S-d)/(1+rc)**(m/12)"
+  },
   "si": "C-(S*((1+rc)/(1+ru))**(m/12)-S-d)/(1+rc)**(m/12)>5",
-  "resp": "R", "fmt": "cop2", "tol": 0.0005,
-  "pasos": ["Forward: F = {S|cop2} × ((1 + {rc|pct1})/(1 + {ru|pct1}))<sup>{m}/12</sup> = {Fw|cop2}. DF = {DF|n4}.",
-            "(F − K) × DF = ({Fw|cop2} − {K|cop}) × {DF|n4} = {X|n2}.",
-            "P = C − {X|n2} = <b>{R|cop2}</b>."]},
- {"id": "e-lev", "parte": "p5", "titulo": "Ahora tú · Apalancamiento y capital",
+  "resp": "R",
+  "fmt": "cop2",
+  "tol": 0.0005,
+  "pasos": [
+   "Forward: F = {S|cop2} × ((1 + {rc|pct1})/(1 + {ru|pct1}))<sup>{m}/12</sup> = {Fw|cop2}. DF = {DF|n4}.",
+   "(F − K) × DF = ({Fw|cop2} − {K|cop}) × {DF|n4} = {X|n2}.",
+   "P = C − {X|n2} = <b>{R|cop2}</b>."
+  ]
+ },
+ {
+  "id": "e-lev",
+  "parte": "p5",
+  "titulo": "Ahora tú · Apalancamiento y capital",
   "enun": "Un fondo tiene un patrimonio de US${E|n1} mil millones y activos de US${A|n0} mil millones. Si sus activos pierden {x|pct1} de su valor, ¿qué porcentaje de su patrimonio pierde?",
-  "params": {"E": {"de": [1, 10], "paso": 0.1}, "L": {"de": [5, 35], "paso": 1}, "x": {"de": [0.005, 0.05], "paso": 0.0025}},
-  "base": {"E": 4.7, "L": 27.446808, "x": 0.02},
-  "calc": {"A": "Math.round(E*L)", "lev": "Math.round(E*L)/E", "pe": "Math.round(E*L)*x", "R": "Math.round(E*L)*x/E"},
-  "texto": {"q": "Math.round(E*L)*x/E>=1?'Pierde todo su patrimonio y queda debiendo.':'Le queda patrimonio, pero muy reducido si la pérdida es grande.'"},
-  "resp": "R", "fmt": "pct1", "tol": 0.002,
-  "pasos": ["Apalancamiento: {A|n0}/{E|n1} = {lev|n1} veces.",
-            "Pérdida: {A|n0} × {x|pct1} = US${pe|n2} mil millones, que es <b>{R|pct1}</b> del patrimonio. {q}"]}
+  "params": {
+   "E": {
+    "de": [
+     1,
+     10
+    ],
+    "paso": 0.1
+   },
+   "L": {
+    "de": [
+     5,
+     35
+    ],
+    "paso": 1
+   },
+   "x": {
+    "de": [
+     0.005,
+     0.05
+    ],
+    "paso": 0.0025
+   }
+  },
+  "base": {
+   "E": 4.7,
+   "L": 27.446808,
+   "x": 0.02
+  },
+  "calc": {
+   "A": "Math.round(E*L)",
+   "lev": "Math.round(E*L)/E",
+   "pe": "Math.round(E*L)*x",
+   "R": "Math.round(E*L)*x/E"
+  },
+  "texto": {
+   "q": "Math.round(E*L)*x/E>=1?'Pierde todo su patrimonio y queda debiendo.':'Le queda patrimonio, pero muy reducido si la pérdida es grande.'"
+  },
+  "resp": "R",
+  "fmt": "pct1",
+  "tol": 0.002,
+  "pasos": [
+   "Apalancamiento: {A|n0}/{E|n1} = {lev|n1} veces.",
+   "Pérdida: {A|n0} × {x|pct1} = US${pe|n2} mil millones, que es <b>{R|pct1}</b> del patrimonio. {q}"
+  ]
+ }
 ]

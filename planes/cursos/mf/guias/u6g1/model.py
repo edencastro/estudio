@@ -6,7 +6,7 @@ S, rc, ru, t = 4000.0, .10, .04, .5
 M.update(S=S, rc=rc, ru=ru, t=t)
 M['F'] = S * ((1 + rc) / (1 + ru)) ** t
 M['pesos_hoy'] = S; M['usd_inv'] = 1 / (1 + ru) ** t; M['cop_deuda'] = S / (1 + ru) ** t; M['cop_pagar'] = M['cop_deuda'] * (1 + rc) ** t
-M['F_hi'] = 4150.0; M['arb'] = M['F_hi'] - M['F']
+M['F_hi'] = 4160.0; M['arb'] = M['F_hi'] - M['F']
 # clase: spot 4.227,26, r = 3%, 60 días
 Sc, r, tc = 4227.26, .03, 60 / 365
 M.update(Sc=Sc, rcl=r, Fc=Sc * (1 + r) ** tc)

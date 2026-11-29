@@ -85,10 +85,10 @@
     ["Cerca de 17,3%", 1, "Correcto: 5% × √12 = 17,3%."],
     ["Cerca de 60,0%", 0, "Multiplicaste por 12: se multiplica por la raíz."],
     ["Cerca de 5,0%", 0, "Esa es la mensual; falta anualizarla."]]},
-   {"q": "¿Qué significa que la volatilidad sea persistente?", "o": [
-    ["Que a días agitados suelen seguir días agitados", 1, "Correcto: por eso se forman los clústeres."],
-    ["Que siempre vuelve al mismo nivel cada día", 0, "Vuelve a su promedio, pero lentamente y en rachas."],
-    ["Que es igual para todas las acciones del índice", 0, "Persistente se refiere al tiempo, no a las acciones."]]}
+   {"q": "Hoy el mercado tuvo un día muy agitado. Si la volatilidad es persistente, ¿qué esperas para mañana?", "o": [
+    ["Que otro día agitado sea más probable que uno calmo", 1, "Correcto: por eso se forman los clústeres."],
+    ["Un día calmo, que compense el de hoy", 0, "La persistencia dice lo contrario: la agitación se prolonga."],
+    ["Nada distinto: cada día es independiente", 0, "Si fuera independiente, no habría clústeres."]]}
   ]
  },
  "pc": [
