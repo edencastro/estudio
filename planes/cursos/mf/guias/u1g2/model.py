@@ -1,4 +1,4 @@
-"""Modelo de la Guía U1·G2 (Índices y microestructura). Datos: RV MFAC 2026-2, clase 2 (J. Restrepo)."""
+"""Modelo de la Guía U1·G2 (Índices y microestructura). Datos: clases de renta variable, clase 2 (J. Restrepo)."""
 import json
 M = {}
 # Parte 1: ejercicio de índices de la clase (acciones en millones, base 1.500)

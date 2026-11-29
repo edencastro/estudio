@@ -1,4 +1,4 @@
-"""Modelo de la Guía U4·G2 (Análisis fundamental y asignación). Datos: RV MFAC 2026-2, clase 4b (J. Restrepo); empresa ilustrativa."""
+"""Modelo de la Guía U4·G2 (Análisis fundamental y asignación). Datos: clases de renta variable, clase 4b (J. Restrepo); empresa ilustrativa."""
 import json
 M = {}
 # Parte 2: atribución (benchmark 60/40 frente a portafolio 70/30)

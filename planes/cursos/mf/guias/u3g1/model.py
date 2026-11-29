@@ -1,4 +1,4 @@
-"""Modelo de la Guía U3·G1 (Estrategias de pares). Datos: RV MFAC 2026-2, clase 3b (J. Restrepo); precios de ADR ilustrativos."""
+"""Modelo de la Guía U3·G1 (Estrategias de pares). Datos: clases de renta variable, clase 3b (J. Restrepo); precios de ADR ilustrativos."""
 import json
 M = {}
 # Parte 1 y 2: arbitraje con ADR (ilustrativo): PFCIBEST local y CIB en NYSE, 4 acciones por ADR

@@ -1,4 +1,4 @@
-"""Modelo de la Guía U3·G2 (Estrategias direccionales). Datos: RV MFAC 2026-2, clase 3b (J. Restrepo); ejemplos ilustrativos."""
+"""Modelo de la Guía U3·G2 (Estrategias direccionales). Datos: clases de renta variable, clase 3b (J. Restrepo); ejemplos ilustrativos."""
 import json, math
 M = {}
 # Parte 2: sorpresa y rendimiento anormal
