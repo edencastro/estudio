@@ -55,6 +55,7 @@
   FIN.iacum = (cup, d, base = 365) => cup * d / base;
   // TIR de un bono por bisección (precio dado)
   FIN.tir = (p, vn, c, n, m = 1) => { let lo = -0.99, hi = 5; for (let k = 0; k < 200; k++) { const mid = (lo + hi) / 2; FIN.precio(vn, c, n, mid, m) > p ? lo = mid : hi = mid; } return (lo + hi) / 2; };
+  FIN.irr = (cf) => { let lo = -0.99, hi = 5; for (let k = 0; k < 200; k++) { const mid = (lo + hi) / 2, v = cf.reduce((s, c, t) => s + c / (1 + mid) ** t, 0); v > 0 ? lo = mid : hi = mid; } return (lo + hi) / 2; };
   // rendimiento de tenencia con cupones
   FIN.hpy = (p0, p1, cupones) => (p1 + cupones - p0) / p0;
   // rendimiento total a vencimiento con reinversión a r (cupones anuales)

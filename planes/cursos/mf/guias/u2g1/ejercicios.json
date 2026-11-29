@@ -1,0 +1,328 @@
+[
+ {
+  "id": "e-ex",
+  "parte": "p1",
+  "titulo": "Ahora tú · Precio el día ex",
+  "enun": "Una acción cierra a {P|cop} con derecho a un dividendo de {d|cop} por acción, que tiene una retención de {t|pct0}. En un mercado eficiente, ¿cerca de a qué precio debería abrir el día ex-dividendo?",
+  "params": {
+   "P": {
+    "de": [
+     1000,
+     60000
+    ],
+    "paso": 100
+   },
+   "y": {
+    "de": [
+     0.01,
+     0.12
+    ],
+    "paso": 0.005
+   },
+   "t": {
+    "lista": [
+     0,
+     0.05,
+     0.1,
+     0.15,
+     0.2
+    ]
+   }
+  },
+  "base": {
+   "P": 2800,
+   "y": 0.10714285714285714,
+   "t": 0
+  },
+  "calc": {
+   "d": "Math.round(P*y/10)*10",
+   "dn": "Math.round(P*y/10)*10*(1-t)",
+   "R": "P-Math.round(P*y/10)*10*(1-t)"
+  },
+  "resp": "R",
+  "fmt": "cop2",
+  "tol": 0.001,
+  "pasos": [
+   "El día ex la acción ya no lleva el dividendo: cae el dividendo neto, {d|cop} × (1 − {t|pct0}) = {dn|cop2}.",
+   "Precio esperado: {P|cop} − {dn|cop2} = <b>{R|cop2}</b>."
+  ]
+ },
+ {
+  "id": "e-split",
+  "parte": "p2",
+  "titulo": "Ahora tú · Split",
+  "enun": "Tienes {N|n0} acciones a {P|cop2} y la empresa anuncia un split {n}:1. ¿Cuál es el precio por acción después del split?",
+  "params": {
+   "N": {
+    "de": [
+     10,
+     5000
+    ],
+    "paso": 10
+   },
+   "P": {
+    "de": [
+     100,
+     3000
+    ],
+    "paso": 0.5
+   },
+   "n": {
+    "lista": [
+     2,
+     3,
+     4,
+     5,
+     10,
+     20
+    ]
+   }
+  },
+  "base": {
+   "N": 100,
+   "P": 1200,
+   "n": 10
+  },
+  "calc": {
+   "V": "N*P",
+   "N2": "N*n",
+   "R": "P/n"
+  },
+  "resp": "R",
+  "fmt": "cop2",
+  "tol": 0.002,
+  "pasos": [
+   "En un split {n}:1 el precio se divide por {n}: {P|cop2}/{n} = <b>{R|cop2}</b>.",
+   "Ahora tienes {N2|n0} acciones. Tu inversión sigue valiendo {V|cop2}."
+  ]
+ },
+ {
+  "id": "e-apal",
+  "parte": "p3",
+  "titulo": "Ahora tú · Rendimiento apalancado",
+  "enun": "Con {E|n0} millones propios te apalancas al máximo en un repo con castigo de {c|pct0}. La acción pasa de {P0|cop} a {P1|cop}. Sin contar intereses, ¿cuál es tu rendimiento sobre el patrimonio?",
+  "params": {
+   "E": {
+    "de": [
+     50,
+     500
+    ],
+    "paso": 10
+   },
+   "c": {
+    "lista": [
+     0.1,
+     0.2,
+     0.25,
+     0.3,
+     0.4,
+     0.5
+    ]
+   },
+   "P0": {
+    "de": [
+     10,
+     200
+    ],
+    "paso": 1
+   },
+   "r": {
+    "de": [
+     -0.15,
+     0.15
+    ],
+    "paso": 0.01
+   }
+  },
+  "base": {
+   "E": 100,
+   "c": 0.2,
+   "P0": 50,
+   "r": 0.08
+  },
+  "si": "Math.abs(r)>0.005 && (1+r*(1/c))>0",
+  "calc": {
+   "P1": "P0*(1+r)",
+   "L": "1/c",
+   "V": "E/c",
+   "R": "r/c"
+  },
+  "resp": "R",
+  "fmt": "pct2",
+  "tol": 0.0005,
+  "pasos": [
+   "Apalancamiento máximo: 1/{c|pct0} = {L|n1} veces. Tienes {V|n0} millones en acciones.",
+   "La acción rinde {P1|cop}/{P0|cop} − 1 = {r|pct2}.",
+   "Rendimiento apalancado: {r|pct2} × {L|n1} = <b>{R|pct2}</b>."
+  ]
+ },
+ {
+  "id": "e-mc",
+  "parte": "p3",
+  "titulo": "Ahora tú · Precio del llamado al margen",
+  "enun": "Tienes {Q|n1} millones de acciones compradas a {P0|cop} con margen inicial de {mi|pct0} y un margen de mantenimiento de {mm|pct2}. ¿A qué precio por acción llega el llamado al margen?",
+  "params": {
+   "Q": {
+    "de": [
+     1,
+     20
+    ],
+    "paso": 0.5
+   },
+   "P0": {
+    "de": [
+     10,
+     200
+    ],
+    "paso": 1
+   },
+   "mi": {
+    "lista": [
+     0.2,
+     0.25,
+     0.3,
+     0.4,
+     0.5
+    ]
+   },
+   "mm": {
+    "lista": [
+     0.05,
+     0.08,
+     0.1,
+     0.12,
+     0.15
+    ]
+   }
+  },
+  "base": {
+   "Q": 10,
+   "P0": 50,
+   "mi": 0.2,
+   "mm": 0.0909090909
+  },
+  "si": "mm<mi",
+  "calc": {
+   "V": "Q*P0",
+   "D": "Q*P0*(1-mi)",
+   "Vmc": "Q*P0*(1-mi)/(1-mm)",
+   "R": "P0*(1-mi)/(1-mm)",
+   "caida": "1-(1-mi)/(1-mm)"
+  },
+  "resp": "R",
+  "fmt": "cop2",
+  "tol": 0.002,
+  "pasos": [
+   "Valor inicial: {Q|n1} × {P0|cop} = {V|n2} millones; deuda = {V|n2} × (1 − {mi|pct0}) = {D|n2} millones.",
+   "El llamado llega cuando (V − D)/V = {mm|pct2}: V = {D|n2}/(1 − {mm|pct2}) = {Vmc|n2} millones.",
+   "Por acción: {Vmc|n2}/{Q|n1} = <b>{R|cop2}</b>, una caída de {caida|pct1}."
+  ]
+ },
+ {
+  "id": "e-corto",
+  "parte": "p4",
+  "titulo": "Ahora tú · Venta en corto",
+  "enun": "Vendes en corto {Q|n1} millones de acciones a {P0|cop}, con garantías de {g|pct0} del valor vendido (el dinero de la venta cuenta como garantía). Sin costo financiero, si la acción pasa a {P1|cop}, ¿cuál es tu rendimiento sobre el dinero propio que pusiste?",
+  "params": {
+   "Q": {
+    "de": [
+     1,
+     20
+    ],
+    "paso": 0.5
+   },
+   "P0": {
+    "de": [
+     10,
+     200
+    ],
+    "paso": 1
+   },
+   "g": {
+    "lista": [
+     1.2,
+     1.25,
+     1.3,
+     1.4,
+     1.5
+    ]
+   },
+   "r": {
+    "de": [
+     -0.15,
+     0.12
+    ],
+    "paso": 0.01
+   }
+  },
+  "base": {
+   "Q": 10,
+   "P0": 50,
+   "g": 1.2,
+   "r": 0.08
+  },
+  "si": "Math.abs(r)>0.005",
+  "calc": {
+   "P1": "P0*(1+r)",
+   "Vv": "Q*P0",
+   "G": "Q*P0*g",
+   "pr": "Q*P0*(g-1)",
+   "E1": "Q*P0*g-Q*P0*(1+r)",
+   "R": "(Q*P0*g-Q*P0*(1+r))/(Q*P0*(g-1))-1"
+  },
+  "resp": "R",
+  "fmt": "pct2",
+  "tol": 0.0005,
+  "pasos": [
+   "Vendes por {Vv|n2} millones y la garantía total es {G|n2}; pones {pr|n2} millones propios.",
+   "Patrimonio al final: {G|n2} − {Q|n1} × {P1|cop} = {E1|n2} millones.",
+   "Rendimiento: {E1|n2}/{pr|n2} − 1 = <b>{R|pct2}</b>."
+  ]
+ },
+ {
+  "id": "e-opa",
+  "parte": "p5",
+  "titulo": "Ahora tú · Prorrateo en una OPA",
+  "enun": "Una OPA ofrece comprar hasta {X|n1} millones de acciones. Los accionistas aceptan vender {A|n1} millones en total. Tú aceptaste vender {t|n0} acciones. Si se prorratea, ¿cuántas te compran?",
+  "params": {
+   "X": {
+    "de": [
+     5,
+     50
+    ],
+    "paso": 0.5
+   },
+   "k": {
+    "de": [
+     1.1,
+     2.5
+    ],
+    "paso": 0.05
+   },
+   "t": {
+    "de": [
+     1000,
+     100000
+    ],
+    "paso": 500
+   }
+  },
+  "base": {
+   "X": 30,
+   "k": 1.5,
+   "t": 10000
+  },
+  "calc": {
+   "A": "X*k",
+   "f": "1/k",
+   "R": "Math.floor(t/k)"
+  },
+  "resp": "R",
+  "fmt": "n0",
+  "tol": 0.001,
+  "pasos": [
+   "La demanda de venta supera lo ofrecido: factor de prorrateo = {X|n1}/{A|n1} = {f|pct2}.",
+   "Te compran {t|n0} × {f|pct2} = <b>{R|n0}</b> acciones (redondeado hacia abajo). Las demás siguen siendo tuyas."
+  ]
+ }
+]

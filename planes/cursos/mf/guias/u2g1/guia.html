@@ -1,0 +1,241 @@
+<header class="gtop">
+ <div class="eyebrow">Unidad 2 · Renta variable · Guía 1</div>
+ <h1>Eventos corporativos y operaciones apalancadas</h1>
+ <p class="lead">Qué le pasa al precio de una acción cuando paga dividendos o hace un split, y qué le pasa a tu patrimonio cuando compras con dinero prestado o vendes lo que no tienes.</p>
+ <div class="time">Unas 2 horas y media en total · 5 partes · Fuente: Renta variable, clase 3a (J. Restrepo); BKM cap. 3; Guía de estudio de Renta Variable (AMV).</div>
+ <div class="figs">
+  <div><b>{{lev|n0}} veces</b><div class="k">Apalancamiento máximo con repo</div><div class="d">Con un castigo de 20%, $100 millones propios mueven $500 millones en acciones</div></div>
+  <div><b>{{ret_up|pct0}} y {{ret_dn|pct0}}</b><div class="k">Rendimiento apalancado</div><div class="d">La acción sube 8% o cae 10%: el apalancamiento multiplica las dos</div></div>
+  <div><b>{{pmc|cop}}</b><div class="k">Precio del llamado al margen</div><div class="d">Una caída de {{caida_abs|pct0}} basta para que te pidan más dinero</div></div>
+ </div>
+</header>
+
+<h2 id="objetivos" data-nav="Objetivos">Lo que vas a poder hacer</h2>
+<ol>
+ <li data-obj>Explicar qué es un dividendo, cuándo se pierde el derecho a recibirlo y qué le pasa al precio en la fecha ex.</li>
+ <li data-obj>Calcular el efecto de un split o un split inverso sobre el precio y el número de acciones, sin cambiar el valor de la inversión.</li>
+ <li data-obj>Armar una compra apalancada con repos y calcular su rendimiento, su margen y el precio del llamado al margen.</li>
+ <li data-obj>Armar una venta en corto con TTV y calcular su rendimiento cuando el precio sube o baja.</li>
+ <li data-obj>Distinguir una OPI, una OPA, una operación martillo y una democratización: quién vende, quién compra y qué requiere autorización.</li>
+</ol>
+
+<h2 id="cal" data-nav="Calentamiento">Calentamiento</h2>
+<p class="small">Unos 5 minutos · Preguntas de concepto. Si fallas, la explicación te dice a qué guía y parte volver.</p>
+<div class="quiz" data-q="cal"></div>
+
+<h2 id="pre" data-nav="Pre-preguntas">Pre-preguntas</h2>
+<p>Respóndelas sin saber. Al final de cada parte vuelves a la tuya.</p>
+<div class="quiz" data-q="pre"></div>
+
+<h2 id="idea" data-nav="La idea central">La idea central</h2>
+<p class="say">Un dividendo o un split cambian el precio de la acción pero no el valor de lo que tienes; el apalancamiento, en cambio, no cambia el activo pero multiplica lo que ganas y lo que pierdes sobre tu patrimonio.</p>
+<p>Después de la primera parte, sobre dividendos, vienen cuatro ideas:</p>
+<ol>
+ <li><b>Un split solo cambia el tamaño de la porción</b>: más acciones a menor precio, mismo valor (parte 2).</li>
+ <li><b>Comprar con un repo multiplica tu rendimiento por el apalancamiento</b>, y una caída moderada dispara el llamado al margen (parte 3).</li>
+ <li><b>Vender en corto es apostar a la baja</b>, con un rendimiento que cambia de signo y una pérdida que no tiene techo (parte 4).</li>
+ <li><b>En las operaciones especiales importa quién vende y quién compra</b>, y cuáles necesitan autorización previa (parte 5).</li>
+</ol>
+
+<h2 id="simbolos" data-nav="Símbolos">Símbolos</h2>
+<div class="scroll"><table>
+ <tr><th>Símbolo</th><th>Qué es</th><th>Práctica de la clase</th></tr>
+ <tr><td><i>E</i></td><td>Patrimonio: lo que es tuyo de la posición.</td><td class="r">$100 millones</td></tr>
+ <tr><td><i>V</i></td><td>Valor total de las acciones.</td><td class="r">$500 millones</td></tr>
+ <tr><td><i>D</i></td><td>Monto prestado.</td><td class="r">$400 millones</td></tr>
+ <tr><td><i>m</i></td><td>Margen: <i>E</i>/<i>V</i>.</td><td class="r">20%</td></tr>
+ <tr><td><i>L</i></td><td>Apalancamiento: <i>V</i>/<i>E</i> = 1/<i>m</i>.</td><td class="r">5 veces</td></tr>
+ <tr><td><i>m</i><sub>mant</sub></td><td>Margen de mantenimiento.</td><td class="r">9,09%</td></tr>
+</table></div>
+
+<!-- ===================== PARTE 1 ===================== -->
+<div class="part"></div>
+<h2 id="p1" data-nav="1. Dividendos">1. Dividendos y fecha ex</h2>
+<div class="time">Unos 25 minutos</div>
+<div class="q-lead">Una acción vale $2.800 y mañana entra en período ex-dividendo con un dividendo de $300. Si la compras mañana, ¿recibes el dividendo? ¿Y a qué precio debería abrir?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Piensa en alguien que vende hoy y alguien que compra mañana. ¿Quién debería quedarse con los $300?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Un <b>dividendo</b> es la porción de la utilidad neta de la empresa (del año anterior o de años previos) que la asamblea de accionistas decide repartir, de forma ordinaria o extraordinaria. Tiene tres elementos:</p>
+<ul>
+ <li><b>Forma de pago</b>: en efectivo o en acciones, según lo apruebe la asamblea.</li>
+ <li><b>DPA</b> (dividendo por acción, DPS en inglés): el monto por acción.</li>
+ <li><b>Periodicidad</b>: las fechas y el número de pagos que fija cada emisor.</li>
+</ul>
+<h4>La fecha ex-dividendo</h4>
+<p>Es el lapso en que toda negociación de la acción se hace <b>sin derecho</b> a recibir los dividendos pendientes. En Colombia son los 4 días hábiles bursátiles antes del pago; en EE. UU. suele ser parecido, aunque algunos ETF fijan su propia política. Quien compra en período ex no recibe ese dividendo: lo recibe el vendedor.</p>
+<p>¿Qué debería pasar con el precio? En un mercado eficiente, el día ex la acción cae en promedio el valor del dividendo, porque la acción ya no lleva ese pago adentro:</p>
+<div class="formula"><i>P</i><sub>ex</sub> ≈ <i>P</i><sub>cum</sub> − DPA<span class="fn">Con impuestos, la caída esperada es el dividendo neto</span></div>
+<h4>Ejemplo resuelto</h4>
+<p>La acción vale $2.800 «con dividendo» y paga $300. El día ex debería abrir cerca de <b>{{px_ex|cop}}</b>. Tu riqueza no cambia: o tienes una acción de $2.800, o una de $2.500 más el derecho a $300. Si el dividendo pagara una retención de 10%, el mercado descontaría el neto ($270) y el precio quedaría más cerca de {{px_ex_net|cop}}.</p>
+<p>El <b>retorno por dividendo</b> (dividend yield) es el dividendo anual sobre el precio: 300/2.800 = {{dy|pct1}}. Es la parte del rendimiento que no viene de la valorización, y la verás en la fórmula del rendimiento de la Guía 2.</p>
+<div class="atento"><div class="lbl">Un detalle para el lector atento</div><p>Los $300 de dividendo y los $2.800 de precio son ilustrativos: en una acción como Ecopetrol, el dividendo anual puede pagarse en varias cuotas y el día ex de cada cuota tiene su propia caída. La consulta oficial de los dividendos decretados se hace en la página de la BVC.</p></div>
+</div>
+<div class="ej" data-e="e-ex"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p1"></div>
+
+<!-- ===================== PARTE 2 ===================== -->
+<div class="part"></div>
+<h2 id="p2" data-nav="2. Splits">2. Splits y splits inversos</h2>
+<div class="time">Unos 20 minutos</div>
+<div class="q-lead">Tienes 100 acciones de una empresa que vale $1.200 por acción y anuncia un split 10:1. ¿Te volviste más rico?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Si alguien parte tu pizza en diez porciones en vez de una, ¿comes más?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Un <b>split</b> (partición accionaria) aumenta el número de acciones en circulación y reduce el precio en la misma proporción, sin cambiar el valor total de la inversión. En un split <i>n</i>:1, cada acción se convierte en <i>n</i>:</p>
+<div class="formula"><i>P</i><sub>nuevo</sub> = <i>P</i>/<i>n</i>  ·  <i>N</i><sub>nuevo</sub> = <i>N</i> × <i>n</i><span class="fn">Split n:1; el valor P × N no cambia</span></div>
+<p>Con 100 acciones a $1.200 (valor {{sp_v|cop}}), tras un split 10:1 tienes 1.000 acciones a {{nvda_post|cop}}: el mismo valor. Así lo hizo NVIDIA en junio de 2024 (10:1) y Tesla en agosto de 2022 (3:1: una acción de $900 pasaría a {{tsla_post|cop}}).</p>
+<p>¿Para qué, si no cambia nada? Un precio más bajo hace la acción más accesible a pequeños inversionistas y puede mejorar su liquidez.</p>
+<h4>El split inverso</h4>
+<p>Es lo contrario: <i>n</i> acciones se convierten en una, y el precio se multiplica por <i>n</i>. Lo hacen empresas cuyo precio cayó tanto que arriesgan salir de un índice o de la bolsa por cotizar por debajo de un mínimo; suele leerse como mala señal.</p>
+<h4>El reto para los datos</h4>
+<p>Las plataformas de información deben <b>ajustar las series históricas</b> de precio y volumen. Si no lo hacen, un split 10:1 aparece como una caída de 90% en un día. Antes de calcular rendimientos con datos históricos, verifica que la serie esté ajustada.</p>
+</div>
+<div class="ej" data-e="e-split"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p2"></div>
+<div class="prerev" data-pre="0"></div>
+
+<!-- ===================== PARTE 3 ===================== -->
+<div class="part"></div>
+<h2 id="p3" data-nav="3. Compra apalancada">3. Compra apalancada con repos</h2>
+<div class="time">Unos 40 minutos</div>
+<div class="q-lead">Tienes $100 millones en acciones a $50. Puedes dejarlas en garantía y recibir prestado 80% de su valor, y repetir. Si la acción sube 8%, ¿cuánto ganas sobre tus $100 millones?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Cuántas acciones terminas teniendo si repites el préstamo muchas veces?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Una <b>compra apalancada</b> es comprar un activo (ir largo), tomar efectivo prestado dejando el activo como garantía, y usar ese efectivo para comprar más. Apuestas al alza. En Colombia se hace con <b>repos</b> o <b>simultáneas</b>: entregas los títulos, recibes efectivo y te comprometes a devolverlo con intereses en un plazo de 1 día a 1 año. El que presta aplica un <b>castigo</b> (haircut): no te presta el 100% del valor del título, sino menos.</p>
+<h4>Las medidas clave</h4>
+<div class="formula"><i>m</i> = <i>E</i>/<i>V</i>  ·  <i>L</i> = <i>V</i>/<i>E</i> = 1/<i>m</i>  ·  <i>E</i> = <i>V</i> − <i>D</i><span class="fn">Margen, apalancamiento y patrimonio de una compra apalancada</span></div>
+<ul>
+ <li><b>Margen inicial</b>: el que exige la comisionista o la contraparte. Con un castigo de 20%, el margen mínimo es 20%.</li>
+ <li><b>Margen de mantenimiento</b>: si el margen cae hasta ese nivel, llega el <b>llamado al margen</b> (margin call): debes depositar dinero o títulos para volver al margen inicial. Si no lo haces, la contraparte vende tu posición.</li>
+</ul>
+<h4>Ejemplo resuelto: la práctica de la clase</h4>
+<p>Portafolio inicial de $100 millones en acciones de ABC a $50, castigo de 20%, mantenimiento de 9,09%. Apalancándote al máximo: entregas $100 y recibes $80; compras $80 más y recibes $64; luego $51,2, y así. La suma converge a <b>{{V0|n0}} millones</b> en acciones ({{acc|n0}} millones de acciones), con <b>{{D|n0}} millones</b> de deuda y tus {{E0|n0}} millones de patrimonio: margen de 20% y apalancamiento de {{lev|n0}} veces.</p>
+<div class="scroll"><table>
+ <tr><th>Escenario</th><th class="r">Precio</th><th class="r">Valor de las acciones</th><th class="r">Patrimonio</th><th class="r">Rendimiento sin apalancar</th><th class="r">Rendimiento apalancado</th><th class="r">Margen</th></tr>
+ <tr><td>Alza</td><td class="r">$54</td><td class="r">{{V1_up|n0}}</td><td class="r">{{E1_up|n0}}</td><td class="r">{{retsin_up|pct0}}</td><td class="r"><b>{{ret_up|pct0}}</b></td><td class="r">{{mg_up|pct1}}</td></tr>
+ <tr><td>Baja</td><td class="r">$45</td><td class="r">{{V1_dn|n0}}</td><td class="r">{{E1_dn|n0}}</td><td class="r">{{retsin_dn|pct0}}</td><td class="r"><b>{{ret_dn|pct0}}</b></td><td class="r">{{mg_dn|pct1}}</td></tr>
+</table></div>
+<p class="small">Millones de pesos. Sin intereses del repo: con ellos, el rendimiento apalancado baja un poco en los dos escenarios.</p>
+<div class="formula">Rendimiento apalancado = Rendimiento del activo × <i>L</i><span class="fn">Sin costo de financiación</span></div>
+<p><b>¿A qué precio llega el llamado al margen?</b> Cuando (<i>V</i> − 400)/<i>V</i> = 9,09%, es decir, cuando las acciones valen 400/0,9091 = {{Vmc|n0}} millones: a <b>{{pmc|cop}}</b> por acción, una caída de apenas {{caida_abs|pct0}}. En ese punto tu patrimonio es {{Emc|n0}} millones; para volver al margen inicial de 20% necesitas que sea 20% de {{Vmc|n0}}, o sea 88 millones: debes aportar <b>{{aporte|n0}} millones</b> nuevos.</p>
+<div class="box rojo"><div class="lbl">Por qué importa</div><p>Si muchos inversionistas apalancados reciben el llamado al mismo tiempo y no lo atienden, sus posiciones se venden a la fuerza, el precio cae más y dispara nuevos llamados. Así los llamados al margen alimentan los crash bursátiles. El repo además tiene <b>riesgo de colateral</b>: si el título entregado pierde valor, la garantía ya no cubre el préstamo.</p></div>
+<div class="en-juego"><div class="lbl">En el juego</div><p>La política de inversión de Riskbusters planteaba apalancamiento moderado, no al máximo. En la práctica, hasta el rebalanceo del 10 de septiembre el portafolio tenía cerca de 99% del capital en ocho acciones, sin dinero prestado. Con este laboratorio puedes ver qué le habría pasado a una posición así apalancada cinco veces.</p></div>
+</div>
+<div class="lab" data-lab="apal"></div>
+<div class="ej" data-e="e-apal"></div>
+<div class="ej" data-e="e-mc"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p3"></div>
+<div class="prerev" data-pre="1"></div>
+
+<h2 id="control" data-nav="Punto de control">Punto de control</h2>
+<p>Vas en la mitad. Cuatro preguntas sobre las partes 1 a 3: si aciertas tres o más, sigue.</p>
+<div class="quiz" data-q="pc"></div>
+
+<!-- ===================== PARTE 4 ===================== -->
+<div class="part"></div>
+<h2 id="p4" data-nav="4. Venta en corto">4. Venta en corto con TTV</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">Crees que una acción de $50 va a caer. No la tienes. ¿Cómo ganas si tienes razón, y qué pasa si te equivocas?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Para venderla tienes que conseguirla. ¿De quién, y qué le das a cambio?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>La <b>venta en corto</b> es vender un activo que no tienes, esperando recomprarlo más barato. Apuestas a la baja. En Colombia se hace con una <b>TTV</b> (transferencia temporal de valores): alguien te presta las acciones, tú las vendes, dejas garantías en efectivo y te comprometes a devolverle las acciones más un costo financiero. Es una operación especulativa y de corto plazo: en EE. UU. dura en promedio menos de 90 días.</p>
+<div class="formula">Patrimonio = Garantía en efectivo + Monto de la venta − Valor de mercado de las acciones<span class="fn">Venta en corto</span></div>
+<h4>Ejemplo resuelto: la práctica de la clase</h4>
+<p>Vendes 10 millones de acciones que no tienes, a $50: recibes {{venta|n0}} millones. La TTV exige garantías de 120% del valor de la acción, es decir {{gar_tot|n0}} millones; el dinero de la venta cuenta como garantía, así que pones <b>{{propio|n0}} millones</b> propios.</p>
+<div class="scroll"><table>
+ <tr><th>Escenario</th><th class="r">Precio</th><th class="r">Valor de las acciones que debes</th><th class="r">Patrimonio</th><th class="r">Rendimiento</th></tr>
+ <tr><td>Alza</td><td class="r">$54</td><td class="r">540</td><td class="r">{{Ec_up|n0}}</td><td class="r"><b>{{retc_up|pct0}}</b></td></tr>
+ <tr><td>Baja</td><td class="r">$45</td><td class="r">450</td><td class="r">{{Ec_dn|n0}}</td><td class="r"><b>+{{retc_dn|pct0}}</b></td></tr>
+</table></div>
+<p class="small">Millones de pesos, sin el costo financiero de la TTV.</p>
+<p>El rendimiento es el del activo con el signo cambiado y multiplicado por el apalancamiento ({{levc|n0}} veces): <b>−8% × 5 = −40%</b>; <b>+10% × 5 = +50%</b>. Y hay una asimetría peligrosa: un corto gana como máximo si el precio llega a cero, pero <b>su pérdida no tiene techo</b>, porque el precio puede subir sin límite. Con un mantenimiento de 9,09%, el llamado al margen llegaría a {{pmc_c|cop}}.</p>
+<div class="formula">Rendimiento del corto = −Rendimiento del activo × <i>L</i><span class="fn">Sin costo financiero de la TTV</span></div>
+<h4>¿Hay transferencia de propiedad?</h4>
+<p>En Colombia, si el emisor paga dividendos sobre acciones prestadas en una TTV, el que vendió en corto debe reconocérselos al dueño original. El prestamista conserva así el derecho económico, aunque las acciones hayan cambiado de manos.</p>
+<h4>El debate</h4>
+<div class="scroll"><table>
+ <tr><th>A favor</th><th>En contra</th></tr>
+ <tr><td>Dan dinamismo y liquidez al mercado</td><td>Facilitan transacciones con información privilegiada</td></tr>
+ <tr><td>Hacen el mercado más eficiente: la información negativa también llega al precio</td><td>Permiten especular a la baja con rumores negativos</td></tr>
+ <tr><td>Dan liquidez en mercados bajistas</td><td></td></tr>
+</table></div>
+</div>
+<div class="lab" data-lab="corto"></div>
+<div class="ej" data-e="e-corto"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p4"></div>
+<div class="prerev" data-pre="2"></div>
+
+<!-- ===================== PARTE 5 ===================== -->
+<div class="part"></div>
+<h2 id="p5" data-nav="5. Operaciones especiales">5. Operaciones especiales</h2>
+<div class="time">Unos 20 minutos</div>
+<div class="q-lead">Un grupo empresarial quiere quedarse con 50% de una compañía que cotiza en bolsa. ¿Puede comprar acciones en pantalla poco a poco?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Qué pasaría con los demás accionistas si alguien toma el control sin avisar?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<div class="scroll"><table>
+ <tr><th>Operación</th><th>Quién vende</th><th>Quién compra</th><th>Qué la distingue</th></tr>
+ <tr><td><b>OPI</b> (oferta pública inicial)</td><td>El emisor, que sale a bolsa</td><td>El público inversionista</td><td>Precio de suscripción y construcción del libro de demanda (book building); exige divulgación del emisor.</td></tr>
+ <tr><td><b>OPA</b> (oferta pública de adquisición)</td><td>Los accionistas que acepten</td><td>Un agente que quiere un volumen importante</td><td>Requiere autorización previa de la Superintendencia Financiera, para que todos los accionistas puedan vender en igualdad de condiciones.</td></tr>
+ <tr><td><b>Martillo</b></td><td>Quien tiene un paquete relevante de títulos inscritos</td><td>El mejor postor</td><td>Proceso competitivo en bolsa para vender un bloque grande.</td></tr>
+ <tr><td><b>Democratización</b></td><td>El accionista mayoritario, usualmente el Estado</td><td>El público, con condiciones preferentes</td><td>Busca que la propiedad quede en muchas manos.</td></tr>
+</table></div>
+<p>Para la pregunta inicial: no. Tomar una participación relevante exige una OPA, para que el control no cambie de manos solo entre unos pocos y todos los accionistas reciban la misma oferta. Las OPA de 2021 y 2022 sobre Nutresa, Grupo Sura y Grupo Argos son el caso colombiano más conocido, y los verás desde el lado de la especulación en la Unidad 3.</p>
+<h4>Cómo se relacionan</h4>
+<ul>
+ <li>Una OPI es mercado primario: la empresa recibe el dinero.</li>
+ <li>Una OPA, un martillo y una democratización son mercado secundario: el dinero va a quien vende las acciones, no a la empresa (salvo que la vendedora sea la propia empresa con acciones en reserva).</li>
+</ul>
+</div>
+<div class="ej" data-e="e-opa"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p5"></div>
+<div class="prerev" data-pre="3"></div>
+
+<!-- ===================== CIERRE ===================== -->
+<h2 id="receta" data-nav="Receta">La receta</h2>
+<ol>
+ <li><b>Dividendo</b>: identifica la fecha ex; quien compra antes lo recibe, quien compra después no. El precio debería caer cerca del dividendo neto.</li>
+ <li><b>Split n:1</b>: precio entre <i>n</i>, acciones por <i>n</i>; el valor no cambia. Ajusta las series históricas antes de calcular rendimientos.</li>
+ <li><b>Compra apalancada</b>: patrimonio = valor − deuda; margen = patrimonio/valor; apalancamiento = 1/margen; rendimiento = rendimiento del activo × apalancamiento.</li>
+ <li><b>Llamado al margen</b>: despeja el valor en que (<i>V</i> − <i>D</i>)/<i>V</i> = margen de mantenimiento, y pásalo a precio por acción.</li>
+ <li><b>Venta en corto</b>: patrimonio = garantía + venta − valor de mercado; rendimiento = −rendimiento del activo × apalancamiento; la pérdida no tiene techo.</li>
+</ol>
+
+<h2 id="formulas" data-nav="Fórmulas">Fórmulas</h2>
+<div class="scroll"><table class="form">
+<tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
+<tr><td class="fx"><i>P</i><sub>ex</sub> ≈ <i>P</i><sub>cum</sub> − DPA</td><td>Precio esperado el día ex-dividendo</td><td>2.800 − 300 = {{px_ex|cop}}</td><td><a href="#p1">1.1</a></td></tr>
+<tr><td class="fx"><i>P</i><sub>nuevo</sub> = <i>P</i>/<i>n</i></td><td>Precio después de un split n:1</td><td>1.200/10 = {{nvda_post|cop}}</td><td><a href="#p2">2.1</a></td></tr>
+<tr><td class="fx"><i>m</i> = (<i>V</i> − <i>D</i>)/<i>V</i></td><td>Margen de una compra apalancada</td><td>Alza: 140/540 = {{mg_up|pct1}}</td><td><a href="#p3">3.1</a></td></tr>
+<tr><td class="fx"><i>r</i><sub>apal</sub> = <i>r</i> × <i>L</i></td><td>Rendimiento apalancado, sin intereses</td><td>8% × 5 = {{ret_up|pct0}}</td><td><a href="#p3">3.2</a></td></tr>
+<tr><td class="fx"><i>V</i><sub>mc</sub> = <i>D</i>/(1 − <i>m</i><sub>mant</sub>)</td><td>Valor de las acciones al llamado al margen</td><td>400/0,9091 = {{Vmc|n0}} millones ({{pmc|cop}} por acción)</td><td><a href="#p3">3.3</a></td></tr>
+<tr><td class="fx"><i>r</i><sub>corto</sub> = −<i>r</i> × <i>L</i></td><td>Rendimiento de una venta en corto</td><td>−(−10%) × 5 = +{{retc_dn|pct0}}</td><td><a href="#p4">4.1</a></td></tr>
+</table></div>
+
+<h2 id="dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
+<p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
+<div class="quiz" data-q="dom"></div>
+
+<h2 id="abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
+<p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>
+<div class="ab" data-a="0"></div>
+<div class="ab" data-a="1"></div>
+<div class="ab" data-a="2"></div>
+
+<h2 id="prof" data-nav="Profundización">Profundización · Lecturas para ir más allá</h2>
+<ul>
+ <li>BKM, cap. 3, secciones 3.7 y 3.8 (Buying on Margin; Short Sales): las mismas fórmulas en el mercado de EE. UU., con intereses del préstamo.</li>
+ <li>AMV, guía de estudio de Renta Variable: repos, simultáneas y TTV en Colombia, con sus garantías y plazos.</li>
+ <li>KJ Trading Systems, «Too much trading leverage», que la clase recomienda sobre los efectos del apalancamiento excesivo.</li>
+</ul>
+
+<h2 id="bib" data-nav="Bibliografía">Bibliografía</h2>
+<ul>
+ <li>Restrepo, J. (2026). <i>Mercados Financieros</i>, clase 3a. Notas de clase, MFAC, Universidad EAFIT.</li>
+ <li>Bodie, Z., Kane, A. y Marcus, A. J. (2018). <i>Investments</i> (11.ª ed.), cap. 3. McGraw-Hill.</li>
+ <li>AMV. Guía de estudio de Renta Variable.</li>
+</ul>
+<div class="navp"><a href="#u1g2">← Unidad 1 · Guía 2</a><a href="#u2g2">Unidad 2 · Guía 2 →</a></div>
