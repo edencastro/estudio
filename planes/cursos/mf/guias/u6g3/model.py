@@ -15,11 +15,11 @@ M['payp_x'] = max(Kp - 3900, 0); M['benp_x'] = M['payp_x'] - p
 M['vi'] = max(S - K, 0); M['vt'] = c - M['vi']; M['vt_pct'] = M['vt'] / c
 M['K2'] = 4300.0; M['c2'] = 70.0; M['vi2'] = max(S - 4300, 0); M['vt2'] = 70.0
 # Parte 4: paridad put-call sobre USD/COP
-S0, rc, ru, T, K4, C4 = 4000.0, .10, .04, .5, 4100.0, 120.0
+S0, rc, ru, T, K4, C4 = 4000.0, .10, .04, .5, 4080.0, 125.0
 F = S0 * ((1 + rc) / (1 + ru)) ** T; DF = 1 / (1 + rc) ** T
 M.update(S0=S0, rc=rc, ru=ru, T=T, F=F, DF=DF, K4=K4, C4=C4)
 M['FKDF'] = (F - K4) * DF; M['P4'] = C4 - M['FKDF']
-M['Pmk'] = 95.0; M['arb'] = M['P4'] - M['Pmk']; M['arb_tot'] = M['arb'] * 1_000_000
+M['Pmk'] = 85.0; M['arb'] = M['P4'] - M['Pmk']; M['arb_tot'] = M['arb'] * 1_000_000
 # Parte 5: LTCM
 E, A = 4.7, 129.0
 M.update(E=E, A=A, lev=A / E, loss_pct=0.02, loss=A * .02)

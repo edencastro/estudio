@@ -45,10 +45,10 @@
     ["$3, la brecha inicial", 1, "Correcto: pierdes 5 en el largo y ganas 8 en el corto."],
     ["$8, lo que gana el corto", 0, "Te falta restar lo que pierde el largo."],
     ["−$5, lo que pierde el largo", 0, "Te falta sumar lo que gana el corto."]]},
-   {"q": "¿Qué requisito pide la clase para arbitrar comprando en un mercado y vendiendo en otro?", "o": [
-    ["Poder estar largo y corto en ambos activos", 1, "Correcto: si no, no puedes vender el caro."],
-    ["Que los dos mercados estén en la misma moneda", 0, "Se corrige con la TRM; no es el requisito."],
-    ["Que el activo pague dividendos en el período", 0, "Los dividendos no son condición del arbitraje."]]}
+   {"q": "La acción está más cara en Nueva York que en Bogotá, pero no tienes el ADR ni puedes venderlo en corto. ¿Puedes arbitrar?", "o": [
+    ["No: sin vender el caro, no hay arbitraje", 1, "Correcto: necesitas estar largo en uno y corto en el otro."],
+    ["Sí: basta con comprar la acción en Bogotá", 0, "Solo comprar es una apuesta, no un arbitraje."],
+    ["Sí, si conviertes con la TRM del día", 0, "La TRM corrige la moneda, pero sigues sin poder vender el caro."]]}
   ],
   "p2": [
    {"q": "Un ADR equivale a 4 acciones, vale US$40 y la TRM es $4.000. La acción local vale $41.000. ¿Qué haces?", "o": [
@@ -100,20 +100,20 @@
    ["$2.000", 1, "Correcto: 10 × 4.000/20 (parte 2)."],
    ["$40.000", 0, "Falta dividir por el multiplicador (parte 2)."],
    ["$200", 0, "Revisa: 40.000/20 = 2.000 (parte 2)."]]},
-  {"q": "¿Qué diferencia al cuasiarbitraje del arbitraje puro?", "p": "p3", "o": [
-   ["Usa activos parecidos, no iguales", 1, "Correcto: por eso la convergencia no es segura (parte 3)."],
-   ["Se opera solo en mercados extranjeros", 0, "Se opera en cualquier mercado (parte 3)."],
-   ["No necesita comprar ninguno de los dos", 0, "Sí compra uno y vende el otro (parte 3)."]]},
+  {"q": "Un fondo compra un activo y vende otro parecido, esperando que su brecha se cierre. Pierde porque la brecha se abrió más. ¿Qué le pasó?", "p": "p3", "o": [
+   ["Hizo cuasiarbitraje: la convergencia no era segura", 1, "Correcto: con activos parecidos, no iguales, la brecha puede crecer (parte 3)."],
+   ["Hizo arbitraje puro, pero lo ejecutó tarde", 0, "En el arbitraje puro la ganancia queda fija al abrir (parte 3)."],
+   ["Olvidó comprar uno de los dos activos", 0, "Compró uno y vendió el otro; el riesgo es que no son iguales (parte 3)."]]},
   {"q": "La razón de un par está en 0,93; su promedio es 0,97 y su desviación, 0,02. ¿Qué haces si entras con |z| ≥ 2?", "p": "p3", "o": [
    ["Compro el del numerador y vendo el otro", 1, "Correcto: z = −2, el del numerador está barato (parte 3)."],
    ["Vendo el del numerador y compro el otro", 0, "Con z negativo el del numerador está barato (parte 3)."],
    ["Espero, porque z no llega al umbral", 0, "z = −2 sí llega al umbral (parte 3)."]]}
  ],
  "dom": [
-  {"q": "¿Qué dice la ley de un solo precio?", "p": "p1", "obj": 1, "o": [
-   ["Dos activos iguales deben valer lo mismo", 1, "Correcto: es la base del arbitraje puro."],
-   ["Cada activo tiene un precio fijo cada día", 0, "Los precios cambian; la ley compara activos iguales."],
-   ["El precio local siempre manda sobre el ADR", 0, "Ninguno manda: deben coincidir."]]},
+  {"q": "Una acción vale $40.000 en la BVC y su ADR equivale a $41.500. Son el mismo activo y no hay costos. ¿Qué haces?", "p": "p1", "obj": 1, "o": [
+   ["Compro la local y vendo el ADR: deben valer igual", 1, "Correcto: la ley de un solo precio es la base del arbitraje puro."],
+   ["Compro el ADR, porque Nueva York manda", 0, "Ninguno manda: dos activos iguales deben valer lo mismo."],
+   ["Nada: cada mercado fija su propio precio", 0, "Si son el mismo activo, la diferencia es una ganancia sin riesgo."]]},
   {"q": "En un arbitraje puro bien hecho, ¿cuánto dinero propio pones al inicio, en principio?", "p": "p1", "obj": 1, "o": [
    ["Cero: la venta financia la compra", 1, "Correcto: inversión neta de cero."],
    ["El valor de la pata larga completa", 0, "La pata corta financia esa compra."],
@@ -126,14 +126,14 @@
    ["Porque no alcanza a pagar costos y riesgos", 1, "Correcto: comisiones, TRM, TTV y liquidez."],
    ["Porque la ley de un solo precio es falsa", 0, "La ley vale; los costos impiden aprovecharla."],
    ["Porque nadie sigue los precios de los ADR", 0, "Muchos los siguen; arbitrar cuesta."]]},
-  {"q": "Coca-Cola frente a Pepsi es un ejemplo de…", "p": "p3", "obj": 3, "o": [
-   ["Cuasiarbitraje entre empresas parecidas", 1, "Correcto: flujos parecidos, no iguales."],
-   ["Arbitraje puro con flujos iguales", 0, "Son empresas distintas, con flujos distintos."],
-   ["Una estrategia de captura de dividendos", 0, "Es una estrategia de pares."]]},
-  {"q": "¿Qué mide la puntuación z de un par?", "p": "p3", "obj": 3, "o": [
-   ["Cuántas desviaciones se aleja la razón de su promedio", 1, "Correcto: (ρ − promedio)/desviación."],
-   ["La ganancia esperada del par en pesos", 0, "Mide lo anormal de la brecha, no la ganancia."],
-   ["La beta de un activo frente al otro", 0, "Esa sería otra medida."]]},
+  {"q": "¿Por qué comprar Coca-Cola y vender Pepsi tiene riesgo, si el arbitraje puro no lo tiene?", "p": "p3", "obj": 3, "o": [
+   ["Porque sus flujos son parecidos, no iguales", 1, "Correcto: es cuasiarbitraje, y la brecha puede no cerrarse."],
+   ["Porque cotizan en mercados de distinto país", 0, "Cotizan en el mismo mercado; el riesgo es que no son iguales."],
+   ["Porque pagan dividendos en fechas distintas", 0, "Los dividendos no son la razón: la brecha puede seguir abriéndose."]]},
+  {"q": "La razón de precios de un par tiene promedio 1,20 y desviación 0,05. Hoy está en 1,32. ¿Qué te dice su puntuación z?", "p": "p3", "obj": 3, "o": [
+   ["z = 2,4: la brecha es anormal y vale la pena mirarla", 1, "Correcto: (1,32 − 1,20)/0,05."],
+   ["z = 0,12: la brecha es pequeña y normal", 0, "0,12 es la diferencia; falta dividir por la desviación."],
+   ["z = 26,4: el par está roto sin remedio", 0, "Dividiste 1,32 entre 0,05; primero resta el promedio."]]},
   {"q": "Tienes 5.000 preferenciales a $30.000; la común vale $25.000 y la razón normal es 1,10. Si cambias y vuelves al normalizarse, ¿con cuántas preferenciales terminas?", "p": "p4", "obj": 4, "o": [
    ["Cerca de 5.455", 1, "Correcto: 5.000 × 1,20/1,10."],
    ["Exactamente 6.000", 0, "Esas son las comunes intermedias."],

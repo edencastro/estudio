@@ -170,42 +170,42 @@
  "comp": {
   "p1": [
    {
-    "q": "¿Por dónde empieza un análisis bottom-up?",
+    "q": "Empiezas sin opinión del ciclo y filtras 500 empresas por ROE y deuda. ¿Qué enfoque es?",
     "o": [
      [
-      "Por un filtro de empresas individuales",
+      "Bottom-up: parte de las empresas individuales",
       1,
-      "Correcto: el screening de compañías."
+      "Correcto: empieza por el screening de compañías."
      ],
      [
-      "Por el ciclo económico global",
+      "Top-down: parte del ciclo económico global",
       0,
-      "Así empieza el top-down."
+      "No miraste el ciclo: empezaste por empresas."
      ],
      [
-      "Por la rotación entre sectores",
+      "Rotación sectorial entre industrias",
       0,
-      "Ese es el tercer nivel del top-down."
+      "Esa es parte del top-down."
      ]
     ]
    },
    {
-    "q": "¿Qué variable mira el nivel de industria del top-down?",
+    "q": "En tu top-down llegaste al sector del cemento. ¿Qué miras en ese nivel?",
     "o": [
      [
       "El ciclo de la industria y su competencia",
       1,
-      "Correcto."
+      "Correcto: es el nivel de industria."
      ],
      [
       "La aversión al riesgo global",
       0,
-      "Esa es del nivel macro global."
+      "Eso se mira en el nivel macro global."
      ],
      [
-      "Las proyecciones de caja de una firma",
+      "Las proyecciones de caja de una cementera",
       0,
-      "Esa es del nivel de empresa."
+      "Eso es del nivel de empresa."
      ]
     ]
    }
@@ -381,44 +381,44 @@
  },
  "pc": [
   {
-   "q": "¿Qué propone la clase frente a top-down y bottom-up?",
+   "q": "Un analista mira empresas una a una, sin ver el ciclo, y compra una constructora justo antes de una recesión. ¿Qué le faltó?",
    "p": "p1",
    "o": [
     [
-     "Un enfoque híbrido: macro más fundamentos",
+     "Sumar la mirada macro al análisis de la empresa",
      1,
-     "Correcto (parte 1)."
+     "Correcto: el enfoque híbrido combina los dos (parte 1)."
     ],
     [
-     "Usar solo top-down, que es más completo",
+     "Mirar más empresas con el mismo método",
      0,
-     "La clase combina los dos (parte 1)."
+     "Más empresas no le muestran el ciclo (parte 1)."
     ],
     [
-     "Usar solo bottom-up, que es cuantitativo",
+     "Dejar las empresas y mirar solo el ciclo",
      0,
-     "La clase combina los dos (parte 1)."
+     "La clase combina los dos, no cambia uno por otro (parte 1)."
     ]
    ]
   },
   {
-   "q": "¿Cuál es la diferencia entre la asignación estratégica y la táctica?",
+   "q": "Tu política es 60% acciones y 40% bonos. Esperas una caída de acciones y bajas a 50% por tres meses. ¿Qué hiciste?",
    "p": "p2",
    "o": [
     [
-     "Largo plazo frente a desviaciones de corto plazo",
+     "Una desviación táctica sobre la estratégica",
      1,
-     "Correcto (parte 2)."
+     "Correcto: el 60/40 sigue siendo la política y volverás a ella (parte 2)."
     ],
     [
-     "Acciones frente a bonos",
+     "Cambiaste tu asignación de largo plazo",
      0,
-     "Las dos reparten entre todas las clases (parte 2)."
+     "La política no cambió: es una desviación temporal (parte 2)."
     ],
     [
-     "Títulos frente a clases de activos",
+     "Una selección de títulos entre acciones",
      0,
-     "Eso separa la selección de la asignación (parte 2)."
+     "Cambiaste el peso de una clase, no elegiste títulos (parte 2)."
     ]
    ]
   },
@@ -444,69 +444,69 @@
    ]
   },
   {
-   "q": "¿Qué base filosófica tienen los modelos relativos de valoración?",
+   "q": "Valoras una empresa con el P/E promedio de sus pares, y todo el sector está en burbuja. ¿Qué riesgo corres?",
    "p": "p3",
    "o": [
     [
-     "Un activo vale lo que el mercado paga por similares",
+     "Copiar la sobrevaloración, porque supones que los pares valen bien",
      1,
-     "Correcto (parte 3)."
+     "Correcto: el modelo relativo hereda el precio de los similares (parte 3)."
     ],
     [
-     "Todo activo tiene un valor intrínseco estimable",
+     "Ninguno: los múltiplos corrigen la burbuja",
      0,
-     "Esa es la base de los absolutos (parte 3)."
+     "El múltiplo hereda el error de los pares (parte 3)."
     ],
     [
-     "El precio de mercado siempre es el valor justo",
+     "Subvalorar la empresa por usar sus flujos de caja",
      0,
-     "Ninguna familia supone eso (parte 3)."
+     "Aquí no usaste flujos: usaste un múltiplo (parte 3)."
     ]
    ]
   }
  ],
  "dom": [
   {
-   "q": "En el top-down, ¿qué pregunta responde el análisis macro global?",
+   "q": "Empiezas un top-down y ves que Asia crece y Europa se frena. ¿Qué decides con eso?",
    "p": "p1",
    "obj": 1,
    "o": [
     [
-     "¿En qué regiones y clases de activos invertir?",
+     "En qué regiones y clases de activos invertir",
      1,
-     "Correcto."
+     "Correcto: es la pregunta del nivel macro global."
     ],
     [
-     "¿En cuáles empresas del sector invertir?",
+     "Qué empresa del sector tiene mejor margen",
      0,
-     "Esa es la del nivel de empresa."
+     "Eso se decide al final, en el nivel de empresa."
     ],
     [
-     "¿Qué ventaja competitiva tiene la firma?",
+     "Qué ventaja competitiva tiene cada firma",
      0,
-     "Esa es del bottom-up."
+     "Esa es una pregunta del bottom-up."
     ]
    ]
   },
   {
-   "q": "¿Qué analiza el segundo paso del bottom-up?",
+   "q": "Tu filtro bottom-up te dejó 15 empresas con buenos números. ¿Qué miras después?",
    "p": "p1",
    "obj": 1,
    "o": [
     [
-     "La ventaja competitiva de la firma",
+     "Si cada una tiene una ventaja competitiva durable",
      1,
-     "Correcto."
+     "Correcto: es el segundo paso del bottom-up."
     ],
     [
-     "El entorno geopolítico de la región",
+     "El entorno geopolítico de cada región",
      0,
      "Eso es del top-down."
     ],
     [
-     "La rotación sectorial del ciclo",
+     "La rotación sectorial del ciclo económico",
      0,
-     "Eso es del top-down."
+     "Eso también es del top-down."
     ]
    ]
   },
@@ -533,24 +533,24 @@
    ]
   },
   {
-   "q": "¿Con qué herramientas se apoya la asignación táctica, según la clase?",
+   "q": "Crees que las acciones están caras frente a los bonos por su dividend yield y les bajas peso unos meses. ¿Qué tipo de decisión es?",
    "p": "p2",
    "obj": 2,
    "o": [
     [
-     "Market timing, técnico, dividend yield y valor relativo",
+     "Táctica, apoyada en el valor relativo",
      1,
-     "Correcto."
+     "Correcto: una desviación de corto plazo con una herramienta táctica."
     ],
     [
-     "Solo modelos de optimización de largo plazo",
+     "Estratégica, con un modelo de largo plazo",
      0,
-     "Esos alimentan la estratégica."
+     "Esos modelos fijan la política, no una desviación de meses."
     ],
     [
-     "Solo el análisis fundamental de cada empresa",
+     "De selección, con análisis de cada empresa",
      0,
-     "Eso es selección de títulos."
+     "No elegiste empresas: cambiaste el peso de una clase."
     ]
    ]
   },
@@ -599,44 +599,44 @@
    ]
   },
   {
-   "q": "¿Qué múltiplo no depende de la estructura de capital?",
+   "q": "Dos empresas idénticas, una sin deuda y otra muy endeudada. ¿Qué múltiplo las compara sin que la deuda distorsione?",
    "p": "p4",
    "obj": 4,
    "o": [
     [
-     "El múltiplo EV/EBITDA",
+     "El EV/EBITDA, que mira la firma completa",
      1,
-     "Correcto: es de la firma completa."
+     "Correcto: no depende de la estructura de capital."
     ],
     [
-     "El múltiplo P/E",
+     "El P/E, que usa la utilidad neta",
      0,
-     "La deuda cambia la utilidad neta."
+     "Los intereses de la deuda cambian la utilidad neta."
     ],
     [
-     "El dividend yield",
+     "El dividend yield, por el pago al accionista",
      0,
      "Depende de la política de dividendos."
     ]
    ]
   },
   {
-   "q": "¿Qué diferencia un P/E trailing de uno forward?",
+   "q": "Una empresa tuvo un año malo y espera recuperarse. Su P/E trailing es 30 y el forward, 12. ¿Por qué tan distintos?",
    "p": "p4",
    "obj": 4,
    "o": [
     [
-     "Utilidad pasada frente a utilidad estimada",
+     "El trailing usa la utilidad baja pasada; el forward, la esperada",
      1,
      "Correcto: E₀ frente a E₁."
     ],
     [
-     "Precio de cierre frente a precio de apertura",
+     "El forward usa el precio esperado del próximo año",
      0,
-     "Cambia la utilidad, no el precio."
+     "Los dos usan el precio de hoy; cambia la utilidad."
     ],
     [
-     "Utilidad neta frente a EBITDA",
+     "El trailing usa EBITDA y el forward, utilidad neta",
      0,
      "Los dos usan la utilidad por acción."
     ]

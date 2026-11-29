@@ -338,22 +338,22 @@
   ],
   "p5": [
    {
-    "q": "¿Qué estructura tiene más convexidad, a igual duración?",
+    "q": "Un barbell y un bullet tienen la misma duración. Las tasas dan un salto grande y paralelo, hacia arriba o hacia abajo. ¿A cuál le va mejor?",
     "o": [
      [
-      "El barbell, en los extremos",
+      "Al barbell, por su mayor convexidad",
       1,
-      "Correcto: sus flujos están más dispersos."
+      "Correcto: con cambios grandes, la convexidad suma a favor."
      ],
      [
-      "El bullet, concentrado",
+      "Al bullet, por estar en un solo plazo",
       0,
-      "Concentra los flujos: menos convexidad."
+      "Concentrarse en un plazo da menos convexidad."
      ],
      [
-      "Los dos tienen la misma",
+      "A ninguno: igual duración, igual resultado",
       0,
-      "Igual duración no implica igual convexidad."
+      "La duración iguala el primer efecto; con saltos grandes decide la convexidad."
      ]
     ]
    },
@@ -467,24 +467,24 @@
  ],
  "dom": [
   {
-   "q": "¿Qué mide la duración de Macaulay?",
+   "q": "Dos bonos vencen en 5 años; uno tiene duración de 4,6 y el otro, de 3,9. ¿Qué te dice eso?",
    "p": "p1",
    "obj": 1,
    "o": [
     [
-     "El plazo promedio ponderado de los flujos",
+     "El de 3,9 te devuelve su valor antes",
      1,
-     "Correcto."
+     "Correcto: la duración es el plazo promedio ponderado de los flujos; más cupón la acorta."
     ],
     [
-     "El tiempo que falta para el último cupón",
+     "El de 4,6 vence antes que el otro",
      0,
-     "Ese es el plazo al vencimiento."
+     "Los dos vencen en 5 años; la duración mira cuándo llega el valor."
     ],
     [
-     "La tasa promedio de los cupones del bono",
+     "El de 3,9 es más sensible a la tasa",
      0,
-     "Mide tiempo, no tasa."
+     "Con menos duración, su precio es menos sensible."
     ]
    ]
   },
@@ -599,68 +599,68 @@
    ]
   },
   {
-   "q": "¿Qué igualdad busca la inmunización por duración?",
+   "q": "Un fondo debe pagar una pensión en 7 años. ¿Qué duración le pones al portafolio para inmunizarlo?",
    "p": "p4",
    "obj": 4,
    "o": [
     [
-     "Duración de los activos = horizonte del pasivo",
+     "7 años: así precio y reinversión se compensan",
      1,
-     "Correcto."
+     "Correcto: duración de los activos igual al horizonte del pasivo."
     ],
     [
-     "Cupón de los activos = tasa del pasivo",
+     "La más corta posible, para no perder precio",
      0,
-     "Lo que se iguala es la duración."
+     "Quedarías expuesto a la reinversión si las tasas bajan."
     ],
     [
-     "Valor de los activos = valor nominal del pasivo",
+     "La más larga posible, para ganar más TIR",
      0,
-     "Se iguala el valor presente y la duración."
+     "Quedarías expuesto al precio si las tasas suben."
     ]
    ]
   },
   {
-   "q": "¿Qué ventaja tiene el cash-flow matching frente a la inmunización por duración?",
+   "q": "Debes pagar $10 millones en 2 años y $15 millones en 4. Compras ceros que pagan justo eso. ¿Qué riesgo ya no tienes?",
    "p": "p4",
    "obj": 4,
    "o": [
     [
-     "No tiene riesgo de reinversión",
+     "El de reinversión: cada flujo llega cuando lo pagas",
      1,
-     "Correcto: cada flujo paga un pasivo."
+     "Correcto: es cash-flow matching."
     ],
     [
-     "Es más barato de construir",
+     "El de crédito del emisor de los ceros",
      0,
-     "Suele ser más caro."
+     "Si el emisor incumple, igual pierdes."
     ],
     [
-     "No necesita bonos de buena calificación",
+     "Ninguno: igual debes rebalancear cada año",
      0,
-     "Necesita bonos seguros igual."
+     "Con flujos calzados no hace falta rebalancear."
     ]
    ]
   },
   {
-   "q": "¿Qué estructura da liquidez regular porque cada año vence un tramo?",
+   "q": "Una aseguradora necesita caja todos los años y quiere reinvertir a las tasas de cada momento. ¿Qué estructura le sirve?",
    "p": "p5",
    "obj": 5,
    "o": [
     [
-     "El ladder",
+     "Un ladder, con un tramo que vence cada año",
      1,
-     "Correcto: vencimientos escalonados."
+     "Correcto: da liquidez regular."
     ],
     [
-     "El bullet",
+     "Un bullet, todo concentrado en un plazo",
      0,
-     "Concentra todo en un plazo."
+     "Le daría caja una sola vez."
     ],
     [
-     "El barbell",
+     "Un barbell, solo en plazos muy cortos y largos",
      0,
-     "Solo tiene dos plazos extremos."
+     "Le daría caja solo en los extremos."
     ]
    ]
   },

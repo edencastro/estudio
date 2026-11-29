@@ -5,7 +5,7 @@
  <div class="time">Unas 2 horas y media en total · 5 partes · Fuente: módulo de Renta Fija y Derivados (D. Marín), clase 3; Instrumentos financieros derivados (D. Marín); BKM caps. 20 y 21; Hull.</div>
  <div class="figs">
   <div><b>$4.310</b><div class="k">Punto de equilibrio de una call</div><div class="d">Strike de $4.150 más una prima de $160</div></div>
-  <div><b>$106,87</b><div class="k">Put por paridad put-call</div><div class="d">Si la call vale $120; el mercado la cotiza en $95</div></div>
+  <div><b>$92,80</b><div class="k">Put por paridad put-call</div><div class="d">Si la call vale $125; el mercado la cotiza en $85</div></div>
   <div><b>27 a 1</b><div class="k">Apalancamiento de LTCM a inicios de 1998</div><div class="d">Una caída de 2% en sus activos se llevaba la mitad del capital</div></div>
  </div>
 </header>
@@ -140,7 +140,7 @@
 <div class="part"></div>
 <h2 id="u6g3-p4" data-nav="4. Paridad put-call">4. Paridad put-call</h2>
 <div class="time">Unos 30 minutos</div>
-<div class="q-lead">Una call europea sobre el dólar a 6 meses con strike de $4.100 vale $120. ¿Cuánto debería valer la put con el mismo strike y plazo?</div>
+<div class="q-lead">Una call europea sobre el dólar a 6 meses con strike de $4.080 vale $125. ¿Cuánto debería valer la put con el mismo strike y plazo?</div>
 <div class="box ambar"><div class="lbl">Tu intento</div><p>Comprar una call y vender una put con el mismo strike, ¿a qué contrato se parece?</p></div>
 <div class="desarrollo"><div class="lbl">Desarrollo</div>
 <p>Comprar una call y vender una put con el mismo strike y vencimiento da, al vencimiento, <i>S</i><sub>T</sub> − <i>K</i> en cualquier escenario: es lo mismo que comprar forward a <i>K</i>. Por no arbitraje, deben costar lo mismo hoy:</p>
@@ -148,11 +148,11 @@
 <h4>Ejemplo resuelto</h4>
 <p>Con el spot en $4.000, tasas de 10% en pesos y 4% en dólares y 6 meses, el forward es $4.113,77 (Guía 1) y DF = 1/1,10<sup>0,5</sup> = 0,9535.</p>
 <ul>
- <li>(<i>F</i> − <i>K</i>) × DF = (4.113,77 − 4.100) × 0,9535 = 13,13.</li>
- <li><i>P</i> = <i>C</i> − 13,13 = 120 − 13,13 = <b>$106,87</b>.</li>
+ <li>(<i>F</i> − <i>K</i>) × DF = (4.113,77 − 4.080) × 0,9535 = 32,20.</li>
+ <li><i>P</i> = <i>C</i> − 32,20 = 125 − 32,20 = <b>$92,80</b>.</li>
 </ul>
 <h4>Si el mercado no la respeta</h4>
-<p>Si la put cotiza en $95, está barata frente a su valor de paridad: la diferencia es 11,87 por dólar. La estrategia: compras la put barata y vendes la call, y con eso quedas corto sintético en forward a $4.100; lo cubres comprando forward a $4.113,77. Al vencimiento las posiciones se cancelan en cualquier escenario, y te quedas con la diferencia: unos $11.873.913 por cada millón de dólares, sin riesgo (antes de costos).</p>
+<p>Si la put cotiza en $85, está barata frente a su valor de paridad: la diferencia es 7,80 por dólar. La estrategia: compras la put barata y vendes la call, y con eso quedas corto sintético en forward a $4.080; lo cubres comprando forward a $4.113,77. Al vencimiento las posiciones se cancelan en cualquier escenario, y te quedas con la diferencia: unos $7.804.661 por cada millón de dólares, sin riesgo (antes de costos).</p>
 <p>La paridad no dice cuánto vale cada opción por sí sola, pero sí cómo se relacionan: conocida una, la otra queda fija.</p>
 </div>
 <div class="lab" data-lab="paridad"></div>
@@ -191,7 +191,6 @@
  <li><b>Mercado OTC de forwards</b>: forwards de divisas negociados bilateralmente entre bancos y clientes corporativos.</li>
  <li><b>Regulación</b>: la Superintendencia Financiera y el Banco de la República supervisan y regulan estos mercados.</li>
 </ul>
-<div class="en-juego"><div class="lbl">En el juego</div><p>Riskbusters compró una put sobre el SPY como cobertura del riesgo de mercado de su portafolio de acciones. Como el mercado no cayó lo suficiente en la ventana del juego, la put perdió buena parte de su prima, que era casi todo valor temporal, y junto con la posición en BR explicó la mayor parte de las pérdidas del portafolio. Es la otra cara del seguro: si el riesgo no se materializa, se pierde la prima. Juzgar la cobertura por ese resultado, y no por si era razonable cuando se tomó, es confundir el resultado con el proceso.</p></div>
 </div>
 <div class="ej" data-e="e-lev"></div>
 <h3>Comprueba</h3>
@@ -214,7 +213,7 @@
 <tr><td class="fx"><math displaystyle="true"><msub><mtext>Payoff</mtext><mrow><mtext>call</mtext></mrow></msub><mo>=</mo><mtext>máx</mtext><mrow><mo stretchy="false">(</mo><msub><mi>S</mi><mrow><mtext>T</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>K</mi><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></math></td><td>Pago de una call al vencimiento</td><td><i>S</i><sub>T</sub> = 4.500: 350</td><td><a href="#u6g3-p2">2.1</a></td></tr>
 <tr><td class="fx"><math displaystyle="true"><msub><mtext>Equilibrio</mtext><mrow><mtext>call</mtext></mrow></msub><mo>=</mo><mi>K</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>C</mi></math></td><td>Punto de equilibrio de una call</td><td>4.150 + 160 = $4.310</td><td><a href="#u6g3-p2">2.2</a></td></tr>
 <tr><td class="fx"><math displaystyle="true"><mtext>Valor temporal</mtext><mo>=</mo><mtext>Prima</mtext><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mtext>máx</mtext><mrow><mo stretchy="false">(</mo><mi>S</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>K</mi><mo>,</mo><mn>0</mn><mo stretchy="false">)</mo></mrow></math></td><td>Parte de la prima que paga la espera</td><td>160 − 100 = 60</td><td><a href="#u6g3-p3">3.1</a></td></tr>
-<tr><td class="fx"><math displaystyle="true"><mi>C</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>P</mi><mo>=</mo><mrow><mo stretchy="false">(</mo><mi>F</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>K</mi><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mtext>DF</mtext></math></td><td>Paridad put-call sobre divisas</td><td><i>P</i> = 120 − 13,13 = $106,87</td><td><a href="#u6g3-p4">4.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>C</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>P</mi><mo>=</mo><mrow><mo stretchy="false">(</mo><mi>F</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>K</mi><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mtext>DF</mtext></math></td><td>Paridad put-call sobre divisas</td><td><i>P</i> = 125 − 32,20 = $92,80</td><td><a href="#u6g3-p4">4.1</a></td></tr>
 <tr><td class="fx"><math displaystyle="true"><mfrac><mrow><mtext>Pérdida</mtext></mrow><mrow><mtext>Capital</mtext></mrow></mfrac><mo>=</mo><mtext>Caída de los activos</mtext><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mfrac><mrow><mtext>Activos</mtext></mrow><mrow><mtext>Capital</mtext></mrow></mfrac></math></td><td>Efecto del apalancamiento</td><td>2% × 27,4 = 55%</td><td><a href="#u6g3-p5">5.1</a></td></tr>
 </table></div>
 

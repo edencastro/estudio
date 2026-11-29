@@ -212,42 +212,42 @@
   ],
   "p2": [
    {
-    "q": "¿Qué anticipa una cuña ascendente, según la clase?",
+    "q": "El soporte sube más rápido que la resistencia y el precio se aprieta entre los dos. ¿Qué esperas?",
     "o": [
      [
-      "Que el precio bajará",
+      "Que el precio rompa hacia abajo",
       1,
-      "Correcto: el soporte sube más rápido que la resistencia."
+      "Correcto: es una cuña ascendente, de reversión."
      ],
      [
-      "Que el precio subirá",
+      "Que el precio rompa hacia arriba",
       0,
       "Eso lo anticipa la cuña descendente."
      ],
      [
-      "Que el precio seguirá igual",
+      "Que siga igual, sin romper",
       0,
-      "Es un patrón de reversión."
+      "Es un patrón de reversión: se espera una ruptura."
      ]
     ]
    },
    {
-    "q": "¿Qué indica un doji?",
+    "q": "Una vela abre en $5.000 y cierra en $5.005, con sombras largas a los dos lados. ¿Qué te dice del mercado?",
     "o": [
      [
-      "Indecisión: apertura y cierre casi iguales",
+      "Indecisión entre compradores y vendedores",
       1,
-      "Correcto: equilibrio entre compradores y vendedores."
+      "Correcto: es un doji."
      ],
      [
-      "Fuerza compradora con cierre en el máximo",
+      "Fuerza compradora, con cierre en el máximo",
       0,
-      "Eso sería un marubozu alcista."
+      "El cierre quedó lejos del máximo."
      ],
      [
-      "Una caída fuerte con mucho volumen",
+      "Una caída fuerte, con mucho volumen",
       0,
-      "El doji tiene un cuerpo mínimo."
+      "Casi no cambió entre la apertura y el cierre."
      ]
     ]
    }
@@ -402,23 +402,23 @@
    ]
   },
   {
-   "q": "¿Qué patrón tiene tres picos, el del medio más alto?",
+   "q": "Ves tres picos, el del medio más alto, y el precio rompe la línea de cuello hacia abajo. ¿Qué esperas?",
    "p": "p2",
    "o": [
     [
-     "Hombro-cabeza-hombro",
+     "Que la caída siga: es un hombro-cabeza-hombro",
      1,
-     "Correcto: anticipa una caída al romper la línea de cuello (parte 2)."
+     "Correcto: la ruptura de la línea de cuello confirma la reversión (parte 2)."
     ],
     [
-     "Triángulo ascendente",
+     "Que suba: es un triángulo de continuación",
      0,
-     "El triángulo es de continuación (parte 2)."
+     "Un triángulo no tiene tres picos con uno más alto (parte 2)."
     ],
     [
-     "Tres soldados blancos",
+     "Nada: la línea de cuello no da señal",
      0,
-     "Es un patrón de velas alcista (parte 2)."
+     "Romper la línea de cuello es la señal del patrón (parte 2)."
     ]
    ]
   },
@@ -467,68 +467,68 @@
  ],
  "dom": [
   {
-   "q": "¿Qué une una línea de tendencia alcista?",
+   "q": "Dibujas una línea de tendencia alcista uniendo los techos en vez de los pisos. ¿Qué problema tienes?",
    "p": "p1",
    "obj": 1,
    "o": [
     [
-     "Los pisos de los precios",
+     "Marca resistencias, no el soporte de la tendencia",
      1,
-     "Correcto; en una bajista une los techos."
+     "Correcto: la alcista une pisos; la bajista, techos."
     ],
     [
-     "Los techos de los precios",
+     "Ninguno: techos o pisos dan la misma línea",
      0,
-     "Eso es en una tendencia bajista."
+     "Techos y pisos dan líneas distintas."
     ],
     [
-     "Los cierres de cada semana",
+     "Que solo sirve con cierres semanales",
      0,
-     "Une pisos o techos, no cierres."
+     "El problema es qué puntos uniste, no la frecuencia."
     ]
    ]
   },
   {
-   "q": "¿Qué es un fakeout?",
+   "q": "El precio rompe una resistencia, sube dos días y vuelve debajo de ella. Compraste en la ruptura. ¿Qué te pasó?",
    "p": "p1",
    "obj": 1,
    "o": [
     [
-     "Una ruptura que se devuelve pronto",
+     "Un fakeout: la ruptura era falsa",
      1,
-     "Correcto: una ruptura falsa."
+     "Correcto: la ruptura se devolvió pronto."
     ],
     [
-     "Una ruptura que se sostiene en el tiempo",
+     "Un breakout: la ruptura se sostuvo",
      0,
-     "Ese es un breakout."
+     "No se sostuvo: el precio volvió bajo la línea."
     ],
     [
-     "Un rebote exacto sobre la línea",
+     "Una tendencia nueva que apenas empieza",
      0,
-     "El rebote respeta la línea."
+     "Si fuera nueva, el precio seguiría sobre la línea."
     ]
    ]
   },
   {
-   "q": "Una vela con cuerpo pequeño y una sombra inferior larga, tras una caída, se llama…",
+   "q": "Tras una caída, una vela baja mucho durante el día y cierra cerca de su apertura. ¿Qué te dice?",
    "p": "p2",
    "obj": 2,
    "o": [
     [
-     "Martillo, un patrón alcista",
+     "Que los compradores rechazaron los precios bajos",
      1,
-     "Correcto: los compradores rechazaron los precios bajos."
+     "Correcto: es un martillo, un patrón alcista."
     ],
     [
-     "Estrella fugaz, un patrón bajista",
+     "Que los vendedores dominaron hasta el cierre",
      0,
-     "La estrella fugaz tiene la sombra larga arriba."
+     "Si dominaran, cerraría cerca del mínimo."
     ],
     [
-     "Marubozu, de fuerza compradora",
+     "Que casi no hubo negociación ese día",
      0,
-     "El marubozu casi no tiene sombras."
+     "Hubo mucho movimiento: la sombra larga lo muestra."
     ]
    ]
   },
@@ -599,24 +599,24 @@
    ]
   },
   {
-   "q": "El precio está bajo la banda inferior de Bollinger. ¿Qué dice la regla de la clase?",
+   "q": "El precio cae bajo la banda inferior de Bollinger. ¿Por qué la regla lo lee como compra?",
    "p": "p4",
    "obj": 4,
    "o": [
     [
-     "Señal de compra",
+     "Porque está anormalmente bajo frente a su promedio",
      1,
-     "Correcto: el precio está anormalmente bajo."
+     "Correcto: la regla apuesta a que vuelva hacia la media."
     ],
     [
-     "Señal de venta",
+     "Porque la volatilidad del activo acaba de bajar",
      0,
-     "La venta es en la banda superior."
+     "El ancho de las bandas mide la volatilidad, no la posición del precio."
     ],
     [
-     "Que la volatilidad bajó",
+     "Porque confirma una tendencia bajista fuerte",
      0,
-     "El ancho de las bandas mide eso."
+     "Seguir esa tendencia sería vender; la regla apuesta al regreso."
     ]
    ]
   },
@@ -665,24 +665,24 @@
    ]
   },
   {
-   "q": "¿Qué dos cosas pide validar la clase en un backtest?",
+   "q": "Tu backtest da alfa positivo de 2015 a 2020, pero en 2021 cambió la regulación del mercado. ¿Qué debes revisar?",
    "p": "p5",
    "obj": 5,
    "o": [
     [
-     "Significancia y que el patrón persista",
+     "Que el alfa sea significativo y el patrón persista",
      1,
      "Correcto: α > 0 no por azar, y sin cambios estructurales."
     ],
     [
-     "Que gane todos los meses y no tenga costos",
+     "Que haya ganado en todos los meses",
      0,
      "Ninguna estrategia real cumple eso."
     ],
     [
-     "Que lo recomiende un comisionista y sea simple",
+     "Que algún comisionista use la misma regla",
      0,
-     "Esos son argumentos débiles a favor."
+     "Que otros la usen no la valida."
     ]
    ]
   }

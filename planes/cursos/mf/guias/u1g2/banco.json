@@ -47,10 +47,10 @@
     ["Lo haces ver mejor, porque el SPX no suma dividendos", 1, "Correcto: la comparación justa es contra el índice de retorno total."],
     ["Lo haces ver peor, porque el SPX suma dividendos", 0, "Es al revés: el SPX solo sigue el precio."],
     ["Ninguno, porque los dividendos no son retorno", 0, "Sí lo son: aportan 35% más en el período."]]},
-   {"q": "¿Qué distingue la capitalización bursátil del flotante?", "o": [
-    ["El flotante cuenta solo lo libremente negociable", 1, "Correcto: excluye lo que está en manos de accionistas de control."],
-    ["El flotante incluye también la deuda de la empresa", 0, "La deuda no hace parte de ninguna de las dos medidas."],
-    ["El flotante usa el precio en libros, no el de mercado", 0, "Los dos usan el precio de mercado."]]}
+   {"q": "Una empresa vale $10 billones en bolsa, pero su controlante tiene 80% y no vende. ¿Por qué pesa poco en un índice?", "o": [
+    ["Porque su flotante es apenas $2 billones", 1, "Correcto: el índice pondera por lo libremente negociable."],
+    ["Porque el índice usa su valor en libros", 0, "El índice usa el precio de mercado, ajustado por flotante."],
+    ["Porque el índice le resta su deuda", 0, "La deuda no entra en la capitalización ni en el flotante."]]}
   ],
   "p3": [
    {"q": "Una acción tiene bid de $9.980 y ask de $10.020. ¿Cuál es su spread porcentual?", "o": [
@@ -88,10 +88,10 @@
    ["1.578,57 puntos", 1, "Correcto: 4.420/2,8 (parte 1)."],
    ["1.694,88 puntos", 0, "Ese es el valor del índice por capitalización (parte 1)."],
    ["12.376 puntos", 0, "Multiplicaste por el divisor en lugar de dividir (parte 1)."]]},
-  {"q": "¿Por qué el MSCI COLCAP es un índice concentrado?", "p": "p1", "o": [
-   ["Porque el Grupo Cibest solo pesa cerca de 39%", 1, "Correcto: y sus cinco mayores posiciones suman 63,9% (parte 1)."],
-   ["Porque pondera todas sus acciones por igual", 0, "Pondera por capitalización ajustada por flotante (parte 1)."],
-   ["Porque solo incluye empresas del sector financiero", 0, "Incluye varios sectores, aunque el financiero pesa 57,4% (parte 1)."]]},
+  {"q": "El Grupo Cibest pesa cerca de 39% del MSCI COLCAP. Si su acción cae 10% y las demás no se mueven, ¿qué pasa con el índice?", "p": "p1", "o": [
+   ["Cae cerca de 3,9%", 1, "Correcto: una sola acción mueve casi cuatro décimas del índice; por eso es concentrado (parte 1)."],
+   ["Cae cerca de 0,5%", 0, "Eso pasaría si unas 20 acciones pesaran igual (parte 1)."],
+   ["Cae 10%, como la acción", 0, "Solo pasaría si fuera la única acción del índice (parte 1)."]]},
   {"q": "Con base 100 en 2010, el S&P 500 de precio llega a 685,60 y el de retorno total a 927,80. ¿Por qué la diferencia?", "p": "p2", "o": [
    ["Por los dividendos reinvertidos", 1, "Correcto: es lo único que el índice de retorno total suma de más (parte 2)."],
    ["Por las comisiones de negociación", 0, "Los índices no incluyen comisiones (parte 2)."],
@@ -114,18 +114,18 @@
    ["Porque además recibe los dividendos", 1, "Correcto: el ETF rinde cerca del retorno total, menos su comisión."],
    ["Porque solo compra las acciones más grandes", 0, "Un ETF que replica el SPX compra todas sus acciones."],
    ["Porque el SPX incluye los dividendos y el ETF no", 0, "Es al revés: el SPX es solo precio."]]},
-  {"q": "Una empresa vale US$5.000 millones en bolsa. ¿En qué rango de tamaño está?", "p": "p2", "obj": 2, "o": [
-   ["Mid cap", 1, "Correcto: entre US$2.000 y US$10.000 millones."],
-   ["Large cap", 0, "Large cap empieza en US$10.000 millones."],
-   ["Small cap", 0, "Small cap va de US$300 a US$2.000 millones."]]},
+  {"q": "Un fondo solo puede tener mid caps (de US$2.000 a US$10.000 millones). Tiene una empresa de US$8.000 millones que sube 40%. ¿Qué pasa?", "p": "p2", "obj": 2, "o": [
+   ["Pasa a large cap y el fondo tendría que venderla", 1, "Correcto: ahora vale US$11.200 millones."],
+   ["Sigue siendo mid cap, porque el rango es amplio", 0, "Con 40% más vale US$11.200 millones: ya es large cap."],
+   ["Pasa a small cap por su mayor volatilidad", 0, "El tamaño depende de la capitalización, no de la volatilidad."]]},
   {"q": "Una orden de compra de mercado por 130.000 acciones llega al libro de la guía (50.000 a $2.700, 80.000 a $2.705). ¿Precio promedio?", "p": "p3", "obj": 3, "o": [
    ["$2.703,08", 1, "Correcto: (50.000 × 2.700 + 80.000 × 2.705)/130.000."],
    ["$2.702,50", 0, "Ese es el promedio simple de los dos precios; hay que ponderar por cantidad."],
    ["$2.705,00", 0, "Solo las últimas 80.000 se compran a ese precio."]]},
-  {"q": "¿Qué mide el spread bid-ask?", "p": "p3", "obj": 3, "o": [
-   ["El costo de comprar y vender de inmediato", 1, "Correcto: quien compra al ask y vende al bid pierde el spread."],
-   ["La volatilidad diaria del precio de la acción", 0, "La volatilidad es otra medida; el spread es un costo de transacción."],
-   ["La comisión que cobra la bolsa por operación", 0, "La comisión es aparte del spread."]]},
+  {"q": "Compras una acción al ask de $10.200 y la vendes enseguida al bid de $10.100. ¿Qué perdiste?", "p": "p3", "obj": 3, "o": [
+   ["$100: el spread, el costo de entrar y salir ya", 1, "Correcto: quien compra al ask y vende al bid pierde el spread."],
+   ["$100: la comisión que cobra la bolsa", 0, "La comisión es aparte; los $100 son el spread."],
+   ["Nada, porque el precio no cambió", 0, "El precio no se movió, pero compraste caro y vendiste barato."]]},
   {"q": "Se ofrecen 500.000 acciones en subasta holandesa. Demandas: 300.000 a $10.000, 300.000 a $9.500 y 200.000 a $9.000. ¿Precio de corte?", "p": "p4", "obj": 4, "o": [
    ["$9.500", 1, "Correcto: las primeras 300.000 a $10.000 y 200.000 de la segunda orden agotan la oferta."],
    ["$10.000", 0, "Con esa orden solo se colocan 300.000 de las 500.000."],
@@ -138,10 +138,10 @@
    ["Una orden límite de compra a $3.000", 1, "Correcto: fija el precio máximo; el remanente espera en el libro."],
    ["Una orden de mercado de compra", 0, "La de mercado ejecuta a cualquier precio disponible."],
    ["Un stop-loss de compra a $3.000", 0, "El stop-loss de compra se activa al subir, y luego ejecuta a mercado."]]},
-  {"q": "Una orden con vigencia «fill or kill» no encuentra toda la cantidad. ¿Qué pasa?", "p": "p5", "obj": 5, "o": [
-   ["Se cancela completa", 1, "Correcto: es todo o nada."],
-   ["Calza lo que hay y cancela el resto", 0, "Esa es «fill and kill»."],
-   ["Queda en el libro a la espera", 0, "Ese es el comportamiento sin vigencia especial."]]}
+  {"q": "Necesitas 10.000 acciones o ninguna, y en el libro solo hay 6.000. ¿Qué vigencia te sirve?", "p": "p5", "obj": 5, "o": [
+   ["«Fill or kill»: si no hay todo, se cancela", 1, "Correcto: es todo o nada."],
+   ["«Fill and kill»: compra 6.000 y cancela el resto", 0, "Te dejaría con 6.000, que no querías."],
+   ["Ninguna: la orden queda en el libro", 0, "Podría calzar en partes después; no asegura todo o nada."]]}
  ],
  "tarjetas": [
   ["Para qué sirve un índice", "Mide la valorización promedio de un mercado, es benchmark de estrategias activas y base de productos pasivos de bajo costo."],

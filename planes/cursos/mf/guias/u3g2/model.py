@@ -20,6 +20,4 @@ for k, x in (('20', .2), ('50', .5), ('77', .77), ('90', .9)):
 bc = [1.37, 1.24, 1.42, 1.25, 1.34, 1.24]; ch = [1.69, 1.35, 1.45, 1.37]
 M['tim_bc'] = math.prod(bc) - 1; M['tim_ch'] = math.prod(ch) - 1; M['bh_ch'] = 3.92
 M['bc_anual'] = (1 + M['tim_bc']) ** (1 / 5) - 1
-# Riskbusters
-M['rb'] = -0.0224; M['sp'] = -0.0035; M['rb_alfa'] = -0.0186
 print(json.dumps(M, indent=1))

@@ -170,22 +170,22 @@
  "comp": {
   "p1": [
    {
-    "q": "¿Cuál es un efecto positivo de los especuladores en el mercado?",
+    "q": "Si los especuladores desaparecieran de una acción poco negociada, ¿qué notarías primero?",
     "o": [
      [
-      "Más liquidez y profundidad en el libro",
+      "Un spread más ancho y menos profundidad",
       1,
-      "Correcto: negocian con frecuencia."
+      "Correcto: ellos negocian con frecuencia y dan liquidez."
      ],
      [
-      "Menor volatilidad en todos los casos",
+      "Menos uso de información privilegiada",
       0,
-      "En exceso pueden aumentarla."
+      "Eso depende de la regulación, no de ellos."
      ],
      [
-      "Eliminan el uso de información privilegiada",
+      "Una volatilidad siempre más baja",
       0,
-      "Eso no depende de ellos."
+      "Puede subir o bajar; lo seguro es menos liquidez."
      ]
     ]
    },
@@ -232,22 +232,22 @@
     ]
    },
    {
-    "q": "¿Qué significa «compra en el rumor, vende en la noticia»?",
+    "q": "Durante semanas se rumora que una empresa ganará una licitación y su acción sube 20%. El día que se confirma, cae. ¿Por qué?",
     "o": [
      [
-      "Que la noticia ya está en el precio cuando sale",
+      "La noticia ya estaba en el precio y salen los que compraron",
       1,
-      "Correcto: se gana en la formación de expectativas."
+      "Correcto: «compra en el rumor, vende en la noticia»."
      ],
      [
-      "Que los rumores siempre son ciertos",
+      "El mercado no cree que la noticia sea cierta",
       0,
-      "No dice nada sobre si son ciertos."
+      "La noticia ya es oficial; el precio la había anticipado."
      ],
      [
-      "Que hay que vender todo antes de un anuncio",
+      "Las noticias buenas siempre bajan el precio",
       0,
-      "Es una estrategia, no una regla general."
+      "Solo baja si ya estaba descontada."
      ]
     ]
    }
@@ -316,20 +316,20 @@
     ]
    },
    {
-    "q": "¿Qué recomienda la clase antes de comprar un ángel caído?",
+    "q": "Una acción cae 40% en un mes y parece un ángel caído. ¿Qué revisas antes de comprarla?",
     "o": [
      [
-      "Tener soporte de análisis fundamental",
+      "Si sus fundamentos siguen sanos o se deterioraron",
       1,
       "Correcto: distingue un mal momento de un deterioro."
      ],
      [
-      "Comprar en el punto de mayor pánico",
+      "Que esté en el punto de mayor pánico del día",
       0,
-      "El spread es más ancho y el riesgo mayor."
+      "En el pánico el spread es más ancho y el riesgo mayor."
      ],
      [
-      "Apalancarse para aprovechar el rebote",
+      "Cuánto puedo apalancarme para el rebote",
       0,
       "Aumenta el riesgo de una apuesta ya riesgosa."
      ]
@@ -381,23 +381,23 @@
  },
  "pc": [
   {
-   "q": "¿En qué se concentra la visión de Soros, según la clase?",
+   "q": "Un inversionista compra porque cree que la subida atraerá a más compradores, y opera con apalancamiento y rotación alta. ¿A qué visión se parece?",
    "p": "p1",
    "o": [
     [
-     "En el precio, con alta rotación y apalancamiento",
+     "A la de Soros: precio y reflexividad",
      1,
-     "Correcto: teoría de la reflexividad (parte 1)."
+     "Correcto: se concentra en el precio y en cómo las creencias lo mueven (parte 1)."
     ],
     [
-     "En el valor, con horizonte largo",
+     "A la de Buffett: valor y largo plazo",
      0,
-     "Esa es la de Buffett (parte 1)."
+     "Buffett mira el valor y casi no rota (parte 1)."
     ],
     [
-     "En la indexación pasiva del mercado",
+     "A la indexación pasiva del mercado",
      0,
-     "Esa es herramienta de la visión de valor (parte 1)."
+     "La indexación no rota ni se apalanca (parte 1)."
     ]
    ]
   },
@@ -467,46 +467,46 @@
  ],
  "dom": [
   {
-   "q": "¿Qué caracteriza a las estrategias de largo plazo, según la clase?",
+   "q": "Compras una acción por su valor económico, sin deuda, para tenerla años. Cae 15% en una semana por un rumor. ¿Qué haces si sigues una estrategia de largo plazo?",
    "p": "p1",
    "obj": 1,
    "o": [
     [
-     "Valor económico, años de horizonte, sin apalancamiento",
+     "Reviso si cambió el valor; si no, la mantengo",
      1,
-     "Correcto."
+     "Correcto: el horizonte es de años y manda el valor, no el precio."
     ],
     [
-     "Precio, días de horizonte, mucho apalancamiento",
+     "La vendo para cortar la pérdida ya",
      0,
-     "Eso describe a las especulativas."
+     "Eso es reaccionar al precio, como un especulador."
     ],
     [
-     "Noticias macro y alta rotación de la cartera",
+     "Me apalanco para comprar más antes del rebote",
      0,
-     "Eso también es especulación."
+     "Las estrategias de largo plazo no usan apalancamiento."
     ]
    ]
   },
   {
-   "q": "¿Cuál es un efecto nocivo de los excesos especulativos?",
+   "q": "Muchos especuladores compran con deuda una acción que sube por rumores. ¿Qué riesgo crea eso para el mercado?",
    "p": "p1",
    "obj": 1,
    "o": [
     [
-     "Burbujas y corridas de pánico",
+     "Una burbuja que puede terminar en pánico",
      1,
-     "Correcto: por el apalancamiento y los rumores."
+     "Correcto: el apalancamiento y los rumores alimentan los excesos."
     ],
     [
-     "Menos liquidez en el libro de órdenes",
+     "Que el libro de órdenes se quede sin liquidez",
      0,
-     "Los especuladores suelen dar más liquidez."
+     "Mientras compran, dan más liquidez."
     ],
     [
-     "Precios que tardan en incorporar noticias",
+     "Que los precios tarden en reflejar las noticias",
      0,
-     "Al contrario: los aceleran."
+     "Los especuladores aceleran la llegada de noticias al precio."
     ]
    ]
   },

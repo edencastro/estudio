@@ -170,40 +170,40 @@
  "comp": {
   "p1": [
    {
-    "q": "¿Qué mitiga la cámara de riesgo central de contraparte?",
+    "q": "En futuros TRM, ¿por qué no te importa quién está al otro lado de tu operación?",
     "o": [
      [
-      "El riesgo de que la contraparte incumpla",
+      "Porque la cámara es la contraparte de todos",
       1,
-      "Correcto."
+      "Correcto: la CRCC mitiga el riesgo de incumplimiento."
      ],
      [
-      "El riesgo de que el precio cambie",
+      "Porque la Superintendencia garantiza los pagos",
       0,
-      "Ese riesgo sigue ahí."
+      "La Superintendencia supervisa, no garantiza."
      ],
      [
-      "El riesgo de liquidez del contrato",
+      "Porque tu margen cubre cualquier pérdida",
       0,
-      "No garantiza liquidez."
+      "El margen ayuda, pero la garantía es la cámara."
      ]
     ]
    },
    {
-    "q": "Compraste 4 contratos TRM a $4.100 y la TRM final es $4.180. ¿Cuál es tu liquidación?",
+    "q": "Compraste 4 contratos TRM a $4.120 y la TRM final es $4.195. ¿Cuál es tu liquidación?",
     "o": [
      [
-      "+$16.000.000",
+      "+$15.000.000",
       1,
-      "Correcto: 80 × 50.000 × 4."
+      "Correcto: 75 × 50.000 × 4."
      ],
      [
-      "−$16.000.000",
+      "−$15.000.000",
       0,
       "Estás largo: ganas si sube."
      ],
      [
-      "+$4.000.000",
+      "+$3.750.000",
       0,
       "Te faltó multiplicar por 4 contratos."
      ]
@@ -274,44 +274,44 @@
     ]
    },
    {
-    "q": "¿Qué es el riesgo de base?",
+    "q": "Cubres un pago en dólares con un futuro que vence cinco días después del pago. ¿Qué riesgo te queda?",
     "o": [
      [
-      "Que futuro y spot no converjan a tiempo",
+      "El de base: futuro y spot pueden diferir ese día",
       1,
-      "Correcto."
+      "Correcto: al cerrar antes, no convergen del todo."
      ],
      [
-      "Que la cámara no pague al vencimiento",
+      "Ninguno: el futuro cubre toda la exposición",
       0,
-      "Eso sería riesgo de contraparte."
+      "Al cerrar antes del vencimiento, futuro y spot pueden diferir."
      ],
      [
-      "Que el margen inicial sea muy alto",
+      "El de contraparte, porque no hay cámara",
       0,
-      "Eso es costo de liquidez."
+      "En futuros sí hay cámara."
      ]
     ]
    }
   ],
   "p4": [
    {
-    "q": "En un swap de tasas, ¿se intercambia el nocional?",
+    "q": "Un swap de tasas tiene un nocional de $10.000 millones. ¿Cuánto dinero cambia de manos al inicio?",
     "o": [
      [
-      "No: solo sirve para calcular intereses",
+      "Nada: el nocional solo sirve para calcular intereses",
       1,
-      "Correcto."
+      "Correcto: no se intercambia."
      ],
      [
-      "Sí: al inicio y al final del contrato",
+      "Los $10.000 millones, de cada lado",
       0,
-      "Eso pasa en el swap de divisas."
+      "Eso pasa en un swap de divisas, no en uno de tasas."
      ],
      [
-      "Sí: se paga una parte cada año",
+      "El primer cupón fijo, por adelantado",
       0,
-      "Nunca se intercambia en un IRS."
+      "Los intereses se pagan al final de cada período."
      ]
     ]
    },
@@ -338,22 +338,22 @@
   ],
   "p5": [
    {
-    "q": "¿Qué intercambia un swap de divisas al inicio?",
+    "q": "Una empresa toma un crédito de USD 10 millones y hace un swap de divisas. ¿Qué pasa con esos dólares al inicio?",
     "o": [
      [
-      "El principal en las dos monedas",
+      "Los entrega y recibe el equivalente en pesos",
       1,
-      "Correcto."
+      "Correcto: al inicio se intercambia el principal."
      ],
      [
-      "Solo los intereses del primer año",
+      "Se quedan con ella; solo cambian intereses",
       0,
-      "Al inicio se intercambia principal."
+      "En el swap de divisas sí se intercambia el principal."
      ],
      [
-      "Nada: solo se pacta el nocional",
+      "Los usa para pagar el primer cupón",
       0,
-      "Eso es el swap de tasas."
+      "Al inicio se intercambia el principal, no intereses."
      ]
     ]
    },
@@ -381,23 +381,23 @@
  },
  "pc": [
   {
-   "q": "¿Qué distingue a un futuro de un forward?",
+   "q": "Una tesorería compra dólares a futuro y el dólar baja durante tres semanas. ¿Qué le pasa que no le pasaría con un forward?",
    "p": "p1",
    "o": [
     [
-     "Está estandarizado y se ajusta cada día",
+     "Pone dinero cada día por el ajuste al margen",
      1,
-     "Correcto (parte 1)."
+     "Correcto: el futuro se ajusta cada día (parte 1)."
     ],
     [
-     "No tiene precio pactado de antemano",
+     "Pierde más al final que con el forward",
      0,
-     "Sí lo tiene (parte 1)."
+     "El resultado total es casi igual; cambia cuándo se paga (parte 1)."
     ],
     [
-     "Solo sirve para especular",
+     "Puede ajustar el monto a su medida",
      0,
-     "También para cubrir y arbitrar (parte 1)."
+     "Al contrario: el futuro es estandarizado (parte 1)."
     ]
    ]
   },
@@ -467,24 +467,24 @@
  ],
  "dom": [
   {
-   "q": "¿Cómo se liquida un futuro TRM al vencimiento?",
+   "q": "Al vencimiento estás largo en un futuro TRM a $4.100 y la TRM final es $4.150. ¿Qué recibes?",
    "p": "p1",
    "obj": 1,
    "o": [
     [
-     "En pesos, por la diferencia con la TRM",
+     "Pesos por la diferencia: $50 por dólar",
      1,
-     "Correcto: liquidación financiera."
+     "Correcto: se liquida en pesos contra la TRM."
     ],
     [
-     "Con entrega física de los dólares",
+     "Dólares, que compras a $4.100",
      0,
-     "No hay entrega física."
+     "El futuro TRM no entrega dólares: liquida en pesos."
     ],
     [
-     "En dólares, por la diferencia con la TRM",
+     "Nada: solo se liquida si cierras antes",
      0,
-     "Se liquida en pesos."
+     "Al vencimiento se liquida contra la TRM."
     ]
    ]
   },

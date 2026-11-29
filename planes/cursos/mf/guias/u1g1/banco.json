@@ -24,11 +24,15 @@
   {"q": "El ADR de una empresa colombiana vale US$99,50 y la acción local $75.600. ¿Qué necesitas para compararlos?", "o": [
    ["La TRM y cuántas acciones representa el ADR", 1, "Bien razonado."], ["Solo la TRM del día de la comparación", 0, "Falta la relación de acciones."], ["Nada: el ADR es una acción distinta", 0, "Es la misma acción en otro empaque."]],
    "w": "Hay que convertir a pesos y dividir por las acciones que representa: 99,50 × 3.053,46/4 = {{adr_eq|cop}}. Lo explica la <a href='#u1g1-p3'>parte 3</a>."},
-  {"q": "Un dólar invertido en 1926 en acciones grandes de EE. UU. ¿Cuánto valía en 2023?", "o": [
-   ["Unos US$14.568", 1, "Bien razonado."], ["Unos US$1.457", 0, "Es diez veces más."], ["Unos US$146", 0, "Es cien veces más."]],
+  {"q": "Las acciones grandes de EE. UU. rindieron cerca de {{cagr_large|pct1}} anual desde 1926 y las letras del Tesoro, {{cagr_tbill|pct1}}. Tras 97 años, ¿cómo se compara un dólar en cada una?", "o": [
+   ["Las acciones acumulan cientos de veces más", 1, "Bien razonado."],
+   ["Las acciones acumulan unas tres veces más", 0, "Tres veces es la razón entre las tasas; el interés compuesto agranda muchísimo la brecha."],
+   ["Acumulan algo parecido, por el largo plazo", 0, "El largo plazo agranda la brecha en vez de cerrarla."]],
    "w": "US${{v_large|n0}}: un {{cagr_large|pct1}} anual compuesto durante 97 años. En letras del Tesoro, apenas US${{v_tbill|n0}}. Lo explica la <a href='#u1g1-p4'>parte 4</a>."},
-  {"q": "De 19 emisiones de acciones en la BVC entre 2003 y 2018, ¿cuántas valen hoy más que en su colocación?", "o": [
-   ["8", 1, "Bien razonado."], ["14", 0, "Son menos."], ["18", 0, "Son muchas menos."]],
+  {"q": "Una acción sale a la BVC con mucha publicidad y una demanda que supera la oferta. ¿Qué te dice eso de su precio años después?", "o": [
+   ["Nada seguro: muchas emisiones terminan por debajo", 1, "Bien razonado."],
+   ["Que casi seguro valdrá más que en la colocación", 0, "La demanda inicial no protegió a la mayoría de las emisiones."],
+   ["Que valdrá lo mismo, porque la demanda se sostiene", 0, "La demanda del día de la emisión no fija el precio futuro."]],
    "w": "Solo {{em_arriba|int}} ({{em_pct_arriba|pct0}}); {{em_abajo|int}} valen menos. Lo explica la <a href='#u1g1-p5'>parte 5</a>."}
  ],
  "comp": {
@@ -37,10 +41,10 @@
     ["El banco, que asumió ese riesgo de crédito", 1, "Correcto: tú le prestaste al banco; el riesgo del deudor es suyo."],
     ["Tú, porque era tu dinero el prestado", 0, "En la intermediación tu contraparte es el banco, no el deudor."],
     ["La Superfinanciera, que vigila el crédito", 0, "La Superfinanciera supervisa; no asume pérdidas."]]},
-   {"q": "¿Qué hace una cámara de riesgo central de contraparte, como la CRCC?", "o": [
-    ["Se interpone para cubrir el incumplimiento de una parte", 1, "Correcto: es comprador de todo vendedor y vendedor de todo comprador."],
-    ["Custodia los títulos y registra quién es su dueño", 0, "Eso lo hace un depósito centralizado, como Deceval."],
-    ["Vigila que los emisores informen al mercado", 0, "Eso le corresponde a la Superintendencia Financiera."]]}
+   {"q": "Compraste acciones y el vendedor quiebra antes de entregarlas. ¿Quién asegura que la operación se cumpla?", "o": [
+    ["La cámara de riesgo central de contraparte", 1, "Correcto: es comprador de todo vendedor y vendedor de todo comprador."],
+    ["Deceval, que custodia los títulos", 0, "Deceval custodia y registra; no asume el incumplimiento."],
+    ["La Superintendencia, que vigila a los emisores", 0, "La Superintendencia supervisa, pero no cubre el incumplimiento de una operación."]]}
   ],
   "p2": [
    {"q": "La subasta de TES del Banco de la República es un ejemplo de…", "o": [
@@ -96,16 +100,16 @@
    ["Mercado mostrador (OTC) de derivados", 1, "Correcto: es bilateral y a la medida (parte 2)."],
    ["Mercado primario de divisas", 0, "No hay emisión de un título nuevo (parte 2)."],
    ["Mercado bursátil de derivados", 0, "En bolsa se negociaría un futuro estandarizado (parte 2)."]]},
-  {"q": "¿Qué distingue a un ETF de un fondo mutuo tradicional?", "p": "p3", "o": [
-   ["Que cotiza en bolsa todo el día, como una acción", 1, "Correcto: se compra y vende a precio de mercado durante la sesión (parte 3)."],
-   ["Que no cobra ninguna comisión de administración", 0, "Cobra, aunque suele ser baja (parte 3)."],
-   ["Que solo puede invertir en bonos del gobierno", 0, "Hay ETF de acciones, bonos, materias primas y más (parte 3)."]]}
+  {"q": "Quieres salir de tu inversión a las 11 a. m., en medio de una caída fuerte. ¿Qué te deja hacer un ETF que un fondo mutuo no?", "p": "p3", "o": [
+   ["Vender ya, al precio de mercado de ese momento", 1, "Correcto: el ETF cotiza todo el día; el fondo mutuo te liquida al valor de cierre (parte 3)."],
+   ["Vender sin pagar ningún costo de salida", 0, "El ETF también tiene costos: el spread y la comisión (parte 3)."],
+   ["Recuperar el valor que tenía en la mañana", 0, "Nadie te devuelve el precio anterior: el ETF vende al precio del momento (parte 3)."]]}
  ],
  "dom": [
-  {"q": "¿Cuál de estas NO es una función de un mercado financiero?", "p": "p1", "obj": 1, "o": [
-   ["Garantizar una rentabilidad a los ahorradores", 1, "Correcto: el mercado fija precios, no garantiza resultados."],
-   ["Darles liquidez a los activos que se negocian", 0, "Esa sí es una función: convertir activos en dinero rápido."],
-   ["Fijar precios a partir de la oferta y la demanda", 0, "Esa sí es una función: la formación de precios."]]},
+  {"q": "Un amigo dice que la bolsa existe para asegurar que su ahorro crezca. ¿Qué le corriges?", "p": "p1", "obj": 1, "o": [
+   ["Que fija precios y da liquidez, pero no garantiza ganar", 1, "Correcto: el mercado fija precios, no garantiza resultados."],
+   ["Nada: si el mercado es líquido, el ahorro crece", 0, "La liquidez permite vender rápido, pero a cualquier precio, incluso con pérdida."],
+   ["Nada, si invierte solo en acciones grandes", 0, "Ningún tipo de acción garantiza resultados."]]},
   {"q": "Un banco capta en CDT a 90 días y presta créditos hipotecarios a 15 años. ¿Qué riesgo asume con eso?", "p": "p1", "obj": 1, "o": [
    ["El del descalce de plazos", 1, "Correcto: si los ahorradores retiran, debe renovar fondeo mientras sus créditos siguen vigentes."],
    ["El de tasa de cambio del peso", 0, "Todo está en pesos: no hay riesgo cambiario."],
@@ -138,10 +142,10 @@
    ["Porque anualizado es {{davv_anual|pct1}}, menos que un CDT", 1, "Correcto: +25% en 15 años es muy poco al año."],
    ["Porque su precio cayó desde la emisión", 0, "Subió; el problema es cuánto subió por año."],
    ["Porque las preferenciales no pagan dividendos", 0, "Sí pagan; además la pregunta es solo por precio."]]},
-  {"q": "De las emisiones de acciones en la BVC con dato, ¿qué parte cotiza hoy por debajo de su precio de colocación?", "p": "p5", "obj": 5, "o": [
-   ["Cerca de 58%", 1, "Correcto: 11 de 19."],
-   ["Cerca de 42%", 0, "Esa es la parte que cotiza por encima: 8 de 19."],
-   ["Cerca de 21%", 0, "Son bastantes más: 11 de 19."]]}
+  {"q": "Te ofrecen comprar en la colocación de una nueva acción en la BVC. ¿Qué te enseña la historia de las emisiones de 2003 a 2018?", "p": "p5", "obj": 5, "o": [
+   ["Que la mayoría hoy vale menos que en su colocación", 1, "Correcto: {{em_abajo|int}} de 19 cotizan por debajo."],
+   ["Que casi todas suben, porque la colocación es barata", 0, "Solo {{em_arriba|int}} de 19 valen más hoy."],
+   ["Que el resultado depende solo de la demanda inicial", 0, "Una buena demanda inicial no impidió las caídas posteriores."]]}
  ],
  "tarjetas": [
   ["Funciones de un mercado financiero", "Pone en contacto ahorro y financiación, fija precios, aporta liquidez y reduce costos de transacción."],

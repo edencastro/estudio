@@ -170,22 +170,22 @@
  "comp": {
   "p1": [
    {
-    "q": "¿Qué obligación tiene el vendedor de una put si le ejercen?",
+    "q": "Vendiste una put con K de $4.200 y el dólar cae a $4.000. Te ejercen. ¿Qué haces?",
     "o": [
      [
-      "Comprar el subyacente a K",
+      "Compro dólares a $4.200, aunque valen $4.000",
       1,
-      "Correcto."
+      "Correcto: el vendedor de la put compra a K."
      ],
      [
-      "Vender el subyacente a K",
+      "Vendo dólares a $4.200 y gano $200",
       0,
-      "Esa es la del vendedor de la call."
+      "Eso haría quien compró la put, no tú."
      ],
      [
-      "Devolver la prima cobrada",
+      "Nada: el vendedor decide si cumple",
       0,
-      "La prima no se devuelve."
+      "El vendedor está obligado; decide el comprador."
      ]
     ]
    },
@@ -338,42 +338,42 @@
   ],
   "p5": [
    {
-    "q": "¿Qué hizo que las pérdidas de LTCM amenazaran al sistema financiero?",
+    "q": "LTCM debía a muchos bancos al mismo tiempo. ¿Por qué sus pérdidas preocuparon a todo el sistema?",
     "o": [
      [
-      "Que muchos bancos eran sus contrapartes",
+      "Su quiebra golpearía a muchas contrapartes a la vez",
       1,
-      "Correcto: interconexión sistémica."
+      "Correcto: el riesgo estaba en su red de contrapartes."
      ],
      [
-      "Que vendía opciones a pequeños inversionistas",
+      "Porque sus clientes eran pequeños ahorradores",
       0,
-      "No era su negocio."
+      "Sus inversionistas eran grandes; el riesgo estaba en las contrapartes."
      ],
      [
-      "Que operaba en la bolsa de Colombia",
+      "Porque el banco central cubría sus pérdidas",
       0,
-      "Operaba en mercados globales."
+      "No las cubría: la Fed coordinó un rescate privado."
      ]
     ]
    },
    {
-    "q": "¿Qué entidad colombiana mitiga el riesgo de contraparte en los derivados estandarizados?",
+    "q": "Compras un futuro TRM y tu contraparte quiebra al día siguiente. ¿Qué pasa con tu posición?",
     "o": [
      [
-      "La CRCC, la cámara",
+      "Sigue viva: la CRCC cumple y cobra al incumplido",
       1,
-      "Correcto."
+      "Correcto: la cámara mitiga el riesgo de contraparte."
      ],
      [
-      "La Superintendencia",
+      "La pierdes junto con el margen que pusiste",
       0,
-      "Supervisa, no compensa."
+      "Tu margen está protegido; la cámara responde."
      ],
      [
-      "El Banco de la República",
+      "Se anula y debes volver a operar",
       0,
-      "Regula, no compensa."
+      "La cámara mantiene la operación."
      ]
     ]
    }
@@ -381,23 +381,23 @@
  },
  "pc": [
   {
-   "q": "¿Cuándo está dentro del dinero una call?",
+   "q": "El dólar está en $4.200. Tienes una call con K de $4.100 y otra con K de $4.300. ¿Cuál está dentro del dinero?",
    "p": "p1",
    "o": [
     [
-     "Cuando el subyacente vale más que K",
+     "La de $4.100, porque S > K",
      1,
-     "Correcto (parte 1)."
+     "Correcto: una call está dentro del dinero si el subyacente vale más que K (parte 1)."
     ],
     [
-     "Cuando el subyacente vale menos que K",
+     "La de $4.300, porque K > S",
      0,
-     "Eso es una put ITM (parte 1)."
+     "Eso aplica a una put; en una call es S > K (parte 1)."
     ],
     [
-     "Cuando su prima es mayor que K",
+     "Ninguna, hasta el vencimiento",
      0,
-     "No tiene que ver con la prima (parte 1)."
+     "Dentro del dinero se mide hoy, con S frente a K (parte 1)."
     ]
    ]
   },
@@ -489,24 +489,24 @@
    ]
   },
   {
-   "q": "¿Qué diferencia una opción europea de una americana?",
+   "q": "Tienes una call europea muy dentro del dinero a 3 meses de vencer y quieres ejercerla hoy. ¿Qué puedes hacer?",
    "p": "p1",
    "obj": 1,
    "o": [
     [
-     "La europea solo se ejerce al vencimiento",
+     "Esperar: la europea solo se ejerce al vencimiento",
      1,
-     "Correcto."
+     "Correcto: la americana sí se ejerce antes."
     ],
     [
-     "La europea solo existe sobre el euro",
+     "Ejercerla hoy, como cualquier opción",
      0,
-     "No depende del subyacente."
+     "Eso lo permite la americana, no la europea."
     ],
     [
-     "La americana no tiene prima",
+     "Ejercerla hoy, pagando una penalidad",
      0,
-     "Las dos tienen prima."
+     "No hay ejercicio anticipado, ni con penalidad."
     ]
    ]
   },
@@ -665,24 +665,24 @@
    ]
   },
   {
-   "q": "¿Qué lección de las crisis ilustra no poder vender cuando todos quieren vender lo mismo?",
+   "q": "Un fondo tiene bonos sanos, pero en una crisis no encuentra quién se los compre sin una rebaja grande. ¿Qué riesgo vive?",
    "p": "p5",
    "obj": 5,
    "o": [
     [
-     "El riesgo de liquidez",
+     "El de liquidez: todos quieren vender lo mismo",
      1,
-     "Correcto."
+     "Correcto: es una lección de las crisis."
     ],
     [
-     "El riesgo de contraparte",
+     "El de crédito: los emisores no pagan",
      0,
-     "Ese es que el otro no pague."
+     "Los bonos son sanos: el problema es venderlos."
     ],
     [
-     "El riesgo cambiario",
+     "El cambiario, porque el dólar sube",
      0,
-     "No es el caso."
+     "El problema es encontrar comprador, no la moneda."
     ]
    ]
   }
@@ -740,7 +740,7 @@
   },
   {
    "q": "Explica la paridad put-call y cómo detectarías un arbitraje con ella.",
-   "a": "Comprar una call y vender una put con el mismo strike y vencimiento paga S_T − K en cualquier escenario: es un forward largo a K. Por no arbitraje, su costo hoy debe ser el valor presente de F − K: C − P = (F − K) × DF. Con F = 4.113,77, K = 4.100 y DF = 0,9535, si la call vale 120 la put debe valer 106,87. Si cotiza en 95, está barata: compro la put, vendo la call (corto sintético a 4.100) y compro forward; al vencimiento todo se cancela y me queda la diferencia, unos 11,87 por dólar."
+   "a": "Comprar una call y vender una put con el mismo strike y vencimiento paga S_T − K en cualquier escenario: es un forward largo a K. Por no arbitraje, su costo hoy debe ser el valor presente de F − K: C − P = (F − K) × DF. Con F = 4.113,77, K = 4.080 y DF = 0,9535, si la call vale 125 la put debe valer 92,80. Si cotiza en 85, está barata: compro la put, vendo la call (corto sintético a 4.080) y compro forward; al vencimiento todo se cancela y me queda la diferencia, unos 7,80 por dólar."
   },
   {
    "q": "Con el caso de LTCM, explica por qué una estrategia de convergencia con buenos modelos puede llevar a una crisis.",
