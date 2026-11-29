@@ -1,4 +1,4 @@
-"""Modelo de la Guía U1·G1 (Sistema financiero y tipos de mercado). Datos: RV MFAC 2026-2, clases 1 y 2 (J. Restrepo)."""
+"""Modelo de la Guía U1·G1 (Sistema financiero y tipos de mercado). Datos: clases de renta variable, clases 1 y 2 (J. Restrepo)."""
 import json, math
 M = {}
 # Parte 1: intermediación (ejemplo propio): banco capta 1.000 millones en CDT al 9% y presta al 16%

@@ -1,7 +1,7 @@
 {
  "id": "mf",
  "titulo": "Mercados Financieros",
- "sub": "Maestría en Finanzas Analíticas y Cuantitativas · EAFIT · 2026-II",
+ "sub": "Plan de estudio",
  "lead": "Tu plan de estudio de la materia, armado con las clases de renta variable, renta fija y derivados. Cada guía explica el tema completo, te hace practicar con números nuevos cada vez y te dice cuándo ya lo dominas.",
  "chips": ["Ancla: BKM, Investments 11e"],
  "mapa_lead": "Las seis unidades y las ideas que las conectan. El hilo del curso: todo instrumento es una forma de gestionar riesgo en el tiempo.",
@@ -44,6 +44,6 @@
   "Fabozzi, F. J. <i>Bond Markets, Analysis, and Strategies</i>. Pearson.",
   "Agudelo, D. (2014). <i>Inversiones en renta variable. Fundamentos y aplicaciones para el mercado accionario colombiano</i>. Fondo Editorial Universidad EAFIT.",
   "AMV. Guías de estudio de los exámenes de certificación: Renta Variable (REVA) y Renta Fija (REFI).",
-  "Restrepo, J. y Marín, D. (2026). Notas de clase de Mercados Financieros, MFAC, Universidad EAFIT."
+  "Restrepo, J. y Marín, D. (2026). Notas de clase de Mercados Financieros."
  ]
 }

@@ -1,4 +1,4 @@
-"""Modelo de la Guía U2·G1 (Eventos corporativos y operaciones apalancadas). Datos: RV MFAC 2026-2, clase 3a (J. Restrepo)."""
+"""Modelo de la Guía U2·G1 (Eventos corporativos y operaciones apalancadas). Datos: clases de renta variable, clase 3a (J. Restrepo)."""
 import json
 M = {}
 # Parte 1: dividendo y fecha ex (ejemplo ilustrativo con el dividendo de Ecopetrol de la clase 3b: $300 por acción)

@@ -1,4 +1,4 @@
-"""Modelo de la Guía U4·G1 (Análisis técnico). Datos: RV MFAC 2026-2, clase 4 (J. Restrepo); series ilustrativas."""
+"""Modelo de la Guía U4·G1 (Análisis técnico). Datos: clases de renta variable, clase 4 (J. Restrepo); series ilustrativas."""
 import json, math
 M = {}
 # Parte 1: línea de tendencia por dos pisos

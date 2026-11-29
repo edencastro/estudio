@@ -1,4 +1,4 @@
-"""Modelo de la Guía U2·G2 (Rendimiento y riesgo). Datos: RV MFAC 2026-2, clase 3a (J. Restrepo); ejemplos ilustrativos."""
+"""Modelo de la Guía U2·G2 (Rendimiento y riesgo). Datos: clases de renta variable, clase 3a (J. Restrepo); ejemplos ilustrativos."""
 import json, math
 M = {}
 def irr(cf):
