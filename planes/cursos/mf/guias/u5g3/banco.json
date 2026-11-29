@@ -1,0 +1,750 @@
+{
+ "cal": [
+  {
+   "q": "Un bono cero cupón a 2 años vale 84,17 por cada 100 de nominal. ¿Por qué vale menos de 100?",
+   "o": [
+    [
+     "Porque los 100 llegan en dos años y se descuentan",
+     1,
+     "Correcto: es su valor presente (Unidad 5, Guía 1, parte 1)."
+    ],
+    [
+     "Porque el emisor podría no pagar nada",
+     0,
+     "Aun sin riesgo de crédito valdría menos de 100 (Unidad 5, Guía 1, parte 1)."
+    ],
+    [
+     "Porque paga cupones que se restan",
+     0,
+     "Un cero cupón no paga cupones (Unidad 5, Guía 1, parte 1)."
+    ]
+   ]
+  },
+  {
+   "q": "Un pasivo vence en 5 años y tu portafolio tiene duración de 8. Si las tasas suben, ¿qué te pasa?",
+   "o": [
+    [
+     "Pierdes: pesa más la caída del precio",
+     1,
+     "Correcto: duración mayor que el horizonte (Unidad 5, Guía 2, parte 4)."
+    ],
+    [
+     "Ganas: reinviertes a una tasa mayor",
+     0,
+     "Con duración 8, pesa más la caída del precio (Unidad 5, Guía 2, parte 4)."
+    ],
+    [
+     "Nada: los dos efectos se compensan",
+     0,
+     "Solo se compensan si la duración es 5 (Unidad 5, Guía 2, parte 4)."
+    ]
+   ]
+  },
+  {
+   "q": "Un barbell y un bullet tienen igual duración. Las tasas largas suben más que las cortas. ¿A cuál le va peor?",
+   "o": [
+    [
+     "Al barbell, por su bono largo",
+     1,
+     "Correcto (Unidad 5, Guía 2, parte 5)."
+    ],
+    [
+     "Al bullet, por estar concentrado",
+     0,
+     "El bullet no tiene el bono largo (Unidad 5, Guía 2, parte 5)."
+    ],
+    [
+     "A ninguno: tienen igual duración",
+     0,
+     "La duración solo cubre cambios paralelos (Unidad 5, Guía 2, parte 5)."
+    ]
+   ]
+  },
+  {
+   "q": "Un dato de inflación sale muy por encima de lo esperado. ¿Qué tasas esperas que reaccionen?",
+   "o": [
+    [
+     "Las que dependen de la inflación esperada",
+     1,
+     "Correcto: lo nuevo es la sorpresa (Unidad 3, Guía 2, parte 2)."
+    ],
+    [
+     "Ninguna, porque el dato es del pasado",
+     0,
+     "Cambia las expectativas: mueve los precios (Unidad 3, Guía 2, parte 2)."
+    ],
+    [
+     "Solo las de los bonos que vencen este mes",
+     0,
+     "La sorpresa mueve la curva (Unidad 3, Guía 2, parte 2)."
+    ]
+   ]
+  }
+ ],
+ "pre": [
+  {
+   "q": "Las tasas cero son 8% a 1 año y 9% a 2 años. ¿Cuál es la forward entre el año 1 y el 2?",
+   "o": [
+    [
+     "Cerca de 10%",
+     1,
+     "Bien razonado."
+    ],
+    [
+     "Cerca de 9%",
+     0,
+     "Esa es la spot a 2 años."
+    ],
+    [
+     "Cerca de 8,5%",
+     0,
+     "Ese es el promedio."
+    ]
+   ],
+   "w": "1,09²/1,08 − 1 = 10,01%. Lo explica la <a href='#u5g3-p2'>parte 2</a>."
+  },
+  {
+   "q": "En Nelson-Siegel con β₀ = 9,5% y β₁ = −3%, ¿hacia dónde tiende la tasa muy corta?",
+   "o": [
+    [
+     "6,5%",
+     1,
+     "Bien razonado."
+    ],
+    [
+     "9,5%",
+     0,
+     "Esa es la de largo plazo."
+    ],
+    [
+     "12,5%",
+     0,
+     "β₁ es negativo: se resta."
+    ]
+   ],
+   "w": "Cuando t → 0, y → β₀ + β₁ = 6,5%. Lo explica la <a href='#u5g3-p3'>parte 3</a>."
+  },
+  {
+   "q": "Un banco central sube mucho su tasa y la tasa a 10 años casi no se mueve. ¿Qué movimiento es?",
+   "o": [
+    [
+     "Un bear flattening",
+     1,
+     "Bien razonado."
+    ],
+    [
+     "Un bull steepening",
+     0,
+     "Las tasas subieron, no bajaron."
+    ],
+    [
+     "Un movimiento paralelo",
+     0,
+     "Las cortas subieron más."
+    ]
+   ],
+   "w": "Suben más las cortas: la curva se aplana con tasas al alza. Lo explica la <a href='#u5g3-p4'>parte 4</a>."
+  },
+  {
+   "q": "Un TES tasa fija rinde 10% y un TES UVR al mismo plazo, 5%. ¿Qué inflación implícita hay?",
+   "o": [
+    [
+     "4,76%",
+     1,
+     "Bien razonado."
+    ],
+    [
+     "5,00%",
+     0,
+     "Es la aproximación simple."
+    ],
+    [
+     "15,00%",
+     0,
+     "Se restan, no se suman."
+    ]
+   ],
+   "w": "1,10/1,05 − 1 = 4,76%; la resta simple da 5%. Lo explica la <a href='#u5g3-p5'>parte 5</a>."
+  }
+ ],
+ "comp": {
+  "p1": [
+   {
+    "q": "Un STRIP a 2 años vale 81,16 por cada 100. ¿Cuál es la tasa cero a 2 años?",
+    "o": [
+     [
+      "Cerca de 11%",
+      1,
+      "Correcto: (100/81,16)^(1/2) − 1."
+     ],
+     [
+      "Cerca de 23%",
+      0,
+      "Esa es la tasa total de los dos años."
+     ],
+     [
+      "Cerca de 18,8%",
+      0,
+      "Revisa: 81,16 × 1,11² ≈ 100."
+     ]
+    ]
+   },
+   {
+    "q": "¿Qué es la tasa par a 5 años?",
+    "o": [
+     [
+      "El cupón con el que un bono a 5 años vale 100",
+      1,
+      "Correcto."
+     ],
+     [
+      "La tasa de un cero cupón a 5 años",
+      0,
+      "Esa es la tasa cero."
+     ],
+     [
+      "La tasa implícita entre los años 4 y 5",
+      0,
+      "Esa es una forward."
+     ]
+    ]
+   }
+  ],
+  "p2": [
+   {
+    "q": "Tasa cero de 6% a 2 años y 7% a 3 años. ¿Cuál es la forward 2×3?",
+    "o": [
+     [
+      "Cerca de 9,0%",
+      1,
+      "Correcto: 1,07³/1,06² − 1."
+     ],
+     [
+      "Cerca de 7,0%",
+      0,
+      "Esa es la spot a 3 años."
+     ],
+     [
+      "Cerca de 8,0%",
+      0,
+      "La aproximación es 3 × 7% − 2 × 6% = 9%."
+     ]
+    ]
+   },
+   {
+    "q": "La curva forward está por debajo de la spot. ¿Qué espera el mercado?",
+    "o": [
+     [
+      "Que las tasas cortas bajen",
+      1,
+      "Correcto: curva invertida."
+     ],
+     [
+      "Que las tasas cortas suban",
+      0,
+      "Eso sería forward por encima de spot."
+     ],
+     [
+      "Que la inflación suba mucho",
+      0,
+      "Indica tasas cortas a la baja."
+     ]
+    ]
+   }
+  ],
+  "p3": [
+   {
+    "q": "¿Qué parámetro de Nelson-Siegel controla la «joroba» de mediano plazo?",
+    "o": [
+     [
+      "β₂, la curvatura",
+      1,
+      "Correcto; λ dice a qué plazo."
+     ],
+     [
+      "β₀, el nivel",
+      0,
+      "β₀ es la tasa de largo plazo."
+     ],
+     [
+      "β₁, la pendiente",
+      0,
+      "β₁ separa la tasa corta de la larga."
+     ]
+    ]
+   },
+   {
+    "q": "¿Para qué sirve ajustar Nelson-Siegel a los TES?",
+    "o": [
+     [
+      "Para obtener tasas de plazos sin observación",
+      1,
+      "Correcto: interpola y extrapola."
+     ],
+     [
+      "Para pronosticar la tasa del Banco de la República",
+      0,
+      "Describe la curva de hoy, no pronostica."
+     ],
+     [
+      "Para calcular el cupón de cada TES",
+      0,
+      "El cupón lo fija la emisión."
+     ]
+    ]
+   }
+  ],
+  "p4": [
+   {
+    "q": "Según la teoría de la prima de liquidez, ¿por qué la curva suele ser ascendente?",
+    "o": [
+     [
+      "Porque se exige más por plazos más largos",
+      1,
+      "Correcto."
+     ],
+     [
+      "Porque siempre se esperan alzas de tasas",
+      0,
+      "Eso sería solo teoría de expectativas."
+     ],
+     [
+      "Porque los bancos prefieren plazos largos",
+      0,
+      "Los bancos prefieren plazos cortos."
+     ]
+    ]
+   },
+   {
+    "q": "Colombia pierde el grado de inversión. ¿Qué parte de la curva de TES sube más?",
+    "o": [
+     [
+      "Sobre todo la parte larga",
+      1,
+      "Correcto: el riesgo fiscal pesa en los plazos largos."
+     ],
+     [
+      "Sobre todo la parte corta",
+      0,
+      "La corta la ancla el Banco de la República."
+     ],
+     [
+      "Ninguna: no afecta tasas",
+      0,
+      "Sí afecta: sube la prima exigida."
+     ]
+    ]
+   }
+  ],
+  "p5": [
+   {
+    "q": "¿Por qué un bono UVR no protege del todo contra la inflación en el corto plazo?",
+    "o": [
+     [
+      "Por el rezago de casi un mes de la UVR",
+      1,
+      "Correcto."
+     ],
+     [
+      "Porque su cupón es una tasa nominal",
+      0,
+      "Su cupón es real, en UVR."
+     ],
+     [
+      "Porque la UVR la calcula el DANE",
+      0,
+      "La calcula el Banco de la República."
+     ]
+    ]
+   },
+   {
+    "q": "En una compraventa por Master Trader, ¿qué significa entrega contra pago?",
+    "o": [
+     [
+      "Títulos y dinero se transfieren al mismo tiempo",
+      1,
+      "Correcto: DVP."
+     ],
+     [
+      "El comprador paga y luego recibe los títulos",
+      0,
+      "Eso dejaría riesgo de contraparte."
+     ],
+     [
+      "El vendedor entrega y espera el pago a T+3",
+      0,
+      "Se hace simultáneamente."
+     ]
+    ]
+   }
+  ]
+ },
+ "pc": [
+  {
+   "q": "¿Con qué tasa se descuenta el cupón del año 2 de un bono a 5 años?",
+   "p": "p1",
+   "o": [
+    [
+     "Con la tasa cero a 2 años",
+     1,
+     "Correcto (parte 1)."
+    ],
+    [
+     "Con la TIR del bono a 5 años",
+     0,
+     "La TIR es un promedio; cada flujo tiene su tasa (parte 1)."
+    ],
+    [
+     "Con la tasa par a 5 años",
+     0,
+     "La par es para emitir a 5 años (parte 1)."
+    ]
+   ]
+  },
+  {
+   "q": "Tasa cero de 5% a 1 año y 6% a 2 años. ¿Cuál es la forward 1×2, aproximadamente?",
+   "p": "p2",
+   "o": [
+    [
+     "7%",
+     1,
+     "Correcto: 1,06²/1,05 − 1 ≈ 7,01% (parte 2)."
+    ],
+    [
+     "6%",
+     0,
+     "Esa es la spot a 2 años (parte 2)."
+    ],
+    [
+     "5,5%",
+     0,
+     "Ese es el promedio (parte 2)."
+    ]
+   ]
+  },
+  {
+   "q": "¿Qué pasa con la tasa de Nelson-Siegel cuando el plazo crece mucho?",
+   "p": "p3",
+   "o": [
+    [
+     "Tiende a β₀",
+     1,
+     "Correcto: el nivel de largo plazo (parte 3)."
+    ],
+    [
+     "Tiende a β₀ + β₁",
+     0,
+     "Eso es cuando t → 0 (parte 3)."
+    ],
+    [
+     "Crece sin límite",
+     0,
+     "Converge a β₀ (parte 3)."
+    ]
+   ]
+  },
+  {
+   "q": "Si la curva cero es plana en 8% en todos los plazos, ¿cuánto vale la forward 1×2?",
+   "p": "p2",
+   "o": [
+    [
+     "8%",
+     1,
+     "Correcto: con curva plana, la forward es igual a la spot (parte 2)."
+    ],
+    [
+     "16%",
+     0,
+     "No se suman las tasas (parte 2)."
+    ],
+    [
+     "0%",
+     0,
+     "La forward no es la diferencia entre tasas (parte 2)."
+    ]
+   ]
+  }
+ ],
+ "dom": [
+  {
+   "q": "¿Qué suele anticipar una curva invertida?",
+   "p": "p1",
+   "obj": 1,
+   "o": [
+    [
+     "Desaceleración o recortes de tasas",
+     1,
+     "Correcto."
+    ],
+    [
+     "Fuerte crecimiento e inflación",
+     0,
+     "Eso empinaría la curva."
+    ],
+    [
+     "Una subida de la prima por plazo",
+     0,
+     "Esa prima empina la curva."
+    ]
+   ]
+  },
+  {
+   "q": "Tasas cero de 5% (1 año) y 6% (2 años). ¿Cuánto vale un bono a 2 años con cupón de 6%?",
+   "p": "p1",
+   "obj": 1,
+   "o": [
+    [
+     "Cerca de 100,05",
+     1,
+     "Correcto: 6/1,05 + 106/1,06²."
+    ],
+    [
+     "Exactamente 100,00",
+     0,
+     "Lo sería si todas las tasas fueran 6%."
+    ],
+    [
+     "Cerca de 98,20",
+     0,
+     "Revisa: 5,71 + 94,34."
+    ]
+   ]
+  },
+  {
+   "q": "Tasas cero de 7% a 3 años y 8% a 4 años. ¿Cuál es la forward 3×4?",
+   "p": "p2",
+   "obj": 2,
+   "o": [
+    [
+     "Cerca de 11,0%",
+     1,
+     "Correcto: 1,08⁴/1,07³ − 1."
+    ],
+    [
+     "Cerca de 8,0%",
+     0,
+     "Esa es la spot a 4 años."
+    ],
+    [
+     "Cerca de 9,0%",
+     0,
+     "Revisa: la aproximación es 4 × 8 − 3 × 7 = 11."
+    ]
+   ]
+  },
+  {
+   "q": "¿Para qué usaría un FRA una empresa que se financiará en un año?",
+   "p": "p2",
+   "obj": 2,
+   "o": [
+    [
+     "Para fijar hoy la tasa de ese período futuro",
+     1,
+     "Correcto."
+    ],
+    [
+     "Para conseguir el préstamo hoy mismo",
+     0,
+     "El FRA fija la tasa, no presta."
+    ],
+    [
+     "Para eliminar el riesgo de crédito propio",
+     0,
+     "Cubre la tasa, no el crédito."
+    ]
+   ]
+  },
+  {
+   "q": "En Nelson-Siegel, ¿qué significa que β₁ sea negativo?",
+   "p": "p3",
+   "obj": 3,
+   "o": [
+    [
+     "Que la curva es ascendente",
+     1,
+     "Correcto: la corta es menor que la larga."
+    ],
+    [
+     "Que la curva es invertida",
+     0,
+     "Sería con β₁ positivo."
+    ],
+    [
+     "Que no hay joroba intermedia",
+     0,
+     "La joroba la da β₂."
+    ]
+   ]
+  },
+  {
+   "q": "Con β₀ = 9,5%, β₁ = −3%, β₂ = 2% y λ = 1,5, la tasa a 5 años es 9,14%. ¿Por qué es menor que 9,5%?",
+   "p": "p3",
+   "obj": 3,
+   "o": [
+    [
+     "Porque aún pesa la pendiente negativa",
+     1,
+     "Correcto: la curva todavía no llega a su nivel."
+    ],
+    [
+     "Porque la curvatura la reduce siempre",
+     0,
+     "β₂ positivo la sube a mediano plazo."
+    ],
+    [
+     "Porque λ resta directamente",
+     0,
+     "λ define el plazo de la joroba."
+    ]
+   ]
+  },
+  {
+   "q": "¿Qué ancla la parte corta de la curva colombiana?",
+   "p": "p4",
+   "obj": 4,
+   "o": [
+    [
+     "La tasa de intervención del Banco de la República",
+     1,
+     "Correcto."
+    ],
+    [
+     "La calificación crediticia del país",
+     0,
+     "Pesa más en los plazos largos."
+    ],
+    [
+     "Los flujos de los fondos de pensiones",
+     0,
+     "Ellos prefieren plazos largos."
+    ]
+   ]
+  },
+  {
+   "q": "Hay temor a una recesión y las tasas largas bajan más que las cortas. ¿Qué movimiento es?",
+   "p": "p4",
+   "obj": 4,
+   "o": [
+    [
+     "Bull flattening",
+     1,
+     "Correcto."
+    ],
+    [
+     "Bear steepening",
+     0,
+     "Sería con largas al alza."
+    ],
+    [
+     "Bull steepening",
+     0,
+     "Ahí bajan más las cortas."
+    ]
+   ]
+  },
+  {
+   "q": "TES tasa fija de 9% y TES UVR de 4% al mismo plazo. ¿Cuál es la inflación implícita exacta?",
+   "p": "p5",
+   "obj": 5,
+   "o": [
+    [
+     "Cerca de 4,81%",
+     1,
+     "Correcto: 1,09/1,04 − 1."
+    ],
+    [
+     "Exactamente 5,00%",
+     0,
+     "Esa es la aproximación."
+    ],
+    [
+     "Cerca de 13,4%",
+     0,
+     "Se divide, no se multiplica."
+    ]
+   ]
+  },
+  {
+   "q": "¿Qué protege un bono IBR?",
+   "p": "p5",
+   "obj": 5,
+   "o": [
+    [
+     "Frente a los movimientos de las tasas de mercado",
+     1,
+     "Correcto: el cupón se recalcula."
+    ],
+    [
+     "Frente a la inflación certificada",
+     0,
+     "Eso lo hacen el IPC y la UVR."
+    ],
+    [
+     "Frente al riesgo de crédito del emisor",
+     0,
+     "El margen está fijo; no protege del crédito."
+    ]
+   ]
+  }
+ ],
+ "tarjetas": [
+  [
+   "Formas de la curva",
+   "Normal (ascendente), invertida (anticipa desaceleración o recortes), plana (transición)."
+  ],
+  [
+   "Curva cero, par y forward",
+   "Tres descripciones de la misma estructura: tasa pura de cada plazo, cupón que da precio 100, tasas futuras implícitas."
+  ],
+  [
+   "STRIPS",
+   "Cada cupón y el principal como cero cupón. z_t = (VN/P)^(1/t) − 1."
+  ],
+  [
+   "Forward",
+   "(1 + r_n)^n = (1 + r_m)^m (1 + FRA)^(n−m). Por encima de la spot si la curva sube."
+  ],
+  [
+   "Nelson-Siegel",
+   "β₀ nivel (largo plazo), β₁ pendiente (corto = β₀ + β₁), β₂ curvatura, λ dónde está la joroba."
+  ],
+  [
+   "Teorías de la estructura a plazos",
+   "Expectativas, prima de liquidez, segmentación o hábitat preferido."
+  ],
+  [
+   "Bull y bear",
+   "Bull: tasas bajan (precios suben). Bear: tasas suben."
+  ],
+  [
+   "Steepening y flattening",
+   "La diferencia larga − corta se amplía o se reduce."
+  ],
+  [
+   "Bono IPC, UVR, IBR",
+   "Nominal ajustado por IPC; flujos en UVR con rezago; cupón IBR + margen que se recalcula."
+  ],
+  [
+   "Inflación implícita",
+   "(1 + i) = (1 + r)(1 + π). Tasa fija frente a UVR al mismo plazo."
+  ],
+  [
+   "Master Trader",
+   "Sistema de la BVC: calce (mejor tasa y antigüedad) y registro de OTC. Liquidación DVP entre T+0 y T+3."
+  ]
+ ],
+ "abiertas": [
+  {
+   "q": "Explica la relación entre las curvas cero, par y forward, y por qué un bono se valora con la curva cero y no con una sola TIR.",
+   "a": "Las tres describen la misma estructura de tasas. La cero da la tasa pura de cada plazo (se obtiene de STRIPS); la par, el cupón con el que un bono vale 100 en cada plazo (la tasa a la que se emitiría hoy); la forward, las tasas implícitas para períodos futuros, que salen de la cero por no arbitraje. Cada flujo de un bono llega en un plazo distinto, así que se descuenta con la tasa cero de ese plazo: con 8%, 9% y 9,5%, el bono a 3 años con cupón de 9% vale 98,93. La TIR es solo la tasa única que da ese mismo precio, un promedio de las tasas cero."
+  },
+  {
+   "q": "Explica qué determina las tasas de corto y de largo plazo y da un ejemplo de bear flattening.",
+   "a": "La parte corta depende sobre todo de la tasa de política del banco central, de la inflación esperada a 12 meses y de la liquidez. La parte larga depende de la senda esperada de tasas cortas, de la prima por plazo, de las expectativas de crecimiento e inflación de largo plazo y del riesgo fiscal y país. Un bear flattening es cuando suben las tasas y más las cortas: entre 2022 y 2023 la Fed subió de 0% a 5,25%, la tasa a 2 años subió mucho más que la de 10 y la curva 2s10s se invirtió."
+  },
+  {
+   "q": "Explica cómo se calcula la inflación implícita en Colombia y qué precauciones tiene.",
+   "a": "Se compara, al mismo plazo, la tasa de un TES tasa fija (nominal, i) con la de un TES UVR (real, r): (1 + i) = (1 + r)(1 + π). Con 10% y 5%, π = 1,10/1,05 − 1 = 4,76% (la resta simple da 5%). Es una lectura de mercado, no un pronóstico oficial: incluye primas por riesgo inflacionario y por la menor liquidez de los TES UVR, y la UVR tiene un rezago de casi un mes frente al IPC."
+  }
+ ]
+}

@@ -104,7 +104,10 @@
     if (pct && !/%/.test(txt) && Math.abs(x) > 1.5 && Math.abs(ans) < 1.5) x /= 100;
     const tol = t.tol != null ? t.tol : (pct ? 0.0005 : 0.001);
     const err = pct ? Math.abs(x - ans) : Math.abs(x - ans) / Math.max(Math.abs(ans), 1e-12);
-    return err <= tol;
+    // también vale escribir la respuesta tal como la muestra su formato (redondeada a sus decimales)
+    const f = t.fmt || '', d = { cop: 0, cop2: 2, n0: 0, int: 0, n1: 1, n2: 2, n3: 3, n4: 4, pct0: 2, pct1: 3, pct: 4, pct2: 4, pct3: 5 }[f];
+    const half = d == null ? 0 : 0.5 * 10 ** -d * 1.0001;
+    return err <= tol || Math.abs(x - ans) <= half;
   };
   root.FIN = FIN;
   if (typeof module !== 'undefined') module.exports = FIN;

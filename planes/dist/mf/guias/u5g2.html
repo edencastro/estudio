@@ -1,0 +1,249 @@
+<header class="gtop">
+ <div class="eyebrow">Unidad 5 · Renta fija · Guía 2</div>
+ <h1>Riesgo de tasa</h1>
+ <p class="lead">Qué tan sensible es el precio de un bono a las tasas de interés y cómo se gestiona esa sensibilidad: duración de Macaulay y modificada, DV01, convexidad, inmunización, y las estructuras bullet, barbell y ladder.</p>
+ <div class="time">Unas 3 horas en total · 5 partes · Fuente: módulo de Renta Fija y Derivados (D. Marín), clase 1, bloques 3 y 8; BKM cap. 16.</div>
+ <div class="figs">
+  <div><b>2,78 años</b><div class="k">Duración de Macaulay</div><div class="d">Bono de 3 años, cupón 8%, TIR 9%</div></div>
+  <div><b>$2.486</b><div class="k">DV01</div><div class="d">Lo que cambia su precio por cada punto básico</div></div>
+  <div><b>−$4.377 → $66</b><div class="k">Error de la aproximación</div><div class="d">Solo duración frente a duración más convexidad, si la TIR sube 1 punto</div></div>
+ </div>
+</header>
+
+<h2 id="u5g2-objetivos" data-nav="Objetivos">Lo que vas a poder hacer</h2>
+<ol>
+ <li data-obj>Calcular e interpretar la duración de Macaulay de un bono.</li>
+ <li data-obj>Usar la duración modificada y el DV01 para estimar cuánto cambia el precio ante un cambio en la tasa.</li>
+ <li data-obj>Calcular la convexidad y usarla para corregir la aproximación por duración.</li>
+ <li data-obj>Inmunizar un pasivo igualando duraciones y explicar por qué la inmunización es imperfecta.</li>
+ <li data-obj>Comparar estructuras bullet, barbell y ladder ante movimientos paralelos y no paralelos de la curva.</li>
+</ol>
+
+<h2 id="u5g2-cal" data-nav="Calentamiento">Calentamiento</h2>
+<p class="small">Unos 5 minutos · Preguntas de concepto. Si fallas, la explicación te dice a qué guía y parte volver.</p>
+<div class="quiz" data-q="cal"></div>
+
+<h2 id="u5g2-pre" data-nav="Pre-preguntas">Pre-preguntas</h2>
+<p>Respóndelas sin saber. Al final de cada parte vuelves a la tuya.</p>
+<div class="quiz" data-q="pre"></div>
+
+<h2 id="u5g2-idea" data-nav="La idea central">La idea central</h2>
+<p class="say">La duración resume en un solo número cuándo, en promedio, recibes tu dinero, y por eso también cuánto cae el precio cuando suben las tasas; la convexidad corrige ese número cuando el cambio es grande.</p>
+<p>Después de la primera parte, sobre la duración de Macaulay, vienen cuatro ideas:</p>
+<ol>
+ <li><b>La duración modificada convierte un cambio de tasa en un cambio porcentual de precio</b>, y el DV01 lo convierte en pesos (parte 2).</li>
+ <li><b>La relación precio-tasa es curva</b>: la duración sola exagera las caídas y se queda corta en las subidas (parte 3).</li>
+ <li><b>Si la duración de los activos iguala el horizonte del pasivo</b>, el riesgo de precio y el de reinversión se compensan (parte 4).</li>
+ <li><b>Dos portafolios con la misma duración pueden reaccionar distinto</b> si la curva no se mueve en paralelo (parte 5).</li>
+</ol>
+
+<h2 id="u5g2-simbolos" data-nav="Símbolos">Símbolos</h2>
+<div class="scroll"><table>
+ <tr><th>Símbolo</th><th>Qué es</th><th>Bono de la clase</th></tr>
+ <tr><td><i>D</i></td><td>Duración de Macaulay, en años.</td><td class="r">2,78</td></tr>
+ <tr><td><i>D</i><sub>mod</sub></td><td>Duración modificada: <i>D</i>/(1 + <i>y</i>).</td><td class="r">2,55</td></tr>
+ <tr><td>DV01</td><td>Cambio del precio, en pesos, por un punto básico.</td><td class="r">$2.486</td></tr>
+ <tr><td><i>C</i></td><td>Convexidad.</td><td class="r">9,12</td></tr>
+ <tr><td>Δ<i>y</i></td><td>Cambio en la TIR, como decimal (1 pb = 0,0001).</td><td class="r">0,01</td></tr>
+ <tr><td><i>H</i></td><td>Horizonte de inversión o fecha del pasivo.</td><td class="r">5 años</td></tr>
+</table></div>
+
+<!-- ===================== PARTE 1 ===================== -->
+<div class="part"></div>
+<h2 id="u5g2-p1" data-nav="1. Macaulay">1. Duración de Macaulay</h2>
+<div class="time">Unos 35 minutos</div>
+<div class="q-lead">Un bono a 3 años paga cupones de 8% cada año. ¿En promedio, cuándo recibes tu dinero: a los 3 años, a los 2 o en otro momento?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Qué fracción del precio del bono llega en el año 3, con el principal?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>La <b>duración de Macaulay</b> es el plazo promedio de los flujos de un bono, ponderado por el valor presente de cada flujo:</p>
+<div class="formula m"><math display="block"><mi>D</mi><mo>=</mo><mo>∑</mo><mi>t</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msub><mi>w</mi><mrow><mtext>t</mtext></mrow></msub></math><math display="block"><mtext>con</mtext><mspace width="0.35em"/><msub><mi>w</mi><mrow><mtext>t</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mfrac><mrow><msub><mi>C</mi><mrow><mtext>t</mtext></mrow></msub></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>y</mi><mo stretchy="false">)</mo></mrow><mrow><mtext>t</mtext></mrow></msup></mrow></mfrac></mrow><mrow><mi>P</mi></mrow></mfrac></math><span class="fn">El peso de cada flujo es la parte del precio que representa · BKM cap. 16</span></div>
+<h4>Ejemplo resuelto (el de la clase)</h4>
+<p>Valor nominal de $10.000.000, cupón de 8% anual, 3 años y TIR de 9%: precio de $9.746.870,53 (Guía 1).</p>
+<div class="scroll"><table>
+ <tr><th>Año</th><th>Flujo</th><th>Valor presente</th><th>Peso</th><th><i>t</i> × peso</th></tr>
+ <tr><td class="r">1</td><td class="r">$800.000</td><td class="r">$733.945</td><td class="r">7,53%</td><td class="r">0,0753</td></tr>
+ <tr><td class="r">2</td><td class="r">$800.000</td><td class="r">$673.344</td><td class="r">6,91%</td><td class="r">0,1382</td></tr>
+ <tr><td class="r">3</td><td class="r">$10.800.000</td><td class="r">$8.339.582</td><td class="r">85,56%</td><td class="r">2,5668</td></tr>
+ <tr><td><b>Total</b></td><td></td><td class="r">$9.746.871</td><td class="r">100%</td><td class="r"><b>2,78 años</b></td></tr>
+</table></div>
+<p>Para la pregunta inicial: 2,78 años. Un poco menos de 3, porque los cupones llegan antes; pero cerca de 3, porque el principal pesa 86% del precio.</p>
+<h4>Lo que mueve la duración</h4>
+<ul>
+ <li>Un <b>bono cero cupón</b> tiene duración igual a su plazo: un cero a 3 años dura 3 años.</li>
+ <li>Un bono con cupones siempre dura menos que su vencimiento.</li>
+ <li><b>Más cupón, menos duración</b>: el bono de $8.000.000 al 10% con TIR de 8% (el «Ahora tú» de la clase) dura 2,74 años, menos que el de cupón 8%.</li>
+ <li><b>Más TIR, menos duración</b>: los flujos lejanos pesan menos.</li>
+ <li><b>Más plazo, más duración</b>, en casi todos los bonos.</li>
+</ul>
+</div>
+<div class="ej" data-e="e-dmac"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p1"></div>
+
+<!-- ===================== PARTE 2 ===================== -->
+<div class="part"></div>
+<h2 id="u5g2-p2" data-nav="2. Modificada y DV01">2. Duración modificada y DV01</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">Si la TIR del bono de la clase sube de 9% a 10%, ¿cuánto pierde, aproximadamente, en porcentaje y en pesos?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Usa la duración de la parte 1. ¿Necesitas un ajuste?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>La <b>duración modificada</b> mide la sensibilidad del precio ante cambios en la tasa: a mayor duración, mayor riesgo de tasa.</p>
+<div class="formula m"><math display="block"><msub><mi>D</mi><mrow><mtext>mod</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>D</mi></mrow><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>y</mi></mrow></mfrac></math><math display="block"><mfrac><mrow><mi>Δ</mi><mi>P</mi></mrow><mrow><mi>P</mi></mrow></mfrac><mo>≈</mo><mo>−</mo><msub><mi>D</mi><mrow><mtext>mod</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mi>Δ</mi><mi>y</mi></math><math display="block"><mtext>DV01</mtext><mo>=</mo><mi>P</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msub><mi>D</mi><mrow><mtext>mod</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mn>0,0001</mn></math><span class="fn">Aproximación de primer orden; DV01 en pesos por punto básico</span></div>
+<p>Con el bono de la clase: <i>D</i><sub>mod</sub> = 2,7803/1,09 = <b>2,55</b>. Si la TIR sube 100 pb, el precio cae cerca de 2,55% hasta $9.498.252. El <b>DV01</b> es $9.746.871 × 2,5507 × 0,0001 = <b>$2.486</b>: cada punto básico le resta unos $2.486.</p>
+<p>El DV01 es la medida que usan las mesas de negociación: está en pesos, así que se puede sumar entre bonos de distinto monto, plazo y cupón para saber el riesgo de tasa de todo un portafolio, y para cubrirlo.</p>
+<div class="en-juego"><div class="lbl">En el juego</div><p>En el rebalanceo del 10 de septiembre, Riskbusters agregó ETF de renta fija con duraciones muy distintas. SGOV (letras del Tesoro de muy corto plazo) y USFR (bonos de tasa flotante) tienen duración cercana a cero: su precio casi no se mueve con las tasas. TMV es un ETF que replica tres veces el inverso de los bonos largos del Tesoro: su duración es negativa y grande, así que gana cuando las tasas largas suben. Con la duración de cada uno se puede medir cuánto riesgo de tasa agregó realmente cada posición.</p></div>
+</div>
+<div class="ej" data-e="e-dv01"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p2"></div>
+<div class="prerev" data-pre="0"></div>
+
+<!-- ===================== PARTE 3 ===================== -->
+<div class="part"></div>
+<h2 id="u5g2-p3" data-nav="3. Convexidad">3. Convexidad</h2>
+<div class="time">Unos 35 minutos</div>
+<div class="q-lead">La duración dice que si la TIR baja 2 puntos, un bono a 15 años sube 18,2%. Si sube 2 puntos, cae 18,2%. ¿Es simétrico de verdad?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Recuerda la forma de la curva precio-tasa de la Guía 1: ¿es una recta?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>La relación entre el precio y la tasa es <b>convexa</b>, no lineal. La recta tangente de la duración subestima cuánto sube el precio cuando la TIR baja, y sobrestima cuánto cae cuando sube. La <b>convexidad</b> es el ajuste de segundo orden, más importante cuanto mayor sea el cambio de tasa:</p>
+<div class="formula m"><math display="block"><mi>C</mi><mo>=</mo><mo>∑</mo><mi>t</mi><mrow><mo stretchy="false">(</mo><mi>t</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mn>1</mn><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mfrac><mrow><mfrac><mrow><msub><mi>C</mi><mrow><mtext>t</mtext></mrow></msub></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>y</mi><mo stretchy="false">)</mo></mrow><mrow><mtext>t</mtext><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mn>2</mn></mrow></msup></mrow></mfrac></mrow><mrow><mi>P</mi></mrow></mfrac></math><math display="block"><mfrac><mrow><mi>Δ</mi><mi>P</mi></mrow><mrow><mi>P</mi></mrow></mfrac><mo>≈</mo><mo>−</mo><msub><mi>D</mi><mrow><mtext>mod</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mi>Δ</mi><mi>y</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mtext>½</mtext><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mi>C</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mi>Δ</mi><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></math><span class="fn">Convexidad y aproximación de segundo orden · BKM cap. 16</span></div>
+<h4>Ejemplo resuelto (el de la clase)</h4>
+<div class="scroll"><table>
+ <tr><th>Si la TIR sube a 10%</th><th>Cambio</th><th>Precio</th></tr>
+ <tr><td>Solo duración: −2,5507 × 0,01</td><td class="r">−2,55%</td><td class="r">$9.498.252</td></tr>
+ <tr><td>Duración más convexidad: + ½ × 9,12 × 0,01²</td><td class="r">−2,51%</td><td class="r">$9.502.696</td></tr>
+ <tr><td>Precio exacto, recalculando</td><td></td><td class="r">$9.502.630</td></tr>
+</table></div>
+<p>La convexidad del bono es 9,12, y su ajuste reduce el error de −$4.377 a apenas $66.</p>
+<div class="atento"><div class="lbl">Un detalle para el lector atento</div><p>La diapositiva dice que el ajuste reduce el error «de $244.378 a solo $66». Los $66 están bien, pero el error de la aproximación por duración es $9.498.252 − $9.502.630 = −$4.377, no $244.378. Esa otra cifra se parece a la caída total del precio (de $9.746.871 a $9.502.630), no al error. La conclusión cambia de grado: con un cambio de 100 pb en un bono de 3 años, la duración sola ya es una buena aproximación; la convexidad importa más con plazos largos y cambios grandes.</p></div>
+<h4>Para la pregunta inicial: el bono a 15 años de la clase</h4>
+<p>Cupón de 7%, a la par, <i>D</i><sub>mod</sub> = 9,11 y convexidad de 115,1:</p>
+<div class="scroll"><table>
+ <tr><th>Cambio en la TIR</th><th>Solo duración</th><th>Con convexidad</th><th>Exacto</th></tr>
+ <tr><td>Baja 2 puntos</td><td class="r">+18,2%</td><td class="r">+20,5%</td><td class="r">+20,8%</td></tr>
+ <tr><td>Sube 2 puntos</td><td class="r">−18,2%</td><td class="r">−15,9%</td><td class="r">−16,1%</td></tr>
+</table></div>
+<p>No es simétrico: gana más cuando la tasa baja (20,8%) de lo que pierde cuando sube (−16,1%). Esa asimetría es una ventaja para quien tiene el bono: a igual duración, se prefiere más convexidad.</p>
+</div>
+<div class="lab" data-lab="aprox"></div>
+<div class="ej" data-e="e-conv"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p3"></div>
+<div class="prerev" data-pre="1"></div>
+
+<h2 id="u5g2-control" data-nav="Punto de control">Punto de control</h2>
+<p>Vas en la mitad. Cuatro preguntas sobre las partes 1 a 3: si aciertas tres o más, sigue.</p>
+<div class="quiz" data-q="pc"></div>
+
+<!-- ===================== PARTE 4 ===================== -->
+<div class="part"></div>
+<h2 id="u5g2-p4" data-nav="4. Inmunización">4. Inmunización</h2>
+<div class="time">Unos 35 minutos</div>
+<div class="q-lead">Un fondo debe pagar $1.000 millones dentro de 5 años. Solo hay bonos cero cupón a 2 y a 10 años. ¿Cómo se protege de que las tasas suban o bajen?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Si sube la tasa, el bono a 10 años pierde precio, pero el dinero del bono a 2 años se reinvierte más caro. ¿Hay una mezcla en que las dos cosas se compensen?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Un cambio de tasas tiene dos efectos opuestos, como vimos en la Guía 1: el <b>riesgo de precio</b> (si las tasas suben, los bonos valen menos) y el <b>riesgo de reinversión</b> (si suben, los flujos se reinvierten a una tasa mayor). La <b>inmunización</b> busca que se compensen:</p>
+<div class="formula m"><math display="block"><msub><mi>D</mi><mrow><mtext>activos</mtext></mrow></msub><mo>=</mo><mi>H</mi></math><math display="block"><mi>w</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msub><mi>D</mi><mrow><mn>1</mn></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>w</mi><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msub><mi>D</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mi>H</mi></math><span class="fn">La duración de un portafolio es el promedio ponderado de las duraciones</span></div>
+<h4>Ejemplo resuelto</h4>
+<p>Con tasas de 8%, el pasivo vale hoy 1.000/1,08<sup>5</sup> = 680,6 millones. Para que la duración sea 5: <i>w</i> × 2 + (1 − <i>w</i>) × 10 = 5, así que <i>w</i> = 62,5% en el cero a 2 años y 37,5% en el de 10. Qué pasa al año 5 si las tasas cambian de inmediato y se quedan ahí:</p>
+<div class="scroll"><table>
+ <tr><th>Tasa</th><th>Portafolio inmunizado</th><th>Todo en el cero a 10 años</th></tr>
+ <tr><td>Sube a 9%</td><td class="r">1.000,6</td><td class="r">955,0</td></tr>
+ <tr><td>Baja a 7%</td><td class="r">1.000,7</td><td class="r">1.047,6</td></tr>
+</table></div>
+<p class="small">Millones de pesos al año 5, frente a un pasivo de 1.000.</p>
+<p>El portafolio inmunizado cubre el pasivo en los dos casos, e incluso queda un poco por encima, gracias a la convexidad. El cero a 10 años gana mucho si las tasas bajan, pero queda corto si suben.</p>
+<h4>Por qué la inmunización es imperfecta</h4>
+<ul>
+ <li>Solo protege ante <b>cambios pequeños y paralelos</b> de la curva.</li>
+ <li>Hay que <b>rebalancear</b>: la duración de los activos y el horizonte del pasivo no se acortan al mismo ritmo, y la duración cambia con las tasas.</li>
+ <li>Con movimientos no paralelos (parte 5), dos portafolios de igual duración se comportan distinto.</li>
+</ul>
+<h4>Cómo se gestionan estos riesgos</h4>
+<ul>
+ <li><b>Cash-flow matching</b>: armar la cartera para que sus flujos repliquen exactamente el calendario de pasivos. Sin riesgo de reinversión, pero más caro.</li>
+ <li><b>Inmunización por duración</b>: la de este ejemplo.</li>
+ <li><b>Gestión activa de duración</b>: alargarla si se espera que las tasas bajen, acortarla si se espera que suban.</li>
+ <li><b>Estrategias sobre la forma de la curva</b>: bullet, barbell y ladder (parte 5).</li>
+</ul>
+<p>Son herramientas de gestores institucionales (fondos de pensiones, aseguradoras, tesorerías), cuyo objetivo es cumplir con sus pasivos más que maximizar el rendimiento. Y el apalancamiento con repos o derivados eleva la duración efectiva muy por encima del capital invertido.</p>
+</div>
+<div class="lab" data-lab="inmun"></div>
+<div class="ej" data-e="e-inm"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p4"></div>
+<div class="prerev" data-pre="2"></div>
+
+<!-- ===================== PARTE 5 ===================== -->
+<div class="part"></div>
+<h2 id="u5g2-p5" data-nav="5. Bullet, barbell, ladder">5. Bullet, barbell y ladder</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">Tres portafolios con duración de 5 años: uno todo en bonos a 5 años, otro en bonos a 2 y a 10, y otro repartido en partes iguales de 1 a 9 años. Si la curva se empina, ¿les va igual?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Empinarse quiere decir que las tasas largas suben más que las cortas. ¿Cuál portafolio tiene más bonos largos?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<div class="scroll"><table>
+ <tr><th>Estructura</th><th>Qué es</th><th>Convexidad (duración 5)</th></tr>
+ <tr><td><b>Bullet</b></td><td>Vencimientos concentrados en un plazo</td><td class="r">25,7</td></tr>
+ <tr><td><b>Barbell</b></td><td>Vencimientos en los extremos: cortos y largos</td><td class="r">38,6</td></tr>
+ <tr><td><b>Ladder</b></td><td>Vencimientos repartidos de forma escalonada</td><td class="r">31,4</td></tr>
+</table></div>
+<p class="small">Bonos cero cupón con TIR de 8%: bullet a 5 años; barbell con 62,5% a 2 años y 37,5% a 10; ladder con partes iguales de 1 a 9 años.</p>
+<p>Con la misma duración, el <b>barbell</b> tiene más convexidad: ante un movimiento paralelo grande de la curva, en cualquier dirección, le va un poco mejor que al bullet. Pero esa ventaja se paga cuando la curva <b>no</b> se mueve en paralelo:</p>
+<ul>
+ <li><b>Empinamiento</b> (las largas suben más que las cortas): el barbell sufre, porque su bono a 10 años es el que más cae.</li>
+ <li><b>Aplanamiento</b> (las largas bajan frente a las cortas): el barbell gana.</li>
+ <li>El <b>ladder</b> queda en el medio y además da liquidez regular, porque cada año vence un tramo que se puede reinvertir.</li>
+</ul>
+<p>La duración solo protege ante desplazamientos paralelos: los cambios de pendiente y de curvatura (la «mariposa») afectan distinto a portafolios con igual duración. La Guía 3 explica qué mueve la pendiente de la curva.</p>
+</div>
+<div class="lab" data-lab="curva"></div>
+<div class="ej" data-e="e-port"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p5"></div>
+<div class="prerev" data-pre="3"></div>
+
+<!-- ===================== CIERRE ===================== -->
+<h2 id="u5g2-receta" data-nav="Receta">La receta</h2>
+<ol>
+ <li><b>Duración de Macaulay</b>: pondera cada plazo por la parte del precio que representa su flujo.</li>
+ <li><b>Duración modificada</b>: divide por (1 + <i>y</i>). Cambio de precio ≈ −<i>D</i><sub>mod</sub> × Δ<i>y</i>.</li>
+ <li><b>DV01</b>: <i>P</i> × <i>D</i><sub>mod</sub> × 0,0001, en pesos. Súmalo entre bonos para el riesgo del portafolio.</li>
+ <li><b>Si el cambio es grande</b>, agrega ½ × <i>C</i> × Δ<i>y</i><sup>2</sup>.</li>
+ <li><b>Para un pasivo</b>, iguala la duración de los activos con su plazo y rebalancea.</li>
+ <li><b>Antes de escoger bullet, barbell o ladder</b>, pregúntate qué esperas de la pendiente de la curva.</li>
+</ol>
+
+<h2 id="u5g2-formulas" data-nav="Fórmulas">Fórmulas</h2>
+<div class="scroll"><table class="form">
+<tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>D</mi><mo>=</mo><mo>∑</mo><mi>t</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mfrac><mrow><mfrac><mrow><msub><mi>C</mi><mrow><mtext>t</mtext></mrow></msub></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>y</mi><mo stretchy="false">)</mo></mrow><mrow><mtext>t</mtext></mrow></msup></mrow></mfrac></mrow><mrow><mi>P</mi></mrow></mfrac></math></td><td>Duración de Macaulay</td><td>Bono de la clase: 2,78 años</td><td><a href="#u5g2-p1">1.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msub><mi>D</mi><mrow><mtext>mod</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>D</mi></mrow><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>y</mi></mrow></mfrac></math></td><td>Duración modificada</td><td>2,78/1,09 = 2,55</td><td><a href="#u5g2-p2">2.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>DV01</mtext><mo>=</mo><mi>P</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msub><mi>D</mi><mrow><mtext>mod</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mn>0,0001</mn></math></td><td>Cambio del precio por punto básico</td><td>$2.486</td><td><a href="#u5g2-p2">2.2</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mfrac><mrow><mi>Δ</mi><mi>P</mi></mrow><mrow><mi>P</mi></mrow></mfrac><mo>≈</mo><mo>−</mo><msub><mi>D</mi><mrow><mtext>mod</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mi>Δ</mi><mi>y</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mtext>½</mtext><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mi>C</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mi>Δ</mi><msup><mi>y</mi><mrow><mn>2</mn></mrow></msup></math></td><td>Cambio de precio con convexidad</td><td>+100 pb: −2,51%</td><td><a href="#u5g2-p3">3.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>w</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msub><mi>D</mi><mrow><mn>1</mn></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>w</mi><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msub><mi>D</mi><mrow><mn>2</mn></mrow></msub><mo>=</mo><mi>H</mi></math></td><td>Pesos para inmunizar con dos bonos</td><td>2 y 10 años para <i>H</i> = 5: <i>w</i> = 62,5%</td><td><a href="#u5g2-p4">4.1</a></td></tr>
+</table></div>
+
+<h2 id="u5g2-dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
+<p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
+<div class="quiz" data-q="dom"></div>
+
+<h2 id="u5g2-abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
+<p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>
+<div class="ab" data-a="0"></div>
+<div class="ab" data-a="1"></div>
+<div class="ab" data-a="2"></div>
+
+<h2 id="u5g2-prof" data-nav="Profundización">Profundización · Lecturas para ir más allá</h2>
+<ul>
+ <li>BKM, cap. 16 (Managing Bond Portfolios): duración, convexidad, inmunización, cash-flow matching y gestión activa.</li>
+ <li>Fabozzi, F., <i>Bond Markets, Analysis, and Strategies</i>, que el módulo recomienda: bullet, barbell y ladder con más detalle.</li>
+ <li>AMV, Guía de estudio de Renta Fija: duración y convexidad con la convención colombiana de días.</li>
+</ul>
+
+<h2 id="u5g2-bib" data-nav="Bibliografía">Bibliografía</h2>
+<ul>
+ <li>Marín, D. (2026). <i>Mercados Financieros: Renta Fija y Derivados</i>. Notas de clase, MFAC, Universidad EAFIT.</li>
+ <li>Bodie, Z., Kane, A. y Marcus, A. J. (2018). <i>Investments</i> (11.ª ed.), cap. 16. McGraw-Hill.</li>
+ <li>AMV. Guía de estudio de Renta Fija.</li>
+</ul>
+<div class="navp"><a href="#u5g1">← Unidad 5 · Guía 1</a><a href="#u5g3">Unidad 5 · Guía 3 →</a></div>
