@@ -1,0 +1,247 @@
+<header class="gtop">
+ <div class="eyebrow">Unidad 6 · Derivados · Guía 3</div>
+ <h1>Opciones y gestión de riesgo</h1>
+ <p class="lead">El derecho, sin la obligación, de comprar o vender a un precio pactado: calls y puts, su perfil de pago, el valor intrínseco y el temporal, la paridad put-call, y lo que enseñan las crisis, con el caso de LTCM, sobre el apalancamiento y el riesgo de contraparte.</p>
+ <div class="time">Unas 2 horas y media en total · 5 partes · Fuente: módulo de Renta Fija y Derivados (D. Marín), clase 3; Instrumentos financieros derivados (D. Marín); BKM caps. 20 y 21; Hull.</div>
+ <div class="figs">
+  <div><b>{{be_c|cop}}</b><div class="k">Punto de equilibrio de una call</div><div class="d">Strike de $4.150 más una prima de $160</div></div>
+  <div><b>{{P4|cop2}}</b><div class="k">Put por paridad put-call</div><div class="d">Si la call vale $120; el mercado la cotiza en $95</div></div>
+  <div><b>{{lev|n0}} a 1</b><div class="k">Apalancamiento de LTCM a inicios de 1998</div><div class="d">Una caída de 2% en sus activos se llevaba la mitad del capital</div></div>
+ </div>
+</header>
+
+<h2 id="objetivos" data-nav="Objetivos">Lo que vas a poder hacer</h2>
+<ol>
+ <li data-obj>Distinguir una call de una put, los derechos del comprador y las obligaciones del vendedor, y clasificar una opción como ITM, ATM u OTM.</li>
+ <li data-obj>Calcular el payoff, el beneficio neto, la pérdida máxima y el punto de equilibrio de una opción.</li>
+ <li data-obj>Separar la prima en valor intrínseco y valor temporal, y explicar qué los mueve.</li>
+ <li data-obj>Aplicar la paridad put-call para encontrar el precio de una put y detectar un arbitraje.</li>
+ <li data-obj>Explicar las lecciones de gestión de riesgo de las crisis con el caso de LTCM, y la infraestructura de derivados en Colombia.</li>
+</ol>
+
+<h2 id="cal" data-nav="Calentamiento">Calentamiento</h2>
+<p class="small">Unos 5 minutos · Preguntas de concepto. Si fallas, la explicación te dice a qué guía y parte volver.</p>
+<div class="quiz" data-q="cal"></div>
+
+<h2 id="pre" data-nav="Pre-preguntas">Pre-preguntas</h2>
+<p>Respóndelas sin saber. Al final de cada parte vuelves a la tuya.</p>
+<div class="quiz" data-q="pre"></div>
+
+<h2 id="idea" data-nav="La idea central">La idea central</h2>
+<p class="say">Una opción separa la protección de la renuncia: el comprador paga una prima por cubrirse sin perder la ganancia si el precio se mueve a su favor; el vendedor cobra esa prima a cambio de asumir el riesgo.</p>
+<p>Después de la primera parte, sobre calls y puts, vienen cuatro ideas:</p>
+<ol>
+ <li><b>El comprador de una opción pierde como máximo la prima</b>, y gana solo si el precio pasa el punto de equilibrio (parte 2).</li>
+ <li><b>La prima tiene dos partes</b>: lo que valdría ejercer hoy y el valor de que el precio todavía pueda moverse (parte 3).</li>
+ <li><b>Una call, una put y un forward están atados por no arbitraje</b>: conocidos dos, sale el tercero (parte 4).</li>
+ <li><b>Los derivados reparten el riesgo, pero con apalancamiento y contrapartes concentradas pueden volverlo sistémico</b> (parte 5).</li>
+</ol>
+
+<h2 id="simbolos" data-nav="Símbolos">Símbolos</h2>
+<div class="scroll"><table>
+ <tr><th>Símbolo</th><th>Qué es</th><th>Ejemplo de la guía</th></tr>
+ <tr><td><i>K</i></td><td>Precio de ejercicio (strike).</td><td class="r">$4.150</td></tr>
+ <tr><td><i>C</i>, <i>P</i></td><td>Prima de la call y de la put.</td><td class="r">$160 y $90</td></tr>
+ <tr><td><i>S</i>, <i>S</i><sub>T</sub></td><td>Precio del subyacente hoy y al vencimiento.</td><td class="r">$4.250</td></tr>
+ <tr><td><i>F</i></td><td>Forward al mismo plazo.</td><td class="r">{{F|cop2}}</td></tr>
+ <tr><td>DF</td><td>Factor de descuento en pesos: 1/(1 + <i>r</i><sub>COP</sub>)<sup>t</sup>.</td><td class="r">{{DF|n4}}</td></tr>
+</table></div>
+
+<!-- ===================== PARTE 1 ===================== -->
+<div class="part"></div>
+<h2 id="p1" data-nav="1. Call y put">1. Calls y puts</h2>
+<div class="time">Unos 25 minutos</div>
+<div class="q-lead">Un importador quiere protegerse de que el dólar suba, pero si el dólar baja no quiere quedar amarrado a un precio alto, como con un forward. ¿Qué instrumento necesita?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Qué tendría que tener ese contrato: una obligación de comprar o solo un derecho?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Una <b>opción</b> da el derecho, pero no la obligación, de comprar o vender el subyacente a un precio pactado (el <b>strike</b>, <i>K</i>) en o hasta una fecha. El comprador paga una <b>prima</b>; el vendedor la cobra y queda obligado si el comprador ejerce.</p>
+<div class="scroll"><table>
+ <tr><th></th><th>Call</th><th>Put</th></tr>
+ <tr><td>Comprador (largo)</td><td>Derecho a comprar a <i>K</i></td><td>Derecho a vender a <i>K</i></td></tr>
+ <tr><td>Vendedor (corto)</td><td>Obligación de vender a <i>K</i> si le ejercen</td><td>Obligación de comprar a <i>K</i> si le ejercen</td></tr>
+ <tr><td>El comprador gana si</td><td>El precio sube</td><td>El precio baja</td></tr>
+ <tr><td>Uso típico de cobertura</td><td>Importador: protegerse de un dólar al alza</td><td>Exportador: protegerse de un dólar a la baja</td></tr>
+</table></div>
+<p>Una opción <b>europea</b> solo se ejerce al vencimiento; una <b>americana</b>, en cualquier momento hasta el vencimiento.</p>
+<h4>Dentro, en o fuera del dinero</h4>
+<div class="scroll"><table>
+ <tr><th></th><th>Call</th><th>Put</th></tr>
+ <tr><td>Dentro del dinero (ITM)</td><td><i>S</i> &gt; <i>K</i></td><td><i>S</i> &lt; <i>K</i></td></tr>
+ <tr><td>En el dinero (ATM)</td><td><i>S</i> ≈ <i>K</i></td><td><i>S</i> ≈ <i>K</i></td></tr>
+ <tr><td>Fuera del dinero (OTM)</td><td><i>S</i> &lt; <i>K</i></td><td><i>S</i> &gt; <i>K</i></td></tr>
+</table></div>
+<p>Para la pregunta inicial: necesita comprar una <b>call</b> sobre el dólar. Con el spot en $4.250, una call con strike de $4.150 está dentro del dinero; una con strike de $4.300, fuera.</p>
+</div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p1"></div>
+
+<!-- ===================== PARTE 2 ===================== -->
+<div class="part"></div>
+<h2 id="p2" data-nav="2. Payoff">2. Payoff, beneficio y punto de equilibrio</h2>
+<div class="time">Unos 35 minutos</div>
+<div class="q-lead">El importador compra una call de USD 1.000.000 con strike de $4.150 y prima de $160. Al vencimiento el dólar está en $4.200. ¿Ganó?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Ejerce? ¿Le alcanza lo que gana al ejercer para recuperar la prima?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<div class="formula">Payoff<sub>call</sub> = máx(<i>S</i><sub>T</sub> − <i>K</i>, 0)  ·  Payoff<sub>put</sub> = máx(<i>K</i> − <i>S</i><sub>T</sub>, 0)  ·  Beneficio = Payoff − Prima<span class="fn">Para el comprador; el vendedor tiene los signos contrarios · BKM cap. 20</span></div>
+<div class="formula">Equilibrio<sub>call</sub> = <i>K</i> + <i>C</i>  ·  Equilibrio<sub>put</sub> = <i>K</i> − <i>P</i><span class="fn">El precio al vencimiento en que el comprador recupera la prima</span></div>
+<h4>Ejemplo resuelto: la call del importador</h4>
+<div class="scroll"><table>
+ <tr><th>Spot al vencimiento</th><th>¿Ejerce?</th><th>Payoff por dólar</th><th>Beneficio por dólar</th></tr>
+ <tr><td class="r">$4.500</td><td>Sí</td><td class="r">{{pay_a|n0}}</td><td class="r">+{{ben_a|n0}}</td></tr>
+ <tr><td class="r">$4.200</td><td>Sí</td><td class="r">{{pay_b|n0}}</td><td class="r">{{ben_b|n0}}</td></tr>
+ <tr><td class="r">$4.000</td><td>No</td><td class="r">0</td><td class="r">{{ben_d|n0}}</td></tr>
+</table></div>
+<p>Para la pregunta inicial: ejerce, porque comprar a $4.150 es mejor que a $4.200, pero los $50 no recuperan la prima de $160: pierde $110 por dólar. Empieza a tener beneficio por encima de <b>{{be_c|cop}}</b>. Su pérdida máxima es la prima: {{perd_max|cop}} en total, si el dólar termina en $4.150 o menos. Con el dólar en $4.500 gana {{ben_tot_a|cop}}.</p>
+<p>Visto como cobertura: el importador nunca paga más de 4.150 + 160 = $4.310 por dólar, y si el dólar baja, compra al spot y solo pierde la prima. Es un seguro: el forward fija el precio; la call le pone un techo.</p>
+<h4>La put del exportador y el vendedor</h4>
+<p>Un exportador compra una put con strike de $4.100 y prima de $90: su equilibrio es {{be_p|cop}}. Si el dólar cae a $3.900, ejerce, vende a $4.100 y su beneficio es 200 − 90 = {{benp_x|n0}} por dólar.</p>
+<p>El <b>vendedor</b> de una opción tiene el perfil inverso: gana como máximo la prima, y su pérdida puede ser muy grande (ilimitada en una call vendida, porque el precio puede subir sin límite).</p>
+</div>
+<div class="lab" data-lab="payoff"></div>
+<div class="ej" data-e="e-ben"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p2"></div>
+<div class="prerev" data-pre="0"></div>
+
+<!-- ===================== PARTE 3 ===================== -->
+<div class="part"></div>
+<h2 id="p3" data-nav="3. Intrínseco y temporal">3. Valor intrínseco y valor temporal</h2>
+<div class="time">Unos 25 minutos</div>
+<div class="q-lead">La call con strike de $4.150 cuesta $160 y el dólar está en $4.250. Si la ejercieras hoy ganarías $100. ¿Por qué alguien paga $60 más?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Qué puede pasar con el dólar de aquí al vencimiento? ¿La opción te obliga a perder si baja?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<div class="formula">Valor intrínseco<sub>call</sub> = máx(<i>S</i> − <i>K</i>, 0)  ·  Valor temporal = Prima − Valor intrínseco<span class="fn">Para la put, el intrínseco es máx(K − S, 0)</span></div>
+<ul>
+ <li><b>Valor intrínseco</b>: lo que valdría ejercer ahora mismo: 4.250 − 4.150 = <b>{{vi|n0}}</b>.</li>
+ <li><b>Valor temporal</b>: el resto, 160 − 100 = <b>{{vt|n0}}</b> ({{vt_pct|pct1}} de la prima). Paga la posibilidad de que el dólar suba más antes del vencimiento, sin el riesgo de perder más que la prima si baja.</li>
+</ul>
+<p>Una opción fuera del dinero no tiene valor intrínseco: una call con strike de $4.300 y prima de $70 es 100% valor temporal. Al vencimiento, el valor temporal desaparece y la opción vale solo su intrínseco.</p>
+<h4>Qué mueve la prima</h4>
+<div class="scroll"><table>
+ <tr><th>Si sube…</th><th>La call</th><th>La put</th></tr>
+ <tr><td>El precio del subyacente</td><td>Sube</td><td>Baja</td></tr>
+ <tr><td>El strike</td><td>Baja</td><td>Sube</td></tr>
+ <tr><td>La volatilidad</td><td>Sube</td><td>Sube</td></tr>
+ <tr><td>El plazo</td><td>Sube (en general)</td><td>Sube (en general)</td></tr>
+ <tr><td>La tasa de interés (en pesos)</td><td>Sube</td><td>Baja</td></tr>
+</table></div>
+<p>La volatilidad es la más importante para el valor temporal: más incertidumbre, más vale el derecho de esperar. BKM (cap. 21) desarrolla los modelos de valoración, binomial y Black-Scholes.</p>
+</div>
+<div class="ej" data-e="e-vt"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p3"></div>
+<div class="prerev" data-pre="1"></div>
+
+<h2 id="control" data-nav="Punto de control">Punto de control</h2>
+<p>Vas en la mitad. Cuatro preguntas sobre las partes 1 a 3: si aciertas tres o más, sigue.</p>
+<div class="quiz" data-q="pc"></div>
+
+<!-- ===================== PARTE 4 ===================== -->
+<div class="part"></div>
+<h2 id="p4" data-nav="4. Paridad put-call">4. Paridad put-call</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">Una call europea sobre el dólar a 6 meses con strike de $4.100 vale $120. ¿Cuánto debería valer la put con el mismo strike y plazo?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Comprar una call y vender una put con el mismo strike, ¿a qué contrato se parece?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Comprar una call y vender una put con el mismo strike y vencimiento da, al vencimiento, <i>S</i><sub>T</sub> − <i>K</i> en cualquier escenario: es lo mismo que comprar forward a <i>K</i>. Por no arbitraje, deben costar lo mismo hoy:</p>
+<div class="formula"><i>C</i> − <i>P</i> = (<i>F</i> − <i>K</i>) × DF  ·  DF = 1/(1 + <i>r</i><sub>COP</sub>)<sup>t</sup><span class="fn">Opciones europeas sobre una divisa; para acciones sin dividendos, C − P = S − K descontado a la tasa libre de riesgo · BKM cap. 20</span></div>
+<h4>Ejemplo resuelto</h4>
+<p>Con el spot en $4.000, tasas de 10% en pesos y 4% en dólares y 6 meses, el forward es {{F|cop2}} (Guía 1) y DF = 1/1,10<sup>0,5</sup> = {{DF|n4}}.</p>
+<ul>
+ <li>(<i>F</i> − <i>K</i>) × DF = (4.113,77 − 4.100) × {{DF|n4}} = {{FKDF|n2}}.</li>
+ <li><i>P</i> = <i>C</i> − {{FKDF|n2}} = 120 − {{FKDF|n2}} = <b>{{P4|cop2}}</b>.</li>
+</ul>
+<h4>Si el mercado no la respeta</h4>
+<p>Si la put cotiza en $95, está barata frente a su valor de paridad: la diferencia es {{arb|n2}} por dólar. La estrategia: compras la put barata y vendes la call, y con eso quedas corto sintético en forward a $4.100; lo cubres comprando forward a {{F|cop2}}. Al vencimiento las posiciones se cancelan en cualquier escenario, y te quedas con la diferencia: unos {{arb_tot|cop}} por cada millón de dólares, sin riesgo (antes de costos).</p>
+<p>La paridad no dice cuánto vale cada opción por sí sola, pero sí cómo se relacionan: conocida una, la otra queda fija.</p>
+</div>
+<div class="lab" data-lab="paridad"></div>
+<div class="ej" data-e="e-pc"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p4"></div>
+<div class="prerev" data-pre="2"></div>
+
+<!-- ===================== PARTE 5 ===================== -->
+<div class="part"></div>
+<h2 id="p5" data-nav="5. LTCM y riesgo">5. Lo que enseñan las crisis: LTCM</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">Un fondo con dos premios Nobel entre sus socios apuesta a que precios muy parecidos convergen. Usa modelos excelentes. ¿Cómo puede quebrar?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Recuerda el cuasiarbitraje de la Unidad 3: ¿qué pasa si la brecha se amplía en vez de cerrarse, y estás muy apalancado?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>La clase resume en cuatro lecciones lo que enseñan las crisis:</p>
+<ul>
+ <li><b>Apalancamiento excesivo</b>: multiplica ganancias y pérdidas; pequeños movimientos de mercado generan pérdidas muy grandes sobre el capital.</li>
+ <li><b>Riesgo de contraparte</b>: en contratos OTC, la solvencia de la contraparte es tan relevante como el precio del subyacente.</li>
+ <li><b>Riesgo de liquidez</b>: hay que poder cerrar o ajustar una posición cuando el mercado se mueve en contra, no solo cuando conviene.</li>
+ <li><b>Interconexión sistémica</b>: muchas contrapartes expuestas al mismo riesgo pueden amplificar un choque local a todo el sistema.</li>
+</ul>
+<h4>El caso de Long-Term Capital Management</h4>
+<p>LTCM empezó a operar en 1994 y entre sus socios estaban Robert Merton y Myron Scholes. Su estrategia central era el cuasiarbitraje: comprar el activo un poco más barato y vender el parecido un poco más caro, esperando la convergencia, en renta fija y en otros mercados. Las brechas eran tan pequeñas que necesitaba mucho apalancamiento para que valieran la pena:</p>
+<ul>
+ <li>A comienzos de 1998 tenía un patrimonio de unos US$4.700 millones y activos de unos US$129.000 millones: un apalancamiento de más de 25 a 1, sin contar sus derivados fuera de balance.</li>
+ <li>Con esa estructura, una caída de 2% en el valor de sus activos ({{loss|n2}} mil millones de dólares) se llevaba {{loss_E|pct0}} de su capital.</li>
+ <li>En 1998, la crisis rusa llevó a los inversionistas a refugiarse en los activos más seguros y líquidos. Las brechas que LTCM esperaba que se cerraran se ampliaron, y en menos de cuatro meses perdió unos US$4.600 millones.</li>
+ <li>El 23 de septiembre de 1998, 14 bancos y firmas de valores aportaron US$3.600 millones para evitar su quiebra, en un acuerdo facilitado por la Reserva Federal de Nueva York, que no puso fondos propios. Temía que una liquidación forzada de sus posiciones arrastrara a sus muchas contrapartes.</li>
+</ul>
+<p>Las cuatro lecciones aparecen juntas: el apalancamiento convirtió brechas pequeñas en pérdidas enormes; no había liquidez para salir cuando todos querían vender lo mismo; y como los grandes bancos eran sus contrapartes y tenían posiciones parecidas, el problema de un fondo amenazaba al sistema. Es el riesgo de modelo de la Unidad 3: la relación histórica dejó de valer justo cuando más importaba.</p>
+<h4>La infraestructura en Colombia</h4>
+<ul>
+ <li><b>BVC</b>: negocia derivados estandarizados (sobre TES, TRM y tasas).</li>
+ <li><b>CRCC</b>: la Cámara de Riesgo Central de Contraparte compensa y liquida, y mitiga el riesgo de contraparte.</li>
+ <li><b>Mercado OTC de forwards</b>: forwards de divisas negociados bilateralmente entre bancos y clientes corporativos.</li>
+ <li><b>Regulación</b>: la Superintendencia Financiera y el Banco de la República supervisan y regulan estos mercados.</li>
+</ul>
+<div class="en-juego"><div class="lbl">En el juego</div><p>Riskbusters compró una put sobre el SPY como cobertura del riesgo de mercado de su portafolio de acciones. Como el mercado no cayó lo suficiente en la ventana del juego, la put perdió buena parte de su prima, que era casi todo valor temporal, y junto con la posición en BR explicó la mayor parte de las pérdidas del portafolio. Es la otra cara del seguro: si el riesgo no se materializa, se pierde la prima. Juzgar la cobertura por ese resultado, y no por si era razonable cuando se tomó, es confundir el resultado con el proceso.</p></div>
+</div>
+<div class="ej" data-e="e-lev"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p5"></div>
+<div class="prerev" data-pre="3"></div>
+
+<!-- ===================== CIERRE ===================== -->
+<h2 id="receta" data-nav="Receta">La receta</h2>
+<ol>
+ <li><b>Escoge el instrumento por el riesgo</b>: call si te preocupa que suba, put si te preocupa que baje.</li>
+ <li><b>Clasifica la opción</b> (ITM, ATM, OTM) y separa su prima en intrínseco y temporal.</li>
+ <li><b>Calcula el punto de equilibrio</b> (<i>K</i> + <i>C</i> o <i>K</i> − <i>P</i>) y la pérdida máxima: la prima, para el comprador.</li>
+ <li><b>Verifica la paridad put-call</b> antes de operar: <i>C</i> − <i>P</i> = (<i>F</i> − <i>K</i>) × DF. Si no se cumple, hay arbitraje.</li>
+ <li><b>Mide el apalancamiento y las contrapartes</b>: qué caída de los activos se lleva tu capital, y quién te debe si gana tu derivado.</li>
+</ol>
+
+<h2 id="formulas" data-nav="Fórmulas">Fórmulas</h2>
+<div class="scroll"><table class="form">
+<tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
+<tr><td class="fx">Payoff<sub>call</sub> = máx(<i>S</i><sub>T</sub> − <i>K</i>, 0)</td><td>Pago de una call al vencimiento</td><td><i>S</i><sub>T</sub> = 4.500: {{pay_a|n0}}</td><td><a href="#p2">2.1</a></td></tr>
+<tr><td class="fx">Equilibrio<sub>call</sub> = <i>K</i> + <i>C</i></td><td>Punto de equilibrio de una call</td><td>4.150 + 160 = {{be_c|cop}}</td><td><a href="#p2">2.2</a></td></tr>
+<tr><td class="fx">Valor temporal = Prima − máx(<i>S</i> − <i>K</i>, 0)</td><td>Parte de la prima que paga la espera</td><td>160 − 100 = {{vt|n0}}</td><td><a href="#p3">3.1</a></td></tr>
+<tr><td class="fx"><i>C</i> − <i>P</i> = (<i>F</i> − <i>K</i>) × DF</td><td>Paridad put-call sobre divisas</td><td><i>P</i> = 120 − 13,13 = {{P4|cop2}}</td><td><a href="#p4">4.1</a></td></tr>
+<tr><td class="fx">Pérdida/Capital = Caída de los activos × Activos/Capital</td><td>Efecto del apalancamiento</td><td>2% × 27,4 = {{loss_E|pct0}}</td><td><a href="#p5">5.1</a></td></tr>
+</table></div>
+
+<h2 id="dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
+<p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
+<div class="quiz" data-q="dom"></div>
+
+<h2 id="abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
+<p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>
+<div class="ab" data-a="0"></div>
+<div class="ab" data-a="1"></div>
+<div class="ab" data-a="2"></div>
+
+<h2 id="prof" data-nav="Profundización">Profundización · Lecturas para ir más allá</h2>
+<ul>
+ <li>BKM, cap. 20 (Options Markets: Introduction) y cap. 21 (Option Valuation): payoffs, estrategias, paridad put-call, modelo binomial y Black-Scholes.</li>
+ <li>Hull, J., <i>Options, Futures, and Other Derivatives</i>, caps. 10 a 15: propiedades de las opciones, estrategias y valoración.</li>
+ <li>Federal Reserve History, «Near Failure of Long-Term Capital Management»: la cronología del rescate de 1998.</li>
+ <li>Lowenstein, R., <i>When Genius Failed</i> (2000): la historia de LTCM contada en detalle.</li>
+</ul>
+
+<h2 id="bib" data-nav="Bibliografía">Bibliografía</h2>
+<ul>
+ <li>Marín, D. (2026). <i>Mercados Financieros: Renta Fija y Derivados</i>, clase 3. Notas de clase, MFAC, Universidad EAFIT.</li>
+ <li>Marín, D. (2026). <i>Instrumentos financieros derivados</i>. Notas de clase, MFAC, Universidad EAFIT.</li>
+ <li>Bodie, Z., Kane, A. y Marcus, A. J. (2018). <i>Investments</i> (11.ª ed.), caps. 20 y 21. McGraw-Hill.</li>
+ <li>Hull, J. C. (2022). <i>Options, Futures, and Other Derivatives</i> (11.ª ed.). Pearson.</li>
+ <li>Fleming, M. y Liu, W. Near Failure of Long-Term Capital Management. Federal Reserve History.</li>
+</ul>
+<div class="navp"><a href="#u6g2">← Unidad 6 · Guía 2</a><a href="#u1g1">Unidad 1 · Guía 1 →</a></div>
