@@ -78,10 +78,35 @@ def validar_guia(gid, html, banco, ejs, partes, objetivos):
     if len(filas) < 3: E.append('tabla de Fórmulas: menos de 3 filas con la forma estándar')
     return E, W
 
+RESERVADAS = {'F', 'Math', 'Number', 'String', 'Object', 'Array', 'JSON', 'Infinity', 'NaN', 'undefined', 'arguments', 'eval',
+              'new', 'var', 'let', 'const', 'if', 'else', 'for', 'in', 'of', 'do', 'while', 'return', 'function', 'this', 'class', 'delete', 'case', 'default'}
+
+def validar_nombres(ejs):
+    """Las variables de un ejercicio no pueden llamarse F (es finlib.js) ni como una palabra reservada de JavaScript."""
+    E = []
+    for t in ejs:
+        for sec in ('params', 'calc', 'texto'):
+            for k in t.get(sec, {}):
+                if k in RESERVADAS: E.append(f'ejercicio {t.get("id")}: la variable «{k}» de {sec} choca con un nombre reservado; usa otro (por ejemplo Fw)')
+    return E
+
+def validar_referencias(partes_por_guia, textos):
+    """Toda referencia «Unidad X, Guía Y, parte Z» debe apuntar a una guía disponible y a una parte que exista.
+    partes_por_guia: {gid: {p1, p2, ...}}; textos: {gid: texto de guia.html + banco.json}."""
+    E = []
+    for gid, t in textos.items():
+        for u, g, p in sorted(set(re.findall(r'Unidad (\d+), Guía (\d+), parte (\d+)', t))):
+            k = f'u{u}g{g}'
+            if k not in partes_por_guia: E.append(f'{gid}: cita la Unidad {u}, Guía {g}, que no está disponible')
+            elif f'p{p}' not in partes_por_guia[k]: E.append(f'{gid}: cita la Unidad {u}, Guía {g}, parte {p}, que no existe')
+    return E
+
 def validar_ejercicios(ejs, n=400):
     """Ejecuta cada plantilla n veces en Node con finlib.js: respuesta finita, textos completos
     y la respuesta formateada debe pasar su propia revisión (ida y vuelta)."""
     if not ejs: return [], []
+    pre = validar_nombres(ejs)
+    if pre: return pre, []
     code = """
 const FIN=require(%s); const T=%s; const out=[];
 for(const t of T){let bad=new Set(); for(let k=0;k<%d;k++){let V;try{V=FIN.ejGen(t,k===0&&!!t.base)}catch(e){bad.add('error: '+e.message);break}

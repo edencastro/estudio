@@ -125,6 +125,10 @@ def main(curso_dir, out, solo_validar=False):
             errores += len(E)
             print(f'{g["id"]}: {len(E)} errores, {len(W)} advertencias, {n} fórmulas en MathML, {len(datos["formulas"])} filas de fórmulas, {len(datos["ejercicios"])} ejercicios')
             res[g['id']] = (html, datos, d)
+    # referencias cruzadas entre guías («Unidad X, Guía Y, parte Z»)
+    partes = {gid: {q['id'] for q in datos['partes']} for gid, (html, datos, d) in res.items()}
+    textos = {gid: html + json.dumps(datos['banco'], ensure_ascii=False) for gid, (html, datos, d) in res.items()}
+    for e in validar.validar_referencias(partes, textos): print(f'  ERROR {e}'); errores += 1
     if errores: print(f'\n{errores} errores: no se construye.'); sys.exit(1)
     if solo_validar or not out: return
     for sub in ('guias', 'data'): os.makedirs(os.path.join(out, sub), exist_ok=True)
