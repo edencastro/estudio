@@ -1,0 +1,378 @@
+[
+ {
+  "id": "e-linea",
+  "parte": "p1",
+  "titulo": "Ahora tú · Línea de tendencia",
+  "enun": "Una acción hizo pisos en {P1|cop} el día {t1} y en {P2|cop} el día {t2}. Si la tendencia sigue, ¿dónde estará la línea el día {t3}?",
+  "params": {
+   "P1": {
+    "de": [
+     1000,
+     30000
+    ],
+    "paso": 50
+   },
+   "g": {
+    "de": [
+     -0.15,
+     0.2
+    ],
+    "paso": 0.01
+   },
+   "t1": {
+    "de": [
+     1,
+     20
+    ],
+    "paso": 1
+   },
+   "d": {
+    "de": [
+     5,
+     30
+    ],
+    "paso": 1
+   },
+   "e": {
+    "de": [
+     5,
+     30
+    ],
+    "paso": 1
+   }
+  },
+  "base": {
+   "P1": 2000,
+   "g": 0.1,
+   "t1": 10,
+   "d": 20,
+   "e": 15
+  },
+  "si": "Math.abs(g)>0.005",
+  "calc": {
+   "P2": "Math.round(P1*(1+g)/10)*10",
+   "t2": "t1+d",
+   "t3": "t1+d+e",
+   "m": "(Math.round(P1*(1+g)/10)*10-P1)/d",
+   "R": "Math.round(P1*(1+g)/10)*10+(Math.round(P1*(1+g)/10)*10-P1)/d*e"
+  },
+  "resp": "R",
+  "fmt": "cop2",
+  "tol": 0.001,
+  "pasos": [
+   "Pendiente: ({P2|cop} − {P1|cop})/({t2} − {t1}) = {m|cop2} por día.",
+   "Día {t3}: {P2|cop} + {m|cop2} × {e} = <b>{R|cop2}</b>."
+  ]
+ },
+ {
+  "id": "e-vela",
+  "parte": "p2",
+  "titulo": "Ahora tú · Leer una vela",
+  "enun": "Una sesión abre en {O|cop}, marca un máximo de {Hi|cop} y un mínimo de {Lo|cop}, y cierra en {C|cop}. ¿Qué porcentaje del rango del día ocupa el cuerpo de la vela?",
+  "params": {
+   "O": {
+    "de": [
+     1000,
+     30000
+    ],
+    "paso": 10
+   },
+   "u": {
+    "de": [
+     0.005,
+     0.04
+    ],
+    "paso": 0.001
+   },
+   "a": {
+    "de": [
+     0.05,
+     0.95
+    ],
+    "paso": 0.05
+   },
+   "s": {
+    "lista": [
+     1,
+     -1
+    ]
+   },
+   "b": {
+    "de": [
+     0,
+     1
+    ],
+    "paso": 0.05
+   }
+  },
+  "base": {
+   "O": 2050,
+   "u": 0.039,
+   "a": 0.75,
+   "s": 1,
+   "b": 0.5
+  },
+  "calc": {
+   "rg": "Math.round(O*u)",
+   "cu": "Math.round(O*u*a)",
+   "C": "O+s*Math.round(O*u*a)",
+   "Lo": "Math.min(O, O+s*Math.round(O*u*a))-Math.round((Math.round(O*u)-Math.round(O*u*a))*b)",
+   "Hi": "Math.min(O, O+s*Math.round(O*u*a))-Math.round((Math.round(O*u)-Math.round(O*u*a))*b)+Math.round(O*u)",
+   "R": "Math.round(O*u*a)/Math.round(O*u)"
+  },
+  "texto": {
+   "lec": "(Math.round(O*u*a)/Math.round(O*u))>=0.7?(s>0?'Cuerpo grande y cierre arriba: dominaron los compradores.':'Cuerpo grande y cierre abajo: dominaron los vendedores.'):((Math.round(O*u*a)/Math.round(O*u))<=0.15?'Cuerpo mínimo: indecisión, como un doji.':'Cuerpo mediano: ninguno dominó del todo; mira las sombras.')"
+  },
+  "si": "Math.round(O*u*a)>0",
+  "resp": "R",
+  "fmt": "pct1",
+  "tol": 0.002,
+  "pasos": [
+   "Cuerpo: |{C|cop} − {O|cop}| = {cu|cop}. Rango: {Hi|cop} − {Lo|cop} = {rg|cop}.",
+   "El cuerpo ocupa {cu|cop}/{rg|cop} = <b>{R|pct1}</b> del rango.",
+   "{lec}"
+  ]
+ },
+ {
+  "id": "e-ema",
+  "parte": "p3",
+  "titulo": "Ahora tú · Media móvil exponencial",
+  "enun": "La EMA de {n} días de una acción vale {E0|cop2} y hoy el precio cierra en {P|cop2}. ¿Cuál es la nueva EMA?",
+  "params": {
+   "n": {
+    "lista": [
+     3,
+     5,
+     9,
+     12,
+     20,
+     26
+    ]
+   },
+   "E0": {
+    "de": [
+     50,
+     5000
+    ],
+    "paso": 1
+   },
+   "c": {
+    "de": [
+     -0.06,
+     0.06
+    ],
+    "paso": 0.005
+   }
+  },
+  "base": {
+   "n": 5,
+   "E0": 108,
+   "c": 0.037037037037037
+  },
+  "si": "Math.abs(c)>0.001",
+  "calc": {
+   "a": "2/(n+1)",
+   "P": "Math.round(E0*(1+c)*100)/100",
+   "R": "2/(n+1)*Math.round(E0*(1+c)*100)/100+(1-2/(n+1))*E0"
+  },
+  "resp": "R",
+  "fmt": "cop2",
+  "tol": 0.0005,
+  "pasos": [
+   "Peso del precio de hoy: α = 2/({n} + 1) = {a|n4}.",
+   "EMA = {a|n4} × {P|cop2} + (1 − {a|n4}) × {E0|cop2} = <b>{R|cop2}</b>."
+  ]
+ },
+ {
+  "id": "e-rsi",
+  "parte": "p4",
+  "titulo": "Ahora tú · RSI",
+  "enun": "En los últimos 14 días, la ganancia promedio de los días al alza fue {G|n2} y la pérdida promedio de los días a la baja fue {L|n2}. ¿Cuál es el RSI?",
+  "params": {
+   "G": {
+    "de": [
+     0.1,
+     3
+    ],
+    "paso": 0.05
+   },
+   "L": {
+    "de": [
+     0.1,
+     3
+    ],
+    "paso": 0.05
+   }
+  },
+  "base": {
+   "G": 1.2,
+   "L": 0.8
+  },
+  "calc": {
+   "RS": "G/L",
+   "R": "100-100/(1+G/L)"
+  },
+  "texto": {
+   "zona": "(100-100/(1+G/L))>70?'Más de 70: zona de sobrecompra, señal de venta según la regla.':((100-100/(1+G/L))<30?'Menos de 30: zona de sobreventa, señal de compra según la regla.':'Entre 30 y 70: zona neutral.')"
+  },
+  "resp": "R",
+  "fmt": "n2",
+  "tol": 0.002,
+  "pasos": [
+   "RS = {G|n2}/{L|n2} = {RS|n4}.",
+   "RSI = 100 − 100/(1 + {RS|n4}) = <b>{R|n2}</b>.",
+   "{zona}"
+  ]
+ },
+ {
+  "id": "e-boll",
+  "parte": "p4",
+  "titulo": "Ahora tú · Bandas de Bollinger",
+  "enun": "La media móvil de 20 días es {S|cop2} y la desviación estándar de 20 días es {D|cop2}. ¿Dónde está la banda inferior de Bollinger?",
+  "params": {
+   "S": {
+    "de": [
+     500,
+     40000
+    ],
+    "paso": 10
+   },
+   "v": {
+    "de": [
+     0.005,
+     0.05
+    ],
+    "paso": 0.001
+   }
+  },
+  "base": {
+   "S": 2000,
+   "v": 0.025
+  },
+  "calc": {
+   "D": "Math.round(S*v*100)/100",
+   "sup": "S+2*Math.round(S*v*100)/100",
+   "R": "S-2*Math.round(S*v*100)/100"
+  },
+  "resp": "R",
+  "fmt": "cop2",
+  "tol": 0.0005,
+  "pasos": [
+   "Banda inferior = SMA − 2 × σ = {S|cop2} − 2 × {D|cop2} = <b>{R|cop2}</b>.",
+   "La superior está en {sup|cop2}. Si el precio cae bajo {R|cop2}, la regla da señal de compra."
+  ]
+ },
+ {
+  "id": "e-esp",
+  "parte": "p5",
+  "titulo": "Ahora tú · Esperanza por operación",
+  "enun": "Una estrategia acierta {p|pct0} de las veces. Cuando gana, gana {G|pct1} en promedio; cuando pierde, pierde {L|pct1}. Los costos son {c|pct2} por operación. ¿Cuál es la esperanza por operación?",
+  "params": {
+   "p": {
+    "de": [
+     0.3,
+     0.7
+    ],
+    "paso": 0.01
+   },
+   "G": {
+    "de": [
+     0.01,
+     0.06
+    ],
+    "paso": 0.001
+   },
+   "L": {
+    "de": [
+     0.01,
+     0.05
+    ],
+    "paso": 0.001
+   },
+   "c": {
+    "lista": [
+     0,
+     0.001,
+     0.002,
+     0.003,
+     0.005
+    ]
+   }
+  },
+  "base": {
+   "p": 0.45,
+   "G": 0.03,
+   "L": 0.02,
+   "c": 0.002
+  },
+  "calc": {
+   "a": "p*G",
+   "b": "(1-p)*L",
+   "R": "p*G-(1-p)*L-c"
+  },
+  "si": "Math.abs(p*G-(1-p)*L-c)>0.0002",
+  "resp": "R",
+  "fmt": "pct3",
+  "tol": 0.003,
+  "pasos": [
+   "Parte ganadora: {p|pct0} × {G|pct1} = {a|pct3}. Parte perdedora: (1 − {p|pct0}) × {L|pct1} = {b|pct3}.",
+   "E = {a|pct3} − {b|pct3} − {c|pct2} = <b>{R|pct3}</b>."
+  ]
+ },
+ {
+  "id": "e-t",
+  "parte": "p5",
+  "titulo": "Ahora tú · ¿Es suerte?",
+  "enun": "Un backtest de {n} operaciones rinde en promedio {m|pct2} por operación, con una desviación estándar de {s|pct1}. ¿Cuál es el estadístico t?",
+  "params": {
+   "n": {
+    "lista": [
+     25,
+     36,
+     49,
+     64,
+     100,
+     144,
+     225,
+     400
+    ]
+   },
+   "m": {
+    "de": [
+     0.0005,
+     0.01
+    ],
+    "paso": 0.0005
+   },
+   "s": {
+    "de": [
+     0.01,
+     0.05
+    ],
+    "paso": 0.005
+   }
+  },
+  "base": {
+   "n": 100,
+   "m": 0.003,
+   "s": 0.03
+  },
+  "calc": {
+   "rn": "Math.sqrt(n)",
+   "ee": "s/Math.sqrt(n)",
+   "R": "m/(s/Math.sqrt(n))"
+  },
+  "texto": {
+   "con": "m/(s/Math.sqrt(n))>=2?'Con t de 2 o más, el resultado difícilmente es azar (si probaste una sola regla).':'Con t menor que 2, no se distingue del azar.'"
+  },
+  "resp": "R",
+  "fmt": "n2",
+  "tol": 0.01,
+  "pasos": [
+   "Error estándar del promedio: {s|pct1}/√{n} = {s|pct1}/{rn|n0} = {ee|pct3}.",
+   "t = {m|pct2}/{ee|pct3} = <b>{R|n2}</b>.",
+   "{con}"
+  ],
+  "si": "m/(s/Math.sqrt(n))>=0.5"
+ }
+]

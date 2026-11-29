@@ -1,0 +1,267 @@
+<header class="gtop">
+ <div class="eyebrow">Unidad 4 · Análisis técnico y fundamental · Guía 1</div>
+ <h1>Análisis técnico</h1>
+ <p class="lead">Las herramientas con las que el análisis técnico busca señales de compra y venta en los precios pasados: tendencias, soportes, velas, medias móviles, Bollinger, RSI y MACD. Y la prueba que todas deben pasar: el backtesting.</p>
+ <div class="time">Unas 2 horas y media en total · 5 partes · Fuente: Renta variable, clase 4 (J. Restrepo); BKM caps. 11 y 12.</div>
+ <div class="figs">
+  <div><b>$1.900 – $2.100</b><div class="k">Bandas de Bollinger</div><div class="d">Media de 20 días ± 2 desviaciones</div></div>
+  <div><b>60</b><div class="k">RSI</div><div class="d">Ganancia promedio 1,2 frente a pérdida promedio 0,8</div></div>
+  <div><b>t = 1,0</b><div class="k">Backtest de 100 operaciones</div><div class="d">Rinde 0,3% por operación, pero no es significativo</div></div>
+ </div>
+</header>
+
+<h2 id="u4g1-objetivos" data-nav="Objetivos">Lo que vas a poder hacer</h2>
+<ol>
+ <li data-obj>Explicar los supuestos del análisis técnico y trazar tendencias, soportes y resistencias.</li>
+ <li data-obj>Leer una vela japonesa y reconocer los patrones de reversión y de continuación más usados.</li>
+ <li data-obj>Calcular medias móviles simples y exponenciales e interpretar las señales de cruce.</li>
+ <li data-obj>Calcular e interpretar las bandas de Bollinger, el RSI y el MACD.</li>
+ <li data-obj>Evaluar una estrategia técnica con backtesting: esperanza por operación, significancia y costos.</li>
+</ol>
+
+<h2 id="u4g1-cal" data-nav="Calentamiento">Calentamiento</h2>
+<p class="small">Unos 5 minutos · Preguntas de concepto. Si fallas, la explicación te dice a qué guía y parte volver.</p>
+<div class="quiz" data-q="cal"></div>
+
+<h2 id="u4g1-pre" data-nav="Pre-preguntas">Pre-preguntas</h2>
+<p>Respóndelas sin saber. Al final de cada parte vuelves a la tuya.</p>
+<div class="quiz" data-q="pre"></div>
+
+<h2 id="u4g1-idea" data-nav="La idea central">La idea central</h2>
+<p class="say">El análisis técnico supone que los precios no se mueven al azar y que sus patrones se repiten; cada herramienta es una forma de resumir el pasado, y solo sirve si, después de costos, predice mejor que el azar.</p>
+<p>Después de la primera parte, sobre tendencias y soportes, vienen cuatro ideas:</p>
+<ol>
+ <li><b>Una vela resume una sesión en cuatro precios</b>, y algunas combinaciones anticipan pausas o giros (parte 2).</li>
+ <li><b>Las medias móviles filtran el ruido</b>: sus cruces dan señales, que fallan cuando el mercado se mueve de lado (parte 3).</li>
+ <li><b>Bollinger, RSI y MACD miden volatilidad y momento</b>: dicen si un movimiento es normal, exagerado o se está agotando (parte 4).</li>
+ <li><b>Una estrategia vale si su backtest muestra una ganancia significativa después de costos</b>, y no solo una buena racha (parte 5).</li>
+</ol>
+
+<h2 id="u4g1-simbolos" data-nav="Símbolos">Símbolos</h2>
+<div class="scroll"><table>
+ <tr><th>Símbolo</th><th>Qué es</th><th>Ejemplo de la guía</th></tr>
+ <tr><td>SMA(<i>n</i>)</td><td>Media móvil simple de los últimos <i>n</i> cierres.</td><td class="r">SMA(5) = 108,8</td></tr>
+ <tr><td>EMA(<i>n</i>)</td><td>Media móvil exponencial, con peso <i>α</i> = 2/(<i>n</i> + 1).</td><td class="r"><i>α</i> = 1/3</td></tr>
+ <tr><td><i>σ</i><sub>20</sub></td><td>Desviación estándar de los últimos 20 cierres.</td><td class="r">$50</td></tr>
+ <tr><td>RS</td><td>Ganancia promedio sobre pérdida promedio en 14 días.</td><td class="r">1,5</td></tr>
+ <tr><td><i>p</i></td><td>Porcentaje de operaciones ganadoras.</td><td class="r">45%</td></tr>
+ <tr><td><i>t</i></td><td>Estadístico t del rendimiento promedio por operación.</td><td class="r">1,0</td></tr>
+</table></div>
+
+<!-- ===================== PARTE 1 ===================== -->
+<div class="part"></div>
+<h2 id="u4g1-p1" data-nav="1. Tendencias y soportes">1. Supuestos, tendencias y soportes</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">Una acción tocó $2.000 en el día 10 y $2.200 en el día 30, y rebotó las dos veces. Si la tendencia sigue, ¿dónde debería estar el piso el día 45?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Une los dos pisos con una línea recta y prolóngala.</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>El <b>análisis técnico</b> usa datos históricos para identificar patrones, tendencias, fuerza y volatilidad, y pretende predecir los precios para dar señales de compra y venta de corto plazo. Supone tres cosas:</p>
+<ul>
+ <li>Que el precio descuenta toda la información disponible, así que el análisis fundamental no haría falta.</li>
+ <li>Que los movimientos de los precios no son totalmente aleatorios.</li>
+ <li>Que los patrones de formación de precios son predecibles y se pueden deducir de las gráficas.</li>
+</ul>
+<p>Sus indicadores se agrupan en cuatro familias: de <b>tendencia o reversión</b> (patrones, medias móviles, soportes y resistencias), de <b>volatilidad</b> (bandas de Bollinger), de <b>momento</b> (RSI, MACD) y de <b>volumen</b>.</p>
+<div class="atento"><div class="lbl">Un detalle para el lector atento</div><p>El primer supuesto choca con el tercero. Si el precio ya descuenta toda la información, incluida la de sus propios precios pasados, los patrones no deberían servir para predecir: esa es la forma débil de la eficiencia de mercado (BKM cap. 11). El análisis técnico necesita que el mercado sea eficiente con la información fundamental, pero no con la de los precios.</p></div>
+<h4>Tendencias</h4>
+<p>Los precios se mueven en ondas en distintas ventanas de tiempo. Hay zonas de tendencia (<i>trending</i>), alcista o bajista, y zonas de desplazamiento horizontal (<i>trading</i>), dentro de un canal.</p>
+<ul>
+ <li>La <b>línea de tendencia</b> une los pisos en una tendencia alcista y los techos en una bajista.</li>
+ <li>Si el precio la toca y respeta, es un <b>rebote</b>. Si la penetra, es una de las señales más importantes del análisis técnico: un posible cambio de tendencia.</li>
+</ul>
+<div class="formula m"><math display="block"><mtext>Línea</mtext><mrow><mo stretchy="false">(</mo><mi>t</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><msub><mi>P</mi><mrow><mn>2</mn></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mfrac><mrow><msub><mi>P</mi><mrow><mn>2</mn></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msub><mi>P</mi><mrow><mn>1</mn></mrow></msub></mrow><mrow><msub><mi>t</mi><mrow><mn>2</mn></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msub><mi>t</mi><mrow><mn>1</mn></mrow></msub></mrow></mfrac><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mrow><mo stretchy="false">(</mo><mi>t</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msub><mi>t</mi><mrow><mn>2</mn></mrow></msub><mo stretchy="false">)</mo></mrow></math><span class="fn">Recta por dos pisos (P₁ en t₁, P₂ en t₂)</span></div>
+<p>Para la pregunta inicial: la pendiente es (2.200 − 2.000)/(30 − 10) = $10 por día. El día 45 el piso estaría en 2.200 + 10 × 15 = <b>$2.350</b>. Si ese día la acción cotiza en $2.300, rompió la línea: señal de posible cambio de tendencia.</p>
+<h4>Soportes y resistencias</h4>
+<p>Se apoyan en la psicología del mercado:</p>
+<ul>
+ <li><b>Soporte</b>: precio por debajo del cual los vendedores se resisten a vender.</li>
+ <li><b>Resistencia</b>: precio por encima del cual los compradores se resisten a comprar.</li>
+</ul>
+<p>Cada vez que se penetra un soporte, tiende a volverse resistencia, y al revés. ¿Por qué? Quien compró en el antiguo soporte y vio caer el precio querrá vender cuando vuelva allí, para salir sin pérdida: esa oferta frena la subida. Una ruptura que se sostiene es un <i>breakout</i>; una que se devuelve pronto es un <i>fakeout</i>, una ruptura falsa.</p>
+</div>
+<div class="ej" data-e="e-linea"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p1"></div>
+
+<!-- ===================== PARTE 2 ===================== -->
+<div class="part"></div>
+<h2 id="u4g1-p2" data-nav="2. Velas y patrones">2. Velas japonesas y patrones</h2>
+<div class="time">Unos 25 minutos</div>
+<div class="q-lead">Una sesión abre en $2.050, toca un máximo de $2.120 y un mínimo de $2.040, y cierra en $2.110. ¿Qué dice esa vela de quién mandó en el día?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Cerró cerca del máximo o del mínimo? ¿El cuerpo es grande o pequeño frente al rango del día?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Una <b>vela japonesa</b> resume una sesión en cuatro precios: apertura, máximo, mínimo y cierre. El <b>cuerpo</b> va de la apertura al cierre (verde o blanco si cerró arriba, rojo o negro si cerró abajo) y las <b>sombras</b> o mechas llegan al máximo y al mínimo.</p>
+<p>En la pregunta: el cuerpo es 2.110 − 2.050 = $60 de un rango de $80, es decir, 75%, y las sombras son cortas. Los compradores dominaron casi toda la sesión. Una vela así, con cuerpo grande y sombras mínimas, se llama marubozu (en la clase, «marabuzo»).</p>
+<div class="scroll"><table>
+ <tr><th>Alcistas</th><th>Bajistas</th><th>Indecisión</th></tr>
+ <tr><td>Marubozu alcista, martillo, martillo invertido, envolvente alcista, suelos de pinzas, estrella de la mañana, tres soldados blancos</td><td>Marubozu bajista, hombre colgado, estrella fugaz, envolvente bajista, techos de pinzas, estrella del anochecer, tres cuervos negros</td><td>Peonzas (topes giratorios) y doji: equilibrio entre compradores y vendedores; anticipan una pausa o un cambio de tendencia</td></tr>
+</table></div>
+<p>El horizonte importa: con velas diarias hay muchas más señales que con mensuales, pero también más señales erráticas.</p>
+<h4>Patrones de reversión</h4>
+<ul>
+ <li><b>Hombro-cabeza-hombro</b> (H&amp;S): tres picos, el del medio más alto; al romper la línea que une los dos valles (la «línea de cuello»), anticipa una caída. El H&amp;S invertido anticipa una subida.</li>
+ <li><b>Cuñas</b>: el precio se estrecha entre dos líneas de tendencia inclinadas. En la <b>cuña ascendente</b> las dos líneas suben y el soporte es más empinado que la resistencia: suele anticipar que el precio bajará. En la <b>descendente</b> las dos bajan y la resistencia es más empinada: suele anticipar que subirá.</li>
+</ul>
+<h4>Patrones de continuación</h4>
+<p>Los <b>triángulos</b> ascendentes y descendentes: el precio se comprime contra una línea horizontal y suele romper en la dirección de la tendencia previa.</p>
+</div>
+<div class="ej" data-e="e-vela"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p2"></div>
+<div class="prerev" data-pre="0"></div>
+
+<!-- ===================== PARTE 3 ===================== -->
+<div class="part"></div>
+<h2 id="u4g1-p3" data-nav="3. Medias móviles">3. Medias móviles</h2>
+<div class="time">Unos 35 minutos</div>
+<div class="q-lead">Los últimos diez cierres de una acción fueron 100, 102, 101, 104, 106, 105, 108, 110, 109 y 112. ¿La media de 5 días está por encima de la de 10? ¿Qué te dice eso?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Calcula los dos promedios. ¿Cuál reacciona más rápido a los precios recientes?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Las <b>medias móviles</b> son promedios de los precios de cierre que filtran el ruido de corto plazo y muestran una posible tendencia. El período debe escogerse según la acción y el horizonte de la especulación. Las hay simples (SMA), ponderadas (WMA) y exponenciales (EMA).</p>
+<div class="formula m"><math display="block"><mtext>SMA</mtext><mrow><mo stretchy="false">(</mo><mi>n</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mrow><msub><mi>P</mi><mrow><mtext>t</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msub><mi>P</mi><mrow><mtext>t</mtext><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mo>…</mo><mo>+</mo><msub><mi>P</mi><mrow><mtext>t</mtext><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mtext>n</mtext><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mn>1</mn></mrow></msub></mrow><mrow><mi>n</mi></mrow></mfrac></math><math display="block"><msub><mtext>EMA</mtext><mrow><mtext>t</mtext></mrow></msub><mo>=</mo><mi>α</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msub><mi>P</mi><mrow><mtext>t</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>α</mi><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msub><mtext>EMA</mtext><mrow><mtext>t</mtext><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></mrow></msub></math><math display="block"><mtext>con</mtext><mspace width="0.35em"/><mi>α</mi><mo>=</mo><mfrac><mrow><mn>2</mn></mrow><mrow><mi>n</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mn>1</mn></mrow></mfrac></math><span class="fn">La EMA da más peso a los precios recientes</span></div>
+<h4>Ejemplo resuelto</h4>
+<ul>
+ <li>SMA(5) = (105 + 108 + 110 + 109 + 112)/5 = <b>108,8</b>.</li>
+ <li>SMA(10) = 1.057/10 = <b>105,7</b>.</li>
+ <li>La media corta está por encima de la larga: los precios recientes son más altos que los de hace diez días, una señal alcista.</li>
+ <li>EMA(5): <i>α</i> = 2/6 = 1/3. Si la EMA de ayer era 108 y hoy cierra en 112: 1/3 × 112 + 2/3 × 108 = <b>109,33</b>.</li>
+</ul>
+<h4>Las señales</h4>
+<ul>
+ <li><b>Compra (venta)</b>: el precio corta hacia arriba (abajo) las dos medias, o la media corta cruza hacia arriba (abajo) la larga.</li>
+ <li><b>Indicios y confirmaciones</b>: la media corta empieza a subir (bajar), y luego la larga también.</li>
+</ul>
+<p>Los precios a veces no muestran una tendencia clara, pero sus medias sí. El costo es el rezago: la media confirma un movimiento que ya empezó. Y en un mercado lateral, los cruces van y vienen y generan señales falsas que se pagan en comisiones: los <i>whipsaws</i>.</p>
+<div class="en-juego"><div class="lbl">En el juego</div><p>La política de Riskbusters definió su capa de timing como un cruce de medias: largo si la media de 10 días está sobre la de 30, plano o corto si está debajo, con 20 y 50 días como alternativa conservadora. Y declaró de antemano su riesgo conocido: los whipsaws en un mercado lateral. Con el laboratorio puedes ver por qué ese riesgo había que declararlo y no esconderlo.</p></div>
+</div>
+<div class="lab" data-lab="cruce"></div>
+<div class="ej" data-e="e-ema"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p3"></div>
+<div class="prerev" data-pre="1"></div>
+
+<h2 id="u4g1-control" data-nav="Punto de control">Punto de control</h2>
+<p>Vas en la mitad. Cuatro preguntas sobre las partes 1 a 3: si aciertas tres o más, sigue.</p>
+<div class="quiz" data-q="pc"></div>
+
+<!-- ===================== PARTE 4 ===================== -->
+<div class="part"></div>
+<h2 id="u4g1-p4" data-nav="4. Bollinger, RSI y MACD">4. Bollinger, RSI y MACD</h2>
+<div class="time">Unos 35 minutos</div>
+<div class="q-lead">La media de 20 días de una acción es $2.000 y su desviación de 20 días, $50. Hoy cotiza en $2.110. ¿Está cara?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿A cuántas desviaciones de la media está el precio? Recuerda la campana de la Guía 2 de la Unidad 2.</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<h4>Bandas de Bollinger · volatilidad</h4>
+<p>Definen un rango de movimientos «normales» del precio en función de su volatilidad:</p>
+<div class="formula m"><math display="block"><mtext>Banda</mtext><mo>=</mo><msub><mtext>SMA</mtext><mrow><mn>20</mn></mrow></msub><mo>±</mo><mn>2</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msub><mi>σ</mi><mrow><mn>20</mn></mrow></msub></math><span class="fn">Límite inferior: señal de compra; superior: señal de venta</span></div>
+<p>Con una media de $2.000 y una desviación de $50, las bandas van de <b>$1.900</b> a <b>$2.100</b>. A $2.110 el precio está fuera de la banda superior: una señal de venta, según la regla. Pero ojo: en una tendencia fuerte el precio puede «caminar» por la banda durante días. Las bandas se ensanchan cuando sube la volatilidad, como en Ecopetrol durante la pandemia.</p>
+<h4>RSI · sobrecompra y sobreventa</h4>
+<p>El índice de fuerza relativa compara los cambios positivos con los negativos de los últimos 14 días:</p>
+<div class="formula m"><math display="block"><mtext>RSI</mtext><mo>=</mo><mn>100</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mfrac><mrow><mn>100</mn></mrow><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mtext>RS</mtext></mrow></mfrac></math><math display="block"><mtext>RS</mtext><mo>=</mo><mfrac><mrow><mtext>ganancia promedio</mtext></mrow><mrow><mtext>pérdida promedio</mtext></mrow></mfrac></math><span class="fn">Más de 70: sobrecompra (señal de venta); menos de 30: sobreventa (señal de compra)</span></div>
+<p>Si en 14 días la ganancia promedio de los días al alza es 1,2 y la pérdida promedio de los días a la baja es 0,8, RS = 1,5 y RSI = 100 − 100/2,5 = <b>60</b>: zona neutral. La clase lo ilustra con Grupo Aval.</p>
+<h4>MACD · momento</h4>
+<p>Convierte dos medias móviles en una señal de tendencia y momento:</p>
+<div class="formula m"><math display="block"><mtext>MACD</mtext><mo>=</mo><msub><mtext>EMA</mtext><mrow><mn>12</mn></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msub><mtext>EMA</mtext><mrow><mn>26</mn></mrow></msub></math><math display="block"><mtext>Señal</mtext><mo>=</mo><msub><mtext>EMA</mtext><mrow><mn>9</mn></mrow></msub><mrow><mo stretchy="false">(</mo><mtext>MACD</mtext><mo stretchy="false">)</mo></mrow></math><math display="block"><mtext>Histograma</mtext><mo>=</mo><mtext>MACD</mtext><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mtext>Señal</mtext></math><span class="fn">Fuente: Investopedia, citada en la clase</span></div>
+<ul>
+ <li><b>Cruce de líneas</b>: el MACD cruza por encima de la señal → compra; por debajo → venta.</li>
+ <li><b>Cruce de cero</b>: confirma la tendencia (MACD positivo: la EMA de 12 está sobre la de 26).</li>
+ <li><b>Histograma</b>: barras que crecen, momento que se acelera; que se encogen, momento que se agota.</li>
+ <li><b>Divergencias</b>: el precio hace máximos más altos y el MACD, máximos más bajos: aviso de reversión.</li>
+</ul>
+<p>Si la EMA de 12 es 2.050, la de 26 es 2.030 y la señal es 15: MACD = 20, histograma = 5. Momento alcista y por encima de la señal. Como todo indicador basado en medias, el MACD es rezagado y da cruces falsos en mercados laterales; conviene combinarlo con otros, como el RSI.</p>
+</div>
+<div class="lab" data-lab="bandas"></div>
+<div class="ej" data-e="e-rsi"></div>
+<div class="ej" data-e="e-boll"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p4"></div>
+<div class="prerev" data-pre="2"></div>
+
+<!-- ===================== PARTE 5 ===================== -->
+<div class="part"></div>
+<h2 id="u4g1-p5" data-nav="5. Backtesting">5. Backtesting y límites</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">Una estrategia gana solo 45% de sus operaciones. ¿Puede ser rentable?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Importa solo cuántas veces aciertas, o también cuánto ganas cuando aciertas y cuánto pierdes cuando fallas?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Las estrategias especulativas se prueban con <b>backtesting</b>: se aplican sus reglas a datos históricos para evaluarlas en retrospectiva. La clase pide validar dos cosas:</p>
+<ul>
+ <li>Que los resultados sean <b>estadísticamente significativos</b>, es decir, <i>α</i> &gt; 0 y no producto del azar.</li>
+ <li>Que los patrones históricos sigan existiendo en el futuro, ojo con los cambios estructurales del mercado.</li>
+</ul>
+<h4>La esperanza por operación</h4>
+<div class="formula m"><math display="block"><mi>E</mi><mo>=</mo><mi>p</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mi>G</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>p</mi><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mi>L</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mtext>costos</mtext></math><span class="fn">p: acierto; G y L: ganancia y pérdida promedio por operación</span></div>
+<p>Para la pregunta inicial: sí. Con 45% de acierto, ganancias promedio de 3%, pérdidas promedio de 2% y costos de 0,2% por operación: <i>E</i> = 0,45 × 3% − 0,55 × 2% − 0,2% = <b>0,05%</b>. Positiva, pero casi nada: si los costos fueran 0,3%, ya perdería.</p>
+<h4>¿Es suerte?</h4>
+<p>Un backtest de 100 operaciones con un rendimiento promedio de 0,3% y una desviación de 3% por operación tiene un estadístico:</p>
+<div class="formula m"><math display="block"><mi>t</mi><mo>=</mo><mfrac><mrow><mi>r̄</mi></mrow><mrow><mfrac><mrow><mi>s</mi></mrow><mrow><msqrt><mi>n</mi></msqrt></mrow></mfrac></mrow></mfrac></math><span class="fn">Con |t| menor que 2, no se distingue del azar</span></div>
+<p><i>t</i> = 0,003/(0,03/√100) = <b>1,0</b>: no se distingue del azar. Para que ese mismo promedio fuera significativo harían falta unas 384 operaciones. Y si probaste muchas estrategias y te quedaste con la mejor, el riesgo es aún mayor: alguna saldrá bien por pura suerte.</p>
+<h4>Lo que limita a las estrategias especulativas</h4>
+<div class="scroll"><table>
+ <tr><th>Costos de transacción</th><th>Riesgos asumidos</th></tr>
+ <tr><td>Directos: comisiones e impuestos. Indirectos: liquidez, spread bid-ask, costo de oportunidad. Restan rentabilidad en cada operación.</td><td>Sistemático, de liquidez, de incumplimiento o liquidación, de modelo y de fondeo.</td></tr>
+</table></div>
+<h4>A favor y en contra</h4>
+<div class="scroll"><table>
+ <tr><th>A favor</th><th>En contra</th></tr>
+ <tr><td>«El precio lo descuenta todo»</td><td>Si lo descuenta todo, ¿por qué hay señales contradictorias?</td></tr>
+ <tr><td>Base intuitiva y fácil de entender</td><td>No tiene base científica: el ojo busca orden en el caos</td></tr>
+ <tr><td>Hay patrones de tendencia predecibles</td><td>Si fueran predecibles, los agentes sofisticados los explotarían hasta hacerlos desaparecer</td></tr>
+ <tr><td>Los mercados sub y sobre-reaccionan</td><td>¿Se puede saber cuándo hacen cada cosa?</td></tr>
+ <tr><td>Hay casos de claro acierto</td><td>¿Cuántos desaciertos por cada acierto? Un 50-50 no agrega valor</td></tr>
+ <tr><td>Hay toda una industria y los comisionistas lo recomiendan</td><td>¿Por qué quien vende análisis técnico no lo explota él mismo? Los comisionistas ganan con la rotación de sus clientes</td></tr>
+</table></div>
+<p>Otras formas de especulación llevan esto al extremo: el trading intradía, el trading algorítmico (órdenes automáticas por reglas programadas), el de alta frecuencia (miles de operaciones en fracciones de segundo) y los sistemas de aprendizaje automático (SVM, árboles CART, random forest, redes neuronales). Todos enfrentan la misma prueba: significancia después de costos.</p>
+</div>
+<div class="lab" data-lab="azar"></div>
+<div class="ej" data-e="e-esp"></div>
+<div class="ej" data-e="e-t"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p5"></div>
+<div class="prerev" data-pre="3"></div>
+
+<!-- ===================== CIERRE ===================== -->
+<h2 id="u4g1-receta" data-nav="Receta">La receta</h2>
+<ol>
+ <li><b>Ubica el régimen</b>: ¿tendencia o rango lateral? Las señales de tendencia fallan en los rangos.</li>
+ <li><b>Traza líneas, soportes y resistencias</b>; una ruptura que se sostiene es señal, una que se devuelve es un fakeout.</li>
+ <li><b>Usa las medias para la tendencia</b> (cruce de corta sobre larga) y los osciladores para los extremos (Bollinger, RSI) y el momento (MACD).</li>
+ <li><b>Combina indicadores de familias distintas</b>; dos medias que dicen lo mismo son un solo argumento.</li>
+ <li><b>Antes de operar, haz backtesting</b>: esperanza positiva después de costos, |<i>t</i>| ≥ 2 y cuidado con quedarte con la mejor de muchas pruebas.</li>
+</ol>
+
+<h2 id="u4g1-formulas" data-nav="Fórmulas">Fórmulas</h2>
+<div class="scroll"><table class="form">
+<tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
+<tr><td class="fx"><math displaystyle="true"><msub><mtext>EMA</mtext><mrow><mtext>t</mtext></mrow></msub><mo>=</mo><mi>α</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msub><mi>P</mi><mrow><mtext>t</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>α</mi><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msub><mtext>EMA</mtext><mrow><mtext>t</mtext><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></mrow></msub></math></td><td>Media móvil exponencial, con α = 2/(n + 1)</td><td>1/3 × 112 + 2/3 × 108 = 109,33</td><td><a href="#u4g1-p3">3.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>Banda</mtext><mo>=</mo><msub><mtext>SMA</mtext><mrow><mn>20</mn></mrow></msub><mo>±</mo><mn>2</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msub><mi>σ</mi><mrow><mn>20</mn></mrow></msub></math></td><td>Bandas de Bollinger</td><td>2.000 ± 100</td><td><a href="#u4g1-p4">4.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>RSI</mtext><mo>=</mo><mn>100</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mfrac><mrow><mn>100</mn></mrow><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mtext>RS</mtext></mrow></mfrac></math></td><td>Índice de fuerza relativa</td><td>RS = 1,5: RSI = 60</td><td><a href="#u4g1-p4">4.2</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>MACD</mtext><mo>=</mo><msub><mtext>EMA</mtext><mrow><mn>12</mn></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msub><mtext>EMA</mtext><mrow><mn>26</mn></mrow></msub></math></td><td>Momento; su EMA de 9 días es la señal</td><td>2.050 − 2.030 = 20</td><td><a href="#u4g1-p4">4.3</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>E</mi><mo>=</mo><mi>p</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mi>G</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>p</mi><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mi>L</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mtext>costos</mtext></math></td><td>Esperanza por operación</td><td>1,35% − 1,1% − 0,2% = 0,05%</td><td><a href="#u4g1-p5">5.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>t</mi><mo>=</mo><mfrac><mrow><mi>r̄</mi></mrow><mrow><mfrac><mrow><mi>s</mi></mrow><mrow><msqrt><mi>n</mi></msqrt></mrow></mfrac></mrow></mfrac></math></td><td>Significancia del rendimiento promedio</td><td>0,3%/(3%/10) = 1,0</td><td><a href="#u4g1-p5">5.2</a></td></tr>
+</table></div>
+
+<h2 id="u4g1-dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
+<p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
+<div class="quiz" data-q="dom"></div>
+
+<h2 id="u4g1-abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
+<p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>
+<div class="ab" data-a="0"></div>
+<div class="ab" data-a="1"></div>
+<div class="ab" data-a="2"></div>
+
+<h2 id="u4g1-prof" data-nav="Profundización">Profundización · Lecturas para ir más allá</h2>
+<ul>
+ <li>BKM, cap. 12 (Behavioral Finance and Technical Analysis): tendencias, reversiones y por qué podrían existir, desde las finanzas conductuales.</li>
+ <li>BKM, cap. 11 (The Efficient Market Hypothesis): la forma débil de eficiencia y las pruebas sobre reglas de trading.</li>
+ <li>Investopedia, «Moving Average Convergence/Divergence (MACD)», la fuente que cita la clase para el MACD.</li>
+ <li>IG Academy, «Principios básicos del análisis técnico» (tendencias y canales, soportes y resistencias, velas, patrones), que la clase recomienda.</li>
+</ul>
+
+<h2 id="u4g1-bib" data-nav="Bibliografía">Bibliografía</h2>
+<ul>
+ <li>Restrepo, J. (2026). <i>Mercados Financieros</i>, clase 4. Notas de clase, MFAC, Universidad EAFIT.</li>
+ <li>Bodie, Z., Kane, A. y Marcus, A. J. (2018). <i>Investments</i> (11.ª ed.), caps. 11 y 12. McGraw-Hill.</li>
+</ul>
+<div class="navp"><a href="#u3g2">← Unidad 3 · Guía 2</a><a href="#u4g2">Unidad 4 · Guía 2 →</a></div>
