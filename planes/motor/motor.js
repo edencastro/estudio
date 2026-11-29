@@ -85,17 +85,18 @@ function qHTML(q, qid, n, mode) {
   const ord = order(q.o.length, qid);
   return `<div class="qz" data-qid="${qid}" data-g="${q.gid || ''}"><div class="qn">${n}</div><div class="qq">${q.q}</div>` +
     ord.map((k, j) => `<button class="opt" data-k="${k}" type="button"><span class="l">${LET[j]}</span><span>${q.o[k][0]}</span></button>`).join('') +
+    (qid.includes(':pre:') ? `<button class="opt nls" data-k="-1" type="button"><span class="l">?</span><span>No lo sé</span></button>` : '') +
     `<div class="fb" hidden></div></div>`;
 }
 function answer(box, q, k, mode, gid) {
-  const qid = box.dataset.qid, ok = !!q.o[k][1], ci = q.o.findIndex((o) => o[1]);
-  $$('.opt', box).forEach((b) => { b.disabled = true; const kk = +b.dataset.k; if (kk === ci) b.classList.add('ok'); else if (kk === k) b.classList.add('no'); else b.classList.add('dim') });
+  const qid = box.dataset.qid, nls = k < 0, ok = !nls && !!q.o[k][1], ci = q.o.findIndex((o) => o[1]);
+  $$('.opt', box).forEach((b) => { b.disabled = true; const kk = +b.dataset.k; if (kk === ci) b.classList.add('ok'); else if (kk === k) b.classList.add(nls ? 'sel' : 'no'); else b.classList.add('dim') });
   const fb = $('.fb', box); fb.hidden = false;
   const letra = LET[[...$$('.opt', box)].findIndex((b) => +b.dataset.k === ci)];
   fb.innerHTML = (mode === 'repaso' ? '<span class="se">Solución explicada</span>' : '') +
-    `<span class="v ${ok ? 'ok' : 'no'}">${ok ? (q.okv || 'Correcto.') : (q.nov || 'No es esa.')}</span> ${ok ? why(q.o[k][2]) : q.o[k][2] || ''}` +
-    (ok ? '' : `<br><b>La correcta es la ${letra}.</b> ${why(q.o[ci][2])}`) + (q.w ? `<br>${q.w}` : '');
-  record(qid, gid, ok, q);
+    (nls ? `<span class="v">Bien: sin adivinar.</span> Queda pendiente para tu repaso.` : `<span class="v ${ok ? 'ok' : 'no'}">${ok ? (q.okv || 'Correcto.') : (q.nov || 'No es esa.')}</span> ${ok ? why(q.o[k][2]) : q.o[k][2] || ''}`) +
+    (ok ? '' : `<br><b>La correcta es la ${letra}.</b> ${nls && q.w ? '' : why(q.o[ci][2])}`) + (q.w ? `<br>${q.w}` : '');
+  record(qid, gid, ok, q); if (ST.q[qid]) { ST.q[qid].nls = nls; save() }
   return ok;
 }
 function quiz(el, list, sec, gid, mode = 'guia', onDone) {
@@ -285,11 +286,11 @@ function wire(gid, d) {
     else if (k === 'dom') quiz(el, B.dom, 'dom', gid, 'guia', (g, n, w, sum) => {
       const s = ST.g[gid]; s.best = Math.max(s.best || 0, g); s.last = g; s.tries = (s.tries || 0) + 1; save();
       const ps = [...new Set(w.map((q) => q.p).filter(Boolean))].sort();
-      sum.innerHTML = `<div class="score">${g} de ${n}</div>` + (g >= 8 ? `<div class="box verde"><p><b>Guía dominada.</b> Pasa a la siguiente guía. Lo que fallaste quedó en el cuaderno de errores, y la cola de repaso te lo traerá de vuelta.</p></div>` : `<div class="box ${g >= 6 ? 'ambar' : 'rojo'}"><p><b>${g >= 6 ? 'Casi.' : 'Todavía no.'}</b> Repasa ${ps.map((p) => `<a href="#${gid}-${p}">la parte ${p.slice(1)}</a>`).join(', ')} y repite la prueba otro día, no hoy.</p></div>`);
+      sum.innerHTML = `<div class="score">${g} de ${n}</div>` + (g >= 8 ? `<div class="box verde"><div class="lbl">Guía dominada</div><p>Pasa a la siguiente guía. Lo que fallaste quedó en el cuaderno de errores y la cola de repaso te lo traerá de vuelta. Antes de irte, haz «Explícamelo».</p></div>` : g >= 6 ? `<div class="box ambar"><div class="lbl">Casi</div><p>Repasa solo ${ps.map((p) => `<a href="#${gid}-${p}">la parte ${p.slice(1)}</a>`).join(', ')}, rehaz sus «Ahora tú» con números nuevos y repite la prueba otro día, no hoy.</p></div>` : `<div class="box rojo"><div class="lbl">Todavía no</div><p>Vuelve a hacer completas ${ps.map((p) => `<a href="#${gid}-${p}">la parte ${p.slice(1)}</a>`).join(', ')}, empezando por el intento, y haz otra vez el punto de control antes de repetir la prueba otro día.</p></div>`);
     });
   });
   $$('[data-e]', body).forEach((el) => { const t = d.ejercicios.find((x) => x.id === el.dataset.e); if (t) ejercicio(el, t, gid) });
-  $$('[data-a]', body).forEach((el) => { const i = +el.dataset.a; if (d.banco.abiertas[i]) abierta(el, d.banco.abiertas[i], gid, i) });
+  $$('[data-a]', body).forEach((el) => { const i = el.dataset.a; if (i === 'x') { if (d.banco.explica) abierta(el, d.banco.explica, gid, 'x') } else if (d.banco.abiertas[+i]) abierta(el, d.banco.abiertas[+i], gid, +i) });
   $$('[data-lab]', body).forEach((el) => { const f = (window.LABS[gid] || {})[el.dataset.lab]; if (f) { try { f(el, H) } catch (e) { el.insertAdjacentHTML('beforeend', '<p class="small">Este laboratorio no pudo cargar.</p>'); console.error(e) } } });
   renderPrerev(gid);
 }
@@ -297,7 +298,7 @@ function renderPrerev(gid) {
   const d = DATA[gid];
   $$('#gbody [data-pre]').forEach((el) => {
     const i = +el.dataset.pre, q = d.banco.pre[i], r = ST.q[`${gid}:pre:${i}`];
-    el.innerHTML = `<div class="lbl">Vuelve a tu pre-pregunta</div><p><b>${q.q}</b></p>` + (r ? `<p>Antes de empezar ${r.ok ? 'acertaste' : 'no acertaste'}. ${q.w || ''}</p>` : `<p class="small">No la respondiste al empezar. ${q.w || ''}</p>`);
+    el.innerHTML = `<div class="lbl">Vuelve a tu pre-pregunta</div><p><b>${q.q}</b></p>` + (r ? `<p>Antes de empezar ${r.nls ? 'marcaste «No lo sé»' : r.ok ? 'acertaste' : 'no acertaste'}. ${q.w || ''}</p>` : `<p class="small">No la respondiste al empezar. ${q.w || ''}</p>`);
   });
 }
 

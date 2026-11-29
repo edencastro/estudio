@@ -237,3 +237,15 @@ table.form td.fx{min-width:240px;width:40%;border-left:3px solid var(--azul)}
 @media (max-width:600px){body{font-size:16px}.bar .in{gap:8px;padding:0 10px}.tabs button{padding:13px 9px 10px;font-size:14px}.theme{padding:3px 7px;font-size:12px}.route{grid-template-columns:repeat(2,minmax(0,1fr))}.route button{min-height:0}.stepper,.swaps{grid-template-columns:1fr}.wrap{padding:20px 14px 70px}.mark{display:none}.res-u div{grid-template-columns:100px minmax(0,1fr) 50px}table{font-size:13px}.ej input{width:100%}p,li{text-align:left}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 html[data-theme="dark"] svg.ch{background:var(--surface)}
+
+/* piezas del ciclo */
+.trampa .lbl::before{content:"⚠ "}
+details.porque{border-left:4px solid var(--ambar);background:var(--p-ambar)}
+details.porque summary{color:var(--tinta,inherit);font-weight:normal}
+details.porque summary .lbl{display:inline;font:bold 12px var(--sans);letter-spacing:.04em;text-transform:uppercase;color:var(--ambar);margin-right:4px}
+details.porque[open] summary{margin-bottom:6px}
+ul.llevas{columns:2;column-gap:32px;padding-left:20px}
+ul.llevas li{break-inside:avoid;margin:0 0 8px;text-align:left;hyphens:manual}
+.opt.sel{border-color:var(--gris)}
+@media (max-width:760px){ul.llevas{columns:1}}
+.opt.nls{border-style:dashed}

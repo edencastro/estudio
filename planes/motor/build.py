@@ -46,11 +46,18 @@ def mathml(h):
     h2 = re.sub(r'<div class="formula">(.*?)</div>', box, h, flags=re.S)
     return re.sub(r'<td class="fx">(.*?)</td>', td, h2, flags=re.S), h2.count('<math')
 
+def piezas(h):
+    """Piezas del ciclo escritas en forma corta en guia.html."""
+    h = h.replace('<div class="trampa">', '<div class="box rojo trampa"><div class="lbl">Trampa</div>')
+    h = h.replace('<details class="porque"><summary>', '<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ')
+    return h
+
 def guia(gid, d, meta):
     E = []
     M = json.loads(subprocess.run([sys.executable, 'model.py'], cwd=d, capture_output=True, text=True, check=True).stdout) if os.path.exists(os.path.join(d, 'model.py')) else {}
     falt = set()
     html = llenar(open(os.path.join(d, 'guia.html'), encoding='utf-8').read(), M, falt)
+    html = piezas(html)
     banco = llenar_obj(json.load(open(os.path.join(d, 'banco.json'), encoding='utf-8')), M, falt)
     ejs = json.load(open(os.path.join(d, 'ejercicios.json'), encoding='utf-8')) if os.path.exists(os.path.join(d, 'ejercicios.json')) else []
     E += [f'el modelo no tiene la clave «{k}»' for k in sorted(falt)]
@@ -85,8 +92,8 @@ INDEX = """<!DOCTYPE html>
  <p>Cada guía se estudia sola: trae la explicación completa, ejemplos resueltos, laboratorios, ejercicios que cambian de números y pruebas para saber si ya la dominas.</p>
  <ol class="stepper">
   <li><h4>Antes</h4><div class="when">Unos 10 minutos</div><ul><li>Lee los objetivos.</li><li>Haz el calentamiento: preguntas de concepto, razona el porqué.</li><li>Responde las pre-preguntas sin saber: equivocarte ahí fija lo que viene.</li></ul></li>
-  <li><h4>Cada parte</h4><div class="when">20 a 25 minutos</div><ul><li>Intenta el reto antes de leer.</li><li>Lee el desarrollo y su ejemplo.</li><li>Mueve el laboratorio: predice antes de cambiar un valor.</li><li>Haz «Ahora tú» y «Comprueba».</li></ul></li>
-  <li><h4>Cierre</h4><div class="when">Unos 20 minutos</div><ul><li>Punto de control a mitad de camino.</li><li>Receta y fórmulas.</li><li>Prueba de dominio: 8 de 10 o más.</li></ul></li>
+  <li><h4>Cada parte</h4><div class="when">20 a 25 minutos</div><ul><li>Intenta el reto antes de leer.</li><li>Lee el desarrollo y su ejemplo.</li><li>Mueve el laboratorio: predice antes de cambiar un valor.</li><li>Abre cada «¿Por qué este paso?» después de pensarlo.</li><li>Lee la trampa y haz «Ahora tú» y «Comprueba».</li></ul></li>
+  <li><h4>Cierre</h4><div class="when">Unos 20 minutos</div><ul><li>Punto de control a mitad de camino.</li><li>Receta, fórmulas y «Lo que te llevas».</li><li>Prueba de dominio: 8 de 10 o más.</li><li>«Explícamelo»: la idea central en tus palabras.</li></ul></li>
   <li><h4>Después</h4><div class="when">Cuando vuelvas</div><ul><li>Abre «Qué repasar ahora» en Repaso.</li><li>Vacía tu cuaderno de errores.</li><li>Haz un simulacro que mezcle unidades.</li></ul></li>
  </ol>
  <h3>Haz esto, no esto</h3>
@@ -97,6 +104,12 @@ INDEX = """<!DOCTYPE html>
   <div class="swap"><span class="from">Repasar todo la misma noche</span><span class="to">Volver días después</span><p>Recordar cuando ya cuesta un poco es lo que hace que dure.</p></div>
   <div class="swap"><span class="from">Veinte ejercicios del mismo tema</span><span class="to">Mezclar temas</span><p>Aprendes a reconocer qué herramienta usar.</p></div>
   <div class="swap"><span class="from">Ver la respuesta y seguir</span><span class="to">Encontrar tu error</span><p>El cuaderno de errores te devuelve lo que fallaste hasta que lo aciertes.</p></div>
+ </div>
+ <h3>Después de la prueba de dominio</h3>
+ <div class="swaps">
+  <div class="swap"><span class="to">8 a 10 de 10 · Guía dominada</span><p>Pasa a la siguiente guía. Lo que fallaste queda en el cuaderno de errores y vuelve en «Qué repasar ahora».</p></div>
+  <div class="swap"><span class="to">6 o 7 de 10 · Casi</span><p>Repasa solo las partes que te indica la prueba, rehaz sus «Ahora tú» con números nuevos y repite la prueba otro día.</p></div>
+  <div class="swap"><span class="to">0 a 5 de 10 · Todavía no</span><p>Vuelve a hacer las partes completas, empezando por el intento, y haz otra vez el punto de control antes de repetir la prueba.</p></div>
  </div>
  <div class="box ambar"><div class="lbl">Si te atascas más de 15 minutos</div><p>Vuelve a la idea central de la parte, revisa los símbolos y la fórmula, rehaz el ejemplo resuelto tapando la solución y abre la solución paso a paso de «Ahora tú» un paso a la vez. Si sigues atascado, anota la duda y avanza: volver con la cabeza fresca casi siempre lo resuelve.</p></div>
 </section>

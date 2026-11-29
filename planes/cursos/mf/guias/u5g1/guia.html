@@ -62,9 +62,11 @@
 <p>El 10/10/2019 inviertes $100 a un año con tasa facial de 8%. Al vencimiento recibes 100 × (1,08)<sup>365/365</sup> = <b>$108</b>. Ese es el único flujo.</p>
 <p>El 10/11/2019 quieres vender. Faltan 335 días y el mercado ahora exige 7,90%. El comprador te paga el valor presente de los $108 a <b>su</b> tasa:</p>
 <div class="formula"><i>VP</i> = 108/(1 + 0,079)<sup>335/365</sup> = <b>100,72</b></div>
+<details class="porque"><summary>¿Por qué se descuenta a 7,90% y no al 8% que pactaste?</summary><p>Porque el precio lo pone quien compra hoy, y él puede conseguir 7,90% en el mercado. El 8% solo fijó cuánto vale el flujo final ($108); la tasa de descuento es la del día de la venta.</p></details>
 <p>Te pagan más de $100 por dos razones que se suman: pasó un mes (te acercaste a los $108) y la tasa bajó (el mismo flujo, descontado a una tasa menor, vale más). Sin la baja de tasa, a los 31 días el título valdría 108/1,08<sup>335/365</sup>, un poco menos.</p>
 <p>La regla que vas a ver en todo el módulo nace aquí: <b>el flujo está fijo; lo que cambia es la tasa con que el mercado lo descuenta</b>, y con ella el precio.</p>
 </div>
+<div class="trampa"><p>Dividir la tasa: 8%/12 por mes o 8% × 335/365 no es lo mismo que elevar a la potencia <i>n</i>/365. Con tasas efectivas anuales, el plazo va en el exponente.</p></div>
 <div class="ej" data-e="e-vp"></div>
 <h3>Comprueba</h3>
 <div class="quiz" data-q="comp:p1"></div>
@@ -87,6 +89,7 @@
  <tr><td>3</td><td class="r">$10.800.000</td><td class="r">0,7722</td><td class="r">{{vpf3|cop2}}</td></tr>
  <tr><td><b>Precio</b></td><td></td><td></td><td class="r"><b>{{p_clase|cop2}}</b></td></tr>
 </table></div>
+<details class="porque"><summary>¿Por qué el año 3 lleva $10.800.000 y no $800.000?</summary><p>Porque en el último año llegan juntos el último cupón y el nominal. Si olvidas el nominal, el precio sale en una fracción de su valor.</p></details>
 <p>El precio queda por debajo del nominal: el bono se negocia <b>con descuento</b>. No es mala suerte, es la compensación: quien lo compra recibe un cupón de 8% cuando el mercado da 9%, y el punto que falta se lo da el descuento, que se recupera al vencimiento.</p>
 <h4>A la par, con descuento o con prima</h4>
 <div class="scroll"><table>
@@ -99,6 +102,7 @@
 <h4>La relación es inversa y curva</h4>
 <p>Si la TIR sube, el precio baja; si baja, sube. Pero no en la misma magnitud: en un bono a 15 años con cupón de 7% que está a la par, subir la TIR 200 pb baja el precio {{b15_up|pct1}}, y bajarla 200 pb lo sube {{b15_dn|pct1}}. Esa asimetría es la <b>convexidad</b>, y la vas a medir en la Guía 2.</p>
 </div>
+<div class="trampa"><p>Un bono con descuento no es una ganga ni uno con prima es caro: los dos rinden la TIR de mercado. El descuento o la prima solo compensan la diferencia entre el cupón y esa TIR.</p></div>
 <div class="lab" data-lab="precioTasa"></div>
 <div class="ej" data-e="e-precio"></div>
 <h3>Comprueba</h3>
@@ -122,6 +126,7 @@
 <h4>Ejemplo resuelto: el bono de clase 90 días después</h4>
 <p>El bono valía {{p_clase|cop2}} justo después de un pago de cupón. Noventa días más tarde, con la TIR todavía en 9%:</p>
 <div class="formula">Precio sucio = 9.746.870,53 × (1,09)<sup>90/365</sup> = <b>9.956.200,84</b>  ·  Interés acumulado = 800.000 × 90/365 = <b>197.260,27</b></div>
+<details class="porque"><summary>¿Por qué el precio sucio se calcula capitalizando el precio de hace 90 días?</summary><p>Porque, si la TIR no cambió, el valor de los mismos flujos solo crece por el paso del tiempo, a la TIR. Llevar el precio anterior 90 días hacia adelante da lo mismo que descontar de nuevo cada flujo desde hoy.</p></details>
 <p>El precio limpio es {{sucio90|cop2}} − {{ia90|cop2}} = <b>{{limpio90|cop2}}</b>. Fíjate en la forma: el precio sucio crece cada día y cae de golpe el día del cupón (el efecto <b>diente de sierra</b>); el limpio se mueve suave. Por eso se cotiza el limpio: si la pantalla mostrara el sucio, verías saltos que no dicen nada sobre el mercado.</p>
 <h4>Ejemplo integrador: el valor de giro de un TES</h4>
 <p>TES emitido el 24/07/2008, vence el 24/07/2024, cupón de 10% año vencido, nominal de $5.000 millones. Se negocia el 19/09/2018 a una TIR de 6,27% E.A. Quedan 6 cupones de 10 por cada 100 (el último con el principal: 110) y han corrido {{tes_dias|int}} días desde el cupón del 24/07/2018.</p>
@@ -134,6 +139,7 @@
 <p>El comprador gira {{tes_giro|cop}}: es el <b>valor de giro</b>. En pantalla, el TES se ve a {{tes_limpio_pct|n2}}. No te cobraron de más: le pagaste al vendedor los 57 días de cupón que ya eran suyos.</p>
 <div class="atento"><div class="lbl">Un detalle para el lector atento</div><p>El 119,3148 de la diapositiva cuenta años de 365 días exactos (el flujo de 2019 está a 1 − 57/365 años, el de 2020 a 2 − 57/365, y así). Si cuentas los días reales entre fechas, el 29 de febrero de 2020 entra y el precio sucio da {{tes_sucio_real|n4}}. Aquí se usa la convención de la clase; en un ejercicio, mira qué base pide el enunciado.</p></div>
 </div>
+<div class="trampa"><p>Comparar precios sucios de dos días distintos para saber si el mercado subió o bajó. El sucio sube cada día por el interés acumulado aunque nada cambie; para comparar, usa el limpio.</p></div>
 <div class="lab" data-lab="diente"></div>
 <div class="ej" data-e="e-sucio"></div>
 <h3>Comprueba</h3>
@@ -158,6 +164,7 @@
 <p>El CDT de la parte 1 lo compraste en $100 y lo vendiste en $100,72 a los 31 días: (100,72/100)<sup>365/31</sup> − 1 = <b>{{tir_ten|pct2}} E.A.</b> En la ventana de 31 días ganaste {{ret_31|pct2}}. Superaste el 8% de compra porque la tasa bajó a 7,90% mientras lo tenías.</p>
 <h4>Con cupones: el rendimiento del período (HPY)</h4>
 <div class="formula">HPY = (<i>P</i><sub>1</sub> − <i>P</i><sub>0</sub> + Cupones)/<i>P</i><sub>0</sub><span class="fn">P₀: precio de compra; P₁: precio de venta</span></div>
+<details class="porque"><summary>¿Por qué el cupón se suma aparte y no dentro de <i>P</i><sub>1</sub>?</summary><p>Porque al vender justo después del pago, el precio de venta ya no incluye ese cupón: lo cobraste tú. Si no lo sumas, el rendimiento sale subestimado en todo el cupón.</p></details>
 <p>Vuelve al bono de clase, comprado en {{p_clase|cop}}. Al año cobras $800.000 y vendes; quedan dos años. El resultado depende de la TIR de ese día:</p>
 <div class="scroll"><table>
  <tr><th>TIR al vender</th><th class="r">Precio de venta</th><th class="r">HPY del año</th><th>Frente a 9%</th></tr>
@@ -167,6 +174,7 @@
 </table></div>
 <p>Si la tasa no se mueve, rindes exactamente la TIR de compra: el precio sube por el pull to par y eso, más el cupón, da 9%. Si se mueve, la diferencia la pone la ganancia o pérdida de capital. Ese es el <b>riesgo de tasa</b>: no es que el emisor no pague, es que el precio al que puedes salir cambia.</p>
 </div>
+<div class="trampa"><p>Creer que la TIR de compra es lo que vas a ganar. Solo lo es si mantienes el bono al vencimiento y reinviertes a esa tasa; si vendes antes, manda la TIR del día de la venta.</p></div>
 <div class="lab" data-lab="tenencia"></div>
 <div class="ej" data-e="e-tirten"></div>
 <h3>Comprueba</h3>
@@ -188,6 +196,7 @@
 </ol>
 <p>La TIR de 9% supone que los cupones se reinvierten al 9%. Si la tasa de reinversión es otra, el rendimiento realizado también:</p>
 <div class="formula">Rendimiento realizado = ((<i>VF</i><sub>cupones</sub> + <i>VN</i>)/<i>P</i><sub>0</sub>)<sup>1/<i>n</i></sup> − 1<span class="fn">VF de los cupones a la tasa de reinversión, al final del horizonte</span></div>
+<details class="porque"><summary>¿Por qué el exponente es 1/<i>n</i>?</summary><p>Porque (VF + VN)/P₀ es lo que se multiplicó tu dinero en <i>n</i> años, y la raíz <i>n</i>-ésima lo convierte en una tasa por año, comparable con la TIR.</p></details>
 <h4>Ejemplo resuelto: el bono de clase a vencimiento</h4>
 <div class="scroll"><table>
  <tr><th>Fuente</th><th class="r">Reinviertes al 7%</th><th class="r">Al 9% (la TIR)</th><th class="r">Al 11%</th></tr>
@@ -199,6 +208,7 @@
 <p>A 3 años la diferencia es de décimas porque los cupones tienen poco tiempo para crecer. A 20 o 30 años, el interés sobre el interés llega a ser la fuente más grande de retorno, y la tasa de reinversión pesa tanto como la de compra.</p>
 <div class="box"><div class="lbl">Los dos riesgos van en sentido contrario</div><p>Si las tasas bajan, ganas en el precio de venta pero reinviertes los cupones más barato (riesgo de reinversión). Si suben, pierdes en precio pero reinviertes más caro. Esa compensación es la base de la inmunización, que verás en la Guía 2.</p></div>
 </div>
+<div class="trampa"><p>Pensar que sin vender no hay riesgo de tasa. A vencimiento no te afecta el precio, pero sí la tasa a la que reinviertes los cupones: con tasas más bajas, rindes menos que la TIR de compra.</p></div>
 <div class="lab" data-lab="reinv"></div>
 <div class="ej" data-e="e-reinv"></div>
 <h3>Comprueba</h3>
@@ -216,6 +226,16 @@
  <li><b>Para medir lo que rindió</b>, usa la TIR de tenencia (un flujo) o el HPY (con cupones), y si es a vencimiento, mira a qué tasa reinviertes.</li>
 </ol>
 
+<h2 id="llevas" data-nav="Lo que te llevas">Lo que te llevas</h2>
+<ul class="llevas">
+ <li>El flujo está fijo; lo que cambia es la tasa con que el mercado lo descuenta, y con ella el precio.</li>
+ <li>El precio es la suma de los flujos descontados a la TIR: cupones más el nominal al final.</li>
+ <li>Cupón menor que la TIR da descuento, igual da la par y mayor da prima; con el tiempo el precio camina al nominal.</li>
+ <li>Se paga el precio sucio y se cotiza el limpio; la diferencia es el cupón causado, que es del vendedor.</li>
+ <li>Si vendes antes del vencimiento, lo que rindes depende de la TIR del día de la venta.</li>
+ <li>La TIR supone reinvertir los cupones a esa misma tasa; si reinviertes a otra, el rendimiento realizado cambia.</li>
+</ul>
+
 <h2 id="formulas" data-nav="Fórmulas">Fórmulas</h2>
 <div class="scroll"><table class="form">
 <tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
@@ -231,6 +251,10 @@
 <h2 id="dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
 <p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
 <div class="quiz" data-q="dom"></div>
+
+<h2 id="explica" data-nav="Explícamelo">Explícamelo</h2>
+<p>Cierra la guía y explica la idea central en tres o cuatro frases, como se la contarías a un compañero. Claude te dice qué está bien, qué falta y a qué parte volver.</p>
+<div class="ab" data-a="x"></div>
 
 <h2 id="abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
 <p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>

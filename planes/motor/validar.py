@@ -73,6 +73,17 @@ def validar_guia(gid, html, banco, ejs, partes, objetivos):
         if f'data-q="{s}"' not in html: E.append(f'falta el bloque data-q="{s}"')
     for e in re.findall(r'data-e="([^"]+)"', html):
         if e not in {t['id'] for t in ejs}: E.append(f'data-e="{e}" no existe en ejercicios.json')
+    # 9b. piezas del ciclo (advertencias mientras las guías se completan)
+    trozos = re.split(r'<h2 id="(p\d+)"', html)
+    for i in range(1, len(trozos) - 1, 2):
+        p, cuerpo = trozos[i], re.split(r'<h2 id="(?!p\d)', trozos[i + 1])[0]
+        if 'class="box rojo trampa"' not in cuerpo: W.append(f'{p}: falta su «Trampa» (<div class="trampa">)')
+        if 'class="porque"' not in cuerpo: W.append(f'{p}: falta un «¿Por qué este paso?» (<details class="porque">)')
+    ll = re.search(r'<ul class="llevas">(.*?)</ul>', html, re.S)
+    if not ll: W.append('falta «Lo que te llevas» (<ul class="llevas">)')
+    elif not 5 <= ll.group(1).count('<li') <= 7: E.append('«Lo que te llevas»: el estándar pide de 5 a 7 líneas')
+    if 'data-a="x"' not in html or not banco.get('explica'): W.append('falta «Explícamelo» (banco.explica y <div class="ab" data-a="x">)')
+    elif not texto(banco['explica'].get('a', '')): E.append('explica: falta la respuesta modelo')
     # 10. fórmulas con la forma que el Plan extrae
     filas = re.findall(r'<tr><td class="fx">.*?</td><td>.*?</td><td>.*?</td><td><a href="#[^"]+">[^<]+</a></td></tr>', html, re.S)
     if len(filas) < 3: E.append('tabla de Fórmulas: menos de 3 filas con la forma estándar')
