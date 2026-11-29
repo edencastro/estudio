@@ -1,0 +1,754 @@
+{
+ "cal": [
+  {
+   "q": "Un sistema de 3 × 3 tiene una matriz con determinante 0. ¿Qué puedes concluir de sus soluciones?",
+   "o": [
+    [
+     "Ninguna o infinitas, según b",
+     1,
+     "Correcto: la matriz es singular, así que no hay una solución única (Unidad 3, Guía 1, parte 5)."
+    ],
+    [
+     "Una única solución",
+     0,
+     "Eso pide determinante distinto de cero (Unidad 3, Guía 1, parte 5)."
+    ],
+    [
+     "Siempre ninguna solución",
+     0,
+     "Si b está en el espacio de las columnas hay infinitas (Unidad 3, Guía 1, parte 5)."
+    ]
+   ]
+  },
+  {
+   "q": "Con pesos iguales, Σw = (0,04; 0,02; 0,03). Si quieres bajar el riesgo moviendo un poco de peso, ¿de qué activo lo sacas?",
+   "o": [
+    [
+     "Del primero: más covarianza con la cartera",
+     1,
+     "Correcto: cada componente de Σw es la covarianza del activo con la cartera (Unidad 3, Guía 1, parte 3)."
+    ],
+    [
+     "Del segundo: menos covarianza",
+     0,
+     "Ese es el que más ayuda a diversificar; conviene subirlo (Unidad 3, Guía 1, parte 3)."
+    ],
+    [
+     "De cualquiera: los pesos son iguales",
+     0,
+     "Con pesos iguales, el aporte depende de Σw (Unidad 3, Guía 1, parte 3)."
+    ]
+   ]
+  },
+  {
+   "q": "Un mercado de 4 estados tiene 4 activos, pero su matriz de pagos tiene rango 3. ¿Es completo?",
+   "o": [
+    [
+     "No: falta una dimensión",
+     1,
+     "Correcto: hace falta rango igual al número de estados (Unidad 3, Guía 1, parte 2)."
+    ],
+    [
+     "Sí: hay 4 activos y 4 estados",
+     0,
+     "Cuenta el rango, no el número de activos (Unidad 3, Guía 1, parte 2)."
+    ],
+    [
+     "Sí, si los 4 pagos son distintos",
+     0,
+     "Distintos no implica independientes (Unidad 3, Guía 1, parte 2)."
+    ]
+   ]
+  },
+  {
+   "q": "Los precios de estado de un mercado de dos estados son 0,3 y 0,6. ¿Cuál es la tasa libre de riesgo del período?",
+   "o": [
+    [
+     "11,1%",
+     1,
+     "Correcto: recibir 1 seguro cuesta 0,9, y 1/0,9 − 1 = 11,1% (Unidad 3, Guía 1, parte 5)."
+    ],
+    [
+     "10,0%",
+     0,
+     "Restaste 0,9 de 1; la tasa es 1/0,9 − 1 (Unidad 3, Guía 1, parte 5)."
+    ],
+    [
+     "90,0%",
+     0,
+     "Ese es el precio del bono, no la tasa (Unidad 3, Guía 1, parte 5)."
+    ]
+   ]
+  }
+ ],
+ "pre": [
+  {
+   "q": "Con la matriz de covarianzas de MSFT y JPM, ¿qué vector de pesos de longitud 1 tiene la mayor varianza?",
+   "o": [
+    [
+     "Uno con las dos, con más MSFT",
+     1,
+     "Bien razonado."
+    ],
+    [
+     "Todo en MSFT, la más volátil",
+     0,
+     "La covarianza positiva cambia la respuesta."
+    ],
+    [
+     "Exactamente mitad y mitad",
+     0,
+     "Las varianzas son distintas: no es simétrico."
+    ]
+   ],
+   "w": "El de mayor varianza es el primer autovector, ({{s2_v11|n3}}; {{s2_v21|n3}}): las dos, con más MSFT, porque su covarianza positiva suma. Su varianza es el primer autovalor, {{s2_l1|n4}}. Lo explica la <a href='#u3g2-p1'>parte 1</a>."
+  },
+  {
+   "q": "Un mercado alcista sigue alcista con 90% cada semana y uno bajista pasa a alcista con 30%. En 10 semanas, ¿importa cómo empezó?",
+   "o": [
+    [
+     "Casi nada: ambos rondan 75%",
+     1,
+     "Bien razonado."
+    ],
+    [
+     "Mucho: desde alcista sigue en 90%",
+     0,
+     "Las probabilidades se mezclan semana a semana."
+    ],
+    [
+     "Mucho: desde bajista queda en 30%",
+     0,
+     "Las probabilidades se mezclan semana a semana."
+    ]
+   ],
+   "w": "Casi nada: {{t10_11|n4}} desde alcista y {{t10_21|n4}} desde bajista. El segundo autovalor, 0,6, hace que el estado inicial se olvide como 0,6 elevado a las semanas. Lo explica la <a href='#u3g2-p2'>parte 2</a>."
+  },
+  {
+   "q": "Un analista supone correlación 0,9 entre A y B, 0,9 entre A y C, y 0 entre B y C. ¿Puede existir esa matriz?",
+   "o": [
+    [
+     "No: el conjunto es inconsistente",
+     1,
+     "Bien razonado."
+    ],
+    [
+     "Sí: cada número está en [−1, 1]",
+     0,
+     "Esa condición no basta."
+    ],
+    [
+     "Sí, si A es un promedio de B y C",
+     0,
+     "Ni así: B y C tendrían que estar correlacionados."
+    ]
+   ],
+   "w": "No: tiene un autovalor negativo ({{bad_min|n3}}), así que algún portafolio tendría varianza negativa. Si A se parece mucho a B y a C, B y C deben parecerse entre sí. Lo explica la <a href='#u3g2-p3'>parte 3</a>."
+  },
+  {
+   "q": "Para cinco índices bursátiles de distintos países, ¿qué fracción de la varianza semanal crees que explica el primer factor común?",
+   "o": [
+    [
+     "Cerca de la mitad",
+     1,
+     "Bien razonado."
+    ],
+    [
+     "Cerca de 20%, un quinto",
+     0,
+     "Los índices están correlacionados: el primero explica más."
+    ],
+    [
+     "Casi toda, más de 90%",
+     0,
+     "Hay factores regionales y propios de cada país."
+    ]
+   ],
+   "w": "Cerca de la mitad: {{pp1|pct1}}. Es un factor global; un segundo factor latinoamericano explica otro {{pp2|pct1}}. Lo explica la <a href='#u3g2-p5'>parte 5</a>."
+  }
+ ],
+ "comp": {
+  "p1": [
+   {
+    "q": "¿Cuáles son los autovalores y autovectores de [[3, 0], [0, 1]]?",
+    "o": [
+     [
+      "3 y 1, con los ejes como autovectores",
+      1,
+      "Correcto: en una matriz diagonal, los autovalores son la diagonal y los autovectores (1, 0) y (0, 1) (parte 1)."
+     ],
+     [
+      "4 y 0, por la traza",
+      0,
+      "La traza es la suma de los autovalores, 3 + 1 (parte 1)."
+     ],
+     [
+      "3 y 1, con (1, 1) como autovector",
+      0,
+      "A(1, 1) = (3, 1), que no es múltiplo de (1, 1) (parte 1)."
+     ]
+    ]
+   },
+   {
+    "q": "Una matriz de correlaciones de 2 × 2 tiene autovalores 1,6 y 0,4. ¿Cuál es la correlación?",
+    "o": [
+     [
+      "0,60",
+      1,
+      "Correcto: los autovalores son 1 + ρ y 1 − ρ, así que ρ = 0,60 (parte 1)."
+     ],
+     [
+      "0,40",
+      0,
+      "Ese es 1 − ρ, el autovalor menor (parte 1)."
+     ],
+     [
+      "0,64",
+      0,
+      "Ese es el determinante, el producto de los autovalores (parte 1)."
+     ]
+    ]
+   }
+  ],
+  "p2": [
+   {
+    "q": "Una matriz de transición tiene autovalores 1 y 0,95; otra, 1 y 0,5. ¿Qué diferencia hay entre las dos?",
+    "o": [
+     [
+      "La primera tarda más en olvidar el inicio",
+      1,
+      "Correcto: el inicio se olvida como 0,95ⁿ frente a 0,5ⁿ (parte 2)."
+     ],
+     [
+      "La primera llega antes al largo plazo",
+      0,
+      "Es al revés: 0,95ⁿ baja mucho más lento (parte 2)."
+     ],
+     [
+      "La primera no tiene largo plazo",
+      0,
+      "Las dos tienen el autovalor 1 y una distribución estacionaria (parte 2)."
+     ]
+    ]
+   },
+   {
+    "q": "En la matriz de la guía, la probabilidad semanal de salir del régimen bajista es 0,3. ¿Cuánto dura en promedio ese régimen?",
+    "o": [
+     [
+      "Unas 3,3 semanas",
+      1,
+      "Correcto: la duración media es 1/0,3 = 3,3 semanas (parte 2)."
+     ],
+     [
+      "Unas 0,3 semanas",
+      0,
+      "Esa es la probabilidad de salir, no la duración (parte 2)."
+     ],
+     [
+      "Unas 7,0 semanas",
+      0,
+      "La duración es 1/(probabilidad de salir) = 1/0,3 (parte 2)."
+     ]
+    ]
+   }
+  ],
+  "p3": [
+   {
+    "q": "Una matriz de covarianzas de 3 × 3 tiene autovalores 0,05, 0,02 y 0. ¿Qué implica?",
+    "o": [
+     [
+      "Hay un portafolio con varianza cero",
+      1,
+      "Correcto: es semidefinida, no definida positiva; un activo es combinación de los otros (parte 3)."
+     ],
+     [
+      "Hay un portafolio con varianza negativa",
+      0,
+      "Para eso haría falta un autovalor negativo (parte 3)."
+     ],
+     [
+      "Todos los portafolios tienen riesgo",
+      0,
+      "El autovector del autovalor 0 tiene varianza cero (parte 3)."
+     ]
+    ]
+   },
+   {
+    "q": "Tres activos tienen correlación 0,8 entre cada par. ¿Es una matriz de correlaciones válida?",
+    "o": [
+     [
+      "Sí: sus autovalores son positivos",
+      1,
+      "Correcto: son 2,6, 0,2 y 0,2 (parte 3)."
+     ],
+     [
+      "No: tres correlaciones tan altas no pueden ser",
+      0,
+      "Sí pueden, si son parecidas entre sí (parte 3)."
+     ],
+     [
+      "No: las correlaciones deben sumar 1",
+      0,
+      "No hay tal condición; se revisan los autovalores (parte 3)."
+     ]
+    ]
+   }
+  ],
+  "p4": [
+   {
+    "q": "Σ tiene autovalores 0,09, 0,06 y 0,03. ¿Qué porcentaje de la varianza total está en la primera dirección?",
+    "o": [
+     [
+      "50%",
+      1,
+      "Correcto: 0,09/(0,09 + 0,06 + 0,03) = 50% (parte 4)."
+     ],
+     [
+      "33%",
+      0,
+      "Ese sería el reparto si los tres autovalores fueran iguales (parte 4)."
+     ],
+     [
+      "90%",
+      0,
+      "El porcentaje se mide contra la traza, 0,18 (parte 4)."
+     ]
+    ]
+   },
+   {
+    "q": "Una Σ tiene autovalores 0,09 y 0,03; otra, 0,09 y 0,0001. ¿Con cuál los pesos de mínima varianza son más inestables?",
+    "o": [
+     [
+      "La segunda: número de condición 900",
+      1,
+      "Correcto: el número de condición es 0,09/0,0001 = 900; Σ⁻¹ amplifica errores chicos (parte 4)."
+     ],
+     [
+      "La primera: autovalores más parecidos",
+      0,
+      "Autovalores parecidos dan un número de condición bajo, 3 (parte 4)."
+     ],
+     [
+      "Ninguna: no dependen de los λ",
+      0,
+      "Dependen de Σ⁻¹, que divide por los autovalores (parte 4)."
+     ]
+    ]
+   }
+  ],
+  "p5": [
+   {
+    "q": "Haces el ACP con covarianzas en vez de correlaciones, y un índice tiene el doble de volatilidad que los demás. ¿Qué pasa?",
+    "o": [
+     [
+      "Ese índice domina la primera componente",
+      1,
+      "Correcto: su varianza es cuatro veces la de los otros y arrastra la primera dirección (parte 5)."
+     ],
+     [
+      "Nada: el resultado es el mismo",
+      0,
+      "Con covarianzas la escala importa; con correlaciones no (parte 5)."
+     ],
+     [
+      "Ese índice sale del análisis",
+      0,
+      "No sale: al contrario, pesa más (parte 5)."
+     ]
+    ]
+   },
+   {
+    "q": "CP2 carga positivo en COLCAP e IBOV y negativo en SPX y NKY. ¿Qué pasó en una semana con CP2 muy positiva?",
+    "o": [
+     [
+      "Latinoamérica le ganó a los desarrollados",
+      1,
+      "Correcto: CP2 es un factor relativo entre regiones (parte 5)."
+     ],
+     [
+      "Todas las bolsas subieron juntas",
+      0,
+      "Eso lo mide CP1, con cargas del mismo signo (parte 5)."
+     ],
+     [
+      "Todas las bolsas cayeron juntas",
+      0,
+      "Eso sería CP1 muy negativa (parte 5)."
+     ]
+    ]
+   }
+  ]
+ },
+ "pc": [
+  {
+   "q": "¿Cuáles son los autovalores de [[4, 1], [1, 4]]?",
+   "p": "p1",
+   "o": [
+    [
+     "5 y 3",
+     1,
+     "Correcto: 4 ± 1; suman 8 (la traza) y multiplican 15 (el determinante) (parte 1)."
+    ],
+    [
+     "4 y 4",
+     0,
+     "Esa sería la diagonal; la covarianza los separa (parte 1)."
+    ],
+    [
+     "16 y 1",
+     0,
+     "Sus productos no dan el determinante, 15 (parte 1)."
+    ]
+   ]
+  },
+  {
+   "q": "Una 2 × 2 tiene traza 0,10 y determinante 0,0021. ¿Cuáles son sus autovalores?",
+   "p": "p1",
+   "o": [
+    [
+     "0,07 y 0,03",
+     1,
+     "Correcto: 0,07 + 0,03 = 0,10 y 0,07 × 0,03 = 0,0021 (parte 1)."
+    ],
+    [
+     "0,05 y 0,05",
+     0,
+     "Suman 0,10 pero multiplican 0,0025 (parte 1)."
+    ],
+    [
+     "0,10 y 0,0021",
+     0,
+     "Esos son la traza y el determinante (parte 1)."
+    ]
+   ]
+  },
+  {
+   "q": "Los autovalores de una matriz de transición son 1 y 0,5. ¿Qué pasa con Λⁿ cuando n crece?",
+   "p": "p2",
+   "o": [
+    [
+     "Tiende a diag(1, 0)",
+     1,
+     "Correcto: 1ⁿ = 1 y 0,5ⁿ → 0; queda el largo plazo (parte 2)."
+    ],
+    [
+     "Crece sin límite",
+     0,
+     "Ningún autovalor es mayor que 1 (parte 2)."
+    ],
+    [
+     "Tiende a la identidad",
+     0,
+     "0,5ⁿ tiende a 0, no a 1 (parte 2)."
+    ]
+   ]
+  },
+  {
+   "q": "Los menores principales de una matriz de 3 × 3 son 0,04, 0,0012 y −0,0001. ¿Es definida positiva?",
+   "p": "p3",
+   "o": [
+    [
+     "No: un menor es negativo",
+     1,
+     "Correcto: Sylvester pide que todos sean positivos (parte 3)."
+    ],
+    [
+     "Sí: los dos primeros son positivos",
+     0,
+     "Tienen que serlo todos (parte 3)."
+    ],
+    [
+     "Sí: el último es casi cero",
+     0,
+     "Es negativo: no es cuestión de tamaño (parte 3)."
+    ]
+   ]
+  }
+ ],
+ "dom": [
+  {
+   "q": "Σ = [[0,05; 0,01], [0,01; 0,05]]. ¿Cuáles son sus autovalores?",
+   "p": "p1",
+   "obj": 1,
+   "o": [
+    [
+     "0,06 y 0,04",
+     1,
+     "Correcto: 0,05 ± 0,01 da 0,06 y 0,04 (parte 1)."
+    ],
+    [
+     "0,05 y 0,05",
+     0,
+     "La covarianza separa los autovalores (parte 1)."
+    ],
+    [
+     "0,10 y 0,0024",
+     0,
+     "Esos son la traza y el determinante (parte 1)."
+    ]
+   ]
+  },
+  {
+   "q": "El primer autovector de una Σ de 2 × 2 es (0,6; 0,8). ¿Cuál es el segundo?",
+   "p": "p1",
+   "obj": 1,
+   "o": [
+    [
+     "(0,8; −0,6)",
+     1,
+     "Correcto: es perpendicular, 0,6 × 0,8 − 0,8 × 0,6 = 0 (parte 1)."
+    ],
+    [
+     "(0,6; −0,8)",
+     0,
+     "Su producto punto con el primero no es cero (parte 1)."
+    ],
+    [
+     "(0,8; 0,6)",
+     0,
+     "No es perpendicular al primero (parte 1)."
+    ]
+   ]
+  },
+  {
+   "q": "Tienes la matriz P de transición de calificaciones a un año. ¿Cómo obtienes la de cinco años?",
+   "p": "p2",
+   "obj": 2,
+   "o": [
+    [
+     "P⁵, por ejemplo como VΛ⁵V⁻¹",
+     1,
+     "Correcto: es la quinta potencia de la matriz (parte 2)."
+    ],
+    [
+     "5P, multiplicando cada celda",
+     0,
+     "Las probabilidades darían más de 1 (parte 2)."
+    ],
+    [
+     "Elevando cada celda a la 5",
+     0,
+     "La potencia de una matriz no es la de sus celdas (parte 2)."
+    ]
+   ]
+  },
+  {
+   "q": "P = [[0,8; 0,2], [0,4; 0,6]]. ¿Cuál es su distribución estacionaria?",
+   "p": "p2",
+   "obj": 2,
+   "o": [
+    [
+     "(0,67; 0,33)",
+     1,
+     "Correcto: π₁ = 0,4/(0,2 + 0,4) = 0,67 y π₂ = 0,33 (parte 2)."
+    ],
+    [
+     "(0,50; 0,50)",
+     0,
+     "No es estacionaria: 0,5 × 0,8 + 0,5 × 0,4 = 0,6 (parte 2)."
+    ],
+    [
+     "(0,80; 0,20)",
+     0,
+     "Esa es la primera fila de P, no el largo plazo (parte 2)."
+    ]
+   ]
+  },
+  {
+   "q": "Un optimizador te devuelve un portafolio con varianza de −0,002. ¿Qué revisas primero?",
+   "p": "p3",
+   "obj": 3,
+   "o": [
+    [
+     "Si Σ es definida positiva",
+     1,
+     "Correcto: una varianza negativa solo sale de una matriz con algún autovalor negativo (parte 3)."
+    ],
+    [
+     "Si los pesos suman 1",
+     0,
+     "Eso no puede volver negativa una varianza (parte 3)."
+    ],
+    [
+     "Si la tasa libre de riesgo es correcta",
+     0,
+     "La varianza no depende de la tasa libre (parte 3)."
+    ]
+   ]
+  },
+  {
+   "q": "Una matriz de correlaciones de 2 × 2 tiene ρ = 1. ¿Qué clase de matriz es?",
+   "p": "p3",
+   "obj": 3,
+   "o": [
+    [
+     "Semidefinida: un autovalor es 0",
+     1,
+     "Correcto: autovalores 2 y 0 (parte 3)."
+    ],
+    [
+     "Definida positiva",
+     0,
+     "Le falta: el autovalor 1 − ρ es cero (parte 3)."
+    ],
+    [
+     "No es válida: ρ = 1 no existe",
+     0,
+     "Existe: dos activos idénticos (parte 3)."
+    ]
+   ]
+  },
+  {
+   "q": "Σ = QΛQ′ con autovalores 0,08 y 0,02. ¿Cuál es la volatilidad del portafolio q₁?",
+   "p": "p4",
+   "obj": 4,
+   "o": [
+    [
+     "28,3%",
+     1,
+     "Correcto: su varianza es el autovalor, y √0,08 = 28,3% (parte 4)."
+    ],
+    [
+     "8,0%",
+     0,
+     "Esa es la varianza; falta la raíz (parte 4)."
+    ],
+    [
+     "80,0%",
+     0,
+     "Es el porcentaje de la varianza total, no la volatilidad (parte 4)."
+    ]
+   ]
+  },
+  {
+   "q": "Σ tiene autovalores 0,08 y 0,02. ¿Cuáles son los autovalores de Σ⁻¹?",
+   "p": "p4",
+   "obj": 4,
+   "o": [
+    [
+     "12,5 y 50",
+     1,
+     "Correcto: Σ⁻¹ = QΛ⁻¹Q′, así que se invierte cada uno: 1/0,08 = 12,5 y 1/0,02 = 50 (parte 4)."
+    ],
+    [
+     "0,08 y 0,02",
+     0,
+     "La inversa tiene los recíprocos (parte 4)."
+    ],
+    [
+     "−0,08 y −0,02",
+     0,
+     "Invertir no cambia el signo; toma el recíproco (parte 4)."
+    ]
+   ]
+  },
+  {
+   "q": "En un ACP de 10 acciones con la matriz de correlaciones, el primer autovalor es 4. ¿Qué porcentaje explica?",
+   "p": "p5",
+   "obj": 5,
+   "o": [
+    [
+     "40%",
+     1,
+     "Correcto: la traza es 10, y 4/10 = 40% (parte 5)."
+    ],
+    [
+     "4%",
+     0,
+     "Se divide por la traza, 10, no por 100 (parte 5)."
+    ],
+    [
+     "25%",
+     0,
+     "Dividiste 1 por 4; es 4 dividido por 10 (parte 5)."
+    ]
+   ]
+  },
+  {
+   "q": "Las cargas de CP1 de cinco índices tienen todas el mismo signo. ¿Qué representa CP1?",
+   "p": "p5",
+   "obj": 5,
+   "o": [
+    [
+     "Un factor común de mercado",
+     1,
+     "Correcto: cuando sube, suben todos (parte 5)."
+    ],
+    [
+     "Un factor regional",
+     0,
+     "Un factor regional tiene signos distintos por región (parte 5)."
+    ],
+    [
+     "Ruido de la muestra",
+     0,
+     "El ruido suele estar en las últimas componentes (parte 5)."
+    ]
+   ]
+  }
+ ],
+ "tarjetas": [
+  [
+   "Autovalor y autovector",
+   "Av = λv: v solo cambia de tamaño. Se hallan con det(A − λI) = 0."
+  ],
+  [
+   "Traza y determinante",
+   "Suma de autovalores = traza; producto = determinante."
+  ],
+  [
+   "Correlaciones 2 × 2",
+   "Autovalores 1 + ρ y 1 − ρ."
+  ],
+  [
+   "Diagonalización",
+   "A = VΛV⁻¹ y Aⁿ = VΛⁿV⁻¹."
+  ],
+  [
+   "Distribución estacionaria",
+   "Autovector de P′ con autovalor 1, normalizado a sumar 1. Ejemplo: (0,75; 0,25)."
+  ],
+  [
+   "Velocidad de convergencia",
+   "La da el segundo autovalor: el inicio se olvida como λ₂ⁿ."
+  ],
+  [
+   "Definida positiva",
+   "x′Ax &gt; 0 para todo x ≠ 0. Equivale a autovalores positivos o a menores principales positivos."
+  ],
+  [
+   "Matriz de correlaciones inválida",
+   "Cada ρ en [−1, 1] no basta: algún autovalor puede ser negativo, como {{bad_min|n3}}."
+  ],
+  [
+   "Descomposición espectral",
+   "Σ = QΛQ′: portafolios no correlacionados cuyas varianzas son los autovalores."
+  ],
+  [
+   "Número de condición",
+   "λ<sub>máx</sub>/λ<sub>mín</sub>. Mide cuánto amplifica errores la inversa. Caso 4: {{S_cond|n2}}."
+  ],
+  [
+   "Componentes principales",
+   "Autovectores de la matriz de correlaciones. CP1 de cinco índices: factor global, {{pp1|pct1}}."
+  ]
+ ],
+ "abiertas": [
+  {
+   "q": "Explica qué representan el primer autovector y el primer autovalor de una matriz de covarianzas de dos acciones.",
+   "a": "El primer autovector es la dirección de pesos (de longitud 1) en la que el portafolio tiene la mayor varianza posible, y el primer autovalor es esa varianza. En MSFT y JPM, el autovector (0,866; 0,501) combina las dos con más MSFT, porque su covarianza positiva hace que juntas se muevan más, y su varianza es 0,0850. El segundo autovector, perpendicular, da la menor varianza (parte 1)."
+  },
+  {
+   "q": "Explica por qué una matriz de correlaciones con cada número entre −1 y 1 puede no ser válida, y qué haces si te pasa.",
+   "a": "Porque las correlaciones están ligadas entre sí: si A se parece mucho a B y a C, B y C deben parecerse. Una matriz de correlaciones válida es semidefinida positiva (todo portafolio tiene varianza ≥ 0), lo que exige autovalores no negativos. Con 0,9, 0,9 y 0, un autovalor es −0,273 y el portafolio de su autovector tendría varianza negativa. Se corrige buscando la matriz válida más cercana, por ejemplo subiendo los autovalores negativos y volviendo a escalar la diagonal (parte 3)."
+  },
+  {
+   "q": "Explica qué encontró el análisis de componentes principales de los cinco índices y qué implica para un inversionista colombiano.",
+   "a": "La primera componente tiene cargas del mismo signo en los cinco índices: es un factor global que explica 47,7% de la varianza semanal. La segunda separa a Colombia y Brasil (cargas positivas) del S&amp;P 500 y el Nikkei (negativas): es un factor latinoamericano, otro 21,1%. Para un inversionista colombiano, el COLCAP diversifica frente a los desarrollados porque carga poco en el factor global, pero comparte riesgo regional con Brasil (parte 5)."
+  }
+ ],
+ "explica": {
+  "q": "Explica en tres o cuatro frases qué son los autovalores y autovectores y para qué sirven en finanzas.",
+  "a": "Un autovector de una matriz es una dirección que la matriz solo estira, y el autovalor dice cuánto. En una matriz de covarianzas, los autovectores son portafolios no correlacionados y los autovalores sus varianzas: Σ = QΛQ′ reparte el riesgo por direcciones, y si algún autovalor es negativo la matriz no es válida. Diagonalizar permite calcular potencias, como la matriz de transición a varios períodos, cuyo autovalor 1 da el largo plazo. Y el análisis de componentes principales usa los primeros autovectores para resumir muchos activos en pocos factores, como un factor global y uno regional en los índices (partes 1 a 5)."
+ }
+}

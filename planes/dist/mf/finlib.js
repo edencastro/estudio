@@ -73,6 +73,11 @@
   FIN.margenCall = (P0, mi, mm) => P0 * (1 - mi) / (1 - mm);   // precio al que el margen cae a mm
   FIN.retApal = (P0, P1, mi) => (P1 / P0 - 1) / mi;          // sin costo de financiación
   FIN.ventaCortoCall = (P0, gar, mm) => P0 * (1 + gar) / (1 + mm); // corto con garantía gar sobre el valor vendido
+  // ---- estadística ----
+  // acumulada de la normal estándar (Abramowitz y Stegun 26.2.17, error < 7,5e-8)
+  FIN.ncdf = (x) => { const t = 1 / (1 + 0.2316419 * Math.abs(x)), d = 0.3989422804014327 * Math.exp(-x * x / 2), p = d * t * (0.319381530 + t * (-0.356563782 + t * (1.781477937 + t * (-1.821255978 + t * 1.330274429)))); return x > 0 ? 1 - p : p };
+  // cuantil de la normal estándar por bisección
+  FIN.nppf = (q) => { let lo = -10, hi = 10; for (let k = 0; k < 100; k++) { const m = (lo + hi) / 2; FIN.ncdf(m) < q ? lo = m : hi = m } return (lo + hi) / 2 };
   // ---- ejercicios aleatorios ----
   // plantilla: {id, enun, params:{k:{de:[a,b], paso}}, base:{k:v}, calc:{k:"expr"}, texto:{k:"expr"}, resp:"k", fmt, tol, pasos:[...]}
   // En las expresiones: F es esta biblioteca y cada parámetro o cálculo previo es una variable.
