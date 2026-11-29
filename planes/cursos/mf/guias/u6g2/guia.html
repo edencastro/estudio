@@ -1,0 +1,233 @@
+<header class="gtop">
+ <div class="eyebrow">Unidad 6 · Derivados · Guía 2</div>
+ <h1>Futuros y swaps</h1>
+ <p class="lead">El forward estandarizado que se negocia en bolsa, con su margen y su valoración diaria; cuántos contratos usar y cómo prolongar una cobertura con rollover; y los swaps de tasas y de divisas, que intercambian flujos durante años.</p>
+ <div class="time">Unas 2 horas y media en total · 5 partes · Fuente: Instrumentos financieros derivados (D. Marín), sesión 1; módulo de Renta Fija y Derivados, clases 2 y 3; BKM caps. 22 y 23; Hull.</div>
+ <div class="figs">
+  <div><b>{{util|cop}}</b><div class="k">Liquidación de un futuro TRM</div><div class="d">Vendido a $4.010, con la TRM final en $3.790</div></div>
+  <div><b>{{ncont|n0}} contratos</b><div class="k">Para cubrir USD 1 millón</div><div class="d">Cada contrato TRM es de USD 50.000</div></div>
+  <div><b>{{swap3|pct2}}</b><div class="k">Tasa swap a 3 años</div><div class="d">Igual a la tasa par de la curva cero</div></div>
+ </div>
+</header>
+
+<h2 id="objetivos" data-nav="Objetivos">Lo que vas a poder hacer</h2>
+<ol>
+ <li data-obj>Explicar en qué se diferencia un futuro de un forward y calcular la liquidación financiera de un futuro TRM.</li>
+ <li data-obj>Llevar la cuenta de margen de una posición en futuros con la valoración diaria y reconocer un llamado al margen.</li>
+ <li data-obj>Calcular el número de contratos de una cobertura y el precio efectivo de un rollover.</li>
+ <li data-obj>Calcular los flujos netos de un swap de tasas y su tasa swap a partir de la curva cero.</li>
+ <li data-obj>Explicar cómo un swap de divisas transforma una deuda de una moneda a otra.</li>
+</ol>
+
+<h2 id="cal" data-nav="Calentamiento">Calentamiento</h2>
+<p class="small">Unos 5 minutos · Preguntas de concepto. Si fallas, la explicación te dice a qué guía y parte volver.</p>
+<div class="quiz" data-q="cal"></div>
+
+<h2 id="pre" data-nav="Pre-preguntas">Pre-preguntas</h2>
+<p>Respóndelas sin saber. Al final de cada parte vuelves a la tuya.</p>
+<div class="quiz" data-q="pre"></div>
+
+<h2 id="idea" data-nav="La idea central">La idea central</h2>
+<p class="say">Un futuro es un forward con reglas de bolsa: se liquida un poco cada día; un swap es una cadena de forwards que intercambia flujos durante años.</p>
+<p>Después de la primera parte, sobre lo que distingue a un futuro, vienen cuatro ideas:</p>
+<ol>
+ <li><b>La valoración diaria convierte el riesgo de contraparte en necesidad de liquidez</b>: hay que poner dinero cuando el precio se mueve en contra (parte 2).</li>
+ <li><b>Una cobertura con futuros se arma en contratos enteros y se prolonga con rollover</b>, que tiene un costo (parte 3).</li>
+ <li><b>Un swap de tasas cambia una tasa variable por una fija</b>, y su tasa justa es la tasa par de la curva (parte 4).</li>
+ <li><b>Un swap de divisas cambia la moneda de una deuda</b>, intercambiando principal e intereses (parte 5).</li>
+</ol>
+
+<h2 id="simbolos" data-nav="Símbolos">Símbolos</h2>
+<div class="scroll"><table>
+ <tr><th>Símbolo</th><th>Qué es</th><th>Ejemplo de la guía</th></tr>
+ <tr><td><i>k</i></td><td>Tamaño del contrato de futuro TRM.</td><td class="r">USD 50.000</td></tr>
+ <tr><td><i>n</i></td><td>Número de contratos.</td><td class="r">{{ncont|n0}}</td></tr>
+ <tr><td>MTM</td><td>Valoración diaria a precios de mercado (mark to market).</td><td class="r">{{mtm1|cop}} el día 1</td></tr>
+ <tr><td><i>N</i></td><td>Nocional de un swap.</td><td class="r">$10.000 millones</td></tr>
+ <tr><td><i>c</i></td><td>Tasa fija del swap.</td><td class="r">9%</td></tr>
+</table></div>
+
+<!-- ===================== PARTE 1 ===================== -->
+<div class="part"></div>
+<h2 id="p1" data-nav="1. Futuros">1. Futuros: el forward en bolsa</h2>
+<div class="time">Unos 25 minutos</div>
+<div class="q-lead">Vendiste un contrato de futuro TRM en diciembre, con vencimiento en junio, a $4.010. En junio la TRM es $3.790. ¿Te entregan dólares?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Necesitas los dólares, o solo la diferencia de precio?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Un <b>futuro</b> es un forward negociado en bolsa: un contrato para entregar o recibir una cantidad de un activo en una fecha fija, a un precio convenido, con características estandarizadas. Tiene un tamaño fijo, un vencimiento fijo y pocas fechas de liquidación.</p>
+<div class="scroll"><table>
+ <tr><th></th><th>Forward</th><th>Futuro</th></tr>
+ <tr><td>Dónde</td><td>OTC, bilateral</td><td>En bolsa (en Colombia, la BVC)</td></tr>
+ <tr><td>Términos</td><td>A la medida: monto, plazo, activo</td><td>Estandarizados: tamaño y vencimiento fijos</td></tr>
+ <tr><td>Flujos</td><td>Solo al vencimiento</td><td>Ajuste diario de margen</td></tr>
+ <tr><td>Riesgo de contraparte</td><td>Lo asume cada parte</td><td>Lo mitiga la cámara (CRCC)</td></tr>
+</table></div>
+<p>Los dos sirven para cubrirse, especular o arbitrar, y quedan protegidos de los movimientos del precio hasta la entrega.</p>
+<h4>El futuro TRM</h4>
+<p>Los futuros TRM son de <b>liquidación financiera</b>: quien llega al vencimiento no recibe dólares, sino la diferencia en pesos entre el precio pactado y la TRM del día de liquidación. Cada contrato es de USD 50.000.</p>
+<div class="formula">Liquidación<sub>corto</sub> = (<i>F</i> − TRM<sub>T</sub>) × <i>k</i> × <i>n</i><span class="fn">Para una posición larga, el signo es el contrario</span></div>
+<p>Para la pregunta inicial: no te entregan dólares. Recibes (4.010 − 3.790) × 50.000 = <b>{{util|cop}}</b>: la caída del dólar a tu favor, porque estabas vendido.</p>
+</div>
+<div class="ej" data-e="e-liq"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p1"></div>
+
+<!-- ===================== PARTE 2 ===================== -->
+<div class="part"></div>
+<h2 id="p2" data-nav="2. Margen">2. Margen y valoración diaria</h2>
+<div class="time">Unos 35 minutos</div>
+<div class="q-lead">Compras 20 contratos de futuro TRM a $4.200 y el precio sube $15 el primer día. ¿Qué le pasa a tu cuenta?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Esperas al vencimiento para ver el resultado, o se liquida cada día?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Para operar futuros se constituye un <b>margen inicial</b>, que define la cámara. Cada día la posición se valora a precios de mercado (<b>mark to market</b>, MTM): la ganancia o pérdida del día se abona o se carga en la cuenta de margen. Si el saldo cae por debajo del margen de mantenimiento, llega un <b>llamado al margen</b> y hay que reponer dinero; si no se repone, la posición se cierra. Es el mismo mecanismo de la compra apalancada de la Unidad 2.</p>
+<div class="formula">Margen inicial = <i>n</i> × <i>k</i> × <i>P</i><sub>0</sub> × <i>m</i>  ·  MTM<sub>día</sub> = Δ<i>P</i> × <i>k</i> × <i>n</i><span class="fn">m: porcentaje de margen; ΔP: cambio del precio del futuro en el día</span></div>
+<h4>Ejemplo resuelto (el de la clase)</h4>
+<p>Un importador cubre USD 1.000.000 con 20 contratos largos a $4.200. Margen de 5% del nocional: cada contrato vale 50.000 × 4.200 = {{nocion|cop}} y exige {{marg_c|cop}}; en total, <b>{{marg_t|cop}}</b>.</p>
+<div class="scroll"><table>
+ <tr><th>Día</th><th>Cambio del futuro</th><th>MTM (USD 1 millón)</th><th>Saldo de la cuenta</th></tr>
+ <tr><td>Inicio</td><td></td><td></td><td class="r">{{marg_t|cop}}</td></tr>
+ <tr><td>1</td><td class="r">+15</td><td class="r">+{{mtm1|cop}}</td><td class="r">{{saldo1|cop}}</td></tr>
+ <tr><td>2</td><td class="r">+10</td><td class="r">+{{mtm2|cop}}</td><td class="r">{{saldo2|cop}}</td></tr>
+ <tr><td>3</td><td class="r">−5</td><td class="r">{{mtm3|cop}}</td><td class="r">{{saldo3|cop}}</td></tr>
+</table></div>
+<p>Al cabo de tres días el futuro está en $4.220 y la posición acumula +{{acum|cop}}: lo mismo que daría un forward, (4.220 − 4.200) × 1.000.000, pero cobrado día a día.</p>
+<div class="atento"><div class="lbl">Un detalle para el lector atento</div><p>La diapositiva dice que en los días previos al rollover el precio sube y el MTM negativo provoca llamadas de margen. Para el importador, que está <b>largo</b> en futuros, una subida del precio es MTM <b>positivo</b>: su cuenta crece, como en la tabla. Los llamados al margen le llegarían si el dólar bajara. El MTM negativo con precios al alza es el de quien está corto, por ejemplo un exportador.</p></div>
+<p>La diferencia práctica con el forward: el futuro no tiene riesgo de que la contraparte incumpla al final, pero exige <b>liquidez</b> durante la vida del contrato. Una cobertura correcta puede obligar a poner mucho dinero mientras el precio se mueve en contra, aunque al final compense.</p>
+</div>
+<div class="lab" data-lab="margen"></div>
+<div class="ej" data-e="e-mtm"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p2"></div>
+<div class="prerev" data-pre="0"></div>
+
+<!-- ===================== PARTE 3 ===================== -->
+<div class="part"></div>
+<h2 id="p3" data-nav="3. Contratos y rollover">3. Número de contratos y rollover</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">El importador de la parte 2 se cubrió para un pago en un mes, pero el proveedor retrasa el envío otro mes. ¿Qué hace con sus futuros?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Los contratos vencen antes de que tenga que pagar. ¿Cómo extiende la cobertura?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<div class="formula"><i>n</i> = Exposición en USD/<i>k</i><span class="fn">Se redondea a contratos enteros</span></div>
+<p>Para USD 1.000.000 con contratos de USD 50.000: <i>n</i> = <b>{{ncont|n0}}</b>. Si la exposición no es múltiplo del contrato, queda una parte sin cubrir o sobrecubierta.</p>
+<h4>Rollover</h4>
+<p>Para prolongar la estrategia se hace un <b>rollover</b>: se cierra la posición en el contrato que está por vencer y se abre la misma posición en uno de vencimiento más lejano.</p>
+<p>El ejemplo de la clase: a 5 días del vencimiento, con el spot en $4.240, el contrato cercano cierra a $4.230 y el lejano cotiza $4.260.</p>
+<ol>
+ <li>Cierra los 20 contratos cercanos: gana (4.230 − 4.200) × 1.000.000 = <b>{{gan_roll|cop}}</b>.</li>
+ <li>Abre 20 contratos lejanos a $4.260.</li>
+ <li>Al vencimiento, pagará el spot y su futuro compensará la diferencia con $4.260. Su costo efectivo es 4.260 − 30 = <b>{{efectivo|cop}}</b> por dólar.</li>
+</ol>
+<p>El rollover le costó {{costo_roll|n0}} pesos por dólar: la diferencia entre el contrato lejano y el cercano, que refleja la diferencia de tasas por el mes extra (Guía 1).</p>
+<h4>Por qué un futuro no es un sustituto perfecto del forward</h4>
+<ul>
+ <li><b>Riesgo de base</b>: si el vencimiento del futuro no coincide con la fecha de la exposición, el futuro y el spot no convergen ese día.</li>
+ <li><b>Llamados al margen</b>: exigen liquidez durante la vida del contrato.</li>
+ <li><b>Contratos enteros y vencimientos fijos</b>: la cobertura rara vez es exacta.</li>
+ <li><b>Liquidez del contrato</b>: los vencimientos lejanos se negocian menos.</li>
+</ul>
+</div>
+<div class="ej" data-e="e-roll"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p3"></div>
+<div class="prerev" data-pre="1"></div>
+
+<h2 id="control" data-nav="Punto de control">Punto de control</h2>
+<p>Vas en la mitad. Cuatro preguntas sobre las partes 1 a 3: si aciertas tres o más, sigue.</p>
+<div class="quiz" data-q="pc"></div>
+
+<!-- ===================== PARTE 4 ===================== -->
+<div class="part"></div>
+<h2 id="p4" data-nav="4. Swap de tasas">4. Swaps de tasas de interés</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">Una empresa tiene un crédito de $10.000 millones a IBR + 2% y teme que el IBR suba. ¿Cómo convierte su deuda a tasa fija sin pagar el crédito?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Y si alguien le pagara el IBR a cambio de que ella le pague una tasa fija?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>En un <b>swap de tasas de interés</b> (IRS), una parte paga tasa fija y la otra paga tasa variable (IBR, SOFR) sobre un mismo <b>nocional</b>, que no se intercambia. En cada fecha solo se paga la diferencia neta.</p>
+<div class="formula">Neto para quien paga fijo = (Variable − <i>c</i>) × <i>N</i> × fracción del año<span class="fn">c: tasa fija del swap</span></div>
+<p>Para la pregunta inicial: la empresa entra en un swap donde paga 9% fijo y recibe IBR sobre $10.000 millones. Paga IBR + 2% al banco del crédito, recibe IBR en el swap y paga 9%: su costo queda fijo en 11%, suba o baje el IBR.</p>
+<div class="scroll"><table>
+ <tr><th>Año</th><th>IBR</th><th>Neto para quien paga fijo (anual)</th></tr>
+ <tr><td class="r">1</td><td class="r">10,0%</td><td class="r">Recibe {{neto1|cop}}</td></tr>
+ <tr><td class="r">2</td><td class="r">8,5%</td><td class="r">Paga 50.000.000</td></tr>
+</table></div>
+<h4>La tasa swap justa</h4>
+<p>Un swap es equivalente a estar largo en un bono de tasa variable y corto en uno de tasa fija con el mismo nocional. El bono variable vale cerca de 100 en cada reset (Unidad 5, Guía 3), así que el swap vale cero al inicio cuando el bono fijo también vale 100: la tasa fija del swap es la <b>tasa par</b> de la curva. Con las tasas cero de la Unidad 5 (8%, 9% y 9,5%), la tasa swap a 3 años es <b>{{swap3|pct2}}</b>.</p>
+<p>Después del inicio, el swap gana o pierde valor con la curva: si las tasas suben, quien paga fijo gana, porque recibe una variable mayor y paga una fija que ya quedó barata. Por eso los swaps también se valoran proyectando los flujos variables con la curva forward.</p>
+</div>
+<div class="lab" data-lab="swap"></div>
+<div class="ej" data-e="e-swap"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p4"></div>
+<div class="prerev" data-pre="2"></div>
+
+<!-- ===================== PARTE 5 ===================== -->
+<div class="part"></div>
+<h2 id="p5" data-nav="5. Swap de divisas">5. Swaps de divisas</h2>
+<div class="time">Unos 25 minutos</div>
+<div class="q-lead">Una empresa colombiana consigue un crédito de USD 10 millones a 5%, pero sus ingresos son en pesos. Si el dólar pasa de $4.000 a $4.600, ¿cuánto más le cuesta pagar el principal?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Cuántos pesos necesitaba al inicio para USD 10 millones, y cuántos al final?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>En un <b>swap de divisas</b> (currency swap) se intercambian principal e intereses denominados en dos monedas, típicamente al inicio y al final del contrato.</p>
+<ol>
+ <li><b>Al inicio</b>: la empresa entrega los USD 10 millones del crédito y recibe {{cop0|cop}} al spot de $4.000.</li>
+ <li><b>Cada año</b>: recibe los intereses en dólares ({{int_usd|n0}} USD, con los que paga su crédito) y paga intereses en pesos al 11%: {{int_cop|cop}}.</li>
+ <li><b>Al final</b>: entrega {{cop0|cop}} y recibe los USD 10 millones para pagar el principal, a la tasa de cambio del inicio.</li>
+</ol>
+<p>Para la pregunta inicial: sin swap, el principal le costaría {{sin_swap|cop}} con el dólar en $4.600, es decir, <b>{{perdida_evitada|cop}}</b> más. Con el swap, su deuda quedó en pesos: paga {{cop0|cop}} pase lo que pase con el dólar.</p>
+<h4>Riesgos de los swaps</h4>
+<ul>
+ <li><b>Contraparte</b>: son OTC; si la otra parte quiebra cuando el swap vale a tu favor, pierdes ese valor. Por eso se pactan garantías bajo el contrato marco o el ISDA.</li>
+ <li><b>Mercado</b>: el valor del swap cambia con las tasas y la tasa de cambio, y se lleva a precios de mercado.</li>
+ <li><b>Liquidez</b>: cerrar un swap antes del vencimiento tiene costo.</li>
+</ul>
+</div>
+<div class="ej" data-e="e-ccs"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p5"></div>
+<div class="prerev" data-pre="3"></div>
+
+<!-- ===================== CIERRE ===================== -->
+<h2 id="receta" data-nav="Receta">La receta</h2>
+<ol>
+ <li><b>Forward o futuro</b>: a la medida y sin flujos intermedios, o estandarizado con margen diario y cámara.</li>
+ <li><b>Futuros</b>: contratos = exposición/50.000; margen inicial = contratos × nocional × porcentaje; MTM diario = cambio × 50.000 × contratos.</li>
+ <li><b>Prepara la liquidez</b>: una cobertura buena puede exigir llamados al margen.</li>
+ <li><b>Rollover</b>: cierra el cercano, abre el lejano; el costo es la diferencia entre ellos.</li>
+ <li><b>Swap de tasas</b>: neto = (variable − fija) × nocional × plazo; tasa justa = tasa par.</li>
+ <li><b>Swap de divisas</b>: intercambia principal al inicio y al final, e intereses en el medio; cambia la moneda de la deuda.</li>
+</ol>
+
+<h2 id="formulas" data-nav="Fórmulas">Fórmulas</h2>
+<div class="scroll"><table class="form">
+<tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
+<tr><td class="fx">Liquidación<sub>corto</sub> = (<i>F</i> − TRM<sub>T</sub>) × <i>k</i> × <i>n</i></td><td>Liquidación financiera de un futuro TRM</td><td>220 × 50.000 = {{util|cop}}</td><td><a href="#p1">1.1</a></td></tr>
+<tr><td class="fx">MTM<sub>día</sub> = Δ<i>P</i> × <i>k</i> × <i>n</i></td><td>Ajuste diario de la cuenta de margen</td><td>15 × 50.000 × 20 = {{mtm1|cop}}</td><td><a href="#p2">2.1</a></td></tr>
+<tr><td class="fx"><i>n</i> = Exposición/<i>k</i></td><td>Número de contratos</td><td>1.000.000/50.000 = {{ncont|n0}}</td><td><a href="#p3">3.1</a></td></tr>
+<tr><td class="fx">Neto = (Variable − <i>c</i>) × <i>N</i> × fracción</td><td>Pago neto de un swap de tasas</td><td>(10% − 9%) × 10.000 millones = {{neto1|cop}}</td><td><a href="#p4">4.1</a></td></tr>
+</table></div>
+
+<h2 id="dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
+<p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
+<div class="quiz" data-q="dom"></div>
+
+<h2 id="abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
+<p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>
+<div class="ab" data-a="0"></div>
+<div class="ab" data-a="1"></div>
+<div class="ab" data-a="2"></div>
+
+<h2 id="prof" data-nav="Profundización">Profundización · Lecturas para ir más allá</h2>
+<ul>
+ <li>Hull, J., <i>Options, Futures, and Other Derivatives</i>, caps. 2, 3 y 7: mecánica de futuros, coberturas y swaps.</li>
+ <li>BKM, cap. 22 (Futures Markets) y cap. 23 (Futures, Swaps, and Risk Management).</li>
+ <li>BVC y CRCC: las fichas técnicas del futuro TRM (tamaño, vencimientos, márgenes) vigentes.</li>
+</ul>
+
+<h2 id="bib" data-nav="Bibliografía">Bibliografía</h2>
+<ul>
+ <li>Marín, D. (2026). <i>Instrumentos financieros derivados</i>. Notas de clase, MFAC, Universidad EAFIT.</li>
+ <li>Marín, D. (2026). <i>Mercados Financieros: Renta Fija y Derivados</i>, clases 2 y 3. Notas de clase, MFAC, Universidad EAFIT.</li>
+ <li>Hull, J. C. (2022). <i>Options, Futures, and Other Derivatives</i> (11.ª ed.). Pearson.</li>
+ <li>Bodie, Z., Kane, A. y Marcus, A. J. (2018). <i>Investments</i> (11.ª ed.), caps. 22 y 23. McGraw-Hill.</li>
+</ul>
+<div class="navp"><a href="#u6g1">← Unidad 6 · Guía 1</a><a href="#u6g3">Unidad 6 · Guía 3 →</a></div>

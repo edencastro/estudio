@@ -1,0 +1,224 @@
+<header class="gtop">
+ <div class="eyebrow">Unidad 6 · Derivados · Guía 1</div>
+ <h1>Forwards</h1>
+ <p class="lead">Qué es un derivado, por qué un forward de dólar no es un pronóstico sino un precio de no arbitraje, cómo se calcula con la paridad cubierta de tasas, qué dicen los puntos forward y la devaluación implícita, y cómo se cubre una empresa.</p>
+ <div class="time">Unas 2 horas y media en total · 5 partes · Fuente: Instrumentos financieros derivados (D. Marín), sesión 1; módulo de Renta Fija y Derivados, clase 2; BKM caps. 22 y 23; Hull.</div>
+ <div class="figs">
+  <div><b>$4.113,77</b><div class="k">Forward a 6 meses</div><div class="d">Spot de $4.000, tasas de 10% en pesos y 4% en dólares</div></div>
+  <div><b>5,77%</b><div class="k">Devaluación implícita</div><div class="d">La diferencia de tasas, no una predicción</div></div>
+  <div><b>20,59 puntos</b><div class="k">Puntos forward del ejemplo de clase</div><div class="d">Spot de $4.227,26 a 60 días</div></div>
+ </div>
+</header>
+
+<h2 id="u6g1-objetivos" data-nav="Objetivos">Lo que vas a poder hacer</h2>
+<ol>
+ <li data-obj>Explicar qué es un derivado, para qué se usa y dónde se negocia, y el principio de no arbitraje.</li>
+ <li data-obj>Calcular el precio de un forward de divisas con la paridad cubierta de tasas y armar el portafolio que lo replica.</li>
+ <li data-obj>Calcular los puntos forward y la devaluación implícita, y explicar por qué no son una predicción.</li>
+ <li data-obj>Calcular la pérdida o ganancia de una posición spot y una forward, durante la vida del contrato y al vencimiento.</li>
+ <li data-obj>Diseñar la cobertura con forwards de un importador o un exportador, con el bid-offer correcto.</li>
+</ol>
+
+<h2 id="u6g1-cal" data-nav="Calentamiento">Calentamiento</h2>
+<p class="small">Unos 5 minutos · Preguntas de concepto. Si fallas, la explicación te dice a qué guía y parte volver.</p>
+<div class="quiz" data-q="cal"></div>
+
+<h2 id="u6g1-pre" data-nav="Pre-preguntas">Pre-preguntas</h2>
+<p>Respóndelas sin saber. Al final de cada parte vuelves a la tuya.</p>
+<div class="quiz" data-q="pre"></div>
+
+<h2 id="u6g1-idea" data-nav="La idea central">La idea central</h2>
+<p class="say">El precio de un forward es lo que cuesta replicarlo hoy con el mercado de contado y las tasas de interés; si fuera otro, alguien ganaría sin riesgo.</p>
+<p>Después de la primera parte, sobre los derivados y el no arbitraje, vienen cuatro ideas:</p>
+<ol>
+ <li><b>El forward de dólar es el spot ajustado por la diferencia de tasas</b> entre pesos y dólares (parte 2).</li>
+ <li><b>Los puntos forward y la devaluación implícita reflejan esa diferencia de tasas</b>, no lo que el mercado cree que pasará (parte 3).</li>
+ <li><b>Spot y forward no ganan lo mismo</b>: los separa el costo de llevar la posición (parte 4).</li>
+ <li><b>Cubrirse no es ganar</b>: es fijar hoy el precio, para bien o para mal (parte 5).</li>
+</ol>
+
+<h2 id="u6g1-simbolos" data-nav="Símbolos">Símbolos</h2>
+<div class="scroll"><table>
+ <tr><th>Símbolo</th><th>Qué es</th><th>Ejemplo de la guía</th></tr>
+ <tr><td><i>S</i></td><td>Tasa de cambio spot, pesos por dólar.</td><td class="r">$4.000</td></tr>
+ <tr><td><i>F</i></td><td>Tasa forward pactada hoy.</td><td class="r">$4.113,77</td></tr>
+ <tr><td><i>r</i><sub>COP</sub>, <i>r</i><sub>USD</sub></td><td>Tasas efectivas anuales en pesos y en dólares.</td><td class="r">10% y 4%</td></tr>
+ <tr><td><i>t</i></td><td>Plazo en años.</td><td class="r">0,5</td></tr>
+ <tr><td><i>S</i><sub>T</sub></td><td>Spot al vencimiento.</td><td class="r">$4.300 o $3.950</td></tr>
+</table></div>
+
+<!-- ===================== PARTE 1 ===================== -->
+<div class="part"></div>
+<h2 id="u6g1-p1" data-nav="1. Derivados">1. Qué es un derivado y el no arbitraje</h2>
+<div class="time">Unos 25 minutos</div>
+<div class="q-lead">Un banco te ofrece comprar dólares dentro de 6 meses a un precio fijo. ¿De dónde sale ese precio: de lo que el banco cree que valdrá el dólar?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Podría el banco conseguir hoy esos dólares para entregártelos en 6 meses sin correr ningún riesgo? ¿Cuánto le costaría?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Un <b>derivado</b> es un instrumento cuyo valor depende de (o se deriva de) otras variables más básicas, a menudo el precio de un activo (Hull). Los subyacentes pueden ser acciones, índices, tasas de interés, divisas, materias primas o bonos. Se usan para tres cosas: <b>cobertura</b>, <b>especulación</b> y <b>arbitraje</b>. Sus características: su valor depende del subyacente, son operaciones apalancadas, se liquidan en una fecha futura y se pactan como contratos con condiciones, garantías y obligaciones.</p>
+<div class="scroll"><table>
+ <tr><th></th><th>Estandarizados (bolsa)</th><th>OTC (a la medida)</th></tr>
+ <tr><td>Condiciones</td><td>Fijas: tamaño, vencimiento</td><td>Las pactan las partes</td></tr>
+ <tr><td>Riesgo de crédito</td><td>Lo asume la cámara de riesgo central de contraparte (CRCC), que define los márgenes</td><td>Lo asume cada parte; el colateral se pacta entre ellas</td></tr>
+ <tr><td>Ejemplos</td><td>Futuros, opciones listadas</td><td>Forwards, swaps, opciones OTC</td></tr>
+ <tr><td>Ofrece</td><td>Seguridad y transparencia</td><td>Flexibilidad</td></tr>
+</table></div>
+<p>Para operar derivados OTC se firma un contrato marco: entre entidades locales, el modelo de Asobancaria; con contrapartes internacionales, el ISDA Master Agreement, más exigente en garantías.</p>
+<h4>El principio de no arbitraje</h4>
+<p>Un derivado vale lo que vale el <b>portafolio que replica</b> sus flujos. Si sus precios difieren, se compra el barato, se vende el caro y se gana sin riesgo; los traders presionan los precios hasta cerrar la diferencia. Es la ley de un solo precio de la Unidad 3.</p>
+<p>Para la pregunta inicial: no. El banco puede pedir pesos prestados, comprar dólares hoy y depositarlos 6 meses. Con un spot de $4.000, tasa de 10% en pesos y 4% en dólares, entregar 1 dólar en 6 meses le cuesta:</p>
+<ol>
+ <li>Necesita hoy 1/1,04<sup>0,5</sup> = 0,9806 dólares, que crecerán a 1 dólar.</li>
+ <li>Los compra con 0,9806 × 4.000 = $3.922,32, que pide prestados en pesos.</li>
+ <li>En 6 meses debe $3.922,32 × 1,10<sup>0,5</sup> = <b>$4.113,77</b>. Ese es el forward.</li>
+</ol>
+<p>Si otro banco cotizara el forward a $4.150, venderías forward a $4.150, replicarías la compra a $4.113,77 y ganarías $36,23 por dólar sin riesgo.</p>
+</div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p1"></div>
+
+<!-- ===================== PARTE 2 ===================== -->
+<div class="part"></div>
+<h2 id="u6g1-p2" data-nav="2. Paridad de tasas">2. La paridad cubierta de tasas (CIP)</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">Si en Colombia la tasa sube de 10% a 12% y en EE. UU. sigue en 4%, ¿el forward a 6 meses sube o baja?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>En el portafolio replicante de la parte 1, ¿qué pasa con lo que el banco debe en pesos si la tasa en pesos sube?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>La receta de la parte 1, en una sola fórmula, es la <b>paridad cubierta de tasas de interés</b>:</p>
+<div class="formula m"><math display="block"><mi>F</mi><mo>=</mo><mi>S</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msup><mrow><mo stretchy="true">(</mo><mfrac><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msub><mi>r</mi><mrow><mtext>COP</mtext></mrow></msub></mrow><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msub><mi>r</mi><mrow><mtext>USD</mtext></mrow></msub></mrow></mfrac><mo stretchy="true">)</mo></mrow><mrow><mtext>t</mtext></mrow></msup></math><span class="fn">Tasas efectivas anuales; t en años · BKM cap. 23</span></div>
+<p>Con <i>S</i> = 4.000, <i>r</i><sub>COP</sub> = 10%, <i>r</i><sub>USD</sub> = 4% y <i>t</i> = 0,5: <i>F</i> = 4.000 × (1,10/1,04)<sup>0,5</sup> = <b>$4.113,77</b>.</p>
+<p>Para la pregunta inicial: sube. Más tasa en pesos encarece financiar la compra de dólares, y el forward lo incorpora. Mientras la tasa en pesos sea mayor que la de dólares, el forward estará por encima del spot.</p>
+<p>El forward no predice el mercado: refleja una condición de no arbitraje entre el spot y las tasas de las dos monedas. Es la misma lógica de las tasas forward de la Unidad 5, Guía 3.</p>
+<div class="atento"><div class="lbl">Un detalle para el lector atento</div><p>El ejemplo de la sesión 1 usa un spot de $4.227,26, «r = 3%» y 60 días, y llega a un forward de $4.247,85 = 4.227,26 × 1,03<sup>60/365</sup>. Ese 3% no es la tasa en pesos: hace el papel del cociente (1 + <i>r</i><sub>COP</sub>)/(1 + <i>r</i><sub>USD</sub>) − 1, es decir, la diferencia de tasas. Con tasas de 7% y 3,9%, por ejemplo, el cociente da cerca de 3%.</p></div>
+</div>
+<div class="lab" data-lab="cip"></div>
+<div class="ej" data-e="e-fwd"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p2"></div>
+<div class="prerev" data-pre="0"></div>
+
+<!-- ===================== PARTE 3 ===================== -->
+<div class="part"></div>
+<h2 id="u6g1-p3" data-nav="3. Puntos y devaluación">3. Puntos forward y devaluación implícita</h2>
+<div class="time">Unos 25 minutos</div>
+<div class="q-lead">El forward a 6 meses está en $4.113,77 y el spot en $4.000. ¿Eso quiere decir que el mercado espera que el peso se devalúe 5,8% al año?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿De qué depende ese 5,8%? ¿De las expectativas o de las tasas?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>En el mercado colombiano el forward se cotiza muchas veces como <b>puntos</b> sobre el spot, y de ahí sale la <b>devaluación implícita</b>:</p>
+<div class="formula m"><math display="block"><mtext>Puntos</mtext><mo>=</mo><mi>F</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>S</mi></math><math display="block" style="font-size:.86em"><mtext>Devaluación implícita</mtext><mo>=</mo><msup><mrow><mo stretchy="true">(</mo><mfrac><mrow><mi>F</mi></mrow><mrow><mi>S</mi></mrow></mfrac><mo stretchy="true">)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mtext>t</mtext></mrow></msup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn><mo>=</mo><mfrac><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msub><mi>r</mi><mrow><mtext>COP</mtext></mrow></msub></mrow><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msub><mi>r</mi><mrow><mtext>USD</mtext></mrow></msub></mrow></mfrac><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></math><span class="fn">Aproximación: la resta de las dos tasas</span></div>
+<ul>
+ <li>Con el ejemplo de la parte 2: puntos = 113,77; devaluación implícita = (4.113,77/4.000)<sup>2</sup> − 1 = <b>5,77%</b>; la aproximación da 6%.</li>
+ <li>Con el de la clase: puntos = 4.247,85 − 4.227,26 = <b>20,59</b>, y la devaluación implícita es 3,0%.</li>
+</ul>
+<p>Para la pregunta inicial: no. La devaluación implícita es exactamente la diferencia de tasas, por construcción: cambia si cambian las tasas, aunque nadie cambie de opinión sobre el dólar. La devaluación que de verdad ocurra puede ser muy distinta.</p>
+<h4>El bid-offer</h4>
+<p>Los forwards se cotizan con un precio de compra (bid) y uno de venta (offer). El spread es más costoso a medida que aumenta el plazo, por eso especuladores y arbitradores se concentran en los vencimientos cercanos, que son mucho más líquidos.</p>
+</div>
+<div class="ej" data-e="e-dev"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p3"></div>
+<div class="prerev" data-pre="1"></div>
+
+<h2 id="u6g1-control" data-nav="Punto de control">Punto de control</h2>
+<p>Vas en la mitad. Cuatro preguntas sobre las partes 1 a 3: si aciertas tres o más, sigue.</p>
+<div class="quiz" data-q="pc"></div>
+
+<!-- ===================== PARTE 4 ===================== -->
+<div class="part"></div>
+<h2 id="u6g1-p4" data-nav="4. P&G">4. Pérdidas y ganancias: spot frente a forward</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">Compras un dólar spot a $4.227,26 y otro forward a 60 días a $4.247,85. Al vencimiento el spot está en $4.310. ¿Ganaste lo mismo con los dos?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Cuánto pagaste por cada dólar? ¿Qué costo tuvo tener el dólar spot durante 60 días?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Una posición larga en forward gana si el spot al vencimiento supera el precio pactado:</p>
+<div class="formula m"><math display="block"><msub><mtext>P&amp;G</mtext><mrow><mtext>largo</mtext></mrow></msub><mo>=</mo><mrow><mo stretchy="false">(</mo><msub><mi>S</mi><mrow><mtext>T</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>F</mi><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mtext>Nocional</mtext></math><math display="block"><msub><mtext>P&amp;G</mtext><mrow><mtext>corto</mtext></mrow></msub><mo>=</mo><mrow><mo stretchy="false">(</mo><mi>F</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msub><mi>S</mi><mrow><mtext>T</mtext></mrow></msub><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mtext>Nocional</mtext></math><span class="fn">Al vencimiento; sin flujos intermedios</span></div>
+<h4>Al vencimiento (el ejemplo de la clase)</h4>
+<ul>
+ <li>Forward: 4.310 − 4.247,85 = <b>62,15</b> por dólar.</li>
+ <li>Spot: 4.310 − 4.227,26 = 82,74 por dólar, pero tener el dólar 60 días costó la diferencia de tasas: los 20,59 puntos forward. Descontado ese costo, queda lo mismo que el forward.</li>
+</ul>
+<h4>El mismo día de la negociación</h4>
+<p>Si el spot sube a $4.255 ese día, la posición spot gana 27,74 por dólar. El forward también gana: con el nuevo spot, el forward a 60 días vale 4.255 × 1,03<sup>60/365</sup> = $4.275,73, así que la posición vale 27,88 más por dólar (en valor al vencimiento). Se parecen, pero no son comparables directamente: el P&amp;G del forward se realiza en 60 días y habría que traerlo a valor presente.</p>
+<p>Por eso la clase pregunta si tiene sentido comparar el P&amp;G de una posición spot con uno forward: solo después de tener en cuenta el costo de llevar la posición (carry) y el momento en que se realiza cada resultado.</p>
+</div>
+<div class="ej" data-e="e-pyg"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p4"></div>
+<div class="prerev" data-pre="2"></div>
+
+<!-- ===================== PARTE 5 ===================== -->
+<div class="part"></div>
+<h2 id="u6g1-p5" data-nav="5. Coberturas">5. Coberturas con forwards</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">Un importador debe pagar USD 1.000.000 en 3 meses y el banco le cotiza el forward en 4.100 – 4.120. Si se cubre y al final el dólar está en $3.950, ¿se equivocó?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Para qué se cubrió: para ganar o para saber cuánto iba a pagar?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<div class="scroll"><table>
+ <tr><th>Quién</th><th>Riesgo</th><th>Cobertura</th><th>Precio que le dan</th></tr>
+ <tr><td>Importador</td><td>Que el dólar suba antes de pagar</td><td>Comprar forward</td><td>El offer (el más alto)</td></tr>
+ <tr><td>Exportador</td><td>Que el dólar baje antes de recibir</td><td>Vender forward</td><td>El bid (el más bajo)</td></tr>
+</table></div>
+<p>El importador compra forward al offer: asegura pagar 4.120 × 1.000.000 = <b>$4.120.000.000</b>, pase lo que pase.</p>
+<div class="scroll"><table>
+ <tr><th>Spot al vencimiento</th><th>Sin cubrirse paga</th><th>Cubierto paga</th><th>Diferencia</th></tr>
+ <tr><td class="r">$4.300</td><td class="r">$4.300.000.000</td><td class="r">$4.120.000.000</td><td class="r">Ahorró $180.000.000</td></tr>
+ <tr><td class="r">$3.950</td><td class="r">$3.950.000.000</td><td class="r">$4.120.000.000</td><td class="r">Pagó $170.000.000 de más</td></tr>
+</table></div>
+<p>Para la pregunta inicial: no se equivocó. Una cobertura no busca ganar, sino eliminar la incertidumbre: el importador sabía desde el principio que pagaría $4.120.000.000, y con ese precio fijó sus márgenes. Mirarla después como una apuesta que salió mal es confundir el resultado con el proceso.</p>
+<h4>Otras decisiones de cobertura</h4>
+<ul>
+ <li><b>Cubrir solo una parte</b>: muchas tesorerías cubren un porcentaje y dejan el resto expuesto.</li>
+ <li><b>Netear</b>: una empresa que importa y exporta en dólares solo necesita cubrir la diferencia, si las fechas coinciden.</li>
+ <li><b>Forward, futuro u opción</b>: el futuro es estandarizado y exige margen (Guía 2); la opción protege sin renunciar a la ganancia, a cambio de una prima (Guía 3).</li>
+</ul>
+</div>
+<div class="lab" data-lab="cobertura"></div>
+<div class="ej" data-e="e-cob"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p5"></div>
+<div class="prerev" data-pre="3"></div>
+
+<!-- ===================== CIERRE ===================== -->
+<h2 id="u6g1-receta" data-nav="Receta">La receta</h2>
+<ol>
+ <li><b>Identifica la exposición</b>: ¿vas a pagar o a recibir dólares, y cuándo?</li>
+ <li><b>Calcula el forward teórico</b> con la paridad: <i>F</i> = <i>S</i> × ((1 + <i>r</i><sub>COP</sub>)/(1 + <i>r</i><sub>USD</sub>))<sup>t</sup>.</li>
+ <li><b>Compáralo con la cotización</b>; si se aleja más que los costos, hay arbitraje.</li>
+ <li><b>Usa el lado correcto del bid-offer</b>: compras al offer, vendes al bid.</li>
+ <li><b>Calcula el P&amp;G</b> como (<i>S</i><sub>T</sub> − <i>F</i>) por el nocional, con el signo de tu posición.</li>
+ <li><b>Juzga la cobertura por lo que fijó</b>, no por si al final le ganó al spot.</li>
+</ol>
+
+<h2 id="u6g1-formulas" data-nav="Fórmulas">Fórmulas</h2>
+<div class="scroll"><table class="form">
+<tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>F</mi><mo>=</mo><mi>S</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msup><mrow><mo stretchy="true">(</mo><mfrac><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msub><mi>r</mi><mrow><mtext>COP</mtext></mrow></msub></mrow><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msub><mi>r</mi><mrow><mtext>USD</mtext></mrow></msub></mrow></mfrac><mo stretchy="true">)</mo></mrow><mrow><mtext>t</mtext></mrow></msup></math></td><td>Forward por paridad cubierta</td><td>4.000 × (1,10/1,04)<sup>0,5</sup> = $4.113,77</td><td><a href="#u6g1-p2">2.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>Puntos</mtext><mo>=</mo><mi>F</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>S</mi></math></td><td>Puntos forward</td><td>113,77</td><td><a href="#u6g1-p3">3.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>Dev</mtext><mo>=</mo><msup><mrow><mo stretchy="true">(</mo><mfrac><mrow><mi>F</mi></mrow><mrow><mi>S</mi></mrow></mfrac><mo stretchy="true">)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mtext>t</mtext></mrow></msup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></math></td><td>Devaluación implícita anual</td><td>5,77%</td><td><a href="#u6g1-p3">3.2</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>P&amp;G</mtext><mo>=</mo><mrow><mo stretchy="false">(</mo><msub><mi>S</mi><mrow><mtext>T</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>F</mi><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mtext>Nocional</mtext></math></td><td>Resultado de un forward largo</td><td>4.310 − 4.247,85 = 62,15 por dólar</td><td><a href="#u6g1-p4">4.1</a></td></tr>
+</table></div>
+
+<h2 id="u6g1-dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
+<p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
+<div class="quiz" data-q="dom"></div>
+
+<h2 id="u6g1-abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
+<p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>
+<div class="ab" data-a="0"></div>
+<div class="ab" data-a="1"></div>
+<div class="ab" data-a="2"></div>
+
+<h2 id="u6g1-prof" data-nav="Profundización">Profundización · Lecturas para ir más allá</h2>
+<ul>
+ <li>Hull, J., <i>Options, Futures, and Other Derivatives</i>, caps. 1, 2 y 5: mercados, forwards y la determinación de precios forward.</li>
+ <li>BKM, cap. 22 (Futures Markets) y cap. 23 (Futures, Swaps, and Risk Management): paridad de tasas y cobertura cambiaria.</li>
+ <li>Asobancaria, contrato marco de derivados, y la información del ISDA Master Agreement, que cita la clase.</li>
+</ul>
+
+<h2 id="u6g1-bib" data-nav="Bibliografía">Bibliografía</h2>
+<ul>
+ <li>Marín, D. (2026). <i>Instrumentos financieros derivados</i>. Notas de clase, MFAC, Universidad EAFIT.</li>
+ <li>Marín, D. (2026). <i>Mercados Financieros: Renta Fija y Derivados</i>, clase 2. Notas de clase, MFAC, Universidad EAFIT.</li>
+ <li>Hull, J. C. (2022). <i>Options, Futures, and Other Derivatives</i> (11.ª ed.). Pearson.</li>
+ <li>Bodie, Z., Kane, A. y Marcus, A. J. (2018). <i>Investments</i> (11.ª ed.), caps. 22 y 23. McGraw-Hill.</li>
+</ul>
+<div class="navp"><a href="#u5g3">← Unidad 5 · Guía 3</a><a href="#u6g2">Unidad 6 · Guía 2 →</a></div>

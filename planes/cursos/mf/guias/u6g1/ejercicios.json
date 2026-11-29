@@ -1,0 +1,237 @@
+[
+ {
+  "id": "e-fwd",
+  "parte": "p2",
+  "titulo": "Ahora tú · Forward por paridad de tasas",
+  "enun": "El spot está en {S|cop2}, la tasa en pesos es {rc|pct2} EA y en dólares {ru|pct2} EA. ¿Cuál es el forward teórico a {m} meses?",
+  "params": {
+   "S": {
+    "de": [
+     3500,
+     4800
+    ],
+    "paso": 0.5
+   },
+   "rc": {
+    "de": [
+     0.04,
+     0.14
+    ],
+    "paso": 0.0025
+   },
+   "ru": {
+    "de": [
+     0.01,
+     0.06
+    ],
+    "paso": 0.0025
+   },
+   "m": {
+    "lista": [
+     1,
+     2,
+     3,
+     6,
+     9,
+     12
+    ]
+   }
+  },
+  "base": {
+   "S": 4000,
+   "rc": 0.1,
+   "ru": 0.04,
+   "m": 6
+  },
+  "calc": {
+   "t": "m/12",
+   "q": "(1+rc)/(1+ru)",
+   "R": "S*((1+rc)/(1+ru))**(m/12)"
+  },
+  "resp": "R",
+  "fmt": "cop2",
+  "tol": 0.0002,
+  "pasos": [
+   "Plazo en años: t = {m}/12 = {t|n4}. Cociente de tasas: {q|n4}.",
+   "F = {S|cop2} × {q|n4}<sup>{t|n4}</sup> = <b>{R|cop2}</b>."
+  ]
+ },
+ {
+  "id": "e-dev",
+  "parte": "p3",
+  "titulo": "Ahora tú · Devaluación implícita",
+  "enun": "El spot está en {S|cop2} y el forward a {m} meses en {Fw|cop2}. ¿Cuál es la devaluación implícita anual?",
+  "params": {
+   "S": {
+    "de": [
+     3500,
+     4800
+    ],
+    "paso": 0.5
+   },
+   "d": {
+    "de": [
+     -0.02,
+     0.09
+    ],
+    "paso": 0.0025
+   },
+   "m": {
+    "lista": [
+     1,
+     3,
+     6,
+     9,
+     12
+    ]
+   }
+  },
+  "base": {
+   "S": 4000,
+   "d": 0.0576923077,
+   "m": 6
+  },
+  "si": "Math.abs(d)>0.001",
+  "calc": {
+   "Fw": "Math.round(S*(1+d)**(m/12)*100)/100",
+   "pts": "Math.round(S*(1+d)**(m/12)*100)/100-S",
+   "R": "(Math.round(S*(1+d)**(m/12)*100)/100/S)**(12/m)-1"
+  },
+  "resp": "R",
+  "fmt": "pct2",
+  "tol": 0.0005,
+  "pasos": [
+   "Puntos forward: {Fw|cop2} − {S|cop2} = {pts|n2}.",
+   "Devaluación implícita: ({Fw|cop2}/{S|cop2})<sup>12/{m}</sup> − 1 = <b>{R|pct2}</b> anual."
+  ]
+ },
+ {
+  "id": "e-pyg",
+  "parte": "p4",
+  "titulo": "Ahora tú · P&G de un forward",
+  "enun": "Pactaste {pos} USD {N|n0} forward a {Fp|cop2}. Al vencimiento el spot está en {ST|cop2}. ¿Cuál es tu P&G en pesos?",
+  "params": {
+   "N": {
+    "lista": [
+     10000,
+     50000,
+     100000,
+     500000,
+     1000000
+    ]
+   },
+   "x": {
+    "de": [
+     -0.08,
+     0.08
+    ],
+    "paso": 0.005
+   },
+   "s": {
+    "lista": [
+     1,
+     -1
+    ]
+   },
+   "Fp": {
+    "de": [
+     3600,
+     4600
+    ],
+    "paso": 0.5
+   }
+  },
+  "base": {
+   "N": 1000000,
+   "x": 0.0146309,
+   "s": 1,
+   "Fp": 4247.85
+  },
+  "si": "Math.abs(x)>0.002",
+  "calc": {
+   "ST": "Math.round(Fp*(1+x)*100)/100",
+   "u": "s*(Math.round(Fp*(1+x)*100)/100-Fp)",
+   "R": "s*(Math.round(Fp*(1+x)*100)/100-Fp)*N"
+  },
+  "texto": {
+   "pos": "s>0?'comprar':'vender'"
+  },
+  "resp": "R",
+  "fmt": "cop",
+  "tol": 0.0005,
+  "pasos": [
+   "Por dólar: {u|cop2} ({ST|cop2} frente a {Fp|cop2}, con el signo de tu posición).",
+   "Total: {u|cop2} × {N|n0} = <b>{R|cop}</b>."
+  ]
+ },
+ {
+  "id": "e-cob",
+  "parte": "p5",
+  "titulo": "Ahora tú · Cobertura con bid-offer",
+  "enun": "Un {quien} {verbo} USD {N|n0} en {m} meses. El banco cotiza el forward en {b|cop2} – {o|cop2}. Si se cubre, ¿cuántos pesos queda asegurando?",
+  "params": {
+   "N": {
+    "lista": [
+     250000,
+     500000,
+     1000000,
+     2000000,
+     3000000
+    ]
+   },
+   "b": {
+    "de": [
+     3700,
+     4500
+    ],
+    "paso": 0.5
+   },
+   "sp": {
+    "lista": [
+     5,
+     10,
+     15,
+     20,
+     30
+    ]
+   },
+   "m": {
+    "lista": [
+     1,
+     3,
+     6
+    ]
+   },
+   "k": {
+    "lista": [
+     1,
+     -1
+    ]
+   }
+  },
+  "base": {
+   "N": 1000000,
+   "b": 4100,
+   "sp": 20,
+   "m": 3,
+   "k": 1
+  },
+  "calc": {
+   "o": "b+sp",
+   "px": "k>0?b+sp:b",
+   "R": "(k>0?b+sp:b)*N"
+  },
+  "texto": {
+   "quien": "k>0?'importador':'exportador'",
+   "verbo": "k>0?'debe pagar':'recibirá'",
+   "lado": "k>0?'compra forward al offer':'vende forward al bid'"
+  },
+  "resp": "R",
+  "fmt": "cop",
+  "tol": 0.0005,
+  "pasos": [
+   "El {quien} {lado}: {px|cop2}.",
+   "Monto asegurado: {px|cop2} × {N|n0} = <b>{R|cop}</b>, pase lo que pase con el dólar."
+  ]
+ }
+]
