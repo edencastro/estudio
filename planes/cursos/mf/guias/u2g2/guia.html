@@ -1,0 +1,246 @@
+<header class="gtop">
+ <div class="eyebrow">Unidad 2 · Renta variable · Guía 2</div>
+ <h1>Rendimiento y riesgo</h1>
+ <p class="lead">Cómo medir lo que rindió una inversión, en uno o en varios períodos, y cómo describir lo que podría rendir: su valor esperado, su dispersión y la parte de ese riesgo que se puede eliminar diversificando.</p>
+ <div class="time">Unas 2 horas y media en total · 5 partes · Fuente: Renta variable, clase 3a (J. Restrepo); BKM caps. 5, 7 y 24.</div>
+ <div class="figs">
+  <div><b>{{hpr|pct0}}</b><div class="k">Rendimiento de un período</div><div class="d">{{gk|pct0}} de valorización más {{dyk|pct0}} de dividendo</div></div>
+  <div><b>{{SD|pct1}}</b><div class="k">Desviación estándar</div><div class="d">Escenarios con un rendimiento esperado de {{ER|pct1}}</div></div>
+  <div><b>{{sp1|pct0}} → {{sp30|pct0}}</b><div class="k">Riesgo de 1 frente a 30 acciones</div><div class="d">Diversificar elimina el riesgo propio, no el de mercado</div></div>
+ </div>
+</header>
+
+<h2 id="objetivos" data-nav="Objetivos">Lo que vas a poder hacer</h2>
+<ol>
+ <li data-obj>Calcular el rendimiento de tenencia (HPR) de un período y separarlo en valorización y retorno por dividendo.</li>
+ <li data-obj>Calcular el rendimiento de varios períodos con la TIR y con la aproximación de la clase, y explicar por qué difieren.</li>
+ <li data-obj>Calcular el rendimiento esperado, la varianza y la desviación estándar a partir de escenarios con probabilidades.</li>
+ <li data-obj>Distinguir el riesgo sistemático del idiosincrático y explicar por qué la diversificación solo elimina el segundo.</li>
+ <li data-obj>Anualizar una volatilidad diaria e interpretar los clústeres de volatilidad.</li>
+</ol>
+
+<h2 id="cal" data-nav="Calentamiento">Calentamiento</h2>
+<p class="small">Unos 5 minutos · Preguntas de concepto. Si fallas, la explicación te dice a qué guía y parte volver.</p>
+<div class="quiz" data-q="cal"></div>
+
+<h2 id="pre" data-nav="Pre-preguntas">Pre-preguntas</h2>
+<p>Respóndelas sin saber. Al final de cada parte vuelves a la tuya.</p>
+<div class="quiz" data-q="pre"></div>
+
+<h2 id="idea" data-nav="La idea central">La idea central</h2>
+<p class="say">El rendimiento que ya obtuviste se mide; el que vas a obtener es una variable aleatoria, y se describe con su centro (el rendimiento esperado) y su dispersión (el riesgo).</p>
+<p>Después de la primera parte, sobre el rendimiento de un período, vienen cuatro ideas:</p>
+<ol>
+ <li><b>Con flujos intermedios hay dos formas de medir</b>: la TIR, que tiene en cuenta cuándo llega cada flujo, y la aproximación, que solo los suma (parte 2).</li>
+ <li><b>El futuro se describe con una distribución</b>: el rendimiento esperado es su centro y la desviación estándar, su ancho (parte 3).</li>
+ <li><b>Diversificar elimina el riesgo propio de cada empresa</b>, pero no el del mercado: ese es el que queda (parte 4).</li>
+ <li><b>La volatilidad no es constante</b>: llega en rachas, y la de hoy anticipa la de mañana (parte 5).</li>
+</ol>
+
+<h2 id="simbolos" data-nav="Símbolos">Símbolos</h2>
+<div class="scroll"><table>
+ <tr><th>Símbolo</th><th>Qué es</th><th>Ejemplo de la guía</th></tr>
+ <tr><td><i>VP</i>, <i>VF</i></td><td>Valor (precio) al comprar y al final del período.</td><td class="r">$2.500 y $2.650</td></tr>
+ <tr><td>HPR</td><td>Rendimiento en el período de tenencia (holding period return).</td><td class="r">{{hpr|pct0}}</td></tr>
+ <tr><td><i>p</i><sub>k</sub>, <i>R</i><sub>k</sub></td><td>Probabilidad y rendimiento del escenario <i>k</i>.</td><td class="r">0,25 y 30%</td></tr>
+ <tr><td><i>E</i>(<i>R</i>), <i>μ</i></td><td>Rendimiento esperado: el centro de la distribución.</td><td class="r">{{ER|pct1}}</td></tr>
+ <tr><td><i>σ</i><sup>2</sup>, <i>σ</i></td><td>Varianza y desviación estándar: la dispersión.</td><td class="r">{{SD|pct1}}</td></tr>
+ <tr><td><i>σ</i><sub>M</sub>, <i>σ</i><sub>I</sub></td><td>Riesgo sistemático (de mercado) e idiosincrático (propio).</td><td class="r">20% y 30%</td></tr>
+</table></div>
+
+<!-- ===================== PARTE 1 ===================== -->
+<div class="part"></div>
+<h2 id="p1" data-nav="1. HPR de un período">1. Rendimiento de un período</h2>
+<div class="time">Unos 20 minutos</div>
+<div class="q-lead">Compraste una acción a $2.500, recibiste un dividendo de $150 y hoy vale $2.650. ¿Cuánto rindió tu inversión?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Ganaste solo los $150 de valorización? ¿Qué haces con el dividendo?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>El <b>rendimiento en el período de tenencia</b> (HPR) mide cuánto creció o se redujo el capital invertido. Suma lo que ganaste en precio y lo que recibiste en efectivo, sobre lo que pagaste:</p>
+<div class="formula">HPR = (<i>VF</i> + Div − <i>VP</i>)/<i>VP</i>  =  (<i>VF</i> − <i>VP</i>)/<i>VP</i> + Div/<i>VP</i><span class="fn">Valorización (ganancia de capital) más retorno por dividendo · BKM cap. 5</span></div>
+<h4>Ejemplo resuelto</h4>
+<div class="scroll"><table>
+ <tr><th>Componente</th><th>Cálculo</th><th>Resultado</th></tr>
+ <tr><td>Valorización</td><td class="r">(2.650 − 2.500)/2.500</td><td class="r">{{gk|pct1}}</td></tr>
+ <tr><td>Retorno por dividendo</td><td class="r">150/2.500</td><td class="r">{{dyk|pct1}}</td></tr>
+ <tr><td><b>HPR</b></td><td class="r">(2.650 + 150 − 2.500)/2.500</td><td class="r"><b>{{hpr|pct1}}</b></td></tr>
+</table></div>
+<p>La mitad del rendimiento vino del dividendo. Si solo miras el precio, te quedas con la mitad de la historia; por eso, en la Guía 2 de la Unidad 1, el índice de retorno total termina más alto que el de solo precio.</p>
+<p>El HPR mide el rendimiento <b>realizado</b>: es una medida <i>ex post</i>, de lo que ya pasó. No dice nada del período que dura la inversión: 12% en un mes y 12% en tres años son el mismo HPR.</p>
+</div>
+<div class="ej" data-e="e-hpr"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p1"></div>
+
+<!-- ===================== PARTE 2 ===================== -->
+<div class="part"></div>
+<h2 id="p2" data-nav="2. Varios períodos">2. Rendimiento de varios períodos</h2>
+<div class="time">Unos 35 minutos</div>
+<div class="q-lead">Compras una acción a $10.000, recibes dividendos de $400, $450 y $500 durante tres años y la vendes en $11.500. ¿Cuánto rindió al año?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Vale lo mismo un dividendo de $400 que llega en el año 1 que uno que llega en el año 3?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Con varios períodos aparecen <b>flujos intermedios</b>: ingresos periódicos (dividendos, rendimientos, cupones) y movimientos de dinero (aportes y retiros). La clase da dos formas de medir el rendimiento.</p>
+<h4>Alternativa 1 · La TIR</h4>
+<p>Es la tasa que iguala el precio pagado con el valor presente de todo lo que recibes:</p>
+<div class="formula"><i>P</i><sub>0</sub> = <i>FC</i><sub>1</sub>/(1 + TIR) + <i>FC</i><sub>2</sub>/(1 + TIR)<sup>2</sup> + … + <i>FC</i><sub>n</sub>/(1 + TIR)<sup>n</sup><span class="fn">La TIR tiene en cuenta cuándo llega cada flujo</span></div>
+<p>Con los datos de la pregunta: 10.000 = 400/(1 + TIR) + 450/(1 + TIR)<sup>2</sup> + 12.000/(1 + TIR)<sup>3</sup>. El último flujo suma el dividendo del año 3 y la venta. Se resuelve por tanteo o con Excel (=TIR) y da <b>{{tir3|pct2}} anual</b>.</p>
+<h4>Alternativa 2 · La aproximación</h4>
+<p>Suma la valorización y todos los dividendos, sin importar cuándo llegaron:</p>
+<div class="formula">Rendimiento ≈ (<i>VF</i> − <i>VP</i>)/<i>VP</i> + ΣDiv/<i>VP</i><span class="fn">Rendimiento total del período, no anual</span></div>
+<p>Aquí: (11.500 − 10.000)/10.000 + 1.350/10.000 = {{ap_gk|pct1}} + {{ap_dy|pct1}} = <b>{{ap_tot|pct1}}</b> en los tres años. Para compararlo con la TIR hay que anualizarlo: (1,285)<sup>1/3</sup> − 1 = {{ap_anual|pct2}}.</p>
+<div class="atento"><div class="lbl">Un detalle para el lector atento</div><p>La aproximación da un rendimiento total del período, no uno anual: compararla directamente con la TIR es comparar tres años con uno. Y aun anualizada, queda por debajo de la TIR ({{ap_anual|pct2}} frente a {{tir3|pct2}}), porque trata los dividendos como si no se reinvirtieran, mientras que la TIR supone que cada dividendo se reinvierte a la misma tasa. Con dividendos pequeños frente al precio, la diferencia es poca; con flujos grandes o tempranos, crece.</p></div>
+<h4>Cuando tú mueves el dinero</h4>
+<p>Si haces aportes o retiros, la TIR mide el rendimiento <b>ponderado por dinero</b>: pesa más los períodos en los que tenías más plata invertida. El rendimiento <b>ponderado por tiempo</b> encadena los rendimientos de cada período sin importar cuánto tenías. Un ejemplo:</p>
+<ul>
+ <li>Compras una acción a $100. Al año vale $110 y compras otra. Al segundo año vale $99 y vendes las dos por $198.</li>
+ <li>Ponderado por tiempo: el año 1 rinde {{tw1|pct0}} y el año 2, {{tw2|pct0}}. Encadenados: (1,10 × 0,90)<sup>1/2</sup> − 1 = {{twr|pct2}} anual.</li>
+ <li>Ponderado por dinero: la TIR de −100, −110 y +198 es {{mwr|pct2}} anual. Es peor porque tenías más dinero en el año malo.</li>
+</ul>
+<p>Para juzgar a un gestor se usa el ponderado por tiempo, porque él no decide cuándo entra o sale el dinero de sus clientes (BKM cap. 24). Para saber cuánto ganaste tú, el ponderado por dinero.</p>
+</div>
+<div class="ej" data-e="e-tir"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p2"></div>
+<div class="prerev" data-pre="0"></div>
+
+<!-- ===================== PARTE 3 ===================== -->
+<div class="part"></div>
+<h2 id="p3" data-nav="3. Esperado y varianza">3. Rendimiento esperado y varianza</h2>
+<div class="time">Unos 35 minutos</div>
+<div class="q-lead">El HPR te dice cuánto ganaste. ¿Qué número te ayuda a decidir si comprar hoy, si no sabes cuánto tiempo vas a tener la acción ni cuánto va a variar?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Si el rendimiento del próximo año puede ser 30%, 10% o −16%, ¿con qué número lo resumirías? ¿Basta con uno?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>El HPR tiene tres límites, según la clase: no sabemos <i>ex ante</i> cuánto tiempo mantendremos el activo; no sirve para decidir hacia el futuro; y no dice nada del riesgo, solo compara el valor final con el inicial. No responde cuánto fluctuaron los rendimientos ni a qué subidas y bajadas estuvimos expuestos.</p>
+<p>Por eso el rendimiento futuro se trata como una <b>variable aleatoria</b> y se describe con una distribución de probabilidad, que se estima con los rendimientos históricos. Sus dos primeros momentos son:</p>
+<div class="formula"><i>μ</i> = <i>E</i>(<i>R</i>) = Σ <i>p</i><sub>k</sub> × <i>R</i><sub>k</sub>  ·  <i>σ</i><sup>2</sup> = Σ <i>p</i><sub>k</sub> × (<i>R</i><sub>k</sub> − <i>E</i>(<i>R</i>))<sup>2</sup><span class="fn">Rendimiento esperado (centro) y varianza (dispersión) · BKM cap. 5</span></div>
+<h4>Ejemplo resuelto</h4>
+<div class="scroll"><table>
+ <tr><th>Escenario</th><th>Probabilidad</th><th>Rendimiento</th><th><i>p</i> × <i>R</i></th><th>Desviación</th><th><i>p</i> × desviación<sup>2</sup></th></tr>
+ <tr><td>Auge</td><td class="r">0,25</td><td class="r">30%</td><td class="r">7,5%</td><td class="r">{{dv_a|pct1}}</td><td class="r">{{dq_a|n2}}</td></tr>
+ <tr><td>Normal</td><td class="r">0,50</td><td class="r">10%</td><td class="r">5,0%</td><td class="r">{{dv_n|pct1}}</td><td class="r">{{dq_n|n2}}</td></tr>
+ <tr><td>Recesión</td><td class="r">0,25</td><td class="r">−16%</td><td class="r">−4,0%</td><td class="r">{{dv_r|pct1}}</td><td class="r">{{dq_r|n2}}</td></tr>
+ <tr><td><b>Total</b></td><td></td><td></td><td class="r"><b>{{ER|pct1}}</b></td><td></td><td class="r"><b>{{var_pp|n2}}</b></td></tr>
+</table></div>
+<p class="small">La varianza está en puntos porcentuales al cuadrado: 266,75 (%)<sup>2</sup> es 0,026675.</p>
+<p>El rendimiento esperado es {{ER|pct1}}, y la desviación estándar es la raíz de la varianza: √266,75 = <b>{{SD|pct2}}</b>. La desviación está en las mismas unidades que el rendimiento, por eso es la que se usa para hablar de riesgo.</p>
+<p>¿Qué pasa si todas las probabilidades son iguales? Entonces <i>E</i>(<i>R</i>) es el promedio simple. Es lo que haces con datos históricos: cada mes observado pesa lo mismo. Con una muestra, la varianza se divide por <i>n</i> − 1 en vez de <i>n</i>, para no subestimarla.</p>
+<h4>La distribución normal</h4>
+<p>Es usual suponer que los rendimientos siguen una distribución normal: con la media y la desviación queda descrita toda la campana. Con <i>μ</i> = {{ER|pct1}} y <i>σ</i> = {{SD|pct1}}, la probabilidad de perder (rendimiento menor que cero) es cerca de {{ploss|pct0}}. En los histogramas de la clase (rendimientos mensuales de 2008 a 2023), la campana de los COLTES de corto plazo es angosta y la del petróleo WTI, muy ancha: a mayor ancho, mayor volatilidad histórica.</p>
+<div class="box"><div class="lbl">Ojo con la normal</div><p>Los rendimientos reales tienen colas más gordas que la normal: las caídas grandes pasan más seguido de lo que predice la campana. BKM (cap. 5) lo mide con la asimetría y la curtosis.</p></div>
+</div>
+<div class="lab" data-lab="dist"></div>
+<div class="ej" data-e="e-er"></div>
+<div class="ej" data-e="e-sd"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p3"></div>
+<div class="prerev" data-pre="1"></div>
+
+<h2 id="control" data-nav="Punto de control">Punto de control</h2>
+<p>Vas en la mitad. Cuatro preguntas sobre las partes 1 a 3: si aciertas tres o más, sigue.</p>
+<div class="quiz" data-q="pc"></div>
+
+<!-- ===================== PARTE 4 ===================== -->
+<div class="part"></div>
+<h2 id="p4" data-nav="4. Sistemático e idiosincrático">4. Riesgo sistemático e idiosincrático</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">Una acción tiene una desviación de 36% al año. Si la combinas con otras 29 parecidas, en partes iguales, ¿el riesgo del portafolio baja a cerca de cero?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Piensa en dos cosas que mueven el precio de una acción: una noticia de la empresa y una subida de tasas del Banco de la República. ¿Cuál afecta a las 30 a la vez?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>En inversiones, el <b>riesgo</b> es la posibilidad de que el rendimiento que obtengas sea distinto del esperado, y se mide con la volatilidad. El riesgo total (<i>σ</i><sub>T</sub>) se explica principalmente por dos partes:</p>
+<ul>
+ <li><b>Riesgo sistemático o de mercado</b> (<i>σ</i><sub>M</sub>): variaciones del precio que vienen del movimiento general del mercado (tasas, crecimiento, inflación). Afecta a todas las acciones a la vez.</li>
+ <li><b>Riesgo idiosincrático o propio</b> (<i>σ</i><sub>I</sub>): variaciones que vienen de condiciones particulares del emisor. Ejemplos de la clase: la emisión de Davivienda, las fusiones de Cementos Argos, las recompras de acciones de Grupo Argos y Celsia.</li>
+</ul>
+<p>Si las dos partes no están relacionadas, sus varianzas se suman. Y en un portafolio de <i>n</i> acciones en partes iguales, cada una con el mismo riesgo propio, ese riesgo propio se divide por <i>n</i>, porque las noticias de cada empresa se compensan entre sí:</p>
+<div class="formula"><i>σ</i><sub>T</sub><sup>2</sup> = <i>σ</i><sub>M</sub><sup>2</sup> + <i>σ</i><sub>I</sub><sup>2</sup>  ·  <i>σ</i><sub>P</sub><sup>2</sup> = <i>σ</i><sub>M</sub><sup>2</sup> + <i>σ</i><sub>I</sub><sup>2</sup>/<i>n</i><span class="fn">Acciones con beta 1 y riesgo propio igual e independiente · BKM caps. 7 y 8</span></div>
+<h4>Ejemplo resuelto</h4>
+<p>Con <i>σ</i><sub>M</sub> = 20% y <i>σ</i><sub>I</sub> = 30%:</p>
+<div class="scroll"><table>
+ <tr><th>Acciones</th><th>Cálculo</th><th>Desviación del portafolio</th></tr>
+ <tr><td class="r">1</td><td class="r">√(0,04 + 0,09)</td><td class="r">{{sp1|pct1}}</td></tr>
+ <tr><td class="r">8</td><td class="r">√(0,04 + 0,09/8)</td><td class="r">{{sp8|pct1}}</td></tr>
+ <tr><td class="r">30</td><td class="r">√(0,04 + 0,09/30)</td><td class="r">{{sp30|pct1}}</td></tr>
+ <tr><td class="r">Infinitas</td><td class="r">√0,04</td><td class="r">20,0%</td></tr>
+</table></div>
+<p>Para la pregunta inicial: no. Por más acciones que agregues, el riesgo no baja de 20%: ese es el riesgo de mercado, que no se diversifica. En una sola acción, el riesgo de mercado es apenas {{sh_sist|pct0}} de la varianza; en un portafolio grande, es casi todo.</p>
+<p>Por eso el mercado no paga por el riesgo propio: lo puedes eliminar gratis diversificando. Solo paga una prima por el riesgo sistemático, que verás medido con la beta en la Unidad 3.</p>
+<h4>Otros riesgos</h4>
+<p>La clase lista otros riesgos adicionales: de tasa de interés, de liquidez, de incumplimiento (default), de tasa de cambio, operacional, de crédito, de reinversión, de modelo y de quiebra. Varios los verás en renta fija (Unidad 5) y derivados (Unidad 6).</p>
+<div class="en-juego"><div class="lbl">En el juego</div><p>Hasta el rebalanceo del 10 de septiembre, Riskbusters tenía cerca de 99% del capital en ocho acciones de sectores distintos (V, BR, XOM, JPM, GOOGL, ELV, PEP y TSM). Ocho empresas de sectores diferentes eliminan buena parte del riesgo propio, pero no el de mercado: una caída general golpeaba a las ocho a la vez. Para eso sirvió el rebalanceo: agregó oro y materias primas (GLD, PDBC), renta fija (SGOV, USFR, TMV), divisas (FXE) y una put sobre el SPY, activos que no se mueven igual que las acciones o que ganan cuando el mercado cae.</p></div>
+</div>
+<div class="lab" data-lab="divers"></div>
+<div class="ej" data-e="e-div"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p4"></div>
+<div class="prerev" data-pre="2"></div>
+
+<!-- ===================== PARTE 5 ===================== -->
+<div class="part"></div>
+<h2 id="p5" data-nav="5. Clústeres de volatilidad">5. Clústeres de volatilidad</h2>
+<div class="time">Unos 25 minutos</div>
+<div class="q-lead">Una acción tiene una desviación diaria de 1%. ¿Cuál es su volatilidad anual? ¿Y crees que se mantendrá igual todo el año?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Multiplicarías por 252 días de bolsa? Recuerda que las varianzas, no las desviaciones, son las que se suman.</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<h4>Anualizar la volatilidad</h4>
+<p>Si los rendimientos de cada día son independientes, sus varianzas se suman: la varianza anual es 252 veces la diaria. La desviación, entonces, crece con la raíz del tiempo:</p>
+<div class="formula"><i>σ</i><sub>anual</sub> = <i>σ</i><sub>diaria</sub> × √252<span class="fn">252 días hábiles al año; con datos mensuales, √12</span></div>
+<p>Con 1% diario: 1% × {{raiz252|n2}} = <b>{{sd_a|pct1}}</b> anual, no 252%.</p>
+<h4>La volatilidad llega en rachas</h4>
+<p>La clase muestra el COLCAP con su volatilidad de 90 días (la desviación de los últimos 90 días, anualizada, que se recalcula cada día). Se ven dos cosas:</p>
+<ul>
+ <li>La volatilidad <b>no es constante</b>: hay períodos de calma y períodos agitados.</li>
+ <li>Es <b>persistente</b>: un día muy volátil suele venir seguido de otros días volátiles, y la calma tiende a seguir siendo calma. Esos grupos de días agitados o tranquilos son los <b>clústeres de volatilidad</b>.</li>
+</ul>
+<p>Para ver la diferencia: una desviación diaria de 0,8% en calma son {{sd_calma|pct0}} al año; una de 2,5% en una crisis son {{sd_crisis|pct0}}. El mismo activo puede pasar de una a otra en semanas.</p>
+<p>Esto cambia cómo usas la desviación de la parte 3: una sola cifra histórica de 15 años mezcla la calma con las crisis. Para medir el riesgo de hoy pesa más la volatilidad reciente, y los modelos de la familia GARCH la pronostican aprovechando esa persistencia.</p>
+</div>
+<div class="lab" data-lab="vol"></div>
+<div class="ej" data-e="e-anual"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p5"></div>
+<div class="prerev" data-pre="3"></div>
+
+<!-- ===================== CIERRE ===================== -->
+<h2 id="receta" data-nav="Receta">La receta</h2>
+<ol>
+ <li><b>Un período</b>: HPR = (precio final + dividendos − precio inicial)/precio inicial. Sepáralo en valorización y retorno por dividendo.</li>
+ <li><b>Varios períodos</b>: arma los flujos (con signo) y calcula la TIR. Si usas la aproximación, recuerda que da el total del período: anualízala antes de comparar.</li>
+ <li><b>Con aportes o retiros</b>: la TIR es el rendimiento ponderado por dinero; para evaluar a un gestor, encadena los rendimientos de cada período.</li>
+ <li><b>Escenarios</b>: <i>E</i>(<i>R</i>) = Σ <i>p</i> × <i>R</i>; varianza = Σ <i>p</i> × (<i>R</i> − <i>E</i>(<i>R</i>))<sup>2</sup>; desviación = su raíz.</li>
+ <li><b>Diversificación</b>: el riesgo propio se divide por <i>n</i>; el de mercado queda.</li>
+ <li><b>Volatilidad</b>: anualiza con la raíz del tiempo y desconfía de una sola cifra histórica: la volatilidad cambia y se agrupa.</li>
+</ol>
+
+<h2 id="formulas" data-nav="Fórmulas">Fórmulas</h2>
+<div class="scroll"><table class="form">
+<tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
+<tr><td class="fx">HPR = (<i>VF</i> + Div − <i>VP</i>)/<i>VP</i></td><td>Rendimiento de un período</td><td>(2.650 + 150 − 2.500)/2.500 = {{hpr|pct0}}</td><td><a href="#p1">1.1</a></td></tr>
+<tr><td class="fx"><i>P</i><sub>0</sub> = Σ <i>FC</i><sub>t</sub>/(1 + TIR)<sup>t</sup></td><td>Rendimiento anual con flujos intermedios</td><td>Tres años de dividendos y venta: {{tir3|pct2}}</td><td><a href="#p2">2.1</a></td></tr>
+<tr><td class="fx"><i>E</i>(<i>R</i>) = Σ <i>p</i><sub>k</sub> × <i>R</i><sub>k</sub></td><td>Rendimiento esperado</td><td>Tres escenarios: {{ER|pct1}}</td><td><a href="#p3">3.1</a></td></tr>
+<tr><td class="fx"><i>σ</i><sup>2</sup> = Σ <i>p</i><sub>k</sub> × (<i>R</i><sub>k</sub> − <i>E</i>(<i>R</i>))<sup>2</sup></td><td>Varianza; su raíz es la desviación</td><td><i>σ</i> = {{SD|pct1}}</td><td><a href="#p3">3.2</a></td></tr>
+<tr><td class="fx"><i>σ</i><sub>P</sub><sup>2</sup> = <i>σ</i><sub>M</sub><sup>2</sup> + <i>σ</i><sub>I</sub><sup>2</sup>/<i>n</i></td><td>Riesgo de un portafolio diversificado</td><td>30 acciones: {{sp30|pct1}}</td><td><a href="#p4">4.1</a></td></tr>
+<tr><td class="fx"><i>σ</i><sub>anual</sub> = <i>σ</i><sub>diaria</sub> × √252</td><td>Volatilidad anual</td><td>1% × 15,87 = {{sd_a|pct1}}</td><td><a href="#p5">5.1</a></td></tr>
+</table></div>
+
+<h2 id="dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
+<p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
+<div class="quiz" data-q="dom"></div>
+
+<h2 id="abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
+<p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>
+<div class="ab" data-a="0"></div>
+<div class="ab" data-a="1"></div>
+<div class="ab" data-a="2"></div>
+
+<h2 id="prof" data-nav="Profundización">Profundización · Lecturas para ir más allá</h2>
+<ul>
+ <li>BKM, cap. 5 (Risk, Return, and the Historical Record): HPR, rendimientos aritméticos y geométricos, distribución normal, colas y medidas de riesgo como el VaR.</li>
+ <li>BKM, cap. 7 (Optimal Risky Portfolios): la diversificación y el piso del riesgo sistemático con datos reales.</li>
+ <li>BKM, cap. 24 (Portfolio Performance Evaluation): rendimientos ponderados por tiempo y por dinero al evaluar a un gestor.</li>
+</ul>
+
+<h2 id="bib" data-nav="Bibliografía">Bibliografía</h2>
+<ul>
+ <li>Restrepo, J. (2026). <i>Mercados Financieros</i>, clase 3a. Notas de clase, MFAC, Universidad EAFIT.</li>
+ <li>Bodie, Z., Kane, A. y Marcus, A. J. (2018). <i>Investments</i> (11.ª ed.), caps. 5, 7, 8 y 24. McGraw-Hill.</li>
+</ul>
+<div class="navp"><a href="#u2g1">← Unidad 2 · Guía 1</a><a href="#u3g1">Unidad 3 · Guía 1 →</a></div>
