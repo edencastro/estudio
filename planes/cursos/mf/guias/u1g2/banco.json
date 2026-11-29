@@ -1,0 +1,165 @@
+{
+ "cal": [
+  {"q": "Compras acciones de Ecopetrol en la BVC. ¿Por qué tu compra no le da dinero a Ecopetrol?", "o": [
+   ["Porque en el secundario le pagas a otro inversionista", 1, "Correcto: el emisor solo recibe en el mercado primario (Unidad 1, Guía 1, parte 2)."],
+   ["Porque la BVC se queda con el dinero de la compra", 0, "La bolsa cobra por el servicio; el dinero va al vendedor (Unidad 1, Guía 1, parte 2)."],
+   ["Porque Ecopetrol recibe el dinero solo al vencimiento", 0, "Las acciones no vencen; la razón es el tipo de mercado (Unidad 1, Guía 1, parte 2)."]]},
+  {"q": "¿Por qué alguien aceptaría un poco menos de rentabilidad en un activo que puede vender en minutos?", "o": [
+   ["Porque poder salir rápido también vale algo", 1, "Correcto: la liquidez tiene precio (Unidad 1, Guía 1, parte 1)."],
+   ["Porque ese activo tiene más riesgo de impago", 0, "Más riesgo exigiría más rentabilidad (Unidad 1, Guía 1, parte 1)."],
+   ["Porque los activos líquidos no pagan comisión", 0, "También pagan; el punto es el valor de la liquidez (Unidad 1, Guía 1, parte 1)."]]},
+  {"q": "Una inversión rindió +25% en 15 años. ¿Por qué no basta ese dato para saber si fue buena?", "o": [
+   ["Porque hay que anualizarlo antes de compararlo", 1, "Correcto: +25% en 15 años es apenas 1,5% al año (Unidad 1, Guía 1, parte 5)."],
+   ["Porque 25% siempre es un buen resultado", 0, "Depende del plazo; en 15 años es muy poco (Unidad 1, Guía 1, parte 5)."],
+   ["Porque falta saber cuántas acciones compré", 0, "La cantidad no cambia el rendimiento (Unidad 1, Guía 1, parte 5)."]]},
+  {"q": "El activo ganador de un año rara vez repite al siguiente. ¿Qué sugiere eso para armar un portafolio?", "o": [
+   ["Diversificar entre clases y rebalancear con disciplina", 1, "Correcto: perseguir al ganador anterior falló cuatro años seguidos (Unidad 1, Guía 1, parte 4)."],
+   ["Comprar siempre el ganador del año anterior", 0, "Es justo la estrategia que habría fallado (Unidad 1, Guía 1, parte 4)."],
+   ["Concentrarse en una sola clase de activo", 0, "Concentrarse te deja expuesto al año malo de esa clase (Unidad 1, Guía 1, parte 4)."]]}
+ ],
+ "pre": [
+  {"q": "US$100 en el S&P 500 desde febrero de 2010 valen US$685,60 en julio de 2026 según el índice de precio. ¿Cuánto tiene de verdad quien reinvirtió los dividendos?", "o": [
+   ["Bastante más: cerca de US$928", 1, "Bien razonado."], ["Lo mismo: US$685,60", 0, "Faltan los dividendos."], ["Algo menos, por los impuestos", 0, "El índice de retorno total suma, no resta."]],
+   "w": "US${{spxt|n2}}: los dividendos reinvertidos suman {{div_extra|pct0}} sobre la sola valorización. Lo explica la <a href='#u1g2-p2'>parte 2</a>."},
+  {"q": "La mejor oferta de venta de una acción es $2.700 por 50.000 acciones. Compras 150.000 con una orden de mercado. ¿A qué precio promedio?", "o": [
+   ["Algo más de $2.700", 1, "Bien razonado."], ["Exactamente $2.700", 0, "Solo hay 50.000 a ese precio."], ["Algo menos de $2.700", 0, "Al comprar más, el precio sube."]],
+   "w": "A {{avg_mkt|cop2}}: la orden barre el libro y toma también las ofertas de $2.705 y $2.710. Lo explica la <a href='#u1g2-p3'>parte 3</a>."},
+  {"q": "En una subasta holandesa ofreces $25.000 por acción y el precio de corte queda en $22.000. ¿Cuánto pagas?", "o": [
+   ["$22.000, el precio de corte", 1, "Bien razonado."], ["$25.000, lo que ofreciste", 0, "Eso sería una subasta discriminatoria."], ["El promedio de las ofertas", 0, "No se promedia."]],
+   "w": "En la holandesa todos pagan el precio único de corte. Lo explica la <a href='#u1g2-p4'>parte 4</a>."},
+  {"q": "Estás largo en una acción y quieres vender automáticamente si cae 10%. ¿Qué orden usas?", "o": [
+   ["Un stop-loss de venta", 1, "Bien razonado."], ["Un take-profit de venta", 0, "Ese se activa con una subida."], ["Una orden de compra límite", 0, "Necesitas vender, no comprar."]],
+   "w": "El stop-loss se activa con un precio desfavorable; el take-profit con uno favorable. Lo explica la <a href='#u1g2-p5'>parte 5</a>."}
+ ],
+ "comp": {
+  "p1": [
+   {"q": "En un índice ponderado por precio, ¿qué acción pesa más?", "o": [
+    ["La de mayor precio por acción", 1, "Correcto: en el ejercicio, C pesa 52% siendo la empresa más pequeña."],
+    ["La de mayor capitalización", 0, "Eso pasa en un índice ponderado por capitalización."],
+    ["La de mayor volumen transado", 0, "El volumen no entra en la ponderación por precio."]]},
+   {"q": "En un índice ponderado por capitalización, una acción sube mucho y las demás no. ¿Qué pasa con su peso?", "o": [
+    ["Sube solo, sin que nadie rebalancee", 1, "Correcto: B pasa de 49,6% a 54,9% porque subió más que las otras."],
+    ["Se mantiene, porque los pesos son fijos", 0, "Los pesos fijos son de un índice de igual ponderación rebalanceado."],
+    ["Baja, para mantener el índice diversificado", 0, "La ponderación por capitalización no corrige; amplifica."]]}
+  ],
+  "p2": [
+   {"q": "Comparas tu fondo contra el S&P 500 de solo precio (SPX). ¿Qué error cometes?", "o": [
+    ["Lo haces ver mejor, porque el SPX no suma dividendos", 1, "Correcto: la comparación justa es contra el índice de retorno total."],
+    ["Lo haces ver peor, porque el SPX suma dividendos", 0, "Es al revés: el SPX solo sigue el precio."],
+    ["Ninguno, porque los dividendos no son retorno", 0, "Sí lo son: aportan 35% más en el período."]]},
+   {"q": "¿Qué distingue la capitalización bursátil del flotante?", "o": [
+    ["El flotante cuenta solo lo libremente negociable", 1, "Correcto: excluye lo que está en manos de accionistas de control."],
+    ["El flotante incluye también la deuda de la empresa", 0, "La deuda no hace parte de ninguna de las dos medidas."],
+    ["El flotante usa el precio en libros, no el de mercado", 0, "Los dos usan el precio de mercado."]]}
+  ],
+  "p3": [
+   {"q": "Una acción tiene bid de $9.980 y ask de $10.020. ¿Cuál es su spread porcentual?", "o": [
+    ["0,40%", 1, "Correcto: 40/10.000."],
+    ["0,20%", 0, "Esa es la mitad del spread: el costo de ir de la punta al medio."],
+    ["4,00%", 0, "Revisa la escala: 40 sobre 10.000 es 0,4%."]]},
+   {"q": "Dos acciones tienen el mismo spread, pero una tiene diez veces más cantidad en las puntas. ¿Cuál es más líquida para una orden grande?", "o": [
+    ["La de más profundidad: mueve menos el precio", 1, "Correcto: con más cantidad en la punta, la orden barre menos niveles."],
+    ["Las dos por igual, porque el spread es el mismo", 0, "El spread mide el costo de una orden pequeña, no de una grande."],
+    ["La de menos profundidad, porque tiene menos competencia", 0, "Menos profundidad significa más impacto en el precio."]]}
+  ],
+  "p4": [
+   {"q": "¿Qué tipo de subasta es una OPA, en la que un comprador busca adquirir acciones de muchos vendedores?", "o": [
+    ["Subasta inversa: un demandante y varios oferentes", 1, "Correcto: es N → 1."],
+    ["Subasta simple: un oferente y varios demandantes", 0, "Esa es la de una OPI o la de TES."],
+    ["Subasta bilateral: muchos de cada lado", 0, "La bilateral es la de apertura y cierre."]]},
+   {"q": "En la subasta de la clase, ¿por qué la orden c) recibe solo 100.000 de las 400.000 acciones que pidió?", "o": [
+    ["Porque a su precio solo quedaba ese saldo", 1, "Correcto: a, e y d ya habían tomado 900.000."],
+    ["Porque ofreció el precio más bajo de todos", 0, "El más bajo fue b), a $21.000, que no recibió nada."],
+    ["Porque las órdenes grandes se reducen", 0, "No hay tal regla: se adjudica por precio."]]}
+  ],
+  "p5": [
+   {"q": "Una orden de mercado por lo mejor no alcanza a ejecutarse completa. ¿Qué pasa con el remanente?", "o": [
+    ["Queda en el libro como orden límite a ese precio", 1, "Correcto: es la diferencia con la orden de mercado, cuyo remanente se cancela."],
+    ["Se cancela de inmediato, como la de mercado", 0, "Eso pasa con la orden de mercado, no con la de por lo mejor."],
+    ["Barre el libro al siguiente precio disponible", 0, "Eso lo hace la orden de mercado; la de por lo mejor se queda en la punta."]]},
+   {"q": "Estás corto en una acción a $40. ¿Qué orden limita tu pérdida si el precio sube?", "o": [
+    ["Un stop-loss de compra que se activa al subir", 1, "Correcto: estando corto, la pérdida viene de una subida y se cierra comprando."],
+    ["Un stop-loss de venta que se activa al bajar", 0, "Ese es el de una posición larga."],
+    ["Un take-profit de compra que se activa al subir", 0, "El take-profit de un corto se activa con una bajada."]]}
+  ]
+ },
+ "pc": [
+  {"q": "Un índice ponderado por precio tiene un divisor de 2,8 y sus acciones suman $4.420. ¿Cuánto vale?", "p": "p1", "o": [
+   ["1.578,57 puntos", 1, "Correcto: 4.420/2,8 (parte 1)."],
+   ["1.694,88 puntos", 0, "Ese es el valor del índice por capitalización (parte 1)."],
+   ["12.376 puntos", 0, "Multiplicaste por el divisor en lugar de dividir (parte 1)."]]},
+  {"q": "¿Por qué el MSCI COLCAP es un índice concentrado?", "p": "p1", "o": [
+   ["Porque el Grupo Cibest solo pesa cerca de 39%", 1, "Correcto: y sus cinco mayores posiciones suman 63,9% (parte 1)."],
+   ["Porque pondera todas sus acciones por igual", 0, "Pondera por capitalización ajustada por flotante (parte 1)."],
+   ["Porque solo incluye empresas del sector financiero", 0, "Incluye varios sectores, aunque el financiero pesa 57,4% (parte 1)."]]},
+  {"q": "Con base 100 en 2010, el S&P 500 de precio llega a 685,60 y el de retorno total a 927,80. ¿Por qué la diferencia?", "p": "p2", "o": [
+   ["Por los dividendos reinvertidos", 1, "Correcto: es lo único que el índice de retorno total suma de más (parte 2)."],
+   ["Por las comisiones de negociación", 0, "Los índices no incluyen comisiones (parte 2)."],
+   ["Porque usan distintas acciones", 0, "Usan las mismas acciones; cambia lo que se cuenta (parte 2)."]]},
+  {"q": "Compras con una orden de mercado una cantidad mayor que la disponible en el mejor ask. ¿Qué pasa?", "p": "p3", "o": [
+   ["Pagas un promedio mayor que el mejor ask", 1, "Correcto: la orden toma los siguientes niveles del libro (parte 3)."],
+   ["Pagas exactamente el mejor ask por todo", 0, "Solo hay cantidad limitada a ese precio (parte 3)."],
+   ["La orden se rechaza por falta de cantidad", 0, "Se ejecuta con los siguientes precios (parte 3)."]]}
+ ],
+ "dom": [
+  {"q": "Tres acciones: A sube 12%, B sube 25% y C cae 8%. C es la de mayor precio y la empresa más pequeña. ¿Qué índice muestra el menor rendimiento?", "p": "p1", "obj": 1, "o": [
+   ["El ponderado por precio", 1, "Correcto: C pesa más ahí y su caída arrastra el índice ({{ip_r|pct2}})."],
+   ["El ponderado por capitalización", 0, "Ese pesa a B, que subió 25%: da {{iv_r|pct2}}."],
+   ["El de igual ponderación", 0, "Ese da el promedio simple, {{eq_r|pct2}}."]]},
+  {"q": "Un índice por capitalización vale 1.500 con una capitalización total de 121.000 millones. Hoy la capitalización es 136.720 millones. ¿Cuánto vale?", "p": "p1", "obj": 1, "o": [
+   ["{{iv1|n2}} puntos", 1, "Correcto: 1.500 × 136.720/121.000."],
+   ["{{ip1|n2}} puntos", 0, "Ese es el del índice por precio."],
+   ["1.367,20 puntos", 0, "No se toma la capitalización en miles de millones como valor del índice."]]},
+  {"q": "¿Por qué un ETF que replica el SPX no rinde lo mismo que el índice SPX?", "p": "p2", "obj": 2, "o": [
+   ["Porque además recibe los dividendos", 1, "Correcto: el ETF rinde cerca del retorno total, menos su comisión."],
+   ["Porque solo compra las acciones más grandes", 0, "Un ETF que replica el SPX compra todas sus acciones."],
+   ["Porque el SPX incluye los dividendos y el ETF no", 0, "Es al revés: el SPX es solo precio."]]},
+  {"q": "Una empresa vale US$5.000 millones en bolsa. ¿En qué rango de tamaño está?", "p": "p2", "obj": 2, "o": [
+   ["Mid cap", 1, "Correcto: entre US$2.000 y US$10.000 millones."],
+   ["Large cap", 0, "Large cap empieza en US$10.000 millones."],
+   ["Small cap", 0, "Small cap va de US$300 a US$2.000 millones."]]},
+  {"q": "Una orden de compra de mercado por 130.000 acciones llega al libro de la guía (50.000 a $2.700, 80.000 a $2.705). ¿Precio promedio?", "p": "p3", "obj": 3, "o": [
+   ["$2.703,08", 1, "Correcto: (50.000 × 2.700 + 80.000 × 2.705)/130.000."],
+   ["$2.702,50", 0, "Ese es el promedio simple de los dos precios; hay que ponderar por cantidad."],
+   ["$2.705,00", 0, "Solo las últimas 80.000 se compran a ese precio."]]},
+  {"q": "¿Qué mide el spread bid-ask?", "p": "p3", "obj": 3, "o": [
+   ["El costo de comprar y vender de inmediato", 1, "Correcto: quien compra al ask y vende al bid pierde el spread."],
+   ["La volatilidad diaria del precio de la acción", 0, "La volatilidad es otra medida; el spread es un costo de transacción."],
+   ["La comisión que cobra la bolsa por operación", 0, "La comisión es aparte del spread."]]},
+  {"q": "Se ofrecen 500.000 acciones en subasta holandesa. Demandas: 300.000 a $10.000, 300.000 a $9.500 y 200.000 a $9.000. ¿Precio de corte?", "p": "p4", "obj": 4, "o": [
+   ["$9.500", 1, "Correcto: las primeras 300.000 a $10.000 y 200.000 de la segunda orden agotan la oferta."],
+   ["$10.000", 0, "Con esa orden solo se colocan 300.000 de las 500.000."],
+   ["$9.000", 0, "La oferta se agota antes de llegar a esa orden."]]},
+  {"q": "En una subasta de cierre, ¿por qué el libro puede mostrar un bid mayor que el ask?", "p": "p4", "obj": 4, "o": [
+   ["Porque las órdenes se acumulan sin calzar hasta fijar el precio único", 1, "Correcto: en la subasta no hay calce continuo."],
+   ["Porque el sistema transaccional de la bolsa tiene un error", 0, "Es parte del diseño de la subasta, no un error."],
+   ["Porque los creadores de mercado están obligados a pujar más", 0, "No hay tal obligación; las órdenes simplemente esperan."]]},
+  {"q": "Quieres comprar una acción, pero sin pagar más de $3.000 por ella. ¿Qué orden usas?", "p": "p5", "obj": 5, "o": [
+   ["Una orden límite de compra a $3.000", 1, "Correcto: fija el precio máximo; el remanente espera en el libro."],
+   ["Una orden de mercado de compra", 0, "La de mercado ejecuta a cualquier precio disponible."],
+   ["Un stop-loss de compra a $3.000", 0, "El stop-loss de compra se activa al subir, y luego ejecuta a mercado."]]},
+  {"q": "Una orden con vigencia «fill or kill» no encuentra toda la cantidad. ¿Qué pasa?", "p": "p5", "obj": 5, "o": [
+   ["Se cancela completa", 1, "Correcto: es todo o nada."],
+   ["Calza lo que hay y cancela el resto", 0, "Esa es «fill and kill»."],
+   ["Queda en el libro a la espera", 0, "Ese es el comportamiento sin vigencia especial."]]}
+ ],
+ "tarjetas": [
+  ["Para qué sirve un índice", "Mide la valorización promedio de un mercado, es benchmark de estrategias activas y base de productos pasivos de bajo costo."],
+  ["Índice ponderado por precio", "Σ <i>P</i><sub><i>i</i></sub>/<i>D</i>. Pesa más la acción de mayor precio. Ejemplo: Dow Jones. En la clase: {{ip1|n2}} ({{ip_r|pct2}})."],
+  ["Índice ponderado por capitalización", "<i>I</i><sub>0</sub> × Σ<i>P</i><sub>1</sub><i>Q</i>/Σ<i>P</i><sub>0</sub><i>Q</i>. Pesa más la empresa más grande. Ejemplo: S&amp;P 500. En la clase: {{iv1|n2}} ({{iv_r|pct2}})."],
+  ["Rebalanceo y recomposición", "Rebalanceo: ajustar los pesos de las acciones que ya están. Recomposición: cambiar las acciones de la canasta."],
+  ["Flotante", "Parte de la capitalización libremente negociable, fuera de los accionistas de control."],
+  ["Retorno total", "Precio más dividendos reinvertidos. SPX feb-2010 → jul-2026: 685,60; SPXT: 927,80 (+35% por dividendos)."],
+  ["Medidas de liquidez", "Volumen, valor transado, número de operaciones, rotación, spread bid-ask y profundidad o impacto en el precio."],
+  ["Spread", "(Ask − Bid)/punto medio. Libro de la guía: $5 sobre $2.697,5 = {{spread_pct|pct2}}."],
+  ["Subasta holandesa", "Se adjudica de mayor a menor precio hasta agotar la oferta; todos pagan el precio de corte. Clase: {{corte|cop}}."],
+  ["Orden límite, de mercado y por lo mejor", "Límite: fija precio, el remanente queda. Mercado: ejecuta ya, el remanente se cancela. Por lo mejor: ejecuta en la punta y el remanente queda como límite."],
+  ["Stop-loss y take-profit", "Stop-loss: se activa con un precio desfavorable para limitar pérdidas. Take-profit: se activa con uno favorable para asegurar ganancias."],
+  ["Fill or kill y fill and kill", "Fill or kill: todo o nada. Fill and kill: calza lo disponible y cancela el resto."]
+ ],
+ "abiertas": [
+  {"q": "Con el ejercicio de las acciones A, B y C, explica por qué un índice ponderado por precio y uno ponderado por capitalización dan resultados tan distintos.", "a": "Porque pesan distinto a cada acción. Por precio pesa más la acción cara: C, a $2.200, era 52% del índice aunque es la empresa más pequeña, y su caída de 8% deja el índice en +5,24%. Por capitalización pesa la empresa grande: B, con 60.000 de 121.000 millones, subió 25% y lleva el índice a +12,99%. Además, en el de capitalización los pesos se mueven solos con los precios."},
+  {"q": "¿Qué te dice el spread de una acción y qué no te dice? Usa el libro de la guía.", "a": "El spread ($5 sobre $2.697,5, un 0,19%) dice cuánto cuesta comprar y vender de inmediato una cantidad pequeña. No dice cuánto hay a cada precio: con solo 50.000 acciones en el mejor ask, una compra de 150.000 barre el libro y paga en promedio $2.704. Para órdenes grandes importan la profundidad y el impacto en el precio."},
+  {"q": "Explica la diferencia entre una orden de mercado, una de mercado por lo mejor y una límite, y cuándo usarías cada una.", "a": "La de mercado se ejecuta ya al mejor o mejores precios disponibles y cancela el remanente: sirve cuando ejecutar importa más que el precio. La de por lo mejor se ejecuta solo en la punta y deja el remanente como orden límite: evita barrer el libro. La límite fija el precio máximo de compra o mínimo de venta y espera en el libro: sirve cuando el precio importa más que la certeza de ejecutar."}
+ ]
+}

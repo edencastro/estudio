@@ -1,0 +1,165 @@
+{
+ "cal": [
+  {"q": "Un banco te paga 9% por un CDT y presta ese mismo dinero al 16%. ¿Por qué no te paga a ti el 16%?", "o": [
+   ["Porque él asume el riesgo de que el deudor no pague", 1, "Correcto: tú le prestas al banco, no al deudor, y el margen paga ese riesgo y su operación (Guía 1, parte 1)."],
+   ["Porque la ley fija la tasa máxima de un CDT", 0, "La tasa del CDT la fija cada banco con el mercado; el punto es quién asume el riesgo (Guía 1, parte 1)."],
+   ["Porque el CDT es más largo que el crédito", 0, "Suele ser al revés: el banco capta corto y presta largo (Guía 1, parte 1)."]]},
+  {"q": "Una inversión rinde más en promedio que otra durante décadas. ¿Qué suele exigir a cambio?", "o": [
+   ["Aguantar más variación de un año a otro", 1, "Correcto: el retorno extra es el pago por asumir más riesgo (Guía 1, parte 4)."],
+   ["Dejar el dinero quieto durante más años", 0, "El plazo ayuda, pero lo que se paga es el riesgo (Guía 1, parte 4)."],
+   ["Pagar comisiones más altas al comprarla", 0, "Las comisiones restan retorno, no lo explican (Guía 1, parte 4)."]]},
+  {"q": "Tienes acciones de una empresa que quiebra. ¿Por qué eres de los últimos en recibir algo?", "o": [
+   ["Porque eres dueño: primero cobran los acreedores", 1, "Correcto: el patrimonio es residual; la deuda tiene prelación (Guía 1, parte 3)."],
+   ["Porque las acciones no tienen valor nominal", 0, "El valor nominal no decide el orden de pago (Guía 1, parte 3)."],
+   ["Porque la ley protege primero a los bancos", 0, "Protege a todos los acreedores, no solo a los bancos (Guía 1, parte 3)."]]},
+  {"q": "¿Por qué alguien aceptaría menos rentabilidad en un activo que puede vender en minutos?", "o": [
+   ["Porque valora poder convertirlo en dinero ya", 1, "Correcto: la liquidez tiene precio, y quien la da cobra menos (Guía 1, parte 1)."],
+   ["Porque ese activo tiene más riesgo de impago", 0, "Más riesgo exigiría más rentabilidad, no menos (Guía 1, parte 1)."],
+   ["Porque los activos líquidos pagan más impuestos", 0, "El impuesto no es lo que explica la diferencia (Guía 1, parte 1)."]]}
+ ],
+ "pre": [
+  {"q": "Compras hoy 1.000 acciones de Ecopetrol en la BVC. ¿Cuánto de tu dinero recibe Ecopetrol?", "o": [
+   ["Nada: le pagas a otro inversionista", 1, "Bien razonado."], ["Todo, menos la comisión del corredor", 0, "Eso pasa solo en una emisión."], ["La mitad, por las reglas de la bolsa", 0, "No hay tal regla."]],
+   "w": "Nada: en el mercado secundario el dinero pasa de un inversionista a otro. El emisor solo recibe en el primario. Lo explica la <a href='#u1g1-p2'>parte 2</a>."},
+  {"q": "El ADR de una empresa colombiana vale US$99,50 y la acción local $75.600. ¿Qué necesitas para compararlos?", "o": [
+   ["La TRM y cuántas acciones representa el ADR", 1, "Bien razonado."], ["Solo la TRM del día de la comparación", 0, "Falta la relación de acciones."], ["Nada: el ADR es una acción distinta", 0, "Es la misma acción en otro empaque."]],
+   "w": "Hay que convertir a pesos y dividir por las acciones que representa: 99,50 × 3.053,46/4 = {{adr_eq|cop}}. Lo explica la <a href='#u1g1-p3'>parte 3</a>."},
+  {"q": "Un dólar invertido en 1926 en acciones grandes de EE. UU. ¿Cuánto valía en 2023?", "o": [
+   ["Unos US$14.568", 1, "Bien razonado."], ["Unos US$1.457", 0, "Es diez veces más."], ["Unos US$146", 0, "Es cien veces más."]],
+   "w": "US${{v_large|n0}}: un {{cagr_large|pct1}} anual compuesto durante 97 años. En letras del Tesoro, apenas US${{v_tbill|n0}}. Lo explica la <a href='#u1g1-p4'>parte 4</a>."},
+  {"q": "De 19 emisiones de acciones en la BVC entre 2003 y 2018, ¿cuántas valen hoy más que en su colocación?", "o": [
+   ["8", 1, "Bien razonado."], ["14", 0, "Son menos."], ["18", 0, "Son muchas menos."]],
+   "w": "Solo {{em_arriba|int}} ({{em_pct_arriba|pct0}}); {{em_abajo|int}} valen menos. Lo explica la <a href='#u1g1-p5'>parte 5</a>."}
+ ],
+ "comp": {
+  "p1": [
+   {"q": "Compras un CDT. ¿Quién pierde si la empresa a la que el banco le prestó tu dinero no paga?", "o": [
+    ["El banco, que asumió ese riesgo de crédito", 1, "Correcto: tú le prestaste al banco; el riesgo del deudor es suyo."],
+    ["Tú, porque era tu dinero el prestado", 0, "En la intermediación tu contraparte es el banco, no el deudor."],
+    ["La Superfinanciera, que vigila el crédito", 0, "La Superfinanciera supervisa; no asume pérdidas."]]},
+   {"q": "¿Qué hace una cámara de riesgo central de contraparte, como la CRCC?", "o": [
+    ["Se interpone para cubrir el incumplimiento de una parte", 1, "Correcto: es comprador de todo vendedor y vendedor de todo comprador."],
+    ["Custodia los títulos y registra quién es su dueño", 0, "Eso lo hace un depósito centralizado, como Deceval."],
+    ["Vigila que los emisores informen al mercado", 0, "Eso le corresponde a la Superintendencia Financiera."]]}
+  ],
+  "p2": [
+   {"q": "La subasta de TES del Banco de la República es un ejemplo de…", "o": [
+    ["Mercado primario de deuda pública", 1, "Correcto: el Gobierno coloca títulos nuevos y recibe el dinero."],
+    ["Mercado secundario de deuda pública", 0, "En el secundario se negocian títulos ya emitidos entre inversionistas."],
+    ["Mercado mostrador de derivados", 0, "Los TES son deuda, no derivados, y la subasta es organizada."]]},
+   {"q": "Si el mercado secundario de una acción desapareciera, ¿qué le pasaría a la empresa al emitir de nuevo?", "o": [
+    ["Le costaría más: nadie paga bien lo que no puede vender", 1, "Correcto: la liquidez del secundario abarata la financiación del primario."],
+    ["Nada: el secundario nunca le da dinero al emisor", 0, "No le da dinero directo, pero sí le baja el costo de emitir."],
+    ["Le iría mejor: no tendría que competir por precio", 0, "Sin secundario los inversionistas exigen más para entrar."]]}
+  ],
+  "p3": [
+   {"q": "¿Por qué una empresa emitiría acciones preferenciales en vez de ordinarias?", "o": [
+    ["Para levantar capital sin ceder votos", 1, "Correcto: el inversionista renuncia al voto a cambio de un dividendo preferente."],
+    ["Para pagar dividendos más bajos siempre", 0, "Al contrario: la preferencial tiene un dividendo mínimo preferente."],
+    ["Para no tener que pagar nunca dividendos", 0, "La preferencial tiene prelación en el dividendo, no lo elimina."]]},
+   {"q": "Un ADR vale US$30 y representa 20 acciones locales. Con TRM de $4.000, ¿su precio equivalente por acción?", "o": [
+    ["$6.000", 1, "Correcto: 30 × 4.000/20."],
+    ["$120.000", 0, "Ese es el valor de un ADR completo: falta dividir por 20."],
+    ["$2.400.000", 0, "Multiplicaste por 20 en lugar de dividir."]]}
+  ],
+  "p4": [
+   {"q": "Algo que valía 100 vale 400 a los 20 años. ¿Cuál es su crecimiento anual compuesto?", "o": [
+    ["7,18%", 1, "Correcto: 4<sup>1/20</sup> − 1."],
+    ["15,00%", 0, "Repartiste 300% en 20 años, sin componer."],
+    ["20,00%", 0, "Dividiste 400 por 20; eso no es una tasa."]]},
+   {"q": "Una inversión rindió 12% nominal con 5% de inflación. ¿Cuánto creció tu poder de compra?", "o": [
+    ["6,67%", 1, "Correcto: 1,12/1,05 − 1."],
+    ["7,00%", 0, "Es la aproximación 12% − 5%; el exacto es 6,67%."],
+    ["17,60%", 0, "Multiplicaste las dos tasas en vez de dividir."]]}
+  ],
+  "p5": [
+   {"q": "Una acción pasó de $20.000 a $25.000 en 15 años. Frente a un CDT al 8%, ¿qué tal le fue por precio?", "o": [
+    ["Mal: rindió cerca de 1,5% anual", 1, "Correcto: 1,25<sup>1/15</sup> − 1 = 1,5%. La variación total de +25% engaña."],
+    ["Bien: subió 25% en el período", 0, "En 15 años, 25% es muy poco: hay que anualizar."],
+    ["Igual: no perdió valor nominal", 0, "No perder no basta: el CDT habría triplicado el dinero."]]},
+   {"q": "¿Por qué la variación de precio de la tabla de emisiones subestima el retorno total?", "o": [
+    ["Porque no suma los dividendos pagados", 1, "Correcto: es solo precio; el retorno total incluye dividendos."],
+    ["Porque no descuenta la inflación del período", 0, "Descontar la inflación lo bajaría, no lo subiría."],
+    ["Porque no descuenta las comisiones pagadas", 0, "Las comisiones también lo bajarían."]]}
+  ]
+ },
+ "pc": [
+  {"q": "Una empresa emite bonos en lugar de pedir un crédito bancario. ¿Qué función del mercado aprovecha?", "p": "p1", "o": [
+   ["Reducir los costos de intermediación", 1, "Correcto: sin el margen del banco, puede pagar menos y el inversionista recibir más (parte 1)."],
+   ["Darle liquidez a los depósitos del banco", 0, "El banco queda por fuera de esa operación (parte 1)."],
+   ["Fijar la tasa de política monetaria", 0, "Esa la fija el banco central, no el mercado (parte 1)."]]},
+  {"q": "Una empresa coloca 10 millones de acciones a $2.000 con una comisión de 3%. ¿Cuánto recibe?", "p": "p2", "o": [
+   ["$19.400 millones", 1, "Correcto: 10 millones × 2.000 × 0,97 (parte 2)."],
+   ["$20.000 millones", 0, "Ese es el monto bruto; falta la comisión (parte 2)."],
+   ["$600 millones", 0, "Esa es la comisión, no lo que recibe la empresa (parte 2)."]]},
+  {"q": "Un forward de dólar pactado entre un banco y una empresa, sin pasar por la bolsa, se negocia en el…", "p": "p2", "o": [
+   ["Mercado mostrador (OTC) de derivados", 1, "Correcto: es bilateral y a la medida (parte 2)."],
+   ["Mercado primario de divisas", 0, "No hay emisión de un título nuevo (parte 2)."],
+   ["Mercado bursátil de derivados", 0, "En bolsa se negociaría un futuro estandarizado (parte 2)."]]},
+  {"q": "¿Qué distingue a un ETF de un fondo mutuo tradicional?", "p": "p3", "o": [
+   ["Que cotiza en bolsa todo el día, como una acción", 1, "Correcto: se compra y vende a precio de mercado durante la sesión (parte 3)."],
+   ["Que no cobra ninguna comisión de administración", 0, "Cobra, aunque suele ser baja (parte 3)."],
+   ["Que solo puede invertir en bonos del gobierno", 0, "Hay ETF de acciones, bonos, materias primas y más (parte 3)."]]}
+ ],
+ "dom": [
+  {"q": "¿Cuál de estas NO es una función de un mercado financiero?", "p": "p1", "obj": 1, "o": [
+   ["Garantizar una rentabilidad a los ahorradores", 1, "Correcto: el mercado fija precios, no garantiza resultados."],
+   ["Darles liquidez a los activos que se negocian", 0, "Esa sí es una función: convertir activos en dinero rápido."],
+   ["Fijar precios a partir de la oferta y la demanda", 0, "Esa sí es una función: la formación de precios."]]},
+  {"q": "Un banco capta en CDT a 90 días y presta créditos hipotecarios a 15 años. ¿Qué riesgo asume con eso?", "p": "p1", "obj": 1, "o": [
+   ["El del descalce de plazos", 1, "Correcto: si los ahorradores retiran, debe renovar fondeo mientras sus créditos siguen vigentes."],
+   ["El de tasa de cambio del peso", 0, "Todo está en pesos: no hay riesgo cambiario."],
+   ["El de dilución de sus accionistas", 0, "La dilución viene de emitir acciones, no de prestar."]]},
+  {"q": "Compras acciones en la emisión de una empresa y un mes después se las vendes a otro inversionista. ¿Dónde hiciste cada operación?", "p": "p2", "obj": 2, "o": [
+   ["Primario y luego secundario", 1, "Correcto: la emisión es primaria; la venta posterior, secundaria."],
+   ["Secundario y luego primario", 0, "Es al revés: primero la emisión, luego la reventa."],
+   ["Primario las dos veces", 0, "La reventa ya no le da dinero a la empresa: es secundaria."]]},
+  {"q": "Un CDT a 90 días se negocia en el…", "p": "p2", "obj": 2, "o": [
+   ["Mercado monetario", 1, "Correcto: es un activo de corto plazo, líquido y de bajo riesgo."],
+   ["Mercado de capitales", 0, "El de capitales es de largo plazo: bonos y acciones."],
+   ["Mercado de derivados", 0, "Un CDT no deriva su valor de otro activo."]]},
+  {"q": "El ADR de Ecopetrol (EC) representa 20 acciones. Si vale US$12 con TRM de $3.900, ¿cuál es su precio equivalente por acción?", "p": "p3", "obj": 3, "o": [
+   ["$2.340", 1, "Correcto: 12 × 3.900/20."],
+   ["$46.800", 0, "Ese es el valor de un ADR completo: falta dividir por 20."],
+   ["$936.000", 0, "Multiplicaste por 20 en lugar de dividir."]]},
+  {"q": "Un bono emitido por una empresa aparece en su balance como…", "p": "p3", "obj": 3, "o": [
+   ["Pasivo: es deuda con el inversionista", 1, "Correcto: el emisor se compromete a pagarlo."],
+   ["Patrimonio: es aporte del inversionista", 0, "Eso sería una acción."],
+   ["Activo: es dinero que la empresa recibe", 0, "El dinero recibido es activo; la obligación de pagarlo es pasivo."]]},
+  {"q": "Un fondo pasó de 50 a 200 en 12 años. ¿Cuál fue su crecimiento anual compuesto?", "p": "p4", "obj": 4, "o": [
+   ["12,25%", 1, "Correcto: 4<sup>1/12</sup> − 1."],
+   ["25,00%", 0, "Repartiste 300% en 12 años, sin componer."],
+   ["33,33%", 0, "Esa cifra no sale de anualizar el crecimiento."]]},
+  {"q": "Entre 1926 y 2023 las letras del Tesoro crecieron {{cagr_tbill|pct2}} al año y la inflación {{cagr_infl|pct2}}. ¿Qué concluyes?", "p": "p4", "obj": 4, "o": [
+   ["Que su rendimiento real fue casi cero", 1, "Correcto: {{real_tbill|pct2}} real al año en casi un siglo."],
+   ["Que fueron la mejor inversión en términos reales", 0, "Fueron la peor después de la inflación misma."],
+   ["Que hicieron perder mucho poder de compra", 0, "Le ganaron a la inflación, pero por muy poco."]]},
+  {"q": "PFDAVVNDA pasó de $20.000 (2011) a $25.060 en 2026. ¿Por qué, por precio, no fue buena inversión?", "p": "p5", "obj": 5, "o": [
+   ["Porque anualizado es {{davv_anual|pct1}}, menos que un CDT", 1, "Correcto: +25% en 15 años es muy poco al año."],
+   ["Porque su precio cayó desde la emisión", 0, "Subió; el problema es cuánto subió por año."],
+   ["Porque las preferenciales no pagan dividendos", 0, "Sí pagan; además la pregunta es solo por precio."]]},
+  {"q": "De las emisiones de acciones en la BVC con dato, ¿qué parte cotiza hoy por debajo de su precio de colocación?", "p": "p5", "obj": 5, "o": [
+   ["Cerca de 58%", 1, "Correcto: 11 de 19."],
+   ["Cerca de 42%", 0, "Esa es la parte que cotiza por encima: 8 de 19."],
+   ["Cerca de 21%", 0, "Son bastantes más: 11 de 19."]]}
+ ],
+ "tarjetas": [
+  ["Funciones de un mercado financiero", "Pone en contacto ahorro y financiación, fija precios, aporta liquidez y reduce costos de transacción."],
+  ["Intermediación frente a mercado de valores", "En la intermediación el banco asume el riesgo y cobra un margen; en el mercado de valores el inversionista asume el riesgo del emisor."],
+  ["Instituciones de apoyo en Colombia", "Superfinanciera (supervisa), Deceval (custodia y registra), CRCC (cubre el incumplimiento), SIMEV (registros RNVE, RNAMV, RNPMV)."],
+  ["Mercado monetario y de capitales", "Monetario: menos de 12 a 18 meses, líquido, bajo riesgo (CDT, repos, TTV). Capitales: largo plazo, renta fija y variable."],
+  ["Primario y secundario", "Primario: emisión nueva, el dinero llega al emisor. Secundario: negociación entre inversionistas, el emisor no recibe nada."],
+  ["Bolsa y OTC", "Bolsa: centralizada y estandarizada (NYSE, Nasdaq, BVC). OTC: bilateral y a la medida (forwards, dealers de bonos)."],
+  ["Tipos de acción", "Ordinaria (voto y dividendo), preferencial (sin voto, dividendo preferente), privilegiada (beneficios extra por menos de 5 años), ADR y GDR."],
+  ["Precio equivalente de un ADR", "<i>P</i><sub>ADR</sub> × TRM/<i>k</i>. CIB a US$99,50 con TRM de $3.053,46 y 4 acciones: {{adr_eq|cop}}."],
+  ["Crecimiento anual compuesto", "(<i>V</i><sub><i>T</i></sub>/<i>V</i><sub>0</sub>)<sup>1/<i>T</i></sup> − 1. US$1 → US$14.568 en 97 años: {{cagr_large|pct2}}."],
+  ["Rendimiento real", "(1 + <i>g</i>)/(1 + π) − 1. Acciones grandes 1926–2023: {{real_large|pct2}}; letras del Tesoro: {{real_tbill|pct2}}."],
+  ["Dispersión y horizonte", "En un año, las acciones pequeñas han ido de −60% a +140%; a 20 años ninguna clase muestra pérdidas. El ganador cambia de un año a otro."],
+  ["Emisiones en la BVC", "8 de 19 cotizan sobre su precio de emisión. NUTRESA +1.402% (19,8% anual); ECOPETROL −27%."]
+ ],
+ "abiertas": [
+  {"q": "Explica la diferencia entre financiarse con un crédito bancario y emitiendo bonos, y quién asume el riesgo en cada caso.", "a": "Con el crédito, el banco capta ahorro (por ejemplo en CDT al 9%) y lo presta (al 16%): el ahorrador le presta al banco, el banco asume el riesgo de que la empresa no pague y cobra el margen de 7 puntos. Con bonos, la empresa toma el dinero directamente de los inversionistas en el mercado de valores: ellos asumen el riesgo de la empresa, y el comisionista solo cobra una comisión. Por eso emitir puede salir más barato para la empresa y más rentable para el inversionista."},
+  {"q": "¿Por qué el mercado secundario importa para una empresa si nunca le da dinero directamente?", "a": "Porque nadie compraría acciones o bonos en una emisión si después no pudiera venderlos. El secundario da liquidez y un precio de referencia, y eso baja lo que los inversionistas exigen para entrar en el primario. Cuando compras Ecopetrol en la BVC, el dinero va a otro inversionista, pero esa posibilidad de salir es la que hace que Ecopetrol pueda emitir a buen precio."},
+  {"q": "Usa los datos de Ibbotson para explicar por qué las acciones rinden más que las letras del Tesoro a largo plazo, y qué precio se paga por ello.", "a": "Un dólar de 1926 en acciones grandes valía US$14.568 en 2023 (10,39% anual); en letras del Tesoro, US$23 (3,29%), apenas por encima de la inflación (2,96%). El retorno extra es el pago por asumir riesgo: en un año las acciones pueden caer más de 35% (1931, 1937, 2008), y el ganador cambia de un año a otro. A plazos largos la dispersión se reduce, por eso el horizonte importa."}
+ ]
+}

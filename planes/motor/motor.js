@@ -405,7 +405,7 @@ function repSim(el) {
   el.innerHTML = `<div class="cfg"><div class="row"><span class="l">Número de preguntas</span>${[10, 20, 30].map((n) => `<button class="b ${n === 20 ? 'on' : ''}" data-n="${n}" type="button">${n}</button>`).join('')}</div>
     <div class="row"><span class="l">Alcance</span><button class="b on" data-u="" type="button">Todo lo disponible</button>${C.unidades.filter((u) => u.guias.some((g) => g.lista)).map((u) => `<button class="b" data-u="${u.id}" type="button">Unidad ${u.n}</button>`).join('')}</div>
     <div class="row"><span class="l">Tiempo</span>${[0, 20, 40].map((m) => `<button class="b ${m === 0 ? 'on' : ''}" data-m="${m}" type="button">${m ? m + ' minutos' : 'Sin límite'}</button>`).join('')}</div>
-    <p class="small">Mezcla preguntas de concepto y ejercicios con números nuevos. No verás la solución hasta terminar, como en el examen.</p><button class="b pri" id="simgo" type="button">Empezar el simulacro</button></div>` +
+    <p class="small">Mezcla preguntas de concepto y ejercicios con números nuevos. No verás la solución hasta terminar: así practicas recordar sin pistas.</p><button class="b pri" id="simgo" type="button">Empezar el simulacro</button></div>` +
     (hist.length ? `<h3>Historial</h3><table><tr><th>Fecha</th><th>Alcance</th><th class="r">Resultado</th></tr>${hist.map((h) => `<tr><td>${new Date(h.t).toLocaleDateString('es-CO')}</td><td>${esc(h.a)}</td><td class="r">${h.ok} de ${h.n}</td></tr>`).join('')}</table>` : '');
   const cfg = { n: 20, u: '', m: 0 };
   ['n', 'u', 'm'].forEach((k) => $$(`[data-${k}]`, el).forEach((b) => b.onclick = () => { cfg[k] = k === 'u' ? b.dataset[k] : +b.dataset[k]; $$(`[data-${k}]`, el).forEach((x) => x.classList.toggle('on', x === b)) }));
