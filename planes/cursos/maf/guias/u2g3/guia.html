@@ -1,0 +1,274 @@
+<header class="gtop">
+ <div class="eyebrow">Unidad 2 · Fundamentos estadísticos · Guía 3</div>
+ <h1>Dependencia, portafolio y regresión</h1>
+ <p class="lead">Cómo se mueven dos activos juntos, por qué combinarlos baja el riesgo, y cuánto del riesgo de una acción viene del mercado: covarianza, correlación, riesgo de portafolio y el modelo de regresión que estima la beta.</p>
+ <div class="time">Unas 3 horas y media en total · 5 partes · Fuente: Fundamentos Estadísticos para Finanzas Analíticas (diapositivas 30 a 41), CASOS 2026-2 (casos 4, 5 y 6), Datos 2026-2 y CFA Reading 7.</div>
+ <div class="figs">
+  <div><b>{{c5_s50|n2}}</b><div class="k">Riesgo de la cartera 50/50 del Caso 5</div><div class="d">Con títulos de desviación {{c5_sx|n2}} y {{c5_sy|n2}}: la correlación de {{c5_rho|n2}} hace el resto</div></div>
+  <div><b>{{b|n2}}</b><div class="k">Beta de Apple</div><div class="d">Contra el S&amp;P 500, dos años de retornos diarios hasta {{rf1}}</div></div>
+  <div><b>{{r2|pct1}}</b><div class="k">Riesgo de Apple que es de mercado</div><div class="d">El R²; el otro {{idio|pct1}} es riesgo propio de la empresa</div></div>
+ </div>
+</header>
+
+<h2 id="objetivos" data-nav="Objetivos">Lo que vas a poder hacer</h2>
+<ol>
+ <li data-obj>Calcular e interpretar la covarianza y la correlación entre dos activos, a partir de datos o de una distribución conjunta.</li>
+ <li data-obj>Calcular el retorno y el riesgo de un portafolio, también en forma matricial, y explicar cómo la correlación reduce el riesgo.</li>
+ <li data-obj>Estimar por MCO el modelo de índice único y leer la beta, el alfa y el R² como sensibilidad, desempeño y riesgo sistemático.</li>
+ <li data-obj>Construir intervalos de confianza para la beta y para un pronóstico, y probar si un activo tiene el mismo riesgo que el mercado.</li>
+ <li data-obj>Diagnosticar los residuos de una regresión (heterocedasticidad, autocorrelación, normalidad) y saber qué hacer si fallan.</li>
+</ol>
+
+<h2 id="cal" data-nav="Calentamiento">Calentamiento</h2>
+<p class="small">Unos 5 minutos · Preguntas de concepto sobre las guías anteriores. No hay cálculos: razona el porqué. Si fallas, la explicación te dice a qué volver.</p>
+<div class="quiz" data-q="cal"></div>
+
+<h2 id="pre" data-nav="Pre-preguntas">Pre-preguntas</h2>
+<p>Respóndelas sin saber. No cuentan para nada: equivocarte aquí hace que lo que viene se fije mejor. Al final de su parte vuelves a cada una.</p>
+<div class="quiz" data-q="pre"></div>
+
+<h2 id="idea" data-nav="La idea central">La idea central</h2>
+<p class="say">El riesgo de un portafolio no es el promedio de los riesgos: depende de cómo se mueven los activos juntos, y la regresión contra el mercado separa la parte que se puede diversificar de la que no.</p>
+<ol>
+ <li><b>La covarianza dice si dos activos se mueven juntos</b>; la correlación lo pone en una escala de −1 a 1 (parte 1).</li>
+ <li><b>El riesgo de un portafolio es w′Σw</b>: con correlación menor que 1, es menor que el promedio de los riesgos (parte 2).</li>
+ <li><b>La regresión contra el mercado estima la beta</b>, y el R² dice qué parte del riesgo es de mercado (parte 3).</li>
+ <li><b>Una beta estimada tiene error</b>: con su intervalo se prueba si el activo es más riesgoso que el mercado y se pronostica (parte 4).</li>
+ <li><b>Los residuos se revisan</b>: si no cumplen los supuestos, las conclusiones pueden fallar (parte 5).</li>
+</ol>
+
+<h2 id="simbolos" data-nav="Símbolos">Símbolos</h2>
+<div class="scroll"><table>
+ <tr><th>Símbolo</th><th>Qué es</th><th>Ejemplo</th></tr>
+ <tr><td>Cov(<i>X</i>, <i>Y</i>), <i>σ</i><sub><i>XY</i></sub></td><td>Covarianza: promedio del producto de las desviaciones.</td><td class="r">Caso 5: {{c5_cov|n0}}</td></tr>
+ <tr><td><i>ρ</i>, <i>r</i></td><td>Correlación poblacional y muestral, entre −1 y 1.</td><td class="r">{{c5_rho|n3}}</td></tr>
+ <tr><td><b>w</b>, Σ</td><td>Vector de pesos del portafolio y matriz de varianzas y covarianzas.</td><td class="r"></td></tr>
+ <tr><td><i>R</i><sub><i>i</i>,<i>t</i></sub>, <i>R</i><sub><i>M</i>,<i>t</i></sub></td><td>Retorno del activo y del mercado (índice) el día <i>t</i>.</td><td class="r">Apple, S&amp;P 500</td></tr>
+ <tr><td><i>α</i>, <i>β</i></td><td>Intercepto y pendiente del modelo de índice único.</td><td class="r">{{a|pct3}}, {{b|n3}}</td></tr>
+ <tr><td><i>ε</i><sub><i>t</i></sub>, <i>e</i><sub><i>t</i></sub></td><td>Error del modelo y residuo estimado.</td><td class="r"></td></tr>
+ <tr><td><i>R</i><sup>2</sup></td><td>Coeficiente de determinación: fracción de la varianza explicada.</td><td class="r">{{r2|pct1}}</td></tr>
+</table></div>
+
+<!-- ===================== PARTE 1 ===================== -->
+<div class="part"></div>
+<h2 id="p1" data-nav="1. Covarianza">1. Covarianza y correlación</h2>
+<div class="time">Unos 30 minutos · Procedimental</div>
+<div class="q-lead">En el Caso 5, cuando el título X rinde mucho, Y rinde poco, y al revés. ¿Cómo se mide eso con un número, y qué tan fuerte es?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Mira la tabla del Caso 5 de la Guía 2: en cada escenario, ¿la desviación de X respecto a su media tiene el mismo signo que la de Y? ¿Qué signo tendría el promedio de sus productos?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>1.1 Covarianza</h4>
+<p>La <b>covarianza</b> promedia el producto de las desviaciones de dos variables respecto a sus medias. Si suelen estar del mismo lado de su media a la vez, los productos son positivos y la covarianza también: se mueven juntas. Si están en lados opuestos, es negativa. Si no hay relación lineal, cerca de cero.</p>
+<div class="formula">Cov(<i>X</i>, <i>Y</i>) = <i>E</i>[(<i>X</i> − <i>μ</i><sub><i>X</i></sub>)(<i>Y</i> − <i>μ</i><sub><i>Y</i></sub>)] = <i>E</i>(<i>XY</i>) − <i>μ</i><sub><i>X</i></sub><i>μ</i><sub><i>Y</i></sub>  ·  <i>s</i><sub><i>XY</i></sub> = Σ(<i>x</i><sub><i>i</i></sub> − <i>x̄</i>)(<i>y</i><sub><i>i</i></sub> − <i>ȳ</i>)/(<i>n</i> − 1)<span class="fn">Covarianza poblacional y muestral</span></div>
+<p>En el Caso 5, los productos de las desviaciones son (−138)(129), (−28)(49), (52)(−31) y (82)(−171): todos negativos. Ponderados por sus probabilidades dan Cov(<i>X</i>, <i>Y</i>) = <b>{{c5_cov|n0}}</b>. También sale de <i>E</i>(<i>XY</i>) − <i>μ</i><sub><i>X</i></sub><i>μ</i><sub><i>Y</i></sub> = {{c5_exy|n0}} − 58 × 91.</p>
+<h4>1.2 Correlación</h4>
+<p>La covarianza depende de las unidades (dólares al cuadrado), así que su tamaño no dice si la relación es fuerte. La <b>correlación</b> la divide por el producto de las desviaciones y queda entre −1 y 1: 1 es una relación lineal perfecta creciente, −1 perfecta decreciente y 0 ninguna relación lineal.</p>
+<div class="formula"><i>ρ</i> = Cov(<i>X</i>, <i>Y</i>)/(<i>σ</i><sub><i>X</i></sub><i>σ</i><sub><i>Y</i></sub>)<span class="fn">Coeficiente de correlación, −1 ≤ ρ ≤ 1</span></div>
+<p>Caso 5: <i>ρ</i> = {{c5_cov|n0}}/({{c5_sx|n2}} × {{c5_sy|n2}}) = <b>{{c5_rho|n3}}</b>: una relación inversa casi perfecta. Para la tesorería es una excelente noticia: combinarlos va a cancelar buena parte del riesgo.</p>
+<h4>1.3 Con datos: Microsoft, JPMorgan y Chevron (Caso 4)</h4>
+<p>Con los retornos logarítmicos diarios del {{pf0}} al {{pf1}} (hoja PORTAFOLIO de Datos 2026-2), la matriz de correlaciones es:</p>
+<div class="scroll"><table>
+ <tr><th></th><th class="r">MSFT</th><th class="r">JPM</th><th class="r">CVX</th></tr>
+ <tr><td>MSFT</td><td class="r">1</td><td class="r">{{rho_mj|n3}}</td><td class="r">{{rho_mc|n3}}</td></tr>
+ <tr><td>JPM</td><td class="r">{{rho_mj|n3}}</td><td class="r">1</td><td class="r">{{rho_jc|n3}}</td></tr>
+ <tr><td>CVX</td><td class="r">{{rho_mc|n3}}</td><td class="r">{{rho_jc|n3}}</td><td class="r">1</td></tr>
+</table></div>
+<p>Las tres son positivas pero bajas: tecnología, banca y energía responden a cosas distintas. Microsoft y Chevron casi no se mueven juntas ({{rho_mc|n2}}). Bajas correlaciones positivas no eliminan el riesgo, pero lo reducen mucho, como verás en la parte 2.</p>
+<details class="porque"><summary>¿Por qué una correlación de cero no significa que los activos sean independientes?</summary><p>Porque la correlación solo mide relación <b>lineal</b>. Dos activos pueden tener correlación cero y estar muy relacionados de otra forma (por ejemplo, que los dos se muevan mucho en las crisis, en cualquier dirección). Independencia implica covarianza cero, pero no al revés.</p></details>
+</div>
+<div class="trampa"><p>Comparar covarianzas de pares distintos para decir cuál se mueve «más junto». La covarianza depende de la volatilidad de cada activo; para comparar la fuerza de la relación, usa la correlación.</p></div>
+<div class="lab" data-lab="corr"></div>
+<div class="ej" data-e="e-corr"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p1"></div>
+
+<!-- ===================== PARTE 2 ===================== -->
+<div class="part"></div>
+<h2 id="p2" data-nav="2. Portafolio">2. Retorno y riesgo de un portafolio</h2>
+<div class="time">Unos 40 minutos · Procedimental</div>
+<div class="q-lead">Pones mitad y mitad en los títulos X (desviación {{c5_sx|n2}}) e Y (desviación {{c5_sy|n2}}) del Caso 5. ¿El riesgo de la cartera es el promedio, unos 80?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>En el escenario en que X pierde 80, ¿qué hace Y? Piensa qué le pasa al resultado de la cartera en cada escenario antes de calcular.</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>2.1 Retorno esperado y varianza</h4>
+<p>El retorno de un portafolio es el promedio ponderado de los retornos de sus activos, y su valor esperado también (propiedades del valor esperado: <i>E</i>(<i>aX</i> + <i>bY</i>) = <i>aE</i>(<i>X</i>) + <i>bE</i>(<i>Y</i>)). La varianza no: tiene un término de covarianza.</p>
+<div class="formula"><i>E</i>(<i>R</i><sub><i>p</i></sub>) = Σ<i>w</i><sub><i>i</i></sub><i>E</i>(<i>R</i><sub><i>i</i></sub>)  ·  <i>σ</i><sup>2</sup><sub><i>p</i></sub> = <i>w</i><sup>2</sup><sub>1</sub><i>σ</i><sup>2</sup><sub>1</sub> + <i>w</i><sup>2</sup><sub>2</sub><i>σ</i><sup>2</sup><sub>2</sub> + 2<i>w</i><sub>1</sub><i>w</i><sub>2</sub><i>ρ</i><i>σ</i><sub>1</sub><i>σ</i><sub>2</sub><span class="fn">Dos activos; V(aX + bY) = a²V(X) + b²V(Y) + 2ab Cov(X, Y)</span></div>
+<p>Caso 5 con 50/50: <i>E</i> = 0,5 × 58 + 0,5 × 91 = <b>{{c5_m50|n2}}</b>, y <i>σ</i> = √(0,25 × 71,32² + 0,25 × 89,77² + 2 × 0,25 × ({{c5_cov|n0}})) = <b>{{c5_s50|n2}}</b>. El riesgo cae de unos 80 (el promedio) a {{c5_s50|n2}}: si los títulos fueran independientes sería {{c5_s50_0|n2}}, y si su correlación fuera 1, {{c5_s50_1|n2}}.</p>
+<details class="porque"><summary>¿Por qué el término de covarianza va multiplicado por 2?</summary><p>Porque al elevar al cuadrado (<i>w</i><sub>1</sub><i>X</i> + <i>w</i><sub>2</sub><i>Y</i>) aparece dos veces el producto cruzado <i>w</i><sub>1</sub><i>w</i><sub>2</sub><i>XY</i>. En la forma matricial esto se ve como las dos posiciones de la covarianza fuera de la diagonal de Σ.</p></details>
+<h4>2.2 La cartera de mínima varianza</h4>
+<p>Moviendo el peso de X entre 0 y 1, la desviación de la cartera tiene un mínimo. Con dos activos tiene fórmula: <i>w</i><sub><i>X</i></sub> = (<i>σ</i><sup>2</sup><sub><i>Y</i></sub> − Cov)/(<i>σ</i><sup>2</sup><sub><i>X</i></sub> + <i>σ</i><sup>2</sup><sub><i>Y</i></sub> − 2Cov). En el Caso 5 da <b>{{c5_wmin|pct1}}</b> en X, con retorno de {{c5_mmin|n2}} y desviación de {{c5_smin|n2}}. Las 1.000 carteras simuladas que pide el caso encuentran casi el mismo punto ({{c5_sim_w|pct1}} en X, desviación {{c5_sim_s|n2}}). La Unidad 4 deriva esta fórmula con cálculo.</p>
+<h4>2.3 Muchos activos: la forma matricial</h4>
+<p>Con <i>n</i> activos, los pesos forman un vector <b>w</b> y las varianzas y covarianzas, una matriz Σ (en la diagonal, las varianzas; fuera, las covarianzas). La varianza del portafolio es una sola multiplicación, la que usan R y Excel (MMULT):</p>
+<div class="formula"><i>σ</i><sup>2</sup><sub><i>p</i></sub> = <b>w</b><sup>T</sup>Σ<b>w</b>  ·  <i>E</i>(<i>R</i><sub><i>p</i></sub>) = <b>w</b><sup>T</sup><b>μ</b><span class="fn">Diapositiva 41; la Unidad 3 estudia esta matriz</span></div>
+<p>Caso 4, con pesos iguales en Microsoft, JPMorgan y Chevron (datos anualizados): retornos medios de {{mu_MSFT|pct1}}, {{mu_JPM|pct1}} y {{mu_CVX|pct1}}; volatilidades de {{sd_MSFT|pct1}}, {{sd_JPM|pct1}} y {{sd_CVX|pct1}}. El portafolio rinde <b>{{eq_mu|pct2}}</b> con volatilidad de <b>{{eq_sd|pct2}}</b>, frente a un promedio de volatilidades de {{eq_sdprom|pct2}}: la diversificación le quitó {{eq_div|pct0}} al riesgo.</p>
+</div>
+<div class="trampa"><p>Calcular el riesgo de un portafolio como el promedio ponderado de las volatilidades. Eso solo es cierto con correlación 1; en cualquier otro caso, el riesgo es menor.</p></div>
+<div class="lab" data-lab="cartera"></div>
+<div class="ej" data-e="e-cartera"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p2"></div>
+<div class="prerev" data-pre="0"></div>
+
+<!-- ===================== PARTE 3 ===================== -->
+<div class="part"></div>
+<h2 id="p3" data-nav="3. Regresión y beta">3. El modelo de índice único: regresión y beta</h2>
+<div class="time">Unos 40 minutos · Procedimental</div>
+<div class="q-lead">Si el S&amp;P 500 sube 1% en un día, ¿cuánto esperas que suba Apple? ¿Y qué parte de lo que se mueve Apple no tiene nada que ver con el mercado?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Imagina la nube de puntos: en el eje horizontal el retorno del índice y en el vertical el de Apple. ¿Qué número de la recta respondería la primera pregunta, y qué número de la nube la segunda?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>3.1 El modelo y sus supuestos</h4>
+<p>El <b>modelo de índice único</b> supone una relación lineal entre el retorno de un activo y el del mercado:</p>
+<div class="formula"><i>R</i><sub><i>i</i>,<i>t</i></sub> = <i>α</i> + <i>β</i><i>R</i><sub><i>M</i>,<i>t</i></sub> + <i>ε</i><sub><i>t</i></sub><span class="fn">Caso 6; ε es el error: lo que el mercado no explica</span></div>
+<p>La <b>beta</b> es la sensibilidad: cuántos puntos se mueve el activo por cada punto del mercado. Beta mayor que 1, más riesgoso que el mercado; menor que 1, menos. El <b>alfa</b> es el retorno que el activo tuvo por encima de lo que su beta explica. Los supuestos del modelo clásico: errores con media cero, varianza constante (homocedasticidad), sin autocorrelación, independientes del mercado y, para las pruebas, normales.</p>
+<h4>3.2 Mínimos cuadrados ordinarios</h4>
+<p><b>MCO</b> escoge la recta que minimiza la suma de los residuos al cuadrado. La solución es elegante: la beta es la covarianza entre activo y mercado sobre la varianza del mercado.</p>
+<div class="formula"><i>β̂</i> = Cov(<i>R</i><sub><i>i</i></sub>, <i>R</i><sub><i>M</i></sub>)/Var(<i>R</i><sub><i>M</i></sub>)  ·  <i>α̂</i> = <i>R̄</i><sub><i>i</i></sub> − <i>β̂</i><i>R̄</i><sub><i>M</i></sub><span class="fn">Estimadores de MCO de la regresión simple</span></div>
+<h4>3.3 Ejemplo resuelto: Apple contra el S&amp;P 500</h4>
+<p>Con {{rn|int}} retornos logarítmicos diarios del {{rf0}} al {{rf1}}: <i>β̂</i> = <b>{{b|n3}}</b> y <i>α̂</i> = {{a|pct3}} diario. Si el S&amp;P 500 sube 1%, se espera que Apple suba {{b|n2}}%. El alfa es prácticamente cero: en este período, Apple rindió lo que su beta explica.</p>
+<details class="porque"><summary>¿Por qué la beta es la covarianza sobre la varianza del mercado y no la correlación?</summary><p>Porque la beta mide cuánto se mueve el activo en sus propias unidades por cada unidad del mercado. La correlación es la misma relación sin unidades: <i>β</i> = <i>ρ</i> × <i>σ</i><sub><i>i</i></sub>/<i>σ</i><sub><i>M</i></sub>. Para Apple, {{r|n3}} × {{sy|pct2}}/{{sx|pct2}} = {{b|n3}}.</p></details>
+<h4>3.4 R² y la descomposición del riesgo</h4>
+<p>Como <i>ε</i> no depende del mercado, la varianza del activo se parte en dos: la que viene del mercado y la propia.</p>
+<div class="formula"><i>σ</i><sup>2</sup><sub><i>i</i></sub> = <i>β</i><sup>2</sup><i>σ</i><sup>2</sup><sub><i>M</i></sub> + <i>σ</i><sup>2</sup><sub><i>ε</i></sub>  ·  <i>R</i><sup>2</sup> = <i>β</i><sup>2</sup><i>σ</i><sup>2</sup><sub><i>M</i></sub>/<i>σ</i><sup>2</sup><sub><i>i</i></sub> = <i>ρ</i><sup>2</sup><span class="fn">Riesgo sistemático (no diversificable) y riesgo idiosincrático (diversificable)</span></div>
+<p>Para Apple, <i>R</i><sup>2</sup> = <b>{{r2|pct1}}</b>: casi la mitad de su riesgo diario es de mercado y el otro {{idio|pct1}} es propio de la empresa. El riesgo propio se puede diversificar en un portafolio; el de mercado no, y por eso es el que se remunera en el CAPM. La correlación con el índice es √<i>R</i><sup>2</sup> = {{r|n3}}: una relación lineal positiva y moderadamente fuerte.</p>
+</div>
+<div class="trampa"><p>Leer una beta de 1,19 como «Apple sube 1,19% todos los días que el mercado sube 1%». Es lo que se espera en promedio; el R² de {{r2|pct0}} dice que alrededor de esa recta hay mucha dispersión.</p></div>
+<div class="lab" data-lab="regresion"></div>
+<div class="ej" data-e="e-beta"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p3"></div>
+<div class="prerev" data-pre="1"></div>
+
+<h2 id="control" data-nav="Punto de control">Punto de control</h2>
+<p>Vas en la mitad. Cuatro preguntas sobre correlación, portafolio y beta: si aciertas tres o más, sigue con la inferencia.</p>
+<div class="quiz" data-q="pc"></div>
+
+<!-- ===================== PARTE 4 ===================== -->
+<div class="part"></div>
+<h2 id="p4" data-nav="4. Inferencia">4. Intervalos, pruebas y pronósticos</h2>
+<div class="time">Unos 35 minutos · Procedimental</div>
+<div class="q-lead">La beta estimada de Apple es {{b|n2}}. ¿Basta eso para afirmar que es más riesgosa que el mercado, o podría ser 1 y haber salido 1,19 por azar?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Si estimaras la beta con otros dos años de datos, ¿saldría exactamente igual? ¿Qué número necesitarías para saber cuánto puede variar?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>4.1 Error estándar e intervalo de confianza</h4>
+<p>La beta es una estimación con una muestra: tiene un <b>error estándar</b>, que crece con la dispersión de los residuos y baja con más datos y más variación del mercado. Con él se arma un intervalo de confianza con la t de Student de <i>n</i> − 2 grados de libertad.</p>
+<div class="formula"><i>s</i><sub><i>β̂</i></sub> = <i>s</i><sub><i>e</i></sub>/√Σ(<i>x</i><sub><i>i</i></sub> − <i>x̄</i>)<sup>2</sup>  ·  IC<sub>95%</sub> = <i>β̂</i> ± <i>t</i><sub>0,025;<i>n</i>−2</sub><i>s</i><sub><i>β̂</i></sub><span class="fn">s_e: error estándar de la regresión, √(SSE/(n − 2))</span></div>
+<p>Apple: <i>s</i><sub><i>β̂</i></sub> = {{seb|n4}} y <i>t</i> = {{tcrit|n3}}, así que el intervalo del 95% para la beta va de <b>{{b_lo|n3}} a {{b_hi|n3}}</b>. No incluye el 1.</p>
+<h4>4.2 ¿Apple tiene el mismo riesgo que el mercado?</h4>
+<p>Es la pregunta 2 del Caso 6. Se prueba <i>H</i><sub>0</sub>: <i>β</i> = 1 contra <i>H</i><sub>1</sub>: <i>β</i> ≠ 1 con <i>t</i> = (<i>β̂</i> − 1)/<i>s</i><sub><i>β̂</i></sub> = ({{b|n3}} − 1)/{{seb|n4}} = <b>{{tb1|n2}}</b>, con valor p de {{pb1|n4}}. Se rechaza: con 95% de confianza, Apple es <b>más</b> sensible que el mercado. El alfa, en cambio, tiene <i>t</i> = {{ta|n2}}: no es distinto de cero.</p>
+<details class="porque"><summary>¿Por qué la prueba se hace contra 1 y no contra 0, como reporta el software?</summary><p>Porque el software prueba por defecto si la beta es distinta de cero, es decir, si hay relación. La pregunta financiera es otra: si el activo tiene el mismo riesgo sistemático que el mercado, y eso es beta = 1. Hay que armar el estadístico a mano restando 1.</p></details>
+<h4>4.3 Pronóstico de la media y de un día</h4>
+<p>Si mañana el S&amp;P 500 sube 1%, el retorno esperado de Apple es <i>α̂</i> + <i>β̂</i> × 1% = <b>{{yh|pct2}}</b>. Hay dos intervalos:</p>
+<ul>
+ <li><b>Para el retorno promedio</b> de los días en que el índice sube 1% (lo que pide el Caso 6): de {{ci_lo|pct2}} a {{ci_hi|pct2}}. Es estrecho porque solo tiene la incertidumbre de la recta.</li>
+ <li><b>Para el retorno de un día concreto</b>: de {{pi_lo|pct2}} a {{pi_hi|pct2}}. Es mucho más ancho porque suma la dispersión de los residuos.</li>
+</ul>
+<h4>4.4 Del modelo al costo de capital: CAPM</h4>
+<p>Con la beta se estima la rentabilidad que exige un accionista: <i>K</i><sub><i>e</i></sub> = <i>R</i><sub><i>f</i></sub> + <i>β</i>(<i>R</i><sub><i>M</i></sub> − <i>R</i><sub><i>f</i></sub>). Con supuestos ilustrativos de tasa libre de riesgo de {{rf|pct0}} y rentabilidad esperada del mercado de {{rm|pct0}} anual, Apple exigiría {{rf|pct0}} + {{b|n2}} × 6% = <b>{{ke|pct2}}</b> anual, que equivale a {{ke_s|pct2}} semestral ((1 + <i>K</i><sub><i>e</i></sub>)<sup>1/2</sup> − 1, como en la Unidad 1). Para un cálculo real, la tasa libre de riesgo y la prima de mercado se toman del mercado vigente.</p>
+</div>
+<div class="trampa"><p>Usar el intervalo de la media para decir dónde caerá el retorno de mañana. Para un día concreto se usa el intervalo de predicción, mucho más ancho.</p></div>
+<div class="lab" data-lab="intervalo"></div>
+<div class="ej" data-e="e-ic"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p4"></div>
+<div class="prerev" data-pre="2"></div>
+
+<!-- ===================== PARTE 5 ===================== -->
+<div class="part"></div>
+<h2 id="p5" data-nav="5. Diagnóstico">5. Diagnóstico de residuos</h2>
+<div class="time">Unos 30 minutos · Conceptual</div>
+<div class="q-lead">La regresión de Apple dio una beta significativa. ¿Qué tendría que salir mal en los residuos para que no te puedas fiar de su intervalo de confianza?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Recuerda las Guías 1 y 2: ¿qué propiedades tienen los retornos diarios que podrían violar los supuestos del modelo clásico?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>5.1 Mirar los residuos</h4>
+<p>Los residuos son lo que el modelo no explicó. Un buen modelo deja residuos que parecen ruido: sin patrón contra el mercado, sin patrón en el tiempo y con varianza estable. Graficarlos contra el tiempo y contra <i>R</i><sub><i>M</i></sub> es el primer diagnóstico.</p>
+<h4>5.2 Las tres fallas típicas en datos financieros</h4>
+<div class="scroll"><table>
+ <tr><th>Problema</th><th>Qué es</th><th>Prueba</th><th class="r">Apple</th><th>Qué hacer si falla</th></tr>
+ <tr><td>Heterocedasticidad</td><td>La varianza del error cambia (clústeres de volatilidad)</td><td>Breusch-Pagan: valor p</td><td class="r">{{bp_p|n3}}</td><td>Errores estándar robustos (White)</td></tr>
+ <tr><td>Autocorrelación</td><td>El error de hoy se parece al de ayer</td><td>Durbin-Watson (cerca de 2 es sin autocorrelación)</td><td class="r">{{dw|n2}}</td><td>Errores de Newey-West o modelar la dinámica</td></tr>
+ <tr><td>No normalidad</td><td>Colas gruesas en los errores</td><td>Jarque-Bera: valor p</td><td class="r">{{jb_p|n4}}</td><td>Con muchos datos, la inferencia aguanta; ojo con los intervalos de predicción</td></tr>
+</table></div>
+<p>En Apple, la prueba de Breusch-Pagan no detecta heterocedasticidad respecto al mercado (valor p {{bp_p|n2}}), Durbin-Watson da {{dw|n2}}, algo por debajo de 2 (correlación de residuos consecutivos de {{rho1|n2}}), y Jarque-Bera rechaza la normalidad: los residuos tienen curtosis de {{e_kurt|n2}}. Con {{rn|int}} datos, la beta y su intervalo siguen siendo razonables; los intervalos de predicción de un día, que suponen normalidad, son optimistas en las colas.</p>
+<details class="porque"><summary>¿Por qué la heterocedasticidad no sesga la beta pero sí su intervalo?</summary><p>Porque MCO sigue apuntando a la recta correcta en promedio aunque la varianza del error cambie; lo que falla es la fórmula del error estándar, que supone varianza constante. Con errores robustos se corrige el intervalo sin cambiar la beta.</p></details>
+<h4>5.3 Multicolinealidad y aplicaciones</h4>
+<p>Con varias variables explicativas (por ejemplo, el mercado y la TRM), si están muy correlacionadas entre sí el modelo no puede separar sus efectos: los coeficientes se vuelven inestables y con errores grandes. Es la <b>multicolinealidad</b>; en la regresión simple no aparece. El mismo modelo sirve para construir <b>escenarios</b> (¿qué pasa con Apple si el mercado cae 5%?), estimar la <b>beta</b> para el costo de capital y medir el <b>impacto de variables macroeconómicas</b>, como la tasa de interés o la TRM, sobre un activo.</p>
+</div>
+<div class="trampa"><p>Concluir que un modelo es bueno solo porque la beta es significativa. Si los residuos tienen autocorrelación o heterocedasticidad fuertes, la significancia puede ser falsa; revisa los residuos antes de reportar.</p></div>
+<div class="lab" data-lab="residuos"></div>
+<div class="ej" data-e="e-dw"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p5"></div>
+<div class="prerev" data-pre="3"></div>
+
+<!-- ===================== CIERRE ===================== -->
+<h2 id="receta" data-nav="Receta">La receta</h2>
+<ol>
+ <li><b>Calcula los retornos</b> de los activos y del índice en las mismas fechas.</li>
+ <li><b>Dependencia</b>: matriz de covarianzas y de correlaciones.</li>
+ <li><b>Portafolio</b>: <i>E</i> = <b>w</b><sup>T</sup><b>μ</b> y <i>σ</i><sup>2</sup> = <b>w</b><sup>T</sup>Σ<b>w</b>; compara con el promedio de volatilidades.</li>
+ <li><b>Regresión</b>: <i>β̂</i> = Cov/Var; lee <i>α</i>, <i>β</i> y <i>R</i><sup>2</sup>.</li>
+ <li><b>Inferencia</b>: intervalo de la beta, prueba de <i>β</i> = 1 y pronósticos con el intervalo que corresponda.</li>
+ <li><b>Diagnóstico</b>: residuos en el tiempo, Breusch-Pagan, Durbin-Watson y Jarque-Bera; si fallan, errores robustos.</li>
+</ol>
+
+<h3>Errores frecuentes</h3>
+<div class="scroll"><table>
+ <tr><th>Error</th><th>Por qué está mal</th><th>Parte</th></tr>
+ <tr><td>Comparar covarianzas para ver qué par se relaciona más</td><td>Dependen de las volatilidades; usa la correlación</td><td><a href="#p1">1</a></td></tr>
+ <tr><td>Promediar volatilidades para el riesgo del portafolio</td><td>Ignora la correlación</td><td><a href="#p2">2</a></td></tr>
+ <tr><td>Confundir beta con correlación</td><td>β = ρσ<sub>i</sub>/σ<sub>M</sub></td><td><a href="#p3">3</a></td></tr>
+ <tr><td>Probar β = 0 cuando la pregunta es si iguala al mercado</td><td>Se prueba β = 1</td><td><a href="#p4">4</a></td></tr>
+ <tr><td>Usar el intervalo de la media para un día concreto</td><td>Se usa el de predicción</td><td><a href="#p4">4</a></td></tr>
+ <tr><td>Reportar sin revisar residuos</td><td>Los errores estándar pueden estar mal</td><td><a href="#p5">5</a></td></tr>
+</table></div>
+
+<h2 id="llevas" data-nav="Lo que te llevas">Lo que te llevas</h2>
+<ul class="llevas">
+ <li>Cov = E[(X − μ<sub>X</sub>)(Y − μ<sub>Y</sub>)]; ρ = Cov/(σ<sub>X</sub>σ<sub>Y</sub>), entre −1 y 1.</li>
+ <li>σ²<sub>p</sub> = w′Σw: con correlación menor que 1, el riesgo del portafolio es menor que el promedio.</li>
+ <li>β̂ = Cov(R<sub>i</sub>, R<sub>M</sub>)/Var(R<sub>M</sub>); el R² es la fracción de riesgo de mercado.</li>
+ <li>Apple: β = {{b|n2}}, significativamente mayor que 1, con R² de {{r2|pct0}}.</li>
+ <li>El intervalo de la media es estrecho; el de un día, ancho.</li>
+ <li>Antes de confiar en la inferencia, revisa heterocedasticidad, autocorrelación y normalidad de los residuos.</li>
+</ul>
+
+<h2 id="formulas" data-nav="Fórmulas">Fórmulas</h2>
+<div class="scroll"><table class="form">
+<tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
+<tr><td class="fx">Cov(<i>X</i>, <i>Y</i>) = <i>E</i>(<i>XY</i>) − <i>μ</i><sub><i>X</i></sub><i>μ</i><sub><i>Y</i></sub></td><td>Covarianza</td><td>Caso 5: {{c5_cov|n0}}</td><td><a href="#p1">1.1</a></td></tr>
+<tr><td class="fx"><i>ρ</i> = Cov/(<i>σ</i><sub><i>X</i></sub><i>σ</i><sub><i>Y</i></sub>)</td><td>Correlación</td><td>Caso 5: {{c5_rho|n3}}</td><td><a href="#p1">1.2</a></td></tr>
+<tr><td class="fx"><i>σ</i><sup>2</sup><sub><i>p</i></sub> = <i>w</i><sup>2</sup><sub>1</sub><i>σ</i><sup>2</sup><sub>1</sub> + <i>w</i><sup>2</sup><sub>2</sub><i>σ</i><sup>2</sup><sub>2</sub> + 2<i>w</i><sub>1</sub><i>w</i><sub>2</sub>Cov</td><td>Varianza de un portafolio de dos activos</td><td>Caso 5, 50/50: σ = {{c5_s50|n2}}</td><td><a href="#p2">2.1</a></td></tr>
+<tr><td class="fx"><i>σ</i><sup>2</sup><sub><i>p</i></sub> = <b>w</b><sup>T</sup>Σ<b>w</b></td><td>Varianza de un portafolio de n activos</td><td>Caso 4, pesos iguales: σ = {{eq_sd|pct2}}</td><td><a href="#p2">2.3</a></td></tr>
+<tr><td class="fx"><i>β̂</i> = Cov(<i>R</i><sub><i>i</i></sub>, <i>R</i><sub><i>M</i></sub>)/Var(<i>R</i><sub><i>M</i></sub>)</td><td>Beta por MCO</td><td>Apple: {{b|n3}}</td><td><a href="#p3">3.2</a></td></tr>
+<tr><td class="fx"><i>R</i><sup>2</sup> = <i>β</i><sup>2</sup><i>σ</i><sup>2</sup><sub><i>M</i></sub>/<i>σ</i><sup>2</sup><sub><i>i</i></sub></td><td>Fracción de riesgo sistemático</td><td>Apple: {{r2|pct1}}</td><td><a href="#p3">3.4</a></td></tr>
+<tr><td class="fx"><i>t</i> = (<i>β̂</i> − 1)/<i>s</i><sub><i>β̂</i></sub></td><td>Prueba de riesgo igual al mercado</td><td>Apple: {{tb1|n2}}</td><td><a href="#p4">4.2</a></td></tr>
+<tr><td class="fx"><i>K</i><sub><i>e</i></sub> = <i>R</i><sub><i>f</i></sub> + <i>β</i>(<i>R</i><sub><i>M</i></sub> − <i>R</i><sub><i>f</i></sub>)</td><td>Costo del patrimonio (CAPM)</td><td>Ilustrativo: {{ke|pct2}}</td><td><a href="#p4">4.4</a></td></tr>
+</table></div>
+
+<h2 id="dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
+<p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
+<div class="quiz" data-q="dom"></div>
+
+<h2 id="explica" data-nav="Explícamelo">Explícamelo</h2>
+<p>Cierra la guía y explica la idea central en tres o cuatro frases, como se la contarías a un compañero. Claude te dice qué está bien, qué falta y a qué parte volver.</p>
+<div class="ab" data-a="x"></div>
+
+<h2 id="abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
+<p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>
+<div class="ab" data-a="0"></div>
+<div class="ab" data-a="1"></div>
+<div class="ab" data-a="2"></div>
+
+<h2 id="prof" data-nav="Profundización">Profundización · Lecturas para ir más allá</h2>
+<ul>
+ <li>Sharpe, W. F. (1963), «A Simplified Model for Portfolio Analysis», <i>Management Science</i>, 9(2): el artículo que propone el modelo de índice único.</li>
+ <li>CFA Institute (2019), <i>Correlation and Regression</i>, Level II, Reading 7: correlación, MCO, inferencia y supuestos, con ejemplos resueltos.</li>
+ <li>Brooks, C. (2014), <i>Introductory Econometrics for Finance</i>, capítulos 3 a 5: regresión, pruebas y diagnóstico de residuos con datos financieros.</li>
+</ul>
+
+<h2 id="bib" data-nav="Bibliografía">Bibliografía</h2>
+<ul>
+ <li>Pérez Ramírez, F. O. (2026). <i>Fundamentos Estadísticos para Finanzas Analíticas</i> (diapositivas), CASOS 2026-2, scripts de R y Datos 2026-2. MFAC, Universidad EAFIT.</li>
+ <li>CFA Institute (2019). <i>Correlation and Regression</i>. CFA Program Curriculum, Level II, Reading 7.</li>
+ <li>Brooks, C. (2014). <i>Introductory Econometrics for Finance</i> (3.ª ed.). Cambridge University Press.</li>
+ <li>Wooldridge, J. M. (2013). <i>Introductory Econometrics: A Modern Approach</i>. Cengage Learning.</li>
+</ul>
+<div class="navp"><a href="#u2g2">← Unidad 2 · Guía 2</a><a href="#u3g1">Unidad 3 · Guía 1 →</a></div>

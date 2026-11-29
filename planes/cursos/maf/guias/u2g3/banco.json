@@ -1,0 +1,169 @@
+{
+ "cal": [
+  {"q": "Duplicas tu posición en una acción. ¿Qué le pasa a la varianza y a la desviación de tu resultado en pesos?", "o": [
+   ["La desviación se duplica y la varianza se cuadruplica", 1, "Correcto: V(aX) = a²V(X), y la desviación escala con a (Unidad 2, Guía 1, parte 2)."],
+   ["Las dos se duplican, igual que la posición", 0, "La varianza está en unidades al cuadrado: escala con a² (Unidad 2, Guía 1, parte 2)."],
+   ["Ninguna cambia: el riesgo es del activo", 0, "En porcentaje no cambia, pero en pesos sí (Unidad 2, Guía 1, parte 2)."]]},
+  {"q": "Un portafolio tiene 60% en un activo que rinde 10% y 40% en otro que rinde 5%. ¿Cuánto rinde?", "o": [
+   ["8,0%", 1, "Correcto: es una media ponderada (Unidad 2, Guía 1, parte 1)."],
+   ["7,5%", 0, "Ese es el promedio simple; cada activo pesa según su participación (Unidad 2, Guía 1, parte 1)."],
+   ["15,0%", 0, "Los retornos se ponderan, no se suman (Unidad 2, Guía 1, parte 1)."]]},
+  {"q": "X e Y son dos variables aleatorias cualesquiera, quizá relacionadas. ¿Cuánto vale E(X + Y)?", "o": [
+   ["E(X) + E(Y), siempre", 1, "Correcto: el valor esperado es lineal, haya o no relación (Unidad 2, Guía 2, parte 1)."],
+   ["E(X) + E(Y), solo si son independientes", 0, "Esa condición se necesita para la varianza, no para la media (Unidad 2, Guía 2, parte 1)."],
+   ["Depende de su covarianza", 0, "La covarianza afecta la varianza de la suma, no su media (Unidad 2, Guía 2, parte 1)."]]},
+  {"q": "Los retornos diarios de Apple tienen colas gruesas. Si haces una prueba estadística sobre ellos, ¿qué supuesto podría fallar?", "o": [
+   ["La normalidad de los datos", 1, "Correcto: Jarque-Bera y KS la rechazan (Unidad 2, Guía 2, parte 3)."],
+   ["Que tengan media", 0, "Los retornos tienen media; el problema son las colas (Unidad 2, Guía 2, parte 3)."],
+   ["Que sean números reales", 0, "No es un problema de tipo de dato sino de forma (Unidad 2, Guía 2, parte 3)."]]}
+ ],
+ "pre": [
+  {"q": "Dos activos tienen volatilidad de 20% cada uno y correlación 0. Inviertes mitad y mitad. ¿Cuál es el riesgo del portafolio?", "o": [
+   ["20%, el promedio", 0, "Solo con correlación 1."],
+   ["Menos de 20%", 1, "Bien razonado."],
+   ["Más de 20%", 0, "Es al revés."]], "w": "Menos: √(0,25 × 0,04 + 0,25 × 0,04) = 14,14%. Con correlación menor que 1, el riesgo del portafolio es menor que el promedio. Lo explica la <a href='#u2g3-p2'>parte 2</a>."},
+  {"q": "Una acción tiene beta de 1,2 contra el S&amp;P 500. Si el índice cae 2% mañana, ¿cuánto esperas que caiga la acción?", "o": [
+   ["Cerca de 2,4%", 1, "Bien razonado."],
+   ["Cerca de 1,2%", 0, "La beta multiplica el movimiento del mercado."],
+   ["Exactamente 2%", 0, "Solo si la beta fuera 1."]], "w": "Cerca de 2,4%: la beta es la sensibilidad, 1,2 × 2%. Es lo esperado en promedio, con mucha dispersión alrededor. Lo explica la <a href='#u2g3-p3'>parte 3</a>."},
+  {"q": "Estimas una beta de 1,19 con un error estándar de 0,06. ¿Puedes afirmar con 95% de confianza que la acción es más riesgosa que el mercado?", "o": [
+   ["Sí: está a más de 3 errores de 1", 1, "Bien razonado."],
+   ["No: 1,19 está muy cerca de 1", 0, "Depende del error estándar."],
+   ["No se puede probar con datos", 0, "Sí se puede, con una prueba t."]], "w": "Sí: t = (1,19 − 1)/0,06 ≈ 3,2, mayor que 1,96. Es el caso de Apple. Lo explica la <a href='#u2g3-p4'>parte 4</a>."},
+  {"q": "Un estadístico de Durbin-Watson cercano a 2 en los residuos de una regresión, ¿qué indica?", "o": [
+   ["Que no hay autocorrelación", 1, "Bien razonado."],
+   ["Que hay autocorrelación fuerte", 0, "Eso sería lejos de 2."],
+   ["Que los residuos son normales", 0, "Eso lo mide otra prueba."]], "w": "Que no hay autocorrelación de primer orden: DW ≈ 2(1 − ρ₁). Apple da {{dw|n2}}. Lo explica la <a href='#u2g3-p5'>parte 5</a>."}
+ ],
+ "comp": {
+  "p1": [
+   {"q": "Dos activos tienen covarianza de 0,0003 y volatilidades de 2% y 3%. ¿Cuál es su correlación?", "o": [
+    ["0,50", 1, "Correcto: 0,0003/(0,02 × 0,03) = 0,5 (parte 1)."],
+    ["0,25", 0, "Dividiste por la suma de las volatilidades; se divide por su producto (parte 1)."],
+    ["0,0003", 0, "Esa es la covarianza; falta dividir por el producto de las volatilidades (parte 1)."]]},
+   {"q": "En el Caso 4, la correlación de Chevron con Microsoft es {{rho_mc|n2}} y con JPMorgan {{rho_jc|n2}}. Si tienes Chevron y quieres diversificar con una sola acción, ¿cuál agregas?", "o": [
+    ["Microsoft, por su menor correlación", 1, "Correcto: con menos correlación, más se compensan los movimientos (parte 1)."],
+    ["JPMorgan, por su mayor correlación", 0, "Más correlación diversifica menos (parte 1)."],
+    ["Da igual: las dos son positivas", 0, "El nivel de la correlación importa, no solo el signo (parte 1)."]]}
+  ],
+  "p2": [
+   {"q": "Dos activos con volatilidad de 30% cada uno tienen correlación de 1. Inviertes 50/50. ¿Cuál es la volatilidad del portafolio?", "o": [
+    ["30,00%", 1, "Correcto: con correlación 1 no hay diversificación (parte 2)."],
+    ["21,21%", 0, "Esa sería con correlación 0 (parte 2)."],
+    ["0,00%", 0, "Esa sería con correlación −1 (parte 2)."]]},
+   {"q": "En la matriz de covarianzas de un portafolio de 3 activos, ¿cuántas covarianzas distintas (fuera de la diagonal) hay?", "o": [
+    ["3 covarianzas", 1, "Correcto: MSFT-JPM, MSFT-CVX y JPM-CVX; la matriz es simétrica (parte 2)."],
+    ["6 covarianzas", 0, "Hay 6 posiciones fuera de la diagonal, pero la matriz es simétrica: 3 son distintas (parte 2)."],
+    ["9 covarianzas", 0, "9 son todas las celdas, incluidas las 3 varianzas de la diagonal (parte 2)."]]}
+  ],
+  "p3": [
+   {"q": "Una acción tiene beta de 0,8 y alfa casi cero. Si el mercado sube 5%, ¿cuánto esperas que suba?", "o": [
+    ["Cerca de 4%", 1, "Correcto: 0,8 × 5% (parte 3)."],
+    ["Cerca de 5%", 0, "Solo si la beta fuera 1 (parte 3)."],
+    ["Cerca de 6,25%", 0, "Dividiste por la beta; se multiplica (parte 3)."]]},
+   {"q": "La regresión de una acción contra su índice tiene R² de 0,30. ¿Qué parte de su riesgo se puede diversificar?", "o": [
+    ["Cerca de 70%", 1, "Correcto: 1 − R² es la parte idiosincrática (parte 3)."],
+    ["Cerca de 30%", 0, "El 30% es la parte de mercado, que no se diversifica (parte 3)."],
+    ["Nada: la beta es fija", 0, "El riesgo propio sí se diversifica en un portafolio (parte 3)."]]}
+  ],
+  "p4": [
+   {"q": "Estimas una beta de 0,9 con error estándar de 0,2 y muchos datos. ¿Cuál es su intervalo del 95%?", "o": [
+    ["De 0,51 a 1,29", 1, "Correcto: 0,9 ± 1,96 × 0,2 (parte 4)."],
+    ["De 0,70 a 1,10", 0, "Usaste una sola desviación; al 95% son 1,96 (parte 4)."],
+    ["De 0,85 a 0,95", 0, "Ese intervalo es demasiado estrecho para un error de 0,2 (parte 4)."]]},
+   {"q": "Con la misma regresión, pronosticas el retorno de una acción para un día en que el índice sube 1%. ¿Qué intervalo es más ancho?", "o": [
+    ["El del retorno de ese día concreto", 1, "Correcto: suma la dispersión de los residuos (parte 4)."],
+    ["El del retorno promedio de esos días", 0, "Ese solo tiene la incertidumbre de la recta (parte 4)."],
+    ["Los dos tienen el mismo ancho", 0, "El de un día concreto agrega el error del día (parte 4)."]]}
+  ],
+  "p5": [
+   {"q": "Los residuos de una regresión con datos diarios dan Durbin-Watson de 0,9. ¿Qué indica?", "o": [
+    ["Autocorrelación positiva", 1, "Correcto: DW ≈ 2(1 − ρ₁); 0,9 implica ρ₁ ≈ 0,55 (parte 5)."],
+    ["Ninguna autocorrelación", 0, "Eso sería cerca de 2 (parte 5)."],
+    ["Autocorrelación negativa", 0, "Eso sería por encima de 2 (parte 5)."]]},
+   {"q": "Los residuos de tu regresión son heterocedásticos. ¿Qué pasa con la beta estimada por MCO?", "o": [
+    ["Sigue centrada; su error no", 1, "Correcto: se corrige con errores robustos (parte 5)."],
+    ["Queda sesgada hacia cero", 0, "La heterocedasticidad no sesga MCO; afecta la inferencia (parte 5)."],
+    ["No se puede estimar", 0, "Se puede; hay que corregir su error estándar (parte 5)."]]}
+  ]
+ },
+ "pc": [
+  {"q": "La covarianza entre dos activos es exactamente cero. ¿Son independientes?", "p": "p1", "o": [
+   ["No: solo falta relación lineal", 1, "Correcto: la covarianza solo mide dependencia lineal (parte 1)."],
+   ["Sí, en todos los casos", 0, "Independencia implica covarianza cero, pero no al revés (parte 1)."],
+   ["Sí, si sus medias son iguales", 0, "Las medias no tienen que ver con la independencia (parte 1)."]]},
+  {"q": "En el Caso 5, inviertes 50% en X (esperado 58) y 50% en Y (esperado 91). ¿Cuál es el valor esperado de la cartera?", "p": "p2", "o": [
+   ["74,5 dólares", 1, "Correcto: 0,5 × 58 + 0,5 × 91 = {{c5_m50|n1}} (parte 2)."],
+   ["58,0 dólares", 0, "Ese es el de X solo (parte 2)."],
+   ["149,0 dólares", 0, "Sumaste; con 50/50 se promedia (parte 2)."]]},
+  {"q": "Dos activos tienen varianzas de 0,04 y 0,09 y covarianza de −0,03. Con 50/50, ¿cuál es la volatilidad del portafolio?", "p": "p2", "o": [
+   ["13,23%", 1, "Correcto: 0,01 + 0,0225 − 0,015 = 0,0175 y su raíz (parte 2)."],
+   ["25,00%", 0, "Promediaste las volatilidades (20% y 30%) sin la covarianza (parte 2)."],
+   ["18,03%", 0, "Olvidaste el término de covarianza, que aquí es negativo (parte 2)."]]},
+  {"q": "Una acción tiene correlación de 0,5 con el mercado, volatilidad de 30% y el mercado de 15%. ¿Cuál es su beta?", "p": "p3", "o": [
+   ["1,00", 1, "Correcto: β = ρσ<sub>i</sub>/σ<sub>M</sub> = 0,5 × 2 (parte 3)."],
+   ["0,50", 0, "Esa es la correlación; falta multiplicar por σ<sub>i</sub>/σ<sub>M</sub> (parte 3)."],
+   ["2,00", 0, "Ese es el cociente de volatilidades; falta multiplicar por la correlación (parte 3)."]]}
+ ],
+ "dom": [
+  {"q": "En dos escenarios igual de probables, X rinde 10 y −10, e Y rinde −5 y 5. ¿Cuál es su correlación?", "p": "p1", "obj": 1, "o": [
+   ["−1,00", 1, "Correcto: covarianza −50 y desviaciones 10 y 5; −50/50 (parte 1)."],
+   ["−0,50", 0, "Dividiste la covarianza por 100; se divide por 10 × 5 (parte 1)."],
+   ["−50,00", 0, "Esa es la covarianza; la correlación está entre −1 y 1 (parte 1)."]]},
+  {"q": "Dos acciones del mismo sector tienen correlación de 0,9. ¿Qué implica para tu portafolio si tienes las dos?", "p": "p1", "obj": 1, "o": [
+   ["Diversifican poco entre sí", 1, "Correcto: se mueven casi juntas (parte 1)."],
+   ["Cancelan casi todo su riesgo", 0, "Eso pasa con correlación cercana a −1 (parte 1)."],
+   ["Son independientes", 0, "Una correlación de 0,9 es una relación fuerte (parte 1)."]]},
+  {"q": "Dos activos tienen volatilidades de 20% y 10% y correlación de −1. ¿Qué peso en el de 20% deja el portafolio sin riesgo?", "p": "p2", "obj": 2, "o": [
+   ["33,3%", 1, "Correcto: 0,2w − 0,1(1 − w) = 0, así que w = 0,1/0,3 (parte 2)."],
+   ["50,0%", 0, "Con 50/50 quedaría 0,5 × 20% − 0,5 × 10% = 5% (parte 2)."],
+   ["66,7%", 0, "Ese es el peso del activo de 10% (parte 2)."]]},
+  {"q": "Un portafolio de pesos iguales en tres acciones tiene volatilidad de 17%, y el promedio de sus volatilidades es 25%. ¿Qué explica la diferencia?", "p": "p2", "obj": 2, "o": [
+   ["Las correlaciones menores que 1", 1, "Correcto: w′Σw es menor que el promedio de volatilidades si ρ &lt; 1 (parte 2)."],
+   ["Un error de cálculo: deberían coincidir", 0, "Solo coinciden con correlaciones de 1 (parte 2)."],
+   ["Que las medias son distintas", 0, "Las medias no entran en la varianza (parte 2)."]]},
+  {"q": "La covarianza diaria entre una acción y el mercado es 0,00012 y la varianza del mercado es 0,0001. ¿Cuál es la beta?", "p": "p3", "obj": 3, "o": [
+   ["1,20", 1, "Correcto: 0,00012/0,0001 (parte 3)."],
+   ["0,83", 0, "Invertiste el cociente (parte 3)."],
+   ["0,00012", 0, "Esa es la covarianza; falta dividir por la varianza del mercado (parte 3)."]]},
+  {"q": "Dos acciones tienen beta de 1,2; una tiene R² de 0,9 y la otra de 0,2. ¿Cuál tiene más riesgo propio, diversificable?", "p": "p3", "obj": 3, "o": [
+   ["La de R² de 0,2", 1, "Correcto: 80% de su varianza no se explica por el mercado (parte 3)."],
+   ["La de R² de 0,9", 0, "Esa tiene 90% de riesgo de mercado (parte 3)."],
+   ["Igual: tienen la misma beta", 0, "La beta mide la sensibilidad; el R² dice cuánto pesa (parte 3)."]]},
+  {"q": "Estimas una beta de 1,05 con error estándar de 0,08 y 500 datos. ¿Puedes afirmar que la acción es más riesgosa que el mercado?", "p": "p4", "obj": 4, "o": [
+   ["No: t ≈ 0,63, no se rechaza β = 1", 1, "Correcto: (1,05 − 1)/0,08 = 0,625 &lt; 1,96 (parte 4)."],
+   ["Sí: 1,05 es mayor que 1", 0, "La diferencia es menor que el error de estimación (parte 4)."],
+   ["Sí: la beta es significativa", 0, "Ser distinta de cero no es ser distinta de uno (parte 4)."]]},
+  {"q": "Con una tasa libre de riesgo de 5%, una rentabilidad esperada del mercado de 11% y una beta de 1,5, ¿cuál es el costo del patrimonio por CAPM?", "p": "p4", "obj": 4, "o": [
+   ["14,0%", 1, "Correcto: 5% + 1,5 × (11% − 5%) (parte 4)."],
+   ["16,5%", 0, "Multiplicaste la beta por la rentabilidad del mercado sin restar R<sub>f</sub>: 1,5 × 11% (parte 4)."],
+   ["21,5%", 0, "Sumaste R<sub>f</sub> a 1,5 × 11%; la beta multiplica la prima, no el retorno (parte 4)."]]},
+  {"q": "Los residuos de una regresión con retornos diarios muestran clústeres: semanas de errores grandes seguidas de semanas tranquilas. ¿Qué problema es?", "p": "p5", "obj": 5, "o": [
+   ["Heterocedasticidad", 1, "Correcto: la varianza del error cambia en el tiempo (parte 5)."],
+   ["Multicolinealidad", 0, "Eso es entre variables explicativas, y aquí hay una sola (parte 5)."],
+   ["Un sesgo en la beta", 0, "La heterocedasticidad afecta la inferencia, no el centro de la beta (parte 5)."]]},
+  {"q": "Con 500 datos, una regresión da Durbin-Watson de 2,05, Breusch-Pagan con valor p de 0,6 y Jarque-Bera con valor p de 0,0001. ¿Qué concluyes?", "p": "p5", "obj": 5, "o": [
+   ["Solo falla la normalidad", 1, "Correcto: con muchos datos la inferencia sobre la beta aguanta (parte 5)."],
+   ["Hay autocorrelación positiva", 0, "Un DW de 2,05 indica que no la hay (parte 5)."],
+   ["Hay heterocedasticidad", 0, "Breusch-Pagan con valor p de 0,6 no la detecta (parte 5)."]]}
+ ],
+ "tarjetas": [
+  ["Covarianza", "E[(X − μ<sub>X</sub>)(Y − μ<sub>Y</sub>)] = E(XY) − μ<sub>X</sub>μ<sub>Y</sub>. Signo: dirección de la relación lineal."],
+  ["Correlación", "ρ = Cov/(σ<sub>X</sub>σ<sub>Y</sub>), entre −1 y 1. Caso 5: {{c5_rho|n3}}."],
+  ["Varianza de dos activos", "w₁²σ₁² + w₂²σ₂² + 2w₁w₂ρσ₁σ₂. Con ρ &lt; 1, menor que el promedio de volatilidades."],
+  ["Forma matricial", "σ²<sub>p</sub> = w′Σw; E(R<sub>p</sub>) = w′μ."],
+  ["Mínima varianza con dos activos", "w<sub>1</sub> = (σ₂² − Cov)/(σ₁² + σ₂² − 2Cov)."],
+  ["Beta por MCO", "β̂ = Cov(R<sub>i</sub>, R<sub>M</sub>)/Var(R<sub>M</sub>) = ρσ<sub>i</sub>/σ<sub>M</sub>. Apple: {{b|n2}}."],
+  ["R² y riesgo", "R² = β²σ²<sub>M</sub>/σ²<sub>i</sub>: fracción sistemática. 1 − R²: idiosincrática, diversificable."],
+  ["Prueba de β = 1", "t = (β̂ − 1)/s<sub>β̂</sub>, con n − 2 grados de libertad."],
+  ["Intervalos de pronóstico", "Media: estrecho. Día concreto (predicción): más ancho, suma s<sub>e</sub>."],
+  ["CAPM", "K<sub>e</sub> = R<sub>f</sub> + β(R<sub>M</sub> − R<sub>f</sub>)."],
+  ["Diagnóstico de residuos", "Breusch-Pagan (heterocedasticidad), Durbin-Watson (autocorrelación, ideal ≈ 2), Jarque-Bera (normalidad)."]
+ ],
+ "abiertas": [
+  {"q": "Explica por qué el riesgo de una cartera 50/50 del Caso 5 es mucho menor que el riesgo de cada título.", "a": "Porque el riesgo de un portafolio depende de la covarianza entre sus activos: σ²<sub>p</sub> = w₁²σ₁² + w₂²σ₂² + 2w₁w₂Cov. En el Caso 5 la correlación es −0,91: en los escenarios en que X gana mucho, Y gana poco o pierde, y al revés, así que los resultados se compensan. El término de covarianza es muy negativo y la desviación de la cartera cae a 19,42, frente a 71,32 y 89,77 de cada título; con 56% en X baja hasta 16,97 (parte 2)."},
+  {"q": "Explica qué dicen la beta y el R² de Apple contra el S&amp;P 500, y qué parte de su riesgo le importa a un inversionista diversificado.", "a": "La beta de 1,19 dice que, en promedio, Apple se mueve 1,19% por cada 1% del mercado: es más sensible que el mercado, y la prueba de β = 1 lo confirma. El R² de 44,5% dice que esa parte de su varianza viene del mercado; el otro 55,5% es riesgo propio de la empresa. Un inversionista diversificado puede eliminar el riesgo propio combinando muchas acciones, así que lo que le importa, y lo que se remunera en el CAPM, es el riesgo sistemático, medido por la beta (partes 3 y 4)."},
+  {"q": "Explica qué revisarías en los residuos de una regresión con datos financieros antes de confiar en sus intervalos, y por qué.", "a": "Revisaría que los residuos no tengan patrón en el tiempo ni contra la variable explicativa. Con datos financieros, lo típico es heterocedasticidad (clústeres de volatilidad), que se prueba con Breusch-Pagan; autocorrelación, con Durbin-Watson (ideal cerca de 2); y no normalidad por colas gruesas, con Jarque-Bera. Ninguna de las dos primeras sesga la beta de MCO, pero sí sus errores estándar, así que los intervalos y las pruebas pueden ser falsos; se corrigen con errores robustos. La no normalidad afecta sobre todo los intervalos de predicción (parte 5)."}
+ ],
+ "explica": {"q": "Explica en tres o cuatro frases cómo se relacionan la correlación, el riesgo de un portafolio y la beta de una acción.", "a": "La covarianza y la correlación miden si dos activos se mueven juntos. El riesgo de un portafolio es w′Σw, y con correlaciones menores que 1 es menor que el promedio de los riesgos: eso es diversificar. La beta, que se estima con una regresión contra el mercado (Cov/Var), mide la parte del riesgo de una acción que se mueve con el mercado y no se puede diversificar; el R² dice cuánto pesa esa parte, y el resto es riesgo propio que desaparece en un portafolio amplio (partes 1 a 3)."}
+}

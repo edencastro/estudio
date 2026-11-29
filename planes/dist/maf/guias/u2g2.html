@@ -1,0 +1,282 @@
+<header class="gtop">
+ <div class="eyebrow">Unidad 2 · Fundamentos estadísticos · Guía 2</div>
+ <h1>Distribuciones y riesgo de cola</h1>
+ <p class="lead">Qué distribución siguen los retornos, cómo se escoge la que mejor se ajusta y cuánto puedes perder en un mal día: VaR, CVaR, simulación de precios y la volatilidad que cambia con el tiempo.</p>
+ <div class="time">Unas 3 horas y media en total · 5 partes · Fuente: Fundamentos Estadísticos para Finanzas Analíticas (diapositivas 4 a 12 y 37 a 61), script de R de la clase, hoja EWMA y Caso 5 de Datos 2026-2.</div>
+ <div class="figs">
+  <div><b>$4.086.855</b><div class="k">CVaR histórico al 95%</div><div class="d">Pérdida promedio de un día malo sobre US$100 millones en Apple (en dólares)</div></div>
+  <div><b>4,2 veces</b><div class="k">Más caídas de 5% que la normal</div><div class="d">0,97% de los días frente a 0,23% que predice la campana</div></div>
+  <div><b>2,27%</b><div class="k">Volatilidad EWMA para mañana</div><div class="d">Con λ = 0,94, frente a una histórica de 1,78% diaria</div></div>
+ </div>
+</header>
+
+<h2 id="u2g2-objetivos" data-nav="Objetivos">Lo que vas a poder hacer</h2>
+<ol>
+ <li data-obj>Calcular el valor esperado y la varianza de una variable aleatoria discreta, y usar la binomial y la Poisson para contar eventos.</li>
+ <li data-obj>Calcular probabilidades con la normal estandarizada y explicar por qué los precios se modelan con una lognormal.</li>
+ <li data-obj>Escoger entre una normal y una t de Student para unos retornos con gráficos Q-Q, la prueba de Kolmogorov-Smirnov y los criterios AIC y BIC.</li>
+ <li data-obj>Calcular e interpretar el VaR y el CVaR de una posición por simulación histórica, con la normal y con la t, y simular el precio del día siguiente.</li>
+ <li data-obj>Pronosticar la volatilidad del día siguiente con EWMA y usarla para un VaR que reacciona al mercado.</li>
+</ol>
+
+<h2 id="u2g2-cal" data-nav="Calentamiento">Calentamiento</h2>
+<p class="small">Unos 5 minutos · Preguntas de concepto sobre la Guía 1 de esta unidad. No hay cálculos: razona el porqué. Si fallas, la explicación te dice a qué volver.</p>
+<div class="quiz" data-q="cal"></div>
+
+<h2 id="u2g2-pre" data-nav="Pre-preguntas">Pre-preguntas</h2>
+<p>Respóndelas sin saber. No cuentan para nada: equivocarte aquí hace que lo que viene se fije mejor. Al final de su parte vuelves a cada una.</p>
+<div class="quiz" data-q="pre"></div>
+
+<h2 id="u2g2-idea" data-nav="La idea central">La idea central</h2>
+<p class="say">Para medir cuánto puedes perder necesitas una distribución de retornos; la normal es cómoda pero subestima las colas, y la volatilidad de hoy no es la del promedio histórico.</p>
+<ol>
+ <li><b>Una variable aleatoria resume un experimento con números</b>: su media y su varianza salen de su distribución (parte 1).</li>
+ <li><b>La normal es la referencia</b>: todo se estandariza con <i>Z</i>; los precios, que no pueden ser negativos, son lognormales (parte 2).</li>
+ <li><b>La distribución se escoge con los datos</b>: para Apple, la t de Student le gana a la normal (parte 3).</li>
+ <li><b>El VaR es un percentil de pérdidas y el CVaR, el promedio más allá</b>: la normal acierta al 95% y falla en la cola (parte 4).</li>
+ <li><b>La volatilidad cambia</b>: EWMA da más peso a lo reciente y mueve el VaR con el mercado (parte 5).</li>
+</ol>
+
+<h2 id="u2g2-simbolos" data-nav="Símbolos">Símbolos</h2>
+<div class="scroll"><table>
+ <tr><th>Símbolo</th><th>Qué es</th><th>Ejemplo</th></tr>
+ <tr><td><i>X</i>, <i>f</i>(<i>x</i>)</td><td>Variable aleatoria y su función de probabilidad (discreta) o de densidad (continua).</td><td class="r">Caso 5</td></tr>
+ <tr><td><i>F</i>(<i>x</i>)</td><td>Función de distribución acumulada: <i>P</i>(<i>X</i> ≤ <i>x</i>).</td><td class="r"></td></tr>
+ <tr><td><i>E</i>(<i>X</i>), <i>V</i>(<i>X</i>)</td><td>Valor esperado y varianza.</td><td class="r">58 y 5.086</td></tr>
+ <tr><td><i>Z</i></td><td>Normal estándar: media 0 y desviación 1.</td><td class="r"></td></tr>
+ <tr><td><i>ν</i></td><td>Grados de libertad de la t de Student: cuanto menores, más gruesas las colas.</td><td class="r">3,55</td></tr>
+ <tr><td>VaR<sub><i>α</i></sub>, CVaR<sub><i>α</i></sub></td><td>Valor en riesgo y valor en riesgo condicional al nivel de confianza <i>α</i>.</td><td class="r">95%</td></tr>
+ <tr><td><i>λ</i></td><td>Factor de decaimiento de EWMA.</td><td class="r">0,94</td></tr>
+</table></div>
+
+<!-- ===================== PARTE 1 ===================== -->
+<div class="part"></div>
+<h2 id="u2g2-p1" data-nav="1. Discretas">1. Variables aleatorias y distribuciones discretas</h2>
+<div class="time">Unos 35 minutos · Procedimental</div>
+<div class="q-lead">En el Caso 5, el título X rinde −80, 30, 110 o 140 dólares con probabilidades 15%, 35%, 35% y 15%. ¿Cuánto esperas ganar y cuánto puede alejarse el resultado de eso?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Antes de calcular: ¿el valor esperado es el promedio simple de los cuatro resultados? ¿Qué cambia si los resultados del centro son más probables?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>1.1 Variable aleatoria</h4>
+<p>Una <b>variable aleatoria</b> asigna un número a cada resultado posible de un experimento. Es <b>discreta</b> si toma un conjunto finito o contable de valores (el número de días con pérdida en una semana) y <b>continua</b> si toma cualquier valor de un intervalo (el retorno de mañana). Su <b>función de probabilidad</b> <i>f</i>(<i>x</i>) = <i>P</i>(<i>X</i> = <i>x</i>) cumple <i>f</i>(<i>x</i>) ≥ 0 y Σ<i>f</i>(<i>x</i>) = 1.</p>
+<div class="formula m"><math display="block"><mi>μ</mi><mo>=</mo><mi>E</mi><mrow><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mo>∑</mo><mi>x</mi><mi>f</mi><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></math><math display="block"><msup><mi>σ</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mo>∑</mo><msup><mrow><mo stretchy="false">(</mo><mi>x</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>μ</mi><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup><mi>f</mi><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mi>E</mi><mrow><mo stretchy="false">(</mo><msup><mi>X</mi><mrow><mn>2</mn></mrow></msup><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msup><mi>μ</mi><mrow><mn>2</mn></mrow></msup></math><span class="fn">Valor esperado y varianza de una variable discreta</span></div>
+<h4>1.2 Ejemplo resuelto: el Caso 5</h4>
+<div class="scroll"><table>
+ <tr><th>Probabilidad</th><th class="r">X (US$)</th><th class="r">Y (US$)</th><th class="r">(X − 58)<sup>2</sup></th><th class="r">(Y − 91)<sup>2</sup></th></tr>
+ <tr><td>0,15</td><td class="r">−80</td><td class="r">220</td><td class="r">19.044</td><td class="r">16.641</td></tr>
+ <tr><td>0,35</td><td class="r">30</td><td class="r">140</td><td class="r">784</td><td class="r">2.401</td></tr>
+ <tr><td>0,35</td><td class="r">110</td><td class="r">60</td><td class="r">2.704</td><td class="r">961</td></tr>
+ <tr><td>0,15</td><td class="r">140</td><td class="r">−80</td><td class="r">6.724</td><td class="r">29.241</td></tr>
+</table></div>
+<p><i>E</i>(<i>X</i>) = 0,15(−80) + 0,35(30) + 0,35(110) + 0,15(140) = <b>58</b> y <i>E</i>(<i>Y</i>) = <b>91</b>. Las varianzas son 5.086 y 8.059, y las desviaciones, <b>71,32</b> y <b>89,77</b>. Y rinde más y arriesga más en dólares, pero por unidad de retorno arriesga menos: CV de 0,99 frente a 1,23 de X. Con la herramienta de la Guía 1, Y es la mejor relación riesgo-retorno. La Guía 3 muestra que lo mejor es combinarlos.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué se puede calcular la varianza como E(X²) − μ²?</summary><p>Porque al expandir (<i>x</i> − <i>μ</i>)<sup>2</sup> = <i>x</i><sup>2</sup> − 2<i>μx</i> + <i>μ</i><sup>2</sup> y promediar con <i>f</i>(<i>x</i>), queda <i>E</i>(<i>X</i><sup>2</sup>) − 2<i>μ</i><sup>2</sup> + <i>μ</i><sup>2</sup>. Para X: <i>E</i>(<i>X</i><sup>2</sup>) = 8.450 y 8.450 − 58<sup>2</sup> = 5.086.</p></details>
+<h4>1.3 Binomial y Poisson: contar eventos</h4>
+<p>La <b>binomial</b> cuenta éxitos en <i>n</i> ensayos independientes con probabilidad <i>p</i>: <i>P</i>(<i>X</i> = <i>k</i>) = C(<i>n</i>, <i>k</i>) <i>p</i><sup><i>k</i></sup>(1 − <i>p</i>)<sup><i>n</i>−<i>k</i></sup>, con media <i>np</i>. Apple cerró en rojo 46,6% de los días; en 10 días esperas 4,7 días negativos, y la probabilidad de 7 o más es 12,2%.</p>
+<p>La <b>Poisson</b> cuenta eventos raros en un intervalo, con tasa <i>λ</i>: <i>P</i>(<i>X</i> = <i>k</i>) = <i>e</i><sup>−<i>λ</i></sup><i>λ</i><sup><i>k</i></sup>/<i>k</i>!. Apple tuvo días de más de 3 desviaciones a un ritmo de 3,12 por año: la probabilidad de un año sin ninguno es 4,4% y la de 3 o más, 60,2%.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Calcular el valor esperado como el promedio simple de los resultados. Cada resultado pesa según su probabilidad: en X, el promedio simple da 50, y el esperado es 58.</p></div>
+<div class="lab" data-lab="discreta"></div>
+<div class="ej" data-e="e-esperado"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p1"></div>
+
+<!-- ===================== PARTE 2 ===================== -->
+<div class="part"></div>
+<h2 id="u2g2-p2" data-nav="2. Continuas">2. Distribuciones continuas: la normal y la lognormal</h2>
+<div class="time">Unos 40 minutos · Procedimental</div>
+<div class="q-lead">Con la media y la volatilidad de Apple, ¿qué probabilidad le da una normal a caer más de 5% en un día? ¿Y cuántas veces pasó?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Estima a cuántas desviaciones está una caída de 5% si la volatilidad diaria es 1,78%. Con la regla empírica, ¿qué tan rara debería ser?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>2.1 Densidad y probabilidad</h4>
+<p>Una variable continua tiene una <b>función de densidad</b> <i>f</i>(<i>x</i>) ≥ 0 con área total 1; la probabilidad de un intervalo es el área bajo <i>f</i>: <i>P</i>(<i>a</i> &lt; <i>X</i> &lt; <i>b</i>) = <i>F</i>(<i>b</i>) − <i>F</i>(<i>a</i>). La probabilidad de un valor exacto es cero, así que &lt; y ≤ dan lo mismo. Las diapositivas presentan varias:</p>
+<div class="scroll"><table>
+ <tr><th>Distribución</th><th>Cuándo se usa</th><th>Media</th></tr>
+ <tr><td>Uniforme en [<i>A</i>, <i>B</i>]</td><td>Todo valor del intervalo es igual de probable; base de las simulaciones</td><td>(<i>A</i> + <i>B</i>)/2</td></tr>
+ <tr><td>Triangular (<i>a</i>, <i>c</i>, <i>b</i>)</td><td>Poca información: mínimo, más probable y máximo, como en un presupuesto</td><td>(<i>a</i> + <i>b</i> + <i>c</i>)/3</td></tr>
+ <tr><td>Gamma (<i>α</i>, <i>β</i>)</td><td>Variables positivas y asimétricas, como montos de pérdida o tiempos de espera</td><td><i>αβ</i></td></tr>
+ <tr><td>Beta (<i>α</i>, <i>β</i>)</td><td>Proporciones entre 0 y 1, como la tasa de recuperación de un crédito</td><td><i>α</i>/(<i>α</i> + <i>β</i>)</td></tr>
+ <tr><td>Normal (<i>μ</i>, <i>σ</i>)</td><td>Retornos, como primera aproximación</td><td><i>μ</i></td></tr>
+ <tr><td>Lognormal</td><td>Precios: positivos y con cola a la derecha</td><td><i>e</i><sup><i>μ</i>+<i>σ</i><sup>2</sup>/2</sup></td></tr>
+</table></div>
+<p>Un ejemplo triangular: un precio que estimas entre 80 y 120, con 110 como lo más probable, tiene media (80 + 110 + 120)/3 = 103,33 y probabilidad de quedar por debajo de 100 de (100 − 80)<sup>2</sup>/((120 − 80)(110 − 80)) = 33,3%.</p>
+<h4>2.2 La normal y la estandarización</h4>
+<p>Toda normal se convierte en la estándar restando la media y dividiendo por la desviación. Así se usa una sola tabla (o NORM.S.DIST en Excel, pnorm en R).</p>
+<div class="formula m"><math display="block"><mi>Z</mi><mo>=</mo><mfrac><mrow><mi>X</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>μ</mi></mrow><mrow><mi>σ</mi></mrow></mfrac></math><math display="block"><mi>P</mi><mrow><mo stretchy="false">(</mo><mi>X</mi><mo>&lt;</mo><mi>x</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mi>Φ</mi><mfrac><mrow><mi>x</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>μ</mi></mrow><mrow><mi>σ</mi></mrow></mfrac></math><span class="fn">Φ: función acumulada de la normal estándar</span></div>
+<p>Con <i>μ</i> = 0,050% y <i>σ</i> = 1,78%, una caída de 5% está en <i>z</i> = (−5% − 0,050%)/1,78% = −2,83, y la normal le da <i>Φ</i>(−2,83) = <b>0,23%</b>. En los datos pasó en 0,97% de los días: <b>4,2 veces más</b>. Para una caída de 3% (<i>z</i> = −1,71), la normal da 4,35% y los datos 4,68%: cerca del centro la normal funciona; en la cola, no.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué se resta la media antes de dividir por la desviación?</summary><p>Porque la normal estándar está centrada en cero: primero se mide qué tan lejos está <i>x</i> del centro (<i>x</i> − <i>μ</i>) y después se expresa esa distancia en desviaciones. Así cualquier normal se lee con la misma tabla.</p></details>
+<h4>2.3 La lognormal: precios</h4>
+<p>Si el retorno logarítmico acumulado es normal, el precio <i>P</i><sub><i>T</i></sub> = <i>P</i><sub>0</sub><i>e</i><sup><i>R</i></sup> es <b>lognormal</b>: nunca negativo y con cola a la derecha. Con el último precio de Apple en la muestra, $308,26 el 2026-08-10, y un año con media 12,50% y volatilidad 28,28%: la mediana del precio es $349,29, la media $363,54 (mayor, por la cola derecha), y el intervalo del 90% va de $219,37 a $556,17. La probabilidad de terminar el año por debajo del precio de hoy es 32,9%.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Modelar el precio con una normal. Una normal le da probabilidad positiva a precios negativos y es simétrica; los precios son lognormales: se modela el retorno logarítmico y se exponencia.</p></div>
+<div class="lab" data-lab="normal"></div>
+<div class="ej" data-e="e-normal"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p2"></div>
+<div class="prerev" data-pre="0"></div>
+
+<!-- ===================== PARTE 3 ===================== -->
+<div class="part"></div>
+<h2 id="u2g2-p3" data-nav="3. Ajuste">3. ¿Qué distribución se ajusta mejor?</h2>
+<div class="time">Unos 30 minutos · Conceptual</div>
+<div class="q-lead">El Caso 3 pide identificar la distribución que mejor se ajusta a unos retornos diarios. ¿Cómo decides entre una normal y una t de Student sin mirar solo el histograma?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Piensa en dos criterios: uno que mida qué tan lejos están los datos de la distribución propuesta y otro que premie el ajuste pero castigue usar más parámetros.</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>3.1 La t de Student</h4>
+<p>La <b>t de Student</b> tiene forma de campana pero colas más gruesas, controladas por los grados de libertad <i>ν</i>: con <i>ν</i> pequeño las colas son muy gruesas, y con <i>ν</i> grande se parece a la normal. Con una ubicación y una escala se adapta a retornos. Ajustada a Apple por máxima verosimilitud: <i>ν</i> = <b>3,55</b>, ubicación 0,089% y escala 1,22%. Con menos de 4 grados de libertad, las colas son muy pesadas: con ella, una caída de 5% tiene probabilidad 0,91%, cerca de lo observado (0,97%).</p>
+<h4>3.2 Tres herramientas</h4>
+<ul>
+ <li><b>Gráfico Q-Q</b>: pone los cuantiles de los datos contra los de la distribución propuesta. Si el ajuste es bueno, quedan sobre la diagonal; con colas gruesas, los extremos se curvan hacia afuera en forma de S. El script de la clase lo dibuja para la normal y para la mejor distribución.</li>
+ <li><b>Kolmogorov-Smirnov (KS)</b>: mide la mayor distancia vertical entre la acumulada de los datos y la propuesta. Hipótesis nula: los datos vienen de esa distribución. Un valor p pequeño la rechaza.</li>
+ <li><b>AIC y BIC</b>: −2 × log-verosimilitud más una penalización por parámetro (2<i>k</i> en AIC y <i>k</i> ln <i>n</i> en BIC). Se escoge la de <b>menor</b> valor.</li>
+</ul>
+<div class="formula m"><math display="block"><mtext>AIC</mtext><mo>=</mo><mn>2</mn><mi>k</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>2</mn><mspace width="0.35em"/><mtext>ln</mtext><mspace width="0.35em"/><mi>L</mi></math><math display="block"><mtext>BIC</mtext><mo>=</mo><mi>k</mi><mspace width="0.35em"/><mtext>ln</mtext><mspace width="0.35em"/><mi>n</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>2</mn><mspace width="0.35em"/><mtext>ln</mtext><mspace width="0.35em"/><mi>L</mi></math><span class="fn">k: parámetros estimados; L: verosimilitud máxima; n: observaciones</span></div>
+<h4>3.3 Resultado con Apple</h4>
+<div class="scroll"><table>
+ <tr><th>Criterio</th><th class="r">Normal</th><th class="r">t de Student</th><th>Gana</th></tr>
+ <tr><td>Estadístico KS</td><td class="r">0,071</td><td class="r">0,023</td><td>t (menor distancia)</td></tr>
+ <tr><td>Valor p de KS</td><td class="r">0,0000</td><td class="r">0,59</td><td>t (no se rechaza)</td></tr>
+ <tr><td>AIC</td><td class="r">−5.903</td><td class="r">−6.077</td><td>t (menor)</td></tr>
+ <tr><td>BIC</td><td class="r">−5.893</td><td class="r">−6.062</td><td>t (menor)</td></tr>
+</table></div>
+<p>La normal se rechaza (valor p de 0,0000) y la t no (0,59); AIC y BIC también prefieren la t aunque tiene un parámetro más. La prueba de Jarque-Bera, que combina asimetría y curtosis, da 1.645: rechaza la normalidad con mucha holgura.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué AIC y BIC castigan los parámetros?</summary><p>Porque con más parámetros siempre se ajusta igual o mejor a los datos de la muestra, aunque sea ruido. La penalización exige que el parámetro extra mejore la verosimilitud lo suficiente. Aquí la mejora de la t es enorme frente al castigo de un parámetro.</p></details>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Escoger la distribución con mayor AIC. Con AIC y BIC gana el valor más bajo; con la verosimilitud, el más alto. Y con valores negativos, «más bajo» es el más negativo.</p></div>
+<div class="lab" data-lab="qq"></div>
+<div class="ej" data-e="e-aic"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p3"></div>
+<div class="prerev" data-pre="1"></div>
+
+<h2 id="u2g2-control" data-nav="Punto de control">Punto de control</h2>
+<p>Vas en la mitad. Cuatro preguntas sobre variables aleatorias, la normal y el ajuste: si aciertas tres o más, sigue con el riesgo.</p>
+<div class="quiz" data-q="pc"></div>
+
+<!-- ===================== PARTE 4 ===================== -->
+<div class="part"></div>
+<h2 id="u2g2-p4" data-nav="4. VaR y CVaR">4. Valor en riesgo y pérdida esperada en la cola</h2>
+<div class="time">Unos 40 minutos · Procedimental</div>
+<div class="q-lead">Tu empresa tiene US$100 millones en Apple. ¿Cuánto puede perder mañana en un día malo, y cuánto en promedio cuando el día es todavía peor?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Define «día malo» con un número: ¿el peor de cada 20 días?, ¿de cada 100? Luego piensa qué te dice el percentil 5 de los retornos de la Guía 1.</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>4.1 VaR y CVaR</h4>
+<p>El <b>VaR</b> al 95% es la pérdida que no se supera en el 95% de los días: el percentil 5 de los retornos, con signo cambiado. Responde «cuánto puedo perder en condiciones normales», pero no dice nada de lo que pasa en el 5% restante. El <b>CVaR</b> (o pérdida esperada, <i>expected shortfall</i>) es el promedio de las pérdidas que superan el VaR: lo que pierdes, en promedio, en los días malos de verdad. Por eso sirve para pruebas de estrés y capital económico.</p>
+<div class="formula m"><math display="block"><msub><mtext>VaR</mtext><mrow><mn>95%</mn></mrow></msub><mo>=</mo><mo>−</mo><msub><mi>P</mi><mrow><mn>5</mn></mrow></msub><mrow><mo stretchy="false">(</mo><mi>R</mi><mo stretchy="false">)</mo></mrow></math><math display="block"><msub><mtext>CVaR</mtext><mrow><mn>95%</mn></mrow></msub><mo>=</mo><mo>−</mo><mi>E</mi><mrow><mo stretchy="false">[</mo><mi>R</mi><mo>|</mo><mi>R</mi><mo>≤</mo><msub><mi>P</mi><mrow><mn>5</mn></mrow></msub><mo stretchy="false">]</mo></mrow></math><math display="block"><msub><mtext>VaR</mtext><mrow><mtext>normal</mtext></mrow></msub><mo>=</mo><mo>−</mo><mrow><mo stretchy="false">(</mo><mi>μ</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msub><mi>z</mi><mrow><mn>0,05</mn></mrow></msub><mi>σ</mi><mo stretchy="false">)</mo></mrow></math><span class="fn">z₀,₀₅ = −1,645. En dinero: posición × (1 − e^(−VaR)) con retornos logarítmicos</span></div>
+<h4>4.2 Ejemplo resuelto: US$100 millones en Apple</h4>
+<div class="scroll"><table>
+ <tr><th>Método</th><th class="r">VaR 95%</th><th class="r">En US$</th><th class="r">CVaR 95%</th><th class="r">En US$</th></tr>
+ <tr><td>Simulación histórica (percentil de los datos)</td><td class="r">2,90%</td><td class="r">$2.858.193</td><td class="r">4,17%</td><td class="r">$4.086.855</td></tr>
+ <tr><td>Normal (paramétrico)</td><td class="r">2,88%</td><td class="r">$2.839.534</td><td class="r">3,63%</td><td class="r">$3.560.106</td></tr>
+ <tr><td>t de Student (Monte Carlo, 10.000 simulaciones)</td><td class="r">2,62%</td><td class="r">$2.583.677</td><td class="r">4,30%</td><td class="r">$4.206.502</td></tr>
+</table></div>
+<p class="small">Valores en dólares con el formato de la guía: el signo $ aquí es US$.</p>
+<p>Lectura: en 19 de cada 20 días, la posición no pierde más de unos US$2,9 millones; pero en el día malo restante, la pérdida promedio es de unos US$4,1 millones. Al 95%, la normal casi coincide con la historia. La diferencia aparece más adentro de la cola: el CVaR normal se queda corto (3,63% frente a 4,17%), y al 99% el VaR normal es 4,09% frente a 4,96% histórico. La t tiene un VaR al 95% más bajo, porque concentra más días cerca del centro, pero un CVaR más alto: sus colas son más pesadas.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué el VaR en dólares usa 1 − e<sup>−VaR</sup> y no el VaR por la posición?</summary><p>Porque el VaR está en retornos logarítmicos. Una caída logarítmica de 2,90% es una caída simple de 1 − <i>e</i><sup>−0,0290</sup>; con retornos pequeños casi no cambia, pero con pérdidas grandes la diferencia crece.</p></details>
+<h4>4.3 Simular el precio de mañana</h4>
+<p>El Caso 3 propone <i>P̂</i><sub><i>T</i>+1</sub> = <i>P</i><sub><i>T</i></sub><i>e</i><sup><i>R̂</i><sub><i>T</i>+1</sub></sup>: se simulan 10.000 retornos de la distribución ajustada y cada uno da un precio. Con la t ajustada y <i>P</i><sub><i>T</i></sub> = $308,26, el percentil 6 del precio de mañana es <b>$301,10</b> y el 98 es <b>$321,23</b>: en 6 de cada 100 escenarios el precio cae por debajo del primero, y en 2 de cada 100 sube por encima del segundo.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Leer el VaR como la pérdida máxima. Es un umbral que se supera, por definición, uno de cada 20 días al 95%; lo que pasa más allá lo mide el CVaR.</p></div>
+<div class="lab" data-lab="var"></div>
+<div class="ej" data-e="e-var"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p4"></div>
+<div class="prerev" data-pre="2"></div>
+
+<!-- ===================== PARTE 5 ===================== -->
+<div class="part"></div>
+<h2 id="u2g2-p5" data-nav="5. EWMA">5. Volatilidad que cambia: EWMA</h2>
+<div class="time">Unos 35 minutos · Procedimental</div>
+<div class="q-lead">La volatilidad histórica de Apple es 1,78% diaria, promediando cuatro años. ¿Es la mejor estimación para mañana si el mes pasado fue muy agitado?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Si tuvieras que pronosticar la volatilidad de mañana, ¿le darías el mismo peso al retorno de ayer que al de hace tres años? Propón una regla.</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>5.1 Clústeres de volatilidad</h4>
+<p>Los días agitados vienen en grupos: después de un día de mucho movimiento, es más probable otro. La desviación estándar histórica pesa igual todos los días y reacciona tarde. El modelo <b>EWMA</b> (promedio móvil ponderado exponencialmente) actualiza la varianza cada día con el retorno de ayer, y los pesos de los días viejos caen geométricamente.</p>
+<div class="formula m"><math display="block"><msubsup><mi>σ</mi><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo>=</mo><mi>λ</mi><msubsup><mi>σ</mi><mrow><mi>t</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>λ</mi><mo stretchy="false">)</mo></mrow><msubsup><mi>r</mi><mrow><mi>t</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup></math><span class="fn">EWMA; λ = 0,94 para datos diarios (RiskMetrics). La clase arranca con la varianza muestral</span></div>
+<p>Con <i>λ</i> = 0,94, el retorno de ayer pesa 6%, el de hace 20 días 1,74%, y la «vida media» de un dato es de 11,2 días. Es el mismo descuento geométrico de la Unidad 1, aplicado a información.</p>
+<h4>5.2 Ejemplo resuelto: Apple</h4>
+<p>La volatilidad EWMA del último día de la muestra es 2,30% y el último retorno fue −1,63%. El pronóstico para mañana es:</p>
+<div class="formula m"><math display="block"><msubsup><mi>σ</mi><mrow><mi>T</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mo>=</mo><mn>0,94</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msup><mrow><mo stretchy="false">(</mo><mn>2,30%</mn><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mn>0,06</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msup><mrow><mo stretchy="false">(</mo><mo>−</mo><mn>1,63%</mn><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></math><span class="fn">De ahí, σ de mañana = 2,27% diaria (36,0% anual)</span></div>
+<p>La volatilidad de mañana es <b>2,27%</b>, por encima del 1,78% histórico: el mercado está más agitado que su promedio. A lo largo de la muestra, EWMA fue de 0,79% en los días más tranquilos a 4,88% el 2025-04-10, justo después de los días de aranceles.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué el pronóstico de mañana usa el retorno de hoy y no el de mañana?</summary><p>Porque es un pronóstico: con la información de hoy (la varianza estimada para hoy y el retorno que acaba de pasar) se estima la de mañana. Por eso el script de la clase calcula σ²(T + 1) con σ²(T) y r(T).</p></details>
+<h4>5.3 VaR con volatilidad EWMA y simulación histórica filtrada</h4>
+<p>Con la normal y la volatilidad EWMA, el VaR al 95% de mañana es 1,645 × 2,27% = <b>3,73%</b> (US$3.664.598), más alto que el histórico porque el mercado está agitado. La <b>simulación histórica filtrada</b> combina lo mejor de los dos: divide cada retorno histórico por su volatilidad EWMA de ese día (lo vuelve un «choque» estandarizado), y los reescala con la volatilidad de mañana. Conserva la forma real de las colas y reacciona al mercado: da un VaR de 3,58% y un CVaR de 5,69%.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Usar la volatilidad de toda la muestra para el VaR de mañana después de un período agitado. Subestima el riesgo justo cuando más importa; en calma, lo sobreestima.</p></div>
+<div class="lab" data-lab="ewma"></div>
+<div class="ej" data-e="e-ewma"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p5"></div>
+<div class="prerev" data-pre="3"></div>
+
+<!-- ===================== CIERRE ===================== -->
+<h2 id="u2g2-receta" data-nav="Receta">La receta</h2>
+<ol>
+ <li><b>Describe los retornos</b> (Guía 1): media, volatilidad, asimetría y curtosis.</li>
+ <li><b>Propón distribuciones</b>: normal y t como mínimo; ajústalas por máxima verosimilitud.</li>
+ <li><b>Compara</b> con el Q-Q, KS y AIC/BIC; escoge la de menor AIC si no se rechaza.</li>
+ <li><b>Estima la volatilidad de mañana</b> con EWMA (λ = 0,94).</li>
+ <li><b>Calcula el VaR y el CVaR</b> por varios métodos: histórico, paramétrico, Monte Carlo y filtrado. Si difieren mucho, la diferencia es información sobre la cola.</li>
+ <li><b>Pásalos a dinero</b> con la posición y repórtalos con su nivel de confianza y su horizonte.</li>
+</ol>
+
+<h3>Errores frecuentes</h3>
+<div class="scroll"><table>
+ <tr><th>Error</th><th>Por qué está mal</th><th>Parte</th></tr>
+ <tr><td>Valor esperado como promedio simple de resultados</td><td>Cada resultado pesa según su probabilidad</td><td><a href="#u2g2-p1">1</a></td></tr>
+ <tr><td>Modelar precios con una normal</td><td>Los precios son lognormales</td><td><a href="#u2g2-p2">2</a></td></tr>
+ <tr><td>Escoger la distribución de mayor AIC</td><td>Gana el menor</td><td><a href="#u2g2-p3">3</a></td></tr>
+ <tr><td>Leer el VaR como pérdida máxima</td><td>Se supera con probabilidad 1 − α</td><td><a href="#u2g2-p4">4</a></td></tr>
+ <tr><td>Confiar en el VaR normal al 99%</td><td>La normal subestima la cola</td><td><a href="#u2g2-p4">4</a></td></tr>
+ <tr><td>Volatilidad de toda la muestra para mañana</td><td>Ignora los clústeres de volatilidad</td><td><a href="#u2g2-p5">5</a></td></tr>
+</table></div>
+
+<h2 id="u2g2-llevas" data-nav="Lo que te llevas">Lo que te llevas</h2>
+<ul class="llevas">
+ <li>E(X) = Σx f(x) y V(X) = E(X²) − μ²; la binomial y la Poisson cuentan eventos.</li>
+ <li>Toda normal se estandariza con Z = (X − μ)/σ; los precios son lognormales.</li>
+ <li>Para Apple, la normal se rechaza y la t de Student con unos 3,5 grados de libertad se ajusta bien.</li>
+ <li>El VaR es un percentil de pérdidas; el CVaR, el promedio más allá. La normal falla en la cola.</li>
+ <li>EWMA pronostica la volatilidad con más peso en lo reciente; hoy Apple está por encima de su promedio.</li>
+ <li>La simulación histórica filtrada conserva las colas reales y reacciona al mercado.</li>
+</ul>
+
+<h2 id="u2g2-formulas" data-nav="Fórmulas">Fórmulas</h2>
+<div class="scroll"><table class="form">
+<tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>E</mi><mrow><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mo>∑</mo><mi>x</mi><mi>f</mi><mrow><mo stretchy="false">(</mo><mi>x</mi><mo stretchy="false">)</mo></mrow></math></td><td>Valor esperado de una variable discreta</td><td>Caso 5: X 58, Y 91</td><td><a href="#u2g2-p1">1.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>V</mi><mrow><mo stretchy="false">(</mo><mi>X</mi><mo stretchy="false">)</mo></mrow><mo>=</mo><mi>E</mi><mrow><mo stretchy="false">(</mo><msup><mi>X</mi><mrow><mn>2</mn></mrow></msup><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msup><mi>μ</mi><mrow><mn>2</mn></mrow></msup></math></td><td>Varianza</td><td>X: 8.450 − 58² = 5.086</td><td><a href="#u2g2-p1">1.2</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>Z</mi><mo>=</mo><mfrac><mrow><mi>X</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>μ</mi></mrow><mrow><mi>σ</mi></mrow></mfrac></math></td><td>Estandarizar una normal</td><td>Caída de 5% en Apple: z = −2,83</td><td><a href="#u2g2-p2">2.2</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>AIC</mtext><mo>=</mo><mn>2</mn><mi>k</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>2</mn><mspace width="0.35em"/><mtext>ln</mtext><mspace width="0.35em"/><mi>L</mi></math></td><td>Comparar ajustes (gana el menor)</td><td>Normal −5.903; t −6.077</td><td><a href="#u2g2-p3">3.2</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>VaR</mtext><mo>=</mo><mo>−</mo><mrow><mo stretchy="false">(</mo><mi>μ</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msub><mi>z</mi><mrow><mi>α</mi></mrow></msub><mi>σ</mi><mo stretchy="false">)</mo></mrow></math></td><td>VaR paramétrico normal</td><td>Apple al 95%: 2,88%</td><td><a href="#u2g2-p4">4.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>CVaR</mtext><mo>=</mo><mo>−</mo><mi>E</mi><mrow><mo stretchy="false">[</mo><mi>R</mi><mo>|</mo><mi>R</mi><mo>≤</mo><msub><mi>P</mi><mrow><mn>5</mn></mrow></msub><mo stretchy="false">]</mo></mrow></math></td><td>Pérdida promedio más allá del VaR</td><td>Histórico: 4,17%</td><td><a href="#u2g2-p4">4.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msub><mi>P̂</mi><mrow><mi>T</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mn>1</mn></mrow></msub><mo>=</mo><msub><mi>P</mi><mrow><mi>T</mi></mrow></msub><msup><mi>e</mi><mrow><mi>R̂</mi></mrow></msup></math></td><td>Precio simulado de mañana</td><td>Percentil 6: $301,10</td><td><a href="#u2g2-p4">4.3</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msubsup><mi>σ</mi><mrow><mi>t</mi></mrow><mrow><mn>2</mn></mrow></msubsup><mo>=</mo><mi>λ</mi><msubsup><mi>σ</mi><mrow><mi>t</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>λ</mi><mo stretchy="false">)</mo></mrow><msubsup><mi>r</mi><mrow><mi>t</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></mrow><mrow><mn>2</mn></mrow></msubsup></math></td><td>Varianza EWMA</td><td>Apple mañana: σ = 2,27%</td><td><a href="#u2g2-p5">5.1</a></td></tr>
+</table></div>
+
+<h2 id="u2g2-dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
+<p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
+<div class="quiz" data-q="dom"></div>
+
+<h2 id="u2g2-explica" data-nav="Explícamelo">Explícamelo</h2>
+<p>Cierra la guía y explica la idea central en tres o cuatro frases, como se la contarías a un compañero. Claude te dice qué está bien, qué falta y a qué parte volver.</p>
+<div class="ab" data-a="x"></div>
+
+<h2 id="u2g2-abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
+<p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>
+<div class="ab" data-a="0"></div>
+<div class="ab" data-a="1"></div>
+<div class="ab" data-a="2"></div>
+
+<h2 id="u2g2-prof" data-nav="Profundización">Profundización · Lecturas para ir más allá</h2>
+<ul>
+ <li>J. P. Morgan/Reuters (1996), <i>RiskMetrics: Technical Document</i> (4.ª ed.): de donde sale el λ = 0,94 y el VaR con EWMA.</li>
+ <li>Artzner, P., Delbaen, F., Eber, J.-M. y Heath, D. (1999), «Coherent Measures of Risk», <i>Mathematical Finance</i>, 9(3): por qué el CVaR es una medida de riesgo coherente y el VaR no.</li>
+ <li>Barone-Adesi, G., Giannopoulos, K. y Vosper, L. (1999), «VaR without correlations for portfolios of derivative securities», <i>Journal of Futures Markets</i>: el origen de la simulación histórica filtrada.</li>
+</ul>
+
+<h2 id="u2g2-bib" data-nav="Bibliografía">Bibliografía</h2>
+<ul>
+ <li>Pérez Ramírez, F. O. (2026). <i>Fundamentos Estadísticos para Finanzas Analíticas</i> (diapositivas), script de R, CASOS 2026-2 y archivo Datos 2026-2. MFAC, Universidad EAFIT.</li>
+ <li>Walpole, R. E., Myers, R. H. y Myers, S. L. (2012). <i>Probabilidad y estadística para ingeniería y ciencias</i> (9.ª ed.), capítulos 3, 5 y 6. Pearson.</li>
+ <li>Hull, J. C. <i>Risk Management and Financial Institutions</i>, capítulos de VaR, expected shortfall y volatilidad. Wiley.</li>
+</ul>
+<div class="navp"><a href="#u2g1">← Unidad 2 · Guía 1</a><a href="#u2g3">Unidad 2 · Guía 3 →</a></div>

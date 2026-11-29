@@ -1,0 +1,70 @@
+[
+ {
+  "id": "e-corr", "parte": "p1", "titulo": "Ahora tú · Correlación",
+  "enun": "La covarianza anual entre dos acciones es {cv|n4} y sus volatilidades anuales son {s1|pct1} y {s2|pct1}. ¿Cuál es su correlación?",
+  "params": {"s1": {"de": [0.12, 0.45], "paso": 0.01}, "s2": {"de": [0.12, 0.45], "paso": 0.01}, "rho": {"de": [-0.6, 0.9], "paso": 0.01}},
+  "base": {"s1": 0.2743, "s2": 0.2364, "rho": 0.2597},
+  "calc": {"cv": "Math.round(rho*s1*s2*10000)/10000", "prod": "s1*s2", "r": "Math.round(rho*s1*s2*10000)/10000/(s1*s2)"},
+  "si": "Math.abs(Math.round(rho*s1*s2*10000)/10000)>0.0004",
+  "resp": "r", "fmt": "n3", "tol": 0.002,
+  "pasos": [
+   "La correlación divide la covarianza por el producto de las volatilidades.",
+   "Producto: {s1|pct1} × {s2|pct1} = {prod|n4}.",
+   "ρ = {cv|n4}/{prod|n4} = <b>{r|n3}</b>."
+  ]
+ },
+ {
+  "id": "e-cartera", "parte": "p2", "titulo": "Ahora tú · Riesgo de un portafolio de dos activos",
+  "enun": "Inviertes {w|pct0} en un activo de volatilidad {s1|pct1} y el resto en otro de volatilidad {s2|pct1}. Su correlación es {rho|n2}. ¿Cuál es la volatilidad del portafolio?",
+  "params": {"w": {"de": [0.1, 0.9], "paso": 0.05}, "s1": {"de": [0.1, 0.45], "paso": 0.01}, "s2": {"de": [0.1, 0.45], "paso": 0.01}, "rho": {"de": [-0.9, 0.9], "paso": 0.05}},
+  "base": {"w": 0.5, "s1": 0.2743, "s2": 0.2364, "rho": 0.26},
+  "calc": {"v": "w*w*s1*s1+(1-w)*(1-w)*s2*s2+2*w*(1-w)*rho*s1*s2", "sp": "Math.sqrt(w*w*s1*s1+(1-w)*(1-w)*s2*s2+2*w*(1-w)*rho*s1*s2)", "prom": "w*s1+(1-w)*s2", "c": "2*w*(1-w)*rho*s1*s2"},
+  "resp": "sp", "fmt": "pct2", "tol": 0.0002,
+  "pasos": [
+   "σ²<sub>p</sub> = w²σ₁² + (1 − w)²σ₂² + 2w(1 − w)ρσ₁σ₂. El término de covarianza vale {c|n4}.",
+   "σ²<sub>p</sub> = {v|n4}.",
+   "σ<sub>p</sub> = <b>{sp|pct2}</b>, frente a un promedio ponderado de volatilidades de {prom|pct2}."
+  ]
+ },
+ {
+  "id": "e-beta", "parte": "p3", "titulo": "Ahora tú · Beta y R²",
+  "enun": "Una acción tiene volatilidad diaria de {si|pct2}, el mercado de {sm|pct2} y su correlación es {rho|n2}. ¿Cuál es su beta?",
+  "params": {"si": {"de": [0.01, 0.035], "paso": 0.001}, "sm": {"de": [0.006, 0.015], "paso": 0.0005}, "rho": {"de": [0.2, 0.9], "paso": 0.01}},
+  "base": {"si": 0.0179, "sm": 0.01, "rho": 0.667},
+  "calc": {"b": "rho*si/sm", "r2": "rho*rho", "idio": "1-rho*rho"},
+  "resp": "b", "fmt": "n3", "tol": 0.002,
+  "pasos": [
+   "β = ρ σ<sub>i</sub>/σ<sub>M</sub>: la correlación escalada por el cociente de volatilidades.",
+   "β = {rho|n2} × {si|pct2}/{sm|pct2}.",
+   "β = <b>{b|n3}</b>. El R² es ρ² = {r2|pct1}: el {idio|pct1} del riesgo es propio y diversificable."
+  ]
+ },
+ {
+  "id": "e-ic", "parte": "p4", "titulo": "Ahora tú · Intervalo de la beta",
+  "enun": "Con {n} datos diarios estimas una beta de {b|n3} con error estándar de {se|n3}. Usa t ≈ 1,96. ¿Cuál es el límite inferior del intervalo del 95%? ¿Se rechaza β = 1?",
+  "params": {"n": {"de": [250, 1000], "paso": 50}, "b": {"de": [0.5, 1.6], "paso": 0.01}, "se": {"de": [0.03, 0.2], "paso": 0.005}},
+  "base": {"n": 499, "b": 1.19, "se": 0.0596},
+  "calc": {"lo": "b-1.96*se", "hi": "b+1.96*se", "t1": "(b-1)/se"},
+  "texto": {"dec": "Math.abs((b-1)/se)>1.96?'se rechaza β = 1: el activo tiene un riesgo sistemático distinto al del mercado':'no se rechaza β = 1: no hay evidencia de que su riesgo sea distinto al del mercado'"},
+  "resp": "lo", "fmt": "n3", "tol": 0.002,
+  "pasos": [
+   "IC = β̂ ± 1,96 × s<sub>β̂</sub> = {b|n3} ± 1,96 × {se|n3}.",
+   "El intervalo va de <b>{lo|n3}</b> a {hi|n3}.",
+   "t = ({b|n3} − 1)/{se|n3} = {t1|n2}: {dec}."
+  ]
+ },
+ {
+  "id": "e-dw", "parte": "p5", "titulo": "Ahora tú · Durbin-Watson",
+  "enun": "La correlación entre residuos consecutivos de una regresión es {r1|n2}. ¿Cuánto vale aproximadamente el estadístico de Durbin-Watson?",
+  "params": {"r1": {"de": [-0.6, 0.8], "paso": 0.01}},
+  "base": {"r1": 0.108},
+  "calc": {"dw": "2*(1-r1)"},
+  "texto": {"lect": "Math.abs(r1)<0.15?'cerca de 2: sin autocorrelación importante':r1>0?'por debajo de 2: autocorrelación positiva':'por encima de 2: autocorrelación negativa'"},
+  "resp": "dw", "fmt": "n2", "tol": 0.003,
+  "pasos": [
+   "Para muestras grandes, DW ≈ 2(1 − ρ₁), con ρ₁ la correlación de los residuos consecutivos.",
+   "DW ≈ 2 × (1 − {r1|n2}).",
+   "DW ≈ <b>{dw|n2}</b>: {lect}."
+  ]
+ }
+]
