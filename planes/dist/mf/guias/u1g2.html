@@ -1,0 +1,267 @@
+<header class="gtop">
+ <div class="eyebrow">Unidad 1 · Cómo funcionan los mercados · Guía 2</div>
+ <h1>Índices y microestructura</h1>
+ <p class="lead">Cómo se mide un mercado con un índice, por qué dos índices de las mismas acciones pueden dar resultados muy distintos, qué es la liquidez y cómo una orden se convierte en una transacción.</p>
+ <div class="time">Unas 2 horas y media en total · 5 partes · Fuente: Renta variable, clase 2 (J. Restrepo); BKM cap. 2 y 3; Agudelo (2014).</div>
+ <div class="figs">
+  <div><b>5,24% y 12,99%</b><div class="k">Las mismas tres acciones</div><div class="d">Índice ponderado por precio frente a ponderado por capitalización</div></div>
+  <div><b>+35%</b><div class="k">Lo que aportan los dividendos</div><div class="d">S&amp;P 500 con retorno total frente a solo precio, 2010–2026</div></div>
+  <div><b>$22.000</b><div class="k">Precio de corte de la subasta</div><div class="d">Oferta de 1.000.000 de acciones con demanda 1,38 veces mayor</div></div>
+ </div>
+</header>
+
+<h2 id="u1g2-objetivos" data-nav="Objetivos">Lo que vas a poder hacer</h2>
+<ol>
+ <li data-obj>Calcular un índice ponderado por precio y uno ponderado por capitalización, y explicar por qué dan resultados distintos.</li>
+ <li data-obj>Distinguir un índice de precio de uno de retorno total y medir el tamaño de una empresa por su capitalización y su flotante.</li>
+ <li data-obj>Medir la liquidez de una acción con el spread, la profundidad y el impacto en el precio de una orden.</li>
+ <li data-obj>Resolver una subasta holandesa y distinguir subastas unilaterales, bilaterales y el mercado continuo.</li>
+ <li data-obj>Escoger el tipo de orden adecuado (límite, de mercado, por lo mejor, stop-loss o take-profit) y prever qué pasa con su remanente.</li>
+</ol>
+
+<h2 id="u1g2-cal" data-nav="Calentamiento">Calentamiento</h2>
+<p class="small">Unos 5 minutos · Preguntas de concepto. Si fallas, la explicación te dice a qué guía y parte volver.</p>
+<div class="quiz" data-q="cal"></div>
+
+<h2 id="u1g2-pre" data-nav="Pre-preguntas">Pre-preguntas</h2>
+<p>Respóndelas sin saber. Al final de cada parte vuelves a la tuya.</p>
+<div class="quiz" data-q="pre"></div>
+
+<h2 id="u1g2-idea" data-nav="La idea central">La idea central</h2>
+<p class="say">Un índice es un portafolio, y cómo se pesan sus acciones decide lo que mide; y un precio en pantalla solo es real hasta la cantidad que alguien está dispuesto a negociar a ese precio.</p>
+<p>Después de la primera parte, que construye los índices, vienen cuatro ideas:</p>
+<ol>
+ <li><b>Los dividendos son retorno</b>: un índice de solo precio subestima lo que gana un inversionista (parte 2).</li>
+ <li><b>La liquidez tiene costo</b>: el spread y la profundidad del libro deciden cuánto pagas de más al comprar (parte 3).</li>
+ <li><b>En una subasta holandesa todos pagan el precio de corte</b>, aunque hayan ofrecido más (parte 4).</li>
+ <li><b>Cada tipo de orden elige entre precio y certeza de ejecución</b> (parte 5).</li>
+</ol>
+
+<h2 id="u1g2-simbolos" data-nav="Símbolos">Símbolos</h2>
+<div class="scroll"><table>
+ <tr><th>Símbolo</th><th>Qué es</th><th>Ejemplo de la guía</th></tr>
+ <tr><td><i>P</i><sub><i>i</i></sub></td><td>Precio de la acción <i>i</i>.</td><td class="r">A: $800 → $896</td></tr>
+ <tr><td><i>Q</i><sub><i>i</i></sub></td><td>Acciones en circulación de <i>i</i>.</td><td class="r">A: 35 millones</td></tr>
+ <tr><td><i>D</i></td><td>Divisor del índice ponderado por precio.</td><td class="r">2,8</td></tr>
+ <tr><td><i>I</i><sub>0</sub></td><td>Valor base del índice.</td><td class="r">1.500 puntos</td></tr>
+ <tr><td>Bid, ask</td><td>Mejor precio de compra y mejor precio de venta del libro.</td><td class="r">$2.695 y $2.700</td></tr>
+</table></div>
+
+<!-- ===================== PARTE 1 ===================== -->
+<div class="part"></div>
+<h2 id="u1g2-p1" data-nav="1. Índices">1. Cómo se construye un índice</h2>
+<div class="time">Unos 35 minutos</div>
+<div class="q-lead">Tres acciones: A sube 12%, B sube 25% y C cae 8%. ¿Cuánto subió «el mercado»?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Promedias los tres rendimientos? ¿Y si B es una empresa enorme y C una pequeña? ¿Y si C es la acción de precio más alto?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Un índice bursátil es un indicador, en puntos, que mide la valorización de un mercado, un sector o un grupo de acciones (su canasta subyacente). Sirve para tres cosas: medir la valorización promedio de un mercado, ser <b>benchmark</b> de una estrategia activa y ser la base de productos pasivos de bajo costo, como los ETF. Un buen índice es diversificado y representativo, replicable (metodología clara) y de baja rotación (pocos rebalanceos, menos costos).</p>
+<p>La diferencia entre índices está en cómo se pesa cada acción:</p>
+<ul>
+ <li><b>Ponderado por precio</b> (Dow Jones): equivale a tener una acción de cada empresa. Se suman los precios y se dividen por un divisor.</li>
+ <li><b>Ponderado por capitalización</b> (S&amp;P 500, MSCI COLCAP): cada empresa pesa según su valor de mercado, precio por acciones en circulación.</li>
+ <li><b>Otros</b>: igual ponderación (cada acción el mismo peso), por fundamentales, o ajustado por flotante, rotación o volumen.</li>
+</ul>
+<div class="formula m"><math display="block"><msup><mi>I</mi><mrow><mtext>precio</mtext></mrow></msup><mo>=</mo><mo>∑</mo><mfrac><mrow><msub><mi>P</mi><mrow><mi>i</mi></mrow></msub></mrow><mrow><mi>D</mi></mrow></mfrac></math><math display="block"><msup><mi>I</mi><mrow><mtext>valor</mtext></mrow></msup><mo>=</mo><msub><mi>I</mi><mrow><mn>0</mn></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mfrac><mrow><mo>∑</mo><msub><mi>P</mi><mrow><mi>i</mi><mo>,</mo><mn>1</mn></mrow></msub><msub><mi>Q</mi><mrow><mi>i</mi></mrow></msub></mrow><mrow><mo>∑</mo><msub><mi>P</mi><mrow><mi>i</mi><mo>,</mo><mn>0</mn></mrow></msub><msub><mi>Q</mi><mrow><mi>i</mi></mrow></msub></mrow></mfrac></math><span class="fn">Índice ponderado por precio y por capitalización</span></div>
+<h4>Ejemplo resuelto: el ejercicio de la clase</h4>
+<div class="scroll"><table>
+ <tr><th>Acción</th><th class="r">Acciones (millones)</th><th class="r">Precio hace un mes</th><th class="r">Capitalización hace un mes</th><th class="r">Precio hoy</th><th class="r">Capitalización hoy</th><th class="r">Rendimiento</th></tr>
+ <tr><td>A</td><td class="r">35</td><td class="r">$800</td><td class="r">28.000</td><td class="r">$896</td><td class="r">31.360</td><td class="r">12,0%</td></tr>
+ <tr><td>B</td><td class="r">50</td><td class="r">$1.200</td><td class="r">60.000</td><td class="r">$1.500</td><td class="r">75.000</td><td class="r">25,0%</td></tr>
+ <tr><td>C</td><td class="r">15</td><td class="r">$2.200</td><td class="r">33.000</td><td class="r">$2.024</td><td class="r">30.360</td><td class="r">−8,0%</td></tr>
+ <tr><td><b>Total</b></td><td></td><td class="r">4.200</td><td class="r">121.000</td><td class="r">4.420</td><td class="r">136.720</td><td></td></tr>
+</table></div>
+<p class="small">Capitalizaciones en millones de pesos. El índice vale 1.500 puntos hace un mes.</p>
+<p><b>Por precio.</b> El divisor que da 1.500 con la suma inicial es 4.200/1.500 = 2,8. Hoy: 4.420/2,8 = <b>1.578,57</b> puntos, un rendimiento de <b>5,24%</b>. C, la acción de precio más alto, pesaba 52% del índice aunque es la empresa más pequeña: su caída de 8% arrastra el resultado.</p>
+<p><b>Por capitalización.</b> 1.500 × 136.720/121.000 = <b>1.694,88</b> puntos, un rendimiento de <b>12,99%</b>. Aquí pesa B, la empresa más grande, que subió 25%. Los pesos se mueven solos con los precios: B pasa de 49,6% a 54,9% y C baja de 27,3% a 22,2%, sin que nadie rebalancee.</p>
+<p>Con igual ponderación, el rendimiento sería el promedio simple: 9,67%. Tres metodologías, tres resultados: <b>antes de comparar dos índices, mira cómo se construyen</b>.</p>
+<h4>Flotante, rebalanceo y recomposición</h4>
+<p>El <b>flotante</b> (free float) es la parte de las acciones que está libre para negociarse, fuera de las manos de accionistas de control. Si en el ejemplo solo 40% de B fuera flotante, el índice ajustado por flotante subiría 7,91%, no 12,99%, porque B pesaría mucho menos. El <b>rebalanceo</b> ajusta los pesos de las acciones que ya están; la <b>recomposición</b> cambia qué acciones entran y salen de la canasta.</p>
+<h4>El MSCI COLCAP: un índice muy concentrado</h4>
+<p>Es un índice ponderado por capitalización ajustada por flotante. Sus cinco mayores posiciones pesan 63,9% y el Grupo Cibest, sumando PFCIBEST y CIBEST, 39,1%. El sector financiero es 57,4%. Quien replica el COLCAP no está tan diversificado como sugiere la palabra «índice».</p>
+</div>
+<div class="lab" data-lab="indice"></div>
+<div class="ej" data-e="e-indice"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p1"></div>
+
+<!-- ===================== PARTE 2 ===================== -->
+<div class="part"></div>
+<h2 id="u1g2-p2" data-nav="2. Retorno total y tamaño">2. Retorno total y tamaño</h2>
+<div class="time">Unos 25 minutos</div>
+<div class="q-lead">Si en febrero de 2010 metiste US$100 en el S&amp;P 500, ¿cuánto tienes en julio de 2026? Los gráficos de precio dicen US$685,60. ¿Es eso?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Qué recibe un accionista además del cambio en el precio?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Un índice como el S&amp;P 500 (SPX) solo sigue el precio. Un <b>índice de retorno total</b> (SPXT) suma además los dividendos, reinvertidos. Con base 100 en febrero de 2010:</p>
+<div class="scroll"><table>
+ <tr><th>Índice</th><th class="r">Valor en jul-2026</th><th class="r">Variación total</th><th class="r">Rendimiento anual</th></tr>
+ <tr><td>SPX: solo precio</td><td class="r">685,60</td><td class="r">+585,6%</td><td class="r">12,44%</td></tr>
+ <tr><td>SPXT: retorno total</td><td class="r">927,80</td><td class="r">+827,8%</td><td class="r">14,53%</td></tr>
+</table></div>
+<p>Los dividendos aportan 242,2 puntos: <b>35,3% más</b> que la sola valorización, y unos 2,1% por año. Comparar una estrategia contra el SPX en vez del SPXT la hace ver mejor de lo que es.</p>
+<h4>Medidas de tamaño</h4>
+<ul>
+ <li><b>Capitalización bursátil</b>: precio de mercado por acciones en circulación.</li>
+ <li><b>Flotante</b>: la porción de ese valor libremente negociable.</li>
+</ul>
+<p>Por tamaño, en EE. UU.: mega cap (más de US$200.000 millones), large cap (de 10.000 a 200.000), mid cap (de 2.000 a 10.000), small cap (de 300 a 2.000) y micro cap (de 50 a 300 millones). A menor tamaño, más riesgo, más posibilidad de retornos excepcionales, menos liquidez y menos información disponible.</p>
+<div class="atento"><div class="lbl">Un detalle para el lector atento</div><p>La lámina del portafolio del S&amp;P 500 usa datos viejos: Facebook (hoy Meta) aparece con 2,4% y las cinco mayores suman 16,1%. Hoy la concentración es bastante mayor; esa lámina sirve para entender la ponderación, no como foto actual del índice. Y en la tabla de rangos de capitalización, «US$200 billones» viene del inglés <i>billion</i>: en español son US$200.000 millones.</p></div>
+</div>
+<div class="ej" data-e="e-rt"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p2"></div>
+<div class="prerev" data-pre="0"></div>
+
+<!-- ===================== PARTE 3 ===================== -->
+<div class="part"></div>
+<h2 id="u1g2-p3" data-nav="3. Liquidez">3. Liquidez: spread, profundidad e impacto</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">La pantalla muestra una acción a $2.700. Quieres comprar 150.000 acciones ya. ¿Las compras a $2.700?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Cuántas acciones hay de verdad a ese precio?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>La <b>liquidez</b> es poder transferir un activo rápido, a bajo costo y en grandes cantidades. Se mide de varias formas:</p>
+<ul>
+ <li><b>Actividad</b>: volumen (acciones transadas), valor transado (precio por acciones), número de operaciones y rotación (volumen sobre acciones en circulación).</li>
+ <li><b>Spread bid-ask</b>: diferencia entre el mejor precio de venta (ask) y el mejor de compra (bid). Cuanto menor, más líquido.</li>
+ <li><b>Profundidad e impacto en el precio</b>: cuánto hay a cada precio y cuánto mueve el precio una orden grande.</li>
+</ul>
+<div class="formula m"><math display="block"><mtext>Spread</mtext><mo>%</mo><mo>=</mo><mfrac><mrow><mtext>Ask</mtext><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mtext>Bid</mtext></mrow><mrow><mtext>Punto medio</mtext></mrow></mfrac></math><span class="fn">Punto medio = (Ask + Bid)/2</span></div>
+<h4>Ejemplo resuelto: comprar en un libro de órdenes</h4>
+<p>Libro ilustrativo de una acción líquida de la BVC:</p>
+<div class="scroll"><table>
+ <tr><th class="r">Compras (bid): cantidad</th><th class="r">Precio</th><th class="r">Ventas (ask): precio</th><th class="r">Cantidad</th></tr>
+ <tr><td class="r">60.000</td><td class="r">$2.695</td><td class="r">$2.700</td><td class="r">50.000</td></tr>
+ <tr><td class="r">90.000</td><td class="r">$2.690</td><td class="r">$2.705</td><td class="r">80.000</td></tr>
+ <tr><td class="r">150.000</td><td class="r">$2.685</td><td class="r">$2.710</td><td class="r">120.000</td></tr>
+ <tr><td class="r">250.000</td><td class="r">$2.680</td><td class="r">$2.720</td><td class="r">200.000</td></tr>
+</table></div>
+<p>Spread: $5 sobre un punto medio de $2.697,5, 0,19%. Una orden de mercado por 150.000 acciones «barre» el libro: 50.000 a $2.700, 80.000 a $2.705 y 20.000 a $2.710. Precio promedio: <b>$2.704,00</b>, 0,15% por encima del mejor ask. Frente al punto medio, la orden pagó $975.000 de costo de liquidez.</p>
+<h4>Lo que se ve en el intradía</h4>
+<p>En una acción muy líquida (Apple, Amazon) el spread es de centavos y el libro es profundo. En la BVC, incluso en Ecopetrol, el spread es mayor y la profundidad menor. Al final de la sesión las puntas pueden separarse mucho (los creadores de mercado se retiran) y, durante la subasta de cierre, el libro puede mostrar un bid mayor que el ask porque las órdenes se acumulan sin calzar hasta que se fija un precio único.</p>
+</div>
+<div class="lab" data-lab="libro"></div>
+<div class="ej" data-e="e-spread"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p3"></div>
+<div class="prerev" data-pre="1"></div>
+
+<h2 id="u1g2-control" data-nav="Punto de control">Punto de control</h2>
+<p>Vas en la mitad. Cuatro preguntas sobre las partes 1 a 3: si aciertas tres o más, sigue.</p>
+<div class="quiz" data-q="pc"></div>
+
+<!-- ===================== PARTE 4 ===================== -->
+<div class="part"></div>
+<h2 id="u1g2-p4" data-nav="4. Subastas">4. Subastas y mercado continuo</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">Un agente vende 1.000.000 de acciones al mejor postor, con un mínimo de $20.000. Llegan ofertas por 1.380.000 acciones a precios entre $21.000 y $25.000. ¿A qué precio paga quien ofreció $25.000?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Ordena las ofertas de mayor a menor precio. ¿Dónde se acaba el millón de acciones?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Los sistemas de negociación funcionan por subastas, que reúnen al mayor número de agentes:</p>
+<div class="scroll"><table>
+ <tr><th>Tipo</th><th>Quién compite</th><th>Ejemplo</th></tr>
+ <tr><td>Subasta simple (1 → N)</td><td>Un oferente, varios demandantes.</td><td>Subasta de TES, OPI</td></tr>
+ <tr><td>Subasta inversa (N → 1)</td><td>Un demandante, varios oferentes.</td><td>OPA</td></tr>
+ <tr><td>Subasta bilateral (N ↔ N)</td><td>Varios oferentes y varios demandantes a la vez.</td><td>Apertura, cierre, volatilidad</td></tr>
+ <tr><td>Mercado continuo</td><td>Las posturas se calzan en cuanto se cruzan.</td><td>PFCIBEST, ECOPETROL, ISA</td></tr>
+</table></div>
+<h4>Ejemplo resuelto: la subasta holandesa de la clase</h4>
+<p>Se ofrecen 1.000.000 de acciones con un precio mínimo de $20.000. Se ordenan las demandas de mayor a menor precio y se adjudican hasta agotar la oferta:</p>
+<div class="scroll"><table>
+ <tr><th>Orden</th><th class="r">Cantidad</th><th class="r">Precio ofrecido</th><th class="r">Adjudicado</th><th class="r">Acumulado</th></tr>
+ <tr><td>a)</td><td class="r">200.000</td><td class="r">$25.000</td><td class="r">200.000</td><td class="r">200.000</td></tr>
+ <tr><td>e)</td><td class="r">400.000</td><td class="r">$24.000</td><td class="r">400.000</td><td class="r">600.000</td></tr>
+ <tr><td>d)</td><td class="r">300.000</td><td class="r">$23.000</td><td class="r">300.000</td><td class="r">900.000</td></tr>
+ <tr><td>c)</td><td class="r">400.000</td><td class="r">$22.000</td><td class="r">100.000</td><td class="r">1.000.000</td></tr>
+ <tr><td>b)</td><td class="r">80.000</td><td class="r">$21.000</td><td class="r">0</td><td class="r">—</td></tr>
+</table></div>
+<p>El precio de corte es <b>$22.000</b>: el de la última orden que entra. En la subasta holandesa <b>todos pagan ese precio único</b>, incluso quien ofreció $25.000; el oferente recauda $22.000.000.000. Si cada uno pagara lo que ofreció (subasta discriminatoria), recaudaría $23.700.000.000, pero los compradores ofrecerían más bajo para no pagar de más. La orden c) recibe solo 100.000 de las 400.000 que pidió, y la b) queda por fuera.</p>
+<h4>Subastas bilaterales y mercado continuo</h4>
+<p>En la apertura y el cierre, compradores y vendedores acumulan órdenes sin calzar y al final se fija el precio único que maximiza las acciones negociadas. En el <b>mercado continuo</b>, en cambio, cada orden nueva se calza de inmediato con las del libro si los precios se cruzan.</p>
+</div>
+<div class="lab" data-lab="subasta"></div>
+<div class="ej" data-e="e-subasta"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p4"></div>
+<div class="prerev" data-pre="2"></div>
+
+<!-- ===================== PARTE 5 ===================== -->
+<div class="part"></div>
+<h2 id="u1g2-p5" data-nav="5. Órdenes">5. Tipos de órdenes</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">Compraste una acción a $50 y no quieres perder más de 10%, pero tampoco vas a mirar la pantalla todo el día. ¿Qué orden dejas?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Qué tendría que pasar con el precio para que la orden se active? ¿Vendes o compras?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>En el mercado continuo, las intenciones de compra y venta se registran en el <b>libro de órdenes</b> con la regla <b>precio-tiempo</b>: se ejecuta primero el mejor precio (el mayor bid, el menor ask) y, a igual precio, la orden que llegó primero.</p>
+<div class="scroll"><table>
+ <tr><th>Orden</th><th>Qué hace</th><th>Si queda un remanente</th></tr>
+ <tr><td>Límite</td><td>Fija el precio tope: máximo a pagar o mínimo a recibir.</td><td>Queda en el libro a ese precio</td></tr>
+ <tr><td>De mercado</td><td>Se ejecuta ya, al mejor o mejores precios disponibles, recorriendo la profundidad.</td><td>Se cancela</td></tr>
+ <tr><td>Mercado por lo mejor</td><td>Se ejecuta ya, pero solo al mejor precio de la punta.</td><td>Queda en el libro como orden límite a ese precio</td></tr>
+</table></div>
+<p>Con el libro de la parte 3, una compra <b>de mercado</b> por 150.000 pagaría en promedio $2.704,00. Una <b>por lo mejor</b> compraría 50.000 a $2.700 y dejaría 100.000 como orden límite de compra a $2.700, esperando que alguien venda a ese precio.</p>
+<h4>Órdenes condicionadas</h4>
+<ul>
+ <li><b>Stop-loss</b>: limita pérdidas. Si estás largo, es una orden de venta que se activa cuando el precio cae por debajo de un nivel desfavorable; si estás corto, una compra que se activa cuando sube.</li>
+ <li><b>Take-profit</b>: asegura ganancias. Estando largo, vende cuando el precio alcanza un nivel favorable; estando corto, compra cuando baja a ese nivel.</li>
+</ul>
+<p>Para la pregunta inicial: un stop-loss de venta en $45. Ojo: al activarse se convierte en una orden de mercado, así que en una caída brusca puede ejecutarse por debajo de $45.</p>
+<h4>Vigencia del remanente y cantidad oculta</h4>
+<ul>
+ <li><b>Ninguna</b> (por defecto): el remanente queda en el libro.</li>
+ <li><b>Fill or kill</b> (todo o nada): si no se calza completa, se cancela.</li>
+ <li><b>Fill and kill</b>: calza lo disponible y cancela el remanente.</li>
+ <li><b>Cantidad visible y oculta</b>: se puede mostrar solo una parte (por ejemplo, 20% visible y 80% oculta) para no revelar el tamaño de la orden.</li>
+</ul>
+<h4>Plataformas y dólares digitales</h4>
+<p>Para operar se escoge un broker por los activos que ofrece, su regulación y país de licencia, comisiones y spreads, monto mínimo, plataforma y costos de retiro. En las billeteras de dólares digitales, la «comisión 0%» suele cobrarse en el spread de la cotización: lo que importa es el <b>rendimiento neto = tasa − comisión − spread</b>, y el riesgo cambiario puede dominarlo todo.</p>
+<div class="en-juego"><div class="lbl">En el juego</div><p>El simulador de Investopedia tenía 15 minutos de retraso en los precios y cobraba US$9,99 por operación. Con precios retrasados, una orden de mercado puede ejecutarse lejos del precio que estabas viendo; una orden límite te protege del precio, a cambio de no tener certeza de que se ejecute.</p></div>
+</div>
+<div class="ej" data-e="e-stop"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p5"></div>
+<div class="prerev" data-pre="3"></div>
+
+<!-- ===================== CIERRE ===================== -->
+<h2 id="u1g2-receta" data-nav="Receta">La receta</h2>
+<ol>
+ <li><b>Para comparar índices</b>, mira primero cómo pesan las acciones (precio, capitalización, flotante, igual peso) y si incluyen dividendos.</li>
+ <li><b>Índice por precio</b>: suma los precios y divide por el divisor. <b>Por capitalización</b>: valor base por capitalización de hoy sobre capitalización inicial.</li>
+ <li><b>Antes de ejecutar</b>, mira el spread y la profundidad; si tu orden es grande frente a la punta, calcula el precio promedio que vas a pagar.</li>
+ <li><b>En una subasta holandesa</b>, ordena las demandas de mayor a menor precio, adjudica hasta agotar la oferta y cobra a todos el precio de corte.</li>
+ <li><b>Escoge la orden</b>: límite si te importa el precio, de mercado si te importa ejecutar ya, stop-loss o take-profit para salir sin mirar la pantalla.</li>
+</ol>
+
+<h2 id="u1g2-formulas" data-nav="Fórmulas">Fórmulas</h2>
+<div class="scroll"><table class="form">
+<tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>I</mi><mo>=</mo><mo>∑</mo><mfrac><mrow><msub><mi>P</mi><mrow><mi>i</mi></mrow></msub></mrow><mrow><mi>D</mi></mrow></mfrac></math></td><td>Índice ponderado por precio</td><td>4.420/2,8 = 1.578,57</td><td><a href="#u1g2-p1">1.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>I</mi><mo>=</mo><msub><mi>I</mi><mrow><mn>0</mn></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mfrac><mrow><mo>∑</mo><msub><mi>P</mi><mrow><mn>1</mn></mrow></msub><mi>Q</mi></mrow><mrow><mo>∑</mo><msub><mi>P</mi><mrow><mn>0</mn></mrow></msub><mi>Q</mi></mrow></mfrac></math></td><td>Índice ponderado por capitalización</td><td>1.500 × 136.720/121.000 = 1.694,88</td><td><a href="#u1g2-p1">1.2</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>Peso</mtext><mo>=</mo><mfrac><mrow><msub><mi>P</mi><mrow><mi>i</mi></mrow></msub><msub><mi>Q</mi><mrow><mi>i</mi></mrow></msub></mrow><mrow><mo>∑</mo><mi>P</mi><mi>Q</mi></mrow></mfrac></math></td><td>Peso de una acción en un índice por capitalización</td><td>B hoy: 54,9%</td><td><a href="#u1g2-p1">1.3</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>g</mi><mo>=</mo><msup><mrow><mo stretchy="true">(</mo><mfrac><mrow><msub><mi>I</mi><mrow><mi>T</mi></mrow></msub></mrow><mrow><msub><mi>I</mi><mrow><mn>0</mn></mrow></msub></mrow></mfrac><mo stretchy="true">)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>T</mi></mrow></msup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></math></td><td>Rendimiento anual de un índice</td><td>SPXT 2010–2026: 14,53%</td><td><a href="#u1g2-p2">2.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>Spread</mtext><mo>=</mo><mfrac><mrow><mtext>Ask</mtext><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mtext>Bid</mtext></mrow><mrow><mtext>Medio</mtext></mrow></mfrac></math></td><td>Costo de cruzar la punta, en porcentaje</td><td>5/2.697,5 = 0,19%</td><td><a href="#u1g2-p3">3.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>P̄</mi><mo>=</mo><mfrac><mrow><mo>∑</mo><msub><mi>p</mi><mrow><mi>j</mi></mrow></msub><msub><mi>q</mi><mrow><mi>j</mi></mrow></msub></mrow><mrow><mo>∑</mo><msub><mi>q</mi><mrow><mi>j</mi></mrow></msub></mrow></mfrac></math></td><td>Precio promedio de una orden que barre el libro</td><td>150.000 acciones: $2.704,00</td><td><a href="#u1g2-p3">3.2</a></td></tr>
+</table></div>
+
+<h2 id="u1g2-dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
+<p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
+<div class="quiz" data-q="dom"></div>
+
+<h2 id="u1g2-abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
+<p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>
+<div class="ab" data-a="0"></div>
+<div class="ab" data-a="1"></div>
+<div class="ab" data-a="2"></div>
+
+<h2 id="u1g2-prof" data-nav="Profundización">Profundización · Lecturas para ir más allá</h2>
+<ul>
+ <li>BKM, cap. 2, sección 2.4 (Stock and Bond Market Indexes): índices ponderados por precio, por valor y de igual peso, con su propio ejemplo numérico.</li>
+ <li>BKM, cap. 3 (How Securities Are Traded): tipos de órdenes, mercados de subasta y de dealers, y costos de negociación.</li>
+ <li>Metodología del MSCI COLCAP (BVC y MSCI): cómo se escogen las acciones, el ajuste por flotante y la frecuencia de rebalanceo.</li>
+</ul>
+
+<h2 id="u1g2-bib" data-nav="Bibliografía">Bibliografía</h2>
+<ul>
+ <li>Restrepo, J. (2026). <i>Mercados Financieros</i>, clase 2. Notas de clase, MFAC, Universidad EAFIT.</li>
+ <li>Bodie, Z., Kane, A. y Marcus, A. J. (2018). <i>Investments</i> (11.ª ed.), cap. 2 y 3. McGraw-Hill.</li>
+ <li>Agudelo, D. (2014). <i>Inversiones en renta variable</i>. Fondo Editorial Universidad EAFIT.</li>
+</ul>
+<div class="navp"><a href="#u1g1">← Unidad 1 · Guía 1</a><a href="#u2g1">Unidad 2 · Guía 1 →</a></div>
