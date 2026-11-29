@@ -1,0 +1,257 @@
+<header class="gtop">
+ <div class="eyebrow">Unidad 5 · Renta fija · Guía 3</div>
+ <h1>Curvas y el mercado colombiano</h1>
+ <p class="lead">De una tasa por bono a una curva completa: las curvas cero, par y forward, el modelo de Nelson-Siegel, qué mueve la curva y cómo funcionan los bonos IPC, UVR e IBR, la inflación implícita y Master Trader.</p>
+ <div class="time">Unas 3 horas en total · 5 partes · Fuente: módulo de Renta Fija y Derivados (D. Marín), clase 1, bloques 4 a 7; BKM cap. 15.</div>
+ <div class="figs">
+  <div><b>{{f12|pct2}}</b><div class="k">Forward 1×2</div><div class="d">Con tasas cero de 8% a 1 año y 9% a 2 años</div></div>
+  <div><b>{{ns1|pct2}} → {{ns15|pct2}}</b><div class="k">Nelson-Siegel</div><div class="d">De 1 a 15 años, con cuatro parámetros</div></div>
+  <div><b>{{pi_ex|pct2}}</b><div class="k">Inflación implícita</div><div class="d">TES tasa fija de 10% frente a TES UVR de 5%</div></div>
+ </div>
+</header>
+
+<h2 id="objetivos" data-nav="Objetivos">Lo que vas a poder hacer</h2>
+<ol>
+ <li data-obj>Construir tasas cero cupón con STRIPS, calcular una tasa par y explicar por qué se descuenta con la curva cero.</li>
+ <li data-obj>Calcular tasas forward (FRA) por no arbitraje e interpretar qué dicen de las expectativas.</li>
+ <li data-obj>Interpretar los parámetros del modelo de Nelson-Siegel y calcular una tasa con él.</li>
+ <li data-obj>Explicar qué determina las tasas cortas y largas y reconocer los movimientos de la curva (bull o bear, steepening o flattening).</li>
+ <li data-obj>Valorar los flujos de bonos IPC, UVR e IBR, calcular la inflación implícita y describir cómo se negocia y liquida en Master Trader.</li>
+</ol>
+
+<h2 id="cal" data-nav="Calentamiento">Calentamiento</h2>
+<p class="small">Unos 5 minutos · Preguntas de concepto. Si fallas, la explicación te dice a qué guía y parte volver.</p>
+<div class="quiz" data-q="cal"></div>
+
+<h2 id="pre" data-nav="Pre-preguntas">Pre-preguntas</h2>
+<p>Respóndelas sin saber. Al final de cada parte vuelves a la tuya.</p>
+<div class="quiz" data-q="pre"></div>
+
+<h2 id="idea" data-nav="La idea central">La idea central</h2>
+<p class="say">Cada plazo tiene su propia tasa, y el conjunto de esas tasas, la curva, resume lo que el mercado espera de la política monetaria, la inflación y el riesgo del emisor.</p>
+<p>Después de la primera parte, sobre las curvas cero y par, vienen cuatro ideas:</p>
+<ol>
+ <li><b>De dos tasas spot sale una tasa futura</b>, por no arbitraje: la forward (parte 2).</li>
+ <li><b>Cuatro parámetros bastan para dibujar una curva completa</b>: nivel, pendiente, curvatura y dónde está la joroba (parte 3).</li>
+ <li><b>La parte corta la mueve el banco central; la larga, las expectativas y el riesgo</b>, y por eso la curva se empina o se aplana (parte 4).</li>
+ <li><b>Comparar un TES tasa fija con un TES UVR revela la inflación que espera el mercado</b> (parte 5).</li>
+</ol>
+
+<h2 id="simbolos" data-nav="Símbolos">Símbolos</h2>
+<div class="scroll"><table>
+ <tr><th>Símbolo</th><th>Qué es</th><th>Ejemplo de la guía</th></tr>
+ <tr><td><i>z</i><sub>t</sub></td><td>Tasa cero cupón (spot) a <i>t</i> años.</td><td class="r">8%, 9%, 9,5%</td></tr>
+ <tr><td><i>c</i><sub>n</sub></td><td>Tasa par a <i>n</i> años.</td><td class="r">{{par3|pct2}} a 3 años</td></tr>
+ <tr><td>FRA<sub>m,n</sub></td><td>Tasa forward entre los años <i>m</i> y <i>n</i>.</td><td class="r">{{f12|pct2}}</td></tr>
+ <tr><td><i>β</i><sub>0</sub>, <i>β</i><sub>1</sub>, <i>β</i><sub>2</sub>, <i>λ</i></td><td>Parámetros de Nelson-Siegel.</td><td class="r">9,5%, −3%, 2%, 1,5</td></tr>
+ <tr><td><i>π</i><sub>e</sub></td><td>Inflación implícita (breakeven).</td><td class="r">{{pi_ex|pct2}}</td></tr>
+</table></div>
+
+<!-- ===================== PARTE 1 ===================== -->
+<div class="part"></div>
+<h2 id="p1" data-nav="1. Cero y par">1. Curvas cero cupón y par</h2>
+<div class="time">Unos 35 minutos</div>
+<div class="q-lead">Un bono a 3 años paga 9% de cupón. Las tasas cero son 8% a 1 año, 9% a 2 años y 9,5% a 3 años. ¿A qué tasa descuentas el cupón del año 1?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Por qué usarías 9,5% para un pago que llega en un año, si el mercado presta a un año al 8%?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>La <b>curva de rendimientos</b> relaciona el plazo con la tasa de títulos comparables (mismo emisor o riesgo) en un momento dado. Puede ser <b>normal</b> (ascendente: prima por plazo y expectativas de crecimiento e inflación), <b>invertida</b> (las cortas superan a las largas: suele anticipar desaceleración o recortes) o <b>plana</b> (incertidumbre o transición entre ciclos).</p>
+<p>Hay tres formas de describir la misma estructura de tasas, y se derivan unas de otras:</p>
+<ul>
+ <li><b>Curva cero cupón</b>: la tasa «pura» de cada plazo, la de un título con un solo flujo al vencimiento.</li>
+ <li><b>Curva par</b>: el cupón que haría que un bono valga exactamente 100 en cada plazo. Es la tasa a la que hoy se emitiría un bono nuevo.</li>
+ <li><b>Curva forward</b>: las tasas implícitas para períodos futuros (parte 2).</li>
+</ul>
+<h4>STRIPS y bootstrapping</h4>
+<p>Los <b>STRIPS</b> separan cada cupón y el principal de un bono en títulos cero cupón independientes. Sus precios dan directamente la curva cero:</p>
+<div class="formula"><i>z</i><sub>t</sub> = (<i>VN</i>/<i>P</i><sub>strip</sub>)<sup>1/t</sup> − 1  ·  100 = Σ <i>c</i><sub>n</sub>/(1 + <i>z</i><sub>t</sub>)<sup>t</sup> + 100/(1 + <i>z</i><sub>n</sub>)<sup>n</sup><span class="fn">Tasa cero desde un STRIP y condición de la tasa par · BKM cap. 15</span></div>
+<p>Un STRIP a 1 año que vale {{strip1|n2}} da <i>z</i><sub>1</sub> = 100/92,59 − 1 = 8%. Con las tres tasas cero, la tasa par a 3 años es <b>{{par3|pct2}}</b>: un bono a 3 años con ese cupón valdría 100. En Colombia la curva cero no se observa directamente: se estima a partir de la curva de TES.</p>
+<p>Para la pregunta inicial: cada flujo se descuenta con la tasa cero de <b>su</b> plazo. El bono vale 9/1,08 + 9/1,09<sup>2</sup> + 109/1,095<sup>3</sup> = <b>{{p_cero|n2}}</b>. Su TIR es la tasa única que da ese precio: un promedio de las tasas cero, ponderado por los flujos.</p>
+</div>
+<div class="ej" data-e="e-cero"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p1"></div>
+
+<!-- ===================== PARTE 2 ===================== -->
+<div class="part"></div>
+<h2 id="p2" data-nav="2. Forwards y FRA">2. Tasas forward y FRA</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">A 1 año el mercado paga 8% y a 2 años, 9% anual. ¿Qué tasa estás pactando implícitamente para el segundo año si inviertes a 2 años?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Invertir 2 años al 9% debe rendir lo mismo que invertir 1 año al 8% y luego otro año a la tasa forward. Si no, ¿qué harías?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>La <b>tasa forward</b> es la tasa implícita para un período futuro, conocida hoy, por no arbitraje:</p>
+<div class="formula">(1 + <i>r</i><sub>0,n</sub>)<sup>n</sup> = (1 + <i>r</i><sub>0,m</sub>)<sup>m</sup> × (1 + FRA<sub>m,n</sub>)<sup>n−m</sup><span class="fn">La misma lógica de no arbitraje de la paridad de tasas (Unidad 6)</span></div>
+<h4>Ejemplos de la clase</h4>
+<ul>
+ <li><b>1×2</b>: 1,09<sup>2</sup> = 1,08 × (1 + FRA), así que FRA<sub>1,2</sub> = 1,09<sup>2</sup>/1,08 − 1 = <b>{{f12|pct2}}</b>.</li>
+ <li><b>2×3</b>, con tasas cero de 8,5% a 2 años y 9,2% a 3: FRA<sub>2,3</sub> = 1,092<sup>3</sup>/1,085<sup>2</sup> − 1 = <b>{{f23|pct2}}</b>.</li>
+</ul>
+<p>Las dos forwards superan a ambas tasas spot porque la curva es ascendente: el mercado exige más por el tramo lejano, y la forward «extrae» esa diferencia. Una aproximación útil: FRA<sub>1,2</sub> ≈ 2 × 9% − 8% = 10%.</p>
+<h4>Cómo leer la curva forward</h4>
+<div class="scroll"><table>
+ <tr><th>Si…</th><th>El mercado espera que las tasas cortas…</th><th>Curva spot</th></tr>
+ <tr><td>Forward &gt; spot</td><td>Suban</td><td>Ascendente (normal)</td></tr>
+ <tr><td>Forward &lt; spot</td><td>Bajen</td><td>Invertida</td></tr>
+ <tr><td>Forward ≈ spot</td><td>No cambien mucho</td><td>Plana</td></tr>
+</table></div>
+<h4>Para qué sirven</h4>
+<ul>
+ <li><b>Leer expectativas</b> de la tasa corta futura.</li>
+ <li><b>Fijar hoy una tasa futura</b>: una empresa que se financiará en <i>m</i> años usa un FRA para fijar la tasa entre <i>m</i> y <i>n</i>.</li>
+ <li><b>Valorar derivados de tasa</b>: swaps, futuros de tasas y bonos de cupón variable (como los IBR) proyectan sus flujos con la curva forward.</li>
+ <li><b>Detectar arbitrajes</b>, si la forward cotizada difiere de la que exige el no arbitraje.</li>
+</ul>
+<div class="atento"><div class="lbl">Un detalle para el lector atento</div><p>Los dos ejemplos de la clase usan curvas distintas: el 1×2 parte de 9% a 2 años y el 2×3, de 8,5% a 2 años. Cada ejercicio funciona solo, pero no se pueden juntar en una sola curva. Con la curva de la parte 1 (9% a 2 años y 9,5% a 3), la forward 2×3 sería {{f23b|pct2}}.</p></div>
+</div>
+<div class="ej" data-e="e-fra"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p2"></div>
+<div class="prerev" data-pre="0"></div>
+
+<!-- ===================== PARTE 3 ===================== -->
+<div class="part"></div>
+<h2 id="p3" data-nav="3. Nelson-Siegel">3. El modelo de Nelson-Siegel</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">Tienes tasas de TES a 1, 3, 5 y 10 años, pero necesitas la de 7 años y la de 20. ¿Cómo las obtienes sin inventarlas?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Unirías los puntos con líneas rectas? ¿Qué pasa después del último punto?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>El modelo de <b>Nelson-Siegel</b> describe la curva completa con cuatro parámetros. Suaviza datos ruidosos o incompletos, permite interpolar y extrapolar plazos sin observaciones, y resume la curva en cifras comparables en el tiempo. Bancos centrales como la Fed y el Banco de la República lo usan para sus curvas de referencia.</p>
+<div class="formula"><i>y</i>(<i>t</i>) = <i>β</i><sub>0</sub> + <i>β</i><sub>1</sub> × <i>f</i><sub>1</sub> + <i>β</i><sub>2</sub> × (<i>f</i><sub>1</sub> − e<sup>−t/λ</sup>)  ·  <i>f</i><sub>1</sub> = (1 − e<sup>−t/λ</sup>)/(<i>t</i>/<i>λ</i>)<span class="fn">Tasa cero cupón a t años</span></div>
+<ul>
+ <li><b><i>β</i><sub>0</sub>, nivel</b>: la tasa de largo plazo, a la que converge la curva.</li>
+ <li><b><i>β</i><sub>1</sub>, pendiente</b>: cuando <i>t</i> → 0, <i>y</i> → <i>β</i><sub>0</sub> + <i>β</i><sub>1</sub>. Si es negativo, la curva sube.</li>
+ <li><b><i>β</i><sub>2</sub>, curvatura</b>: la «joroba» de mediano plazo; <b><i>λ</i></b> fija a qué plazo ocurre.</li>
+</ul>
+<h4>Ejemplo resuelto (el de la clase)</h4>
+<p>Con <i>β</i><sub>0</sub> = 9,5%, <i>β</i><sub>1</sub> = −3%, <i>β</i><sub>2</sub> = 2% y <i>λ</i> = 1,5:</p>
+<div class="scroll"><table>
+ <tr><th>Plazo</th><th class="r">1 año</th><th class="r">2</th><th class="r">5</th><th class="r">10</th><th class="r">15</th></tr>
+ <tr><td>Tasa</td><td class="r">{{ns1|pct2}}</td><td class="r">{{ns2|pct2}}</td><td class="r">{{ns5|pct2}}</td><td class="r">{{ns10|pct2}}</td><td class="r">{{ns15|pct2}}</td></tr>
+</table></div>
+<p>La tasa corta tiende a {{corto|pct1}} (<i>β</i><sub>0</sub> + <i>β</i><sub>1</sub>) y la larga a 9,5%. La curva es ascendente porque <i>β</i><sub>1</sub> es negativo, y <i>β</i><sub>2</sub> agrega la joroba intermedia.</p>
+</div>
+<div class="lab" data-lab="ns"></div>
+<div class="ej" data-e="e-ns"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p3"></div>
+<div class="prerev" data-pre="1"></div>
+
+<h2 id="control" data-nav="Punto de control">Punto de control</h2>
+<p>Vas en la mitad. Cuatro preguntas sobre las partes 1 a 3: si aciertas tres o más, sigue.</p>
+<div class="quiz" data-q="pc"></div>
+
+<!-- ===================== PARTE 4 ===================== -->
+<div class="part"></div>
+<h2 id="p4" data-nav="4. Qué mueve la curva">4. Qué mueve la curva</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">La Fed sube su tasa de 0% a 5,25% en un año y medio. ¿Suben igual las tasas a 2 y a 10 años?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Cuál plazo depende más de la tasa del banco central este año? ¿Cuál, de lo que se espere para dentro de una década?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<div class="scroll"><table>
+ <tr><th>Tasas de corto plazo</th><th>Tasas de largo plazo</th></tr>
+ <tr><td>La tasa de política monetaria del banco central, la que más pesa</td><td>La senda esperada de las tasas cortas</td></tr>
+ <tr><td>Las expectativas de inflación de los próximos 12 meses</td><td>La prima por plazo (term premium)</td></tr>
+ <tr><td>La liquidez del sistema y las operaciones de mercado abierto</td><td>Las expectativas de crecimiento e inflación de largo plazo</td></tr>
+ <tr><td>El riesgo de muy corto plazo (repo, IBR, fed funds)</td><td>El riesgo fiscal y el riesgo país</td></tr>
+</table></div>
+<h4>Tres teorías de la estructura a plazos</h4>
+<ul>
+ <li><b>Expectativas</b>: la tasa larga es el promedio de las tasas cortas esperadas. Si se esperan alzas, la curva se empina.</li>
+ <li><b>Prima de liquidez</b>: a ese promedio se suma una prima creciente con el plazo, por el riesgo de títulos más largos. Por eso la curva suele ser ascendente aunque no se esperen alzas.</li>
+ <li><b>Segmentación o hábitat preferido</b>: cada inversionista prefiere ciertos plazos (bancos, corto; fondos de pensiones, largo), y la oferta y demanda de cada tramo mueve la curva por partes.</li>
+</ul>
+<h4>Lo que la mueve, afuera y en Colombia</h4>
+<ul>
+ <li><b>Afuera</b>: la política de la Fed, ancla de las tasas libres de riesgo globales; las sorpresas de inflación y crecimiento; y los flujos de capital: en estrés, la «huida a la calidad» baja las tasas de EE. UU. sin cambios en los fundamentales.</li>
+ <li><b>En Colombia</b>: la tasa del Banco de la República ancla la parte corta (IBR, TES cortos); el riesgo fiscal y la calificación pesan en los plazos largos; y los TES compiten por capital extranjero con los Treasuries: un diferencial poco atractivo, sumado al riesgo país, reduce la demanda y sube las tasas.</li>
+</ul>
+<h4>Los movimientos de la curva</h4>
+<div class="scroll"><table>
+ <tr><th>Movimiento</th><th>Qué pasa</th><th>Cuándo suele darse</th></tr>
+ <tr><td>Bull steepening</td><td>Bajan más las cortas</td><td>El banco central empieza a recortar</td></tr>
+ <tr><td>Bear steepening</td><td>Suben más las largas</td><td>Más inflación esperada o riesgo fiscal</td></tr>
+ <tr><td>Bear flattening</td><td>Suben más las cortas</td><td>Ciclos de alzas agresivos</td></tr>
+ <tr><td>Bull flattening</td><td>Bajan más las largas</td><td>Temor a recesión</td></tr>
+ <tr><td>Paralelo</td><td>Todo sube o baja parecido</td><td>Choques que afectan a todos los plazos</td></tr>
+</table></div>
+<p>Para la pregunta inicial: no. Entre 2022 y 2023 la tasa a 2 años subió mucho más que la de 10: fue un bear flattening tan fuerte que la curva 2s10s se invirtió durante buena parte de ese período. En la práctica, lo que más mueve las tasas son las sorpresas de política monetaria (sobre todo la parte corta), los cambios en las expectativas de inflación (la parte larga), el ciclo económico y el riesgo fiscal y de crédito.</p>
+<div class="en-juego"><div class="lbl">En el juego</div><p>Riskbusters diagnosticó para la ventana del juego un régimen monetario restrictivo con un choque energético. Con TMV, que replica tres veces el inverso de los bonos largos del Tesoro, el portafolio quedó posicionado para ganar si las tasas largas de EE. UU. subían, es decir, con un bear steepening o un movimiento paralelo al alza; y para perder si bajaban.</p></div>
+</div>
+<div class="lab" data-lab="mov"></div>
+<div class="ej" data-e="e-pend"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p4"></div>
+<div class="prerev" data-pre="2"></div>
+
+<!-- ===================== PARTE 5 ===================== -->
+<div class="part"></div>
+<h2 id="p5" data-nav="5. Colombia">5. IPC, UVR, IBR, inflación implícita y Master Trader</h2>
+<div class="time">Unos 35 minutos</div>
+<div class="q-lead">Un TES tasa fija a 5 años rinde 10% y un TES UVR al mismo plazo, 5% real. ¿Qué inflación promedio espera el mercado para esos 5 años?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Restas 10% − 5%? ¿O hay una forma más exacta?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<h4>Bonos indexados</h4>
+<div class="scroll"><table>
+ <tr><th>Bono</th><th>Cómo funciona</th><th>Protege frente a</th></tr>
+ <tr><td><b>IPC</b></td><td>El nominal se ajusta con el IPC certificado: <i>VN</i><sub>t</sub> = <i>VN</i><sub>0</sub> × IPC<sub>t</sub>/IPC<sub>0</sub>. El cupón es una tasa real fija sobre ese nominal.</td><td>La inflación</td></tr>
+ <tr><td><b>UVR</b></td><td>Cupón y principal en UVR, que el Banco de la República calcula a diario a partir del IPC. Se valora en UVR con una tasa real y se pasa a pesos con la UVR del día.</td><td>La inflación, con rezago de casi un mes</td></tr>
+ <tr><td><b>IBR</b></td><td>Cupón = IBR + margen, que se recalcula al inicio de cada período. Tras cada reset, si el margen de mercado no cambió, el precio vuelve cerca de 100.</td><td>El nivel de las tasas, no la inflación</td></tr>
+</table></div>
+<p>Ejemplos: 100.000 UVR con la UVR en $390 valen {{pesos_uvr|cop}}. Un bono IBR de $100 millones con margen de 1,5% y un IBR trimestral de 9% nominal paga un cupón trimestral de (9% + 1,5%)/4 × 100 millones = {{cup_ibr|cop}}.</p>
+<h4>Inflación implícita</h4>
+<div class="formula">(1 + <i>i</i>) = (1 + <i>r</i>) × (1 + <i>π</i><sub>e</sub>)  ·  <i>π</i><sub>e</sub> ≈ <i>i</i> − <i>r</i><span class="fn">i: TES tasa fija; r: TES UVR al mismo plazo (efecto Fisher)</span></div>
+<p>Para la pregunta inicial: 1,10/1,05 − 1 = <b>{{pi_ex|pct2}}</b>; la aproximación da {{pi_ap|pct0}}. Es una lectura de mercado de la inflación esperada, no un pronóstico oficial, y se construye plazo a plazo comparando la curva de TES tasa fija con la de TES UVR. Incluye además primas por riesgo inflacionario y de liquidez.</p>
+<h4>Master Trader y la liquidación</h4>
+<p>Master Trader es el sistema electrónico de negociación y registro de la BVC para la renta fija. Tiene dos modos: el <b>transaccional</b>, con un motor de calce que da prioridad a la mejor tasa o precio y, a igualdad, a la oferta más antigua; y el de <b>registro</b>, para operaciones ya acordadas entre las partes (OTC), que ambas confirman. Participan los afiliados: bancos, comisionistas, fiduciarias y otros intermediarios.</p>
+<p>Por ahí se cierran compraventas (con liquidación entre T+0 y T+3), simultáneas y repos, TTV, emisiones primarias y CDT. La compraventa se pacta en T+0 y se liquida <b>entrega contra pago</b> (DVP): los títulos pasan por Deceval y el dinero por la cuenta CUD del Banco de la República, al mismo tiempo.</p>
+</div>
+<div class="lab" data-lab="breakeven"></div>
+<div class="ej" data-e="e-pi"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p5"></div>
+<div class="prerev" data-pre="3"></div>
+
+<!-- ===================== CIERRE ===================== -->
+<h2 id="receta" data-nav="Receta">La receta</h2>
+<ol>
+ <li><b>Descuenta cada flujo con la tasa cero de su plazo</b>; la TIR es solo un promedio.</li>
+ <li><b>Para una tasa futura</b>, despeja la forward de (1 + <i>r</i><sub>n</sub>)<sup>n</sup> = (1 + <i>r</i><sub>m</sub>)<sup>m</sup> (1 + FRA)<sup>n−m</sup>.</li>
+ <li><b>Para un plazo sin datos</b>, usa una curva ajustada como Nelson-Siegel.</li>
+ <li><b>Para leer la curva</b>, separa la parte corta (banco central) de la larga (expectativas, prima por plazo, riesgo fiscal) e identifica el movimiento.</li>
+ <li><b>Para la inflación esperada</b>, compara TES tasa fija y UVR al mismo plazo con la fórmula de Fisher.</li>
+</ol>
+
+<h2 id="formulas" data-nav="Fórmulas">Fórmulas</h2>
+<div class="scroll"><table class="form">
+<tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
+<tr><td class="fx"><i>z</i><sub>t</sub> = (<i>VN</i>/<i>P</i><sub>strip</sub>)<sup>1/t</sup> − 1</td><td>Tasa cero desde un STRIP</td><td>100/92,59 − 1 = 8%</td><td><a href="#p1">1.1</a></td></tr>
+<tr><td class="fx">FRA<sub>m,n</sub> = ((1 + <i>r</i><sub>n</sub>)<sup>n</sup>/(1 + <i>r</i><sub>m</sub>)<sup>m</sup>)<sup>1/(n−m)</sup> − 1</td><td>Tasa forward</td><td>1,09²/1,08 − 1 = {{f12|pct2}}</td><td><a href="#p2">2.1</a></td></tr>
+<tr><td class="fx"><i>y</i>(<i>t</i>) = <i>β</i><sub>0</sub> + <i>β</i><sub>1</sub> × <i>f</i><sub>1</sub> + <i>β</i><sub>2</sub> × (<i>f</i><sub>1</sub> − e<sup>−t/λ</sup>)</td><td>Tasa de Nelson-Siegel</td><td><i>y</i>(5) = {{ns5|pct2}}</td><td><a href="#p3">3.1</a></td></tr>
+<tr><td class="fx">(1 + <i>i</i>) = (1 + <i>r</i>) × (1 + <i>π</i><sub>e</sub>)</td><td>Inflación implícita</td><td>1,10/1,05 − 1 = {{pi_ex|pct2}}</td><td><a href="#p5">5.1</a></td></tr>
+<tr><td class="fx"><i>VN</i><sub>t</sub> = <i>VN</i><sub>0</sub> × IPC<sub>t</sub>/IPC<sub>0</sub></td><td>Nominal de un bono IPC</td><td>Crece con la inflación certificada</td><td><a href="#p5">5.2</a></td></tr>
+</table></div>
+
+<h2 id="dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
+<p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
+<div class="quiz" data-q="dom"></div>
+
+<h2 id="abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
+<p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>
+<div class="ab" data-a="0"></div>
+<div class="ab" data-a="1"></div>
+<div class="ab" data-a="2"></div>
+
+<h2 id="prof" data-nav="Profundización">Profundización · Lecturas para ir más allá</h2>
+<ul>
+ <li>BKM, cap. 15 (The Term Structure of Interest Rates): tasas cero, forwards y las teorías de la estructura a plazos.</li>
+ <li>Banco de la República: la metodología y las publicaciones de su curva cero cupón de TES.</li>
+ <li>AMV, Guía de estudio de Renta Fija: bonos IPC, UVR, IBR y DTF con las convenciones colombianas de tasas.</li>
+ <li>Fabozzi, F., <i>Bond Markets, Analysis, and Strategies</i>: bootstrapping y curvas con más detalle.</li>
+</ul>
+
+<h2 id="bib" data-nav="Bibliografía">Bibliografía</h2>
+<ul>
+ <li>Marín, D. (2026). <i>Mercados Financieros: Renta Fija y Derivados</i>. Notas de clase, MFAC, Universidad EAFIT.</li>
+ <li>Bodie, Z., Kane, A. y Marcus, A. J. (2018). <i>Investments</i> (11.ª ed.), cap. 15. McGraw-Hill.</li>
+ <li>AMV. Guía de estudio de Renta Fija.</li>
+</ul>
+<div class="navp"><a href="#u5g2">← Unidad 5 · Guía 2</a><a href="#u6g1">Unidad 6 · Guía 1 →</a></div>
