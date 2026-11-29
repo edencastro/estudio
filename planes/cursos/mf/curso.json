@@ -33,7 +33,7 @@
   {"t": "Ley de un solo precio", "de": "u3g1", "a": "u6g1", "por": "El arbitraje de un ADR contra su acción local y el forward teórico usan el mismo argumento de réplica."},
   {"t": "Apalancamiento", "de": "u2g1", "a": "u6g2", "por": "El margen de una compra apalancada y la cuenta de margen de un futuro funcionan igual: el patrimonio absorbe las pérdidas y, si no alcanza, llega el llamado."},
   {"t": "Precio y tasa", "de": "u5g1", "a": "u5g2", "por": "La relación inversa y convexa entre precio y TIR es la que la duración y la convexidad miden."},
-  {"t": "Momentum y medias", "de": "u4g1", "a": "u3g2", "por": "El cruce de medias es una forma sistemática de market timing: la Capa 2 del trabajo final."},
+  {"t": "Momentum y medias", "de": "u4g1", "a": "u3g2", "por": "El cruce de medias es una forma sistemática de market timing: reglas fijas para decidir cuándo entrar y salir."},
   {"t": "Calidad y valor", "de": "u4g2", "a": "u2g2", "por": "Los múltiplos y la asignación fijan qué comprar; el rendimiento y la volatilidad miden qué pasó después."},
   {"t": "Índices como benchmark", "de": "u1g2", "a": "u4g2", "por": "Un índice ponderado por capitalización es el portafolio pasivo contra el que se mide cualquier estrategia activa."},
   {"t": "Cobertura con opciones", "de": "u6g3", "a": "u2g1", "por": "Una put protege una posición larga igual que un stop-loss, pero sin vender: pagas la prima a cambio de quedarte con la subida."}
