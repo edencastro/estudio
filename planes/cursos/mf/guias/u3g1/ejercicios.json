@@ -1,0 +1,260 @@
+[
+ {
+  "id": "e-conv",
+  "parte": "p1",
+  "titulo": "Ahora tú · Ganancia del arbitraje",
+  "enun": "Compras {N|n0} acciones del activo barato a {Pb|cop} y vendes en corto la misma cantidad del activo equivalente a {Pe|cop}. Los dos precios convergen en {C|cop}. Sin costos, ¿cuánto ganas en total?",
+  "params": {
+   "N": {
+    "de": [
+     500,
+     20000
+    ],
+    "paso": 500
+   },
+   "Pb": {
+    "de": [
+     1000,
+     60000
+    ],
+    "paso": 100
+   },
+   "b": {
+    "de": [
+     0.005,
+     0.04
+    ],
+    "paso": 0.0025
+   },
+   "c": {
+    "de": [
+     -0.15,
+     0.15
+    ],
+    "paso": 0.01
+   }
+  },
+  "base": {
+   "N": 4000,
+   "Pb": 38000,
+   "b": 0.013157894736842,
+   "c": -0.05263157894736842
+  },
+  "calc": {
+   "Pe": "Math.round(Pb*(1+b)/10)*10",
+   "C": "Math.round(Pb*(1+c)/10)*10",
+   "gl": "N*(Math.round(Pb*(1+c)/10)*10-Pb)",
+   "gc": "N*(Math.round(Pb*(1+b)/10)*10-Math.round(Pb*(1+c)/10)*10)",
+   "R": "N*(Math.round(Pb*(1+b)/10)*10-Pb)"
+  },
+  "resp": "R",
+  "fmt": "n0",
+  "tol": 0.0005,
+  "pasos": [
+   "Pata larga: {N|n0} × ({C|cop} − {Pb|cop}) = {gl|n0}.",
+   "Pata corta: {N|n0} × ({Pe|cop} − {C|cop}) = {gc|n0}.",
+   "Total: <b>{R|n0}</b> pesos, que es {N|n0} × ({Pe|cop} − {Pb|cop}): la brecha inicial, sin importar el nivel de convergencia."
+  ]
+ },
+ {
+  "id": "e-adr",
+  "parte": "p2",
+  "titulo": "Ahora tú · Precio equivalente de un ADR",
+  "enun": "Un ADR representa {k} acciones locales y vale US${A|n2}. La TRM es {T|cop2}. ¿Cuál es su precio equivalente en pesos por acción local?",
+  "params": {
+   "k": {
+    "lista": [
+     1,
+     4,
+     8,
+     20
+    ]
+   },
+   "A": {
+    "de": [
+     5,
+     60
+    ],
+    "paso": 0.05
+   },
+   "T": {
+    "de": [
+     3600,
+     4600
+    ],
+    "paso": 0.5
+   }
+  },
+  "base": {
+   "k": 20,
+   "A": 9.6,
+   "T": 4000
+  },
+  "calc": {
+   "Ac": "A*T",
+   "R": "A*T/k"
+  },
+  "resp": "R",
+  "fmt": "cop2",
+  "tol": 0.001,
+  "pasos": [
+   "En pesos, el ADR vale US${A|n2} × {T|cop2} = {Ac|cop2}.",
+   "Cada ADR son {k} acciones: {Ac|cop2}/{k} = <b>{R|cop2}</b> por acción. Ese es el precio que comparas con la acción en la BVC."
+  ]
+ },
+ {
+  "id": "e-z",
+  "parte": "p3",
+  "titulo": "Ahora tú · Puntuación z de un par",
+  "enun": "La razón entre los precios de un par tiene un promedio histórico de {m|n3} y una desviación de {s|n3}. Hoy está en {r|n3}. ¿Cuál es la puntuación z?",
+  "params": {
+   "m": {
+    "de": [
+     0.8,
+     1.2
+    ],
+    "paso": 0.01
+   },
+   "s": {
+    "lista": [
+     0.01,
+     0.02,
+     0.04
+    ]
+   },
+   "zz": {
+    "de": [
+     -3.5,
+     3.5
+    ],
+    "paso": 0.5
+   }
+  },
+  "base": {
+   "m": 0.97,
+   "s": 0.02,
+   "zz": -2
+  },
+  "si": "Math.abs(zz)>0.2",
+  "calc": {
+   "r": "Math.round((m+zz*s)*1000)/1000",
+   "d": "Math.round((m+zz*s)*1000)/1000-m",
+   "R": "(Math.round((m+zz*s)*1000)/1000-m)/s"
+  },
+  "texto": {
+   "acc": "((Math.round((m+zz*s)*1000)/1000-m)/s)<=-2?'Con |z| ≥ 2 entrarías: el del numerador está barato; lo compras y vendes el otro.':(((Math.round((m+zz*s)*1000)/1000-m)/s)>=2?'Con |z| ≥ 2 entrarías: el del numerador está caro; lo vendes y compras el otro.':'Con |z| menor que 2, no entrarías con la regla usual.')"
+  },
+  "resp": "R",
+  "fmt": "n2",
+  "tol": 0.002,
+  "pasos": [
+   "Distancia al promedio: {r|n3} − {m|n3} = {d|n3}.",
+   "z = {d|n3}/{s|n3} = <b>{R|n2}</b>.",
+   "{acc}"
+  ]
+ },
+ {
+  "id": "e-estr",
+  "parte": "p4",
+  "titulo": "Ahora tú · Pares estructural",
+  "enun": "Tienes {N|n0} preferenciales a {Pp|cop}; la común vale {Pc|cop}. Lo normal es que la preferencial valga {kn|n2} veces la común. Cambias de especie y regresas cuando la razón vuelve a lo normal. ¿Con cuántas preferenciales terminas?",
+  "params": {
+   "N": {
+    "de": [
+     1000,
+     50000
+    ],
+    "paso": 500
+   },
+   "Pc": {
+    "de": [
+     5000,
+     40000
+    ],
+    "paso": 100
+   },
+   "kn": {
+    "de": [
+     0.95,
+     1.1
+    ],
+    "paso": 0.01
+   },
+   "e": {
+    "de": [
+     0.02,
+     0.08
+    ],
+    "paso": 0.005
+   }
+  },
+  "base": {
+   "N": 10000,
+   "Pc": 20000,
+   "kn": 1.05,
+   "e": 0.05
+  },
+  "calc": {
+   "Pp": "Math.round(Pc*(kn+e)/10)*10",
+   "Nc": "N*Math.round(Pc*(kn+e)/10)*10/Pc",
+   "R": "N*Math.round(Pc*(kn+e)/10)*10/Pc/kn",
+   "g": "N*Math.round(Pc*(kn+e)/10)*10/Pc/kn-N"
+  },
+  "resp": "R",
+  "fmt": "n0",
+  "tol": 0.001,
+  "pasos": [
+   "Abres: vendes las preferenciales y compras {N|n0} × {Pp|cop}/{Pc|cop} = {Nc|n1} comunes.",
+   "Cierras cuando la preferencial vale {kn|n2} veces la común: {Nc|n1}/{kn|n2} = <b>{R|n0}</b> preferenciales.",
+   "Ganaste {g|n0} acciones, sin importar el precio al cerrar."
+  ]
+ },
+ {
+  "id": "e-beta",
+  "parte": "p5",
+  "titulo": "Ahora tú · Beta neutral",
+  "enun": "Vendes en corto {Vc|n1} millones de una acción con beta {bc|n2}. ¿Cuántos millones debes comprar de otra con beta {bl|n2} para que el portafolio sea beta neutral?",
+  "params": {
+   "Vc": {
+    "de": [
+     5,
+     50
+    ],
+    "paso": 0.5
+   },
+   "bc": {
+    "de": [
+     0.5,
+     1.6
+    ],
+    "paso": 0.05
+   },
+   "bl": {
+    "de": [
+     0.5,
+     1.6
+    ],
+    "paso": 0.05
+   }
+  },
+  "base": {
+   "Vc": 10,
+   "bc": 1.2,
+   "bl": 0.8
+  },
+  "si": "Math.abs(bc-bl)>0.08",
+  "calc": {
+   "ex": "Vc*bc",
+   "R": "Vc*bc/bl",
+   "net": "Vc*bc/bl-Vc"
+  },
+  "resp": "R",
+  "fmt": "n2",
+  "tol": 0.002,
+  "pasos": [
+   "Exposición de la pata corta: {Vc|n1} × {bc|n2} = {ex|n2} millones por cada unidad de rendimiento del mercado.",
+   "La pata larga debe tener la misma: V × {bl|n2} = {ex|n2}, así que V = <b>{R|n2} millones</b>.",
+   "Valor neto inicial del portafolio: {R|n2} − {Vc|n1} = {net|n2} millones."
+  ]
+ }
+]

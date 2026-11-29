@@ -1,0 +1,237 @@
+<header class="gtop">
+ <div class="eyebrow">Unidad 3 · Estrategias especulativas · Guía 1</div>
+ <h1>Estrategias de pares</h1>
+ <p class="lead">Cómo ganar con la diferencia de precio entre dos activos iguales o parecidos, sin apostar a que el mercado suba o baje: el arbitraje puro con ADR, el cuasiarbitraje entre especies del mismo emisor y las posiciones beta neutral.</p>
+ <div class="time">Unas 2 horas y media en total · 5 partes · Fuente: Renta variable, clase 3b (J. Restrepo); BKM caps. 3, 8 y 11.</div>
+ <div class="figs">
+  <div><b>2.000.000</b><div class="k">Ganancia del arbitraje con ADR</div><div class="d">En pesos, sin importar dónde converjan los precios (si la TRM no se mueve)</div></div>
+  <div><b>+476 acciones</b><div class="k">Pares estructural sin corto</div><div class="d">De 10.000 a 10.476 preferenciales al cerrar la brecha</div></div>
+  <div><b>15 y 5 millones</b><div class="k">Beta neutral</div><div class="d">Compras 15 de la beta baja por 10 vendidos de la beta alta; quedan 5 netos</div></div>
+ </div>
+</header>
+
+<h2 id="u3g1-objetivos" data-nav="Objetivos">Lo que vas a poder hacer</h2>
+<ol>
+ <li data-obj>Explicar la ley de un solo precio y armar un arbitraje puro que gana cuando los precios convergen, sin importar el nivel.</li>
+ <li data-obj>Calcular el precio equivalente de un ADR en pesos, corrigiendo el multiplicador y la TRM, e identificar los obstáculos del arbitraje.</li>
+ <li data-obj>Distinguir el cuasiarbitraje del arbitraje puro y medir cuándo una brecha es anormal con la puntuación z.</li>
+ <li data-obj>Ejecutar una estrategia de pares estructural sin venta en corto y calcular cuántas acciones gana.</li>
+ <li data-obj>Calcular los montos de una posición beta neutral y verificar que el riesgo de mercado se anula.</li>
+</ol>
+
+<h2 id="u3g1-cal" data-nav="Calentamiento">Calentamiento</h2>
+<p class="small">Unos 5 minutos · Preguntas de concepto. Si fallas, la explicación te dice a qué guía y parte volver.</p>
+<div class="quiz" data-q="cal"></div>
+
+<h2 id="u3g1-pre" data-nav="Pre-preguntas">Pre-preguntas</h2>
+<p>Respóndelas sin saber. Al final de cada parte vuelves a la tuya.</p>
+<div class="quiz" data-q="pre"></div>
+
+<h2 id="u3g1-idea" data-nav="La idea central">La idea central</h2>
+<p class="say">Una estrategia de pares no apuesta a la dirección del mercado sino a la distancia entre dos precios: compras el barato, vendes el caro y ganas si la distancia se cierra.</p>
+<p>Después de la primera parte, sobre la ley de un solo precio, vienen cuatro ideas:</p>
+<ol>
+ <li><b>Comparar un ADR con su acción local exige dos correcciones</b>: el multiplicador y la TRM. Y el arbitraje tiene obstáculos que lo hacen menos «puro» (parte 2).</li>
+ <li><b>Con activos parecidos ya no hay arbitraje</b>: apuestas a que la brecha vuelva a su promedio, en un plazo incierto (parte 3).</li>
+ <li><b>Sin venta en corto también se puede</b>: cambias una especie por la otra y vuelves cuando la brecha se cierra, con más acciones (parte 4).</li>
+ <li><b>Para quitar el riesgo de mercado, iguala betas, no pesos</b>: compras y vendes en proporción inversa a sus betas (parte 5).</li>
+</ol>
+
+<h2 id="u3g1-simbolos" data-nav="Símbolos">Símbolos</h2>
+<div class="scroll"><table>
+ <tr><th>Símbolo</th><th>Qué es</th><th>Ejemplo de la guía</th></tr>
+ <tr><td><i>k</i></td><td>Multiplicador: acciones locales por cada ADR.</td><td class="r">4 (Bancolombia), 20 (Ecopetrol)</td></tr>
+ <tr><td>TRM</td><td>Tasa de cambio, pesos por dólar.</td><td class="r">$4.000</td></tr>
+ <tr><td><i>P</i><sub>eq</sub></td><td>Precio equivalente del ADR en pesos por acción.</td><td class="r">$38.500</td></tr>
+ <tr><td><i>ρ</i></td><td>Razón entre los precios de los dos activos del par.</td><td class="r">0,93</td></tr>
+ <tr><td><i>z</i></td><td>Desviaciones estándar que la razón se aleja de su promedio.</td><td class="r">−2,0</td></tr>
+ <tr><td><i>β</i></td><td>Sensibilidad de una acción al mercado.</td><td class="r">0,80 y 1,20</td></tr>
+</table></div>
+
+<!-- ===================== PARTE 1 ===================== -->
+<div class="part"></div>
+<h2 id="u3g1-p1" data-nav="1. Arbitraje puro">1. Arbitraje puro y la ley de un solo precio</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">La preferencial de Bancolombia vale $38.000 en Colombia, y su ADR, convertido a pesos, equivale a $38.500 por acción. Si compras la barata y vendes en corto la cara, ¿necesitas saber en qué precio se van a encontrar para ganar?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Supón que los dos terminan en $36.000. Luego supón que terminan en $40.000. ¿Cuánto ganas o pierdes en cada pata, y en total?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>El <b>arbitraje puro</b> explota la diferencia de precio entre dos activos que se negocian en mercados distintos pero tienen flujos de caja equivalentes. En principio, <b>no tiene riesgo de pérdida, tiene inversión neta de cero y da una utilidad positiva</b>. Se apoya en la <b>ley de un solo precio</b>: dos activos esencialmente iguales deben negociarse al mismo precio.</p>
+<h4>Dos formas de ejecutarlo</h4>
+<ul>
+ <li>Comprar el activo barato, transformarlo en el otro y venderlo al precio mayor.</li>
+ <li>Comprar en un mercado y vender en corto en el otro, esperando que los precios converjan. <b>Requisito</b>: poder estar largo y corto en los dos activos.</li>
+</ul>
+<h4>Dónde puede darse</h4>
+<ul>
+ <li>Acciones listadas en varios mercados: la acción local frente a su ADR.</li>
+ <li>Un ETF frente al portafolio de acciones que lo componen.</li>
+ <li>Futuros, forwards y swaps frente a sus subyacentes (Unidad 6).</li>
+ <li>Triangulación de monedas: USD/COP, EUR/USD y EUR/COP deben ser coherentes entre sí.</li>
+</ul>
+<h4>Ejemplo resuelto</h4>
+<p>Compras 4.000 preferenciales en Colombia a $38.000 (152.000.000 pesos) y vendes en corto 1.000 ADR a US$38,50, que con una TRM de $4.000 son 154.000.000 pesos. Los 1.000 ADR equivalen exactamente a las 4.000 acciones, porque cada ADR son 4 acciones. Qué pasa si los precios convergen:</p>
+<div class="scroll"><table>
+ <tr><th>Convergen en</th><th>Pata larga (local)</th><th>Pata corta (ADR)</th><th>Total</th></tr>
+ <tr><td class="r">$36.000 (ADR en US$36,00)</td><td class="r">−8.000.000</td><td class="r">+10.000.000</td><td class="r"><b>+2.000.000</b></td></tr>
+ <tr><td class="r">$40.000 (ADR en US$40,00)</td><td class="r">+8.000.000</td><td class="r">−6.000.000</td><td class="r"><b>+2.000.000</b></td></tr>
+</table></div>
+<p class="small">Pesos, con la TRM fija en $4.000 y sin costos.</p>
+<p>Para la pregunta inicial: no. Lo que una pata pierde, la otra lo gana, y siempre queda la brecha inicial: $500 por acción × 4.000 = <b>2.000.000 pesos</b>. Como dice la clase: no importa dónde converjan los precios, siempre se gana cuando convergen.</p>
+<div class="formula m"><math display="block"><mtext>Ganancia</mtext><mo>=</mo><mi>N</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mrow><mo stretchy="false">(</mo><msub><mi>P</mi><mrow><mtext>caro</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msub><mi>P</mi><mrow><mtext>barato</mtext></mrow></msub><mo stretchy="false">)</mo></mrow></math><span class="fn">Si los precios convergen, por cualquier nivel</span></div>
+</div>
+<div class="lab" data-lab="conv"></div>
+<div class="ej" data-e="e-conv"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p1"></div>
+
+<!-- ===================== PARTE 2 ===================== -->
+<div class="part"></div>
+<h2 id="u3g1-p2" data-nav="2. Arbitraje con ADR">2. Arbitraje con ADR en la práctica</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">El ADR de Ecopetrol vale US$9,60 y la acción en la BVC, $1.950. Con la TRM en $4.000, ¿cuál está más barata?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Comparas directamente 9,60 × 4.000 con 1.950? ¿Qué te falta?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Un ADR representa un número fijo de acciones locales (Unidad 1, Guía 1). Para compararlo con la acción local hay que pasarlo a pesos y dividirlo por el multiplicador:</p>
+<div class="formula m"><math display="block"><msub><mi>P</mi><mrow><mtext>eq</mtext></mrow></msub><mo>=</mo><msub><mi>P</mi><mrow><mtext>ADR</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mfrac><mrow><mtext>TRM</mtext></mrow><mrow><mi>k</mi></mrow></mfrac></math><span class="fn">Precio equivalente del ADR, en pesos por acción local</span></div>
+<p>Con Ecopetrol (<i>k</i> = 20): 9,60 × 4.000/20 = <b>$1.920</b> por acción. La acción local vale $1.950, así que el ADR está −1,5% más barato: comprarías el ADR y venderías en corto la acción local (con una TTV). Sin dividir por 20, el ADR parecería valer $38.400 por acción y concluirías lo contrario.</p>
+<div class="atento"><div class="lbl">Un detalle para el lector atento</div><p>La clase lo advierte en el gráfico de Bloomberg de Ecopetrol: sin corregir el multiplicador, el ADR parece valer 20 veces más que la acción. Con el multiplicador corregido, la brecha oscila alrededor de cero, y sus desviaciones son la oportunidad. Los precios de esta parte son ilustrativos: el multiplicador de cada ADR puede cambiar en el tiempo, y conviene verificarlo en la ficha del programa de ADR antes de operar.</p></div>
+<h4>Los obstáculos</h4>
+<p>En la práctica el arbitraje con ADR deja de ser «sin riesgo» por varias razones:</p>
+<ul>
+ <li><b>Riesgo cambiario</b>: si la venta del ADR queda en dólares y la TRM cae de $4.000 a $3.900 antes de cerrar, en el ejemplo de la parte 1 la ganancia de 2 millones se convierte en una pérdida de −1.850.000 pesos. Hay que cubrir la TRM o cerrar rápido.</li>
+ <li><b>Horarios</b>: los dos mercados deben estar abiertos a la vez para operar las dos patas al mismo precio.</li>
+ <li><b>Costos</b>: comisiones en dos mercados, el spread de la TRM y el costo de la TTV o del préstamo de los ADR.</li>
+ <li><b>Venta en corto</b>: no siempre hay acciones disponibles para prestar, y la contraparte exige garantías (Unidad 2, Guía 1).</li>
+ <li><b>Liquidez</b>: el libro de la acción local puede no tener profundidad para el tamaño que necesitas.</li>
+ <li><b>Conversión</b>: transformar acciones en ADR o al revés toma tiempo y tiene costos de custodia.</li>
+</ul>
+<p>Por eso las brechas pequeñas persisten: muchas veces no alcanzan a pagar los costos y los riesgos.</p>
+</div>
+<div class="ej" data-e="e-adr"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p2"></div>
+<div class="prerev" data-pre="0"></div>
+
+<!-- ===================== PARTE 3 ===================== -->
+<div class="part"></div>
+<h2 id="u3g1-p3" data-nav="3. Cuasiarbitraje">3. Cuasiarbitraje</h2>
+<div class="time">Unos 35 minutos</div>
+<div class="q-lead">La preferencial de un emisor suele valer 97% de la ordinaria. Hoy vale 93%. ¿Es una oportunidad segura?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿La preferencial y la ordinaria dan exactamente los mismos flujos? ¿Qué podría hacer que la brecha no se cierre?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>El <b>cuasiarbitraje</b> (también llamado arbitraje especulativo, arbitraje estadístico o <i>pairs trading</i>) aplica el mismo principio, pero con activos <b>parecidos</b>, no iguales, en sus flujos de caja. Si sus precios se separan de forma relativa, se apuesta a que vuelvan a un valor histórico o teórico (<b>reversión a la media</b>) en cierto plazo. Dónde se da, según la clase:</p>
+<ul>
+ <li>La acción ordinaria frente a la preferencial del mismo emisor: Cementos Argos frente a su preferencial.</li>
+ <li>Una holding frente al conjunto de sus subsidiarias: Grupo Sura, Grupo Argos.</li>
+ <li>Empresas parecidas de una industria: Coca-Cola frente a Pepsi.</li>
+</ul>
+<h4>¿Cuándo es anormal la brecha?</h4>
+<p>Una forma común es la <b>puntuación z</b> de la razón entre los precios: cuántas desviaciones estándar se aleja de su promedio histórico.</p>
+<div class="formula m"><math display="block"><mi>z</mi><mo>=</mo><mfrac><mrow><mi>ρ</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>ρ̄</mi></mrow><mrow><msub><mi>σ</mi><mrow><mi>ρ</mi></mrow></msub></mrow></mfrac></math><span class="fn">ρ: razón actual; ρ̄ y σρ: su promedio y su desviación histórica</span></div>
+<p>Con una razón promedio de 0,97, una desviación de 0,02 y una razón actual de 0,93: <i>z</i> = (0,93 − 0,97)/0,02 = <b>−2,0</b>. La preferencial está dos desviaciones más barata que lo normal: compras la preferencial y vendes la ordinaria, y deshaces cuando <i>z</i> vuelve cerca de cero. Un umbral usual de entrada es |<i>z</i>| ≥ 2.</p>
+<h4>Por qué no es arbitraje</h4>
+<p>Para la pregunta inicial: no es segura. <b>El plazo es incierto</b>, y existe el riesgo de que los precios no converjan, sino que se separen indefinidamente. La clase muestra tres límites con Bancolombia y Grupo Sura:</p>
+<ul>
+ <li><b>Liquidez</b>: en el intradía, las dos especies de Bancolombia no se mueven a la vez; si una tiene poco volumen, no puedes ejecutar las dos patas al precio que ves.</li>
+ <li><b>Riesgo de modelo por factores propios</b>: en Grupo Sura, hechos particulares del emisor cambiaron la tendencia de la brecha de forma abrupta.</li>
+ <li><b>Riesgo de modelo por cambios de mercado</b>: la especulación sobre posibles OPA en Bancolombia cambió la relación entre las especies, y quien apostaba a la reversión pudo perder mucho. Una OPA busca acciones con voto, así que favorece a la ordinaria frente a la preferencial.</li>
+</ul>
+</div>
+<div class="lab" data-lab="pares"></div>
+<div class="ej" data-e="e-z"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p3"></div>
+<div class="prerev" data-pre="1"></div>
+
+<h2 id="u3g1-control" data-nav="Punto de control">Punto de control</h2>
+<p>Vas en la mitad. Cuatro preguntas sobre las partes 1 a 3: si aciertas tres o más, sigue.</p>
+<div class="quiz" data-q="pc"></div>
+
+<!-- ===================== PARTE 4 ===================== -->
+<div class="part"></div>
+<h2 id="u3g1-p4" data-nav="4. Pares estructural">4. Pares estructural sin venta en corto</h2>
+<div class="time">Unos 25 minutos</div>
+<div class="q-lead">Tienes 10.000 preferenciales de AAA como inversión de largo plazo. No puedes vender en corto. La preferencial suele valer 5% más que la común, y hoy vale 10% más. ¿Puedes aprovecharlo?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>¿Y si vendes lo que ya tienes, la especie cara, y compras la barata?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Es el ejemplo de la clase. La posición estructural (de largo plazo) está en la preferencial. Cuando la brecha se amplía, se cambia de especie; cuando vuelve a lo normal, se regresa, <b>sin saber en qué nivel de precios</b> ocurrirá.</p>
+<ol>
+ <li><b>Abrir</b>: vendes tus 10.000 preferenciales a $22.000 y con ese dinero compras comunes a $20.000: 10.000 × 22.000/20.000 = <b>11.000 comunes</b>.</li>
+ <li><b>Cerrar</b>: cuando la preferencial vuelve a valer 5% más (<i>P</i><sub>pref</sub> = 1,05 × <i>P</i><sub>com</sub>), vendes las comunes y compras preferenciales: 11.000 × <i>P</i><sub>com</sub>/(1,05 × <i>P</i><sub>com</sub>) = <b>10.476 preferenciales</b>.</li>
+</ol>
+<div class="formula m"><math display="block"><msub><mi>N</mi><mrow><mtext>final</mtext></mrow></msub><mo>=</mo><mi>N</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mfrac><mrow><msub><mi>P</mi><mrow><mtext>pref</mtext></mrow></msub></mrow><mrow><msub><mi>P</mi><mrow><mtext>com</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msub><mi>k</mi><mrow><mtext>normal</mtext></mrow></msub></mrow></mfrac></math><span class="fn">k normal: la razón usual entre las dos especies (1,05)</span></div>
+<p>Pasaste de 10.000 a 10.476 preferenciales: <b>476 acciones más (4,76%)</b>, sin importar si al cerrar la acción vale $15.000 o $30.000. El precio de cierre no aparece en la cuenta: se cancela.</p>
+<p>El riesgo sigue siendo el de la parte 3: que la brecha no se cierre o siga ampliándose. Mientras tanto, tienes la especie que no querías (por ejemplo, la común, con distinto dividendo). Pero no hay venta en corto, ni garantías, ni llamado al margen: es la versión del cuasiarbitraje al alcance de un inversionista de largo plazo.</p>
+</div>
+<div class="ej" data-e="e-estr"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p4"></div>
+<div class="prerev" data-pre="2"></div>
+
+<!-- ===================== PARTE 5 ===================== -->
+<div class="part"></div>
+<h2 id="u3g1-p5" data-nav="5. Beta neutral">5. Estrategia beta neutral</h2>
+<div class="time">Unos 30 minutos</div>
+<div class="q-lead">Dos bancos tienen precios muy relacionados. El banco X tiene beta 0,80 y el Y, 1,20. Si vendes 10 millones de Y y compras 10 millones de X, ¿quedas protegido si el mercado cae 10%?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Si el mercado cae 10%, ¿cuánto cae cada banco según su beta? ¿Se compensan las dos patas?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo</div>
+<p>Una estrategia de pares sigue expuesta al mercado si las dos acciones no reaccionan igual a él. Las estrategias <b>beta neutral</b> compensan el riesgo de mercado: estás largo en un activo y corto en otro, en cantidades tales que el riesgo sistemático sea cercano a cero (la beta mide ese riesgo; Unidad 2, Guía 2, parte 4).</p>
+<p>Si el mercado rinde <i>R</i><sub>M</sub>, cada acción se mueve en promedio <i>β</i> × <i>R</i><sub>M</sub>. Para que el portafolio no cambie, la exposición de las dos patas debe ser igual:</p>
+<div class="formula m"><math display="block"><msub><mi>V</mi><mrow><mtext>largo</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msub><mi>β</mi><mrow><mtext>largo</mtext></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mtext>corto</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msub><mi>β</mi><mrow><mtext>corto</mtext></mrow></msub></math><math display="block"><msub><mi>V</mi><mrow><mtext>largo</mtext></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mtext>corto</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mfrac><mrow><msub><mi>β</mi><mrow><mtext>corto</mtext></mrow></msub></mrow><mrow><msub><mi>β</mi><mrow><mtext>largo</mtext></mrow></msub></mrow></mfrac></math><span class="fn">Condición de beta neutral</span></div>
+<h4>Ejemplo resuelto (el de la clase)</h4>
+<p>Por cada 10 millones que vendas del banco Y (beta 1,20), compras 10 × 1,20/0,80 = <b>15 millones</b> del banco X (beta 0,80). El valor neto inicial del portafolio es 15 − 10 = <b>5 millones</b>. La prueba: si el mercado rinde <i>R</i><sub>M</sub>, el portafolio cambia 15 × 0,80 <i>R</i><sub>M</sub> − 10 × 1,20 <i>R</i><sub>M</sub> = 12 <i>R</i><sub>M</sub> − 12 <i>R</i><sub>M</sub> = 0.</p>
+<p>Para la pregunta inicial: no. Con 10 y 10 millones, si el mercado cae 10%, X cae 8% (−0,8 millones) e Y cae 12% (el corto gana 1,2 millones): ganas 0,4 millones por un movimiento del mercado, y habrías perdido lo mismo si subiera. Igualar pesos no es igualar riesgo.</p>
+<div class="atento"><div class="lbl">Un detalle para el lector atento</div><p>La diapositiva dice que por cada 10 millones vendidos del banco X se compran 15 millones del banco Y. Con esas etiquetas la cuenta no da cero: 15 × 1,20 − 10 × 0,80 = 10 millones de exposición por cada punto del mercado. La prueba de la misma diapositiva (15 × 0,80 − 10 × 1,20 = 0) solo funciona al revés: se compran 15 del banco X (beta baja) y se venden 10 del Y (beta alta). Si se venden 10 millones de X, lo que corresponde comprar del Y es 10 × 0,80/1,20 = 6,67 millones.</p></div>
+<p>Lo que queda después de neutralizar la beta es la apuesta pura a la brecha entre los dos bancos: su parte idiosincrática. Si la beta está mal estimada (es inestable con pocos datos), queda algo de riesgo de mercado sin cubrir.</p>
+<div class="en-juego"><div class="lbl">En el juego</div><p>Riskbusters no hizo estrategias de pares; para el riesgo de mercado usó una put sobre el SPY. Al evaluar el desempeño, el equipo calculó el alfa con la beta teórica de 0,71, porque la beta estimada con los pocos días del juego salía entre 0,07 y 0,27, muy inestable. Es el mismo problema que enfrenta una estrategia beta neutral: con una beta mal estimada, la cobertura queda corta o larga.</p></div>
+</div>
+<div class="lab" data-lab="beta"></div>
+<div class="ej" data-e="e-beta"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p5"></div>
+<div class="prerev" data-pre="3"></div>
+
+<!-- ===================== CIERRE ===================== -->
+<h2 id="u3g1-receta" data-nav="Receta">La receta</h2>
+<ol>
+ <li><b>Pon los dos precios en la misma unidad</b>: pesos por acción local (<i>P</i><sub>ADR</sub> × TRM/<i>k</i>).</li>
+ <li><b>Compra el barato y vende el caro</b> en cantidades equivalentes. Si son iguales (arbitraje puro), ganas la brecha cuando converjan, a cualquier nivel.</li>
+ <li><b>Revisa los obstáculos</b>: TRM, horarios, costos, disponibilidad para vender en corto y liquidez. Si se comen la brecha, no hay oportunidad.</li>
+ <li><b>Si los activos solo se parecen</b>, mide la brecha con la puntuación z, define cuándo entras y cuándo sales, y acepta que puede no cerrarse.</li>
+ <li><b>Sin venta en corto</b>, cambia de especie y regresa cuando la brecha se normalice: ganas acciones.</li>
+ <li><b>Para neutralizar el mercado</b>, iguala <i>V</i> × <i>β</i> en las dos patas.</li>
+</ol>
+
+<h2 id="u3g1-formulas" data-nav="Fórmulas">Fórmulas</h2>
+<div class="scroll"><table class="form">
+<tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>Ganancia</mtext><mo>=</mo><mi>N</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mrow><mo stretchy="false">(</mo><msub><mi>P</mi><mrow><mtext>caro</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msub><mi>P</mi><mrow><mtext>barato</mtext></mrow></msub><mo stretchy="false">)</mo></mrow></math></td><td>Ganancia de un arbitraje puro si los precios convergen</td><td>4.000 × 500 = 2.000.000</td><td><a href="#u3g1-p1">1.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msub><mi>P</mi><mrow><mtext>eq</mtext></mrow></msub><mo>=</mo><msub><mi>P</mi><mrow><mtext>ADR</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mfrac><mrow><mtext>TRM</mtext></mrow><mrow><mi>k</mi></mrow></mfrac></math></td><td>Precio equivalente del ADR en pesos por acción</td><td>9,60 × 4.000/20 = $1.920</td><td><a href="#u3g1-p2">2.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>z</mi><mo>=</mo><mfrac><mrow><mi>ρ</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>ρ̄</mi></mrow><mrow><msub><mi>σ</mi><mrow><mi>ρ</mi></mrow></msub></mrow></mfrac></math></td><td>Qué tan anormal es la brecha del par</td><td>(0,93 − 0,97)/0,02 = −2,0</td><td><a href="#u3g1-p3">3.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msub><mi>N</mi><mrow><mtext>final</mtext></mrow></msub><mo>=</mo><mi>N</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mfrac><mrow><msub><mi>P</mi><mrow><mtext>pref</mtext></mrow></msub></mrow><mrow><msub><mi>P</mi><mrow><mtext>com</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msub><mi>k</mi><mrow><mtext>normal</mtext></mrow></msub></mrow></mfrac></math></td><td>Acciones al cerrar un pares estructural</td><td>10.000 × 1,10/1,05 = 10.476</td><td><a href="#u3g1-p4">4.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msub><mi>V</mi><mrow><mtext>largo</mtext></mrow></msub><mo>=</mo><msub><mi>V</mi><mrow><mtext>corto</mtext></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mfrac><mrow><msub><mi>β</mi><mrow><mtext>corto</mtext></mrow></msub></mrow><mrow><msub><mi>β</mi><mrow><mtext>largo</mtext></mrow></msub></mrow></mfrac></math></td><td>Monto largo de una posición beta neutral</td><td>10 × 1,20/0,80 = 15 millones</td><td><a href="#u3g1-p5">5.1</a></td></tr>
+</table></div>
+
+<h2 id="u3g1-dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
+<p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
+<div class="quiz" data-q="dom"></div>
+
+<h2 id="u3g1-abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
+<p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>
+<div class="ab" data-a="0"></div>
+<div class="ab" data-a="1"></div>
+<div class="ab" data-a="2"></div>
+
+<h2 id="u3g1-prof" data-nav="Profundización">Profundización · Lecturas para ir más allá</h2>
+<ul>
+ <li>BKM, cap. 11 (The Efficient Market Hypothesis): por qué las anomalías persisten cuando arbitrarlas es costoso o riesgoso.</li>
+ <li>BKM, cap. 8 (Index Models): cómo se estima la beta y por qué es inestable con pocos datos.</li>
+ <li>Gatev, Goetzmann y Rouwenhorst (2006), «Pairs Trading: Performance of a Relative-Value Arbitrage Rule», <i>Review of Financial Studies</i>: el estudio clásico de la estrategia de pares con datos de EE. UU.</li>
+</ul>
+
+<h2 id="u3g1-bib" data-nav="Bibliografía">Bibliografía</h2>
+<ul>
+ <li>Restrepo, J. (2026). <i>Mercados Financieros</i>, clase 3b. Notas de clase, MFAC, Universidad EAFIT.</li>
+ <li>Bodie, Z., Kane, A. y Marcus, A. J. (2018). <i>Investments</i> (11.ª ed.), caps. 3, 8 y 11. McGraw-Hill.</li>
+</ul>
+<div class="navp"><a href="#u2g2">← Unidad 2 · Guía 2</a><a href="#u3g2">Unidad 3 · Guía 2 →</a></div>
