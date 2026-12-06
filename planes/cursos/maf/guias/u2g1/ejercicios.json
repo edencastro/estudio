@@ -1,0 +1,259 @@
+[
+ {
+  "id": "e-geo",
+  "parte": "p1",
+  "titulo": "Ahora tú · Media geométrica",
+  "enun": "Un fondo rindió {a|pct1}, {b|pct1} y {c|pct1} en tres años. ¿Cuál fue su rentabilidad geométrica anual?",
+  "params": {
+   "a": {
+    "de": [
+     -0.25,
+     0.35
+    ],
+    "paso": 0.01
+   },
+   "b": {
+    "de": [
+     -0.25,
+     0.35
+    ],
+    "paso": 0.01
+   },
+   "c": {
+    "de": [
+     -0.25,
+     0.35
+    ],
+    "paso": 0.01
+   }
+  },
+  "base": {
+   "a": 0.2,
+   "b": -0.1,
+   "c": 0.15
+  },
+  "calc": {
+   "prod": "(1+a)*(1+b)*(1+c)",
+   "g": "prod**(1/3)-1",
+   "ar": "(a+b+c)/3"
+  },
+  "resp": "g",
+  "fmt": "pct2",
+  "pasos": [
+   "Se multiplican los factores de crecimiento: (1 + {a|pct1}) × (1 + {b|pct1}) × (1 + {c|pct1}) = {prod|n4}.",
+   "Se saca la raíz cúbica, porque son tres años: {prod|n4}<sup>1/3</sup>.",
+   "Geométrica = <b>{g|pct2}</b> anual, frente a una media aritmética de {ar|pct2}."
+  ]
+ },
+ {
+  "id": "e-desv",
+  "parte": "p2",
+  "titulo": "Ahora tú · Desviación estándar muestral",
+  "enun": "Cuatro retornos mensuales: {x1|pct1}, {x2|pct1}, {x3|pct1} y {x4|pct1}. ¿Cuál es su desviación estándar muestral?",
+  "params": {
+   "x1": {
+    "de": [
+     -0.08,
+     0.1
+    ],
+    "paso": 0.005
+   },
+   "x2": {
+    "de": [
+     -0.08,
+     0.1
+    ],
+    "paso": 0.005
+   },
+   "x3": {
+    "de": [
+     -0.08,
+     0.1
+    ],
+    "paso": 0.005
+   },
+   "x4": {
+    "de": [
+     -0.08,
+     0.1
+    ],
+    "paso": 0.005
+   }
+  },
+  "base": {
+   "x1": 0.02,
+   "x2": 0.04,
+   "x3": -0.01,
+   "x4": 0.03
+  },
+  "calc": {
+   "m": "(x1+x2+x3+x4)/4",
+   "ss": "(x1-m)**2+(x2-m)**2+(x3-m)**2+(x4-m)**2",
+   "v": "ss/3",
+   "s": "Math.sqrt(ss/3)"
+  },
+  "si": "s>0.002",
+  "resp": "s",
+  "fmt": "pct2",
+  "pasos": [
+   "Media: ({x1|pct1} + {x2|pct1} + {x3|pct1} + {x4|pct1})/4 = {m|pct3}.",
+   "Suma de las desviaciones al cuadrado: {ss|n4}; dividida por n − 1 = 3 da la varianza, {v|n4}.",
+   "Desviación: √{v|n4} = <b>{s|pct2}</b>."
+  ]
+ },
+ {
+  "id": "e-cv",
+  "parte": "p3",
+  "titulo": "Ahora tú · Coeficiente de variación",
+  "enun": "El activo A tiene media anual de {ma|pct1} y volatilidad de {sa|pct1}; el B, media de {mb|pct1} y volatilidad de {sb|pct1}. ¿Cuál es el CV del activo con más riesgo por unidad de retorno?",
+  "params": {
+   "ma": {
+    "de": [
+     0.03,
+     0.2
+    ],
+    "paso": 0.005
+   },
+   "sa": {
+    "de": [
+     0.05,
+     0.45
+    ],
+    "paso": 0.01
+   },
+   "mb": {
+    "de": [
+     0.03,
+     0.2
+    ],
+    "paso": 0.005
+   },
+   "sb": {
+    "de": [
+     0.05,
+     0.45
+    ],
+    "paso": 0.01
+   }
+  },
+  "base": {
+   "ma": 0.08,
+   "sa": 0.12,
+   "mb": 0.15,
+   "sb": 0.18
+  },
+  "calc": {
+   "cva": "sa/ma",
+   "cvb": "sb/mb",
+   "cvx": "Math.max(sa/ma,sb/mb)"
+  },
+  "texto": {
+   "cual": "sa/ma>sb/mb?'A':'B'"
+  },
+  "si": "Math.abs(sa/ma-sb/mb)>0.05",
+  "resp": "cvx",
+  "fmt": "n2",
+  "tol": 0.003,
+  "pasos": [
+   "CV de A: {sa|pct1}/{ma|pct1} = {cva|n2}.",
+   "CV de B: {sb|pct1}/{mb|pct1} = {cvb|n2}.",
+   "El más riesgoso por unidad de retorno es {cual}, con CV = <b>{cvx|n2}</b>."
+  ]
+ },
+ {
+  "id": "e-cheb",
+  "parte": "p4",
+  "titulo": "Ahora tú · Chebyshev",
+  "enun": "Unos retornos tienen media de {m|pct1} y desviación de {s|pct1}, y no sabes su forma. ¿Qué fracción mínima de ellos está entre {lo|pct1} y {hi|pct1}?",
+  "params": {
+   "m": {
+    "de": [
+     -0.01,
+     0.02
+    ],
+    "paso": 0.005
+   },
+   "s": {
+    "de": [
+     0.01,
+     0.05
+    ],
+    "paso": 0.005
+   },
+   "k": {
+    "lista": [
+     1.5,
+     2,
+     2.5,
+     3,
+     4
+    ]
+   }
+  },
+  "base": {
+   "m": 0.01,
+   "s": 0.03,
+   "k": 2
+  },
+  "calc": {
+   "lo": "m-k*s",
+   "hi": "m+k*s",
+   "cota": "1-1/(k*k)"
+  },
+  "resp": "cota",
+  "fmt": "pct2",
+  "pasos": [
+   "Distancia de cada extremo a la media, en desviaciones: ({hi|pct1} − {m|pct1})/{s|pct1} = {k|n1}.",
+   "Chebyshev: al menos 1 − 1/k² de los datos está a menos de k desviaciones.",
+   "1 − 1/{k|n1}² = <b>{cota|pct2}</b>, sin importar la forma de la distribución."
+  ]
+ },
+ {
+  "id": "e-z",
+  "parte": "p5",
+  "titulo": "Ahora tú · ¿Qué tan extremo fue ese día?",
+  "enun": "Un activo tiene retornos diarios con media de {m|pct3} y desviación de {s|pct2}. Un día cae {x|pct2}. ¿A cuántas desviaciones de la media está ese día?",
+  "params": {
+   "m": {
+    "de": [
+     0,
+     0.001
+    ],
+    "paso": 0.0001
+   },
+   "s": {
+    "de": [
+     0.008,
+     0.03
+    ],
+    "paso": 0.0005
+   },
+   "x": {
+    "de": [
+     -0.12,
+     -0.02
+    ],
+    "paso": 0.005
+   }
+  },
+  "base": {
+   "m": 0.0005,
+   "s": 0.0178,
+   "x": -0.097
+  },
+  "calc": {
+   "z": "Math.abs(x-m)/s"
+  },
+  "texto": {
+   "lect": "Math.abs(x-m)/s>3?'más allá de 3 desviaciones: con una normal sería rarísimo, pero con colas gruesas pasa':'dentro de 3 desviaciones: no es raro'"
+  },
+  "resp": "z",
+  "fmt": "n2",
+  "tol": 0.003,
+  "pasos": [
+   "Distancia a la media: |{x|pct2} − {m|pct3}|.",
+   "Se divide por la desviación: |{x|pct2} − {m|pct3}|/{s|pct2}.",
+   "z = <b>{z|n2}</b> desviaciones: {lect}."
+  ]
+ }
+]

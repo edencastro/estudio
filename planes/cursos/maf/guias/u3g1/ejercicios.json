@@ -1,0 +1,71 @@
+[
+ {
+  "id": "e-punto", "parte": "p1", "titulo": "Ahora tú · Retorno con producto punto",
+  "enun": "Inviertes {w1|pct0} en MSFT, {w2|pct0} en JPM y el resto en CVX. Sus retornos esperados son {m1|pct1}, {m2|pct1} y {m3|pct1}. ¿Cuánto vale w′μ?",
+  "params": {"w1": {"de": [0.1, 0.7], "paso": 0.05}, "w2": {"de": [0.1, 0.6], "paso": 0.05}, "m1": {"de": [0.05, 0.3], "paso": 0.005}, "m2": {"de": [0.05, 0.3], "paso": 0.005}, "m3": {"de": [0.03, 0.2], "paso": 0.005}},
+  "base": {"w1": 0.5, "w2": 0.3, "m1": 0.14, "m2": 0.3, "m3": 0.1},
+  "calc": {"w3": "1-w1-w2", "t1": "w1*m1", "t2": "w2*m2", "t3": "(1-w1-w2)*m3", "rp": "w1*m1+w2*m2+(1-w1-w2)*m3"},
+  "si": "w1+w2<=0.9",
+  "resp": "rp", "fmt": "pct2", "tol": 0.0002,
+  "pasos": [
+   "El peso de CVX sale del presupuesto: 1 − {w1|pct0} − {w2|pct0} = {w3|pct0}.",
+   "Producto punto término a término: {t1|pct2} + {t2|pct2} + {t3|pct2}.",
+   "w′μ = <b>{rp|pct2}</b>."
+  ]
+ },
+ {
+  "id": "e-rango", "parte": "p2", "titulo": "Ahora tú · ¿El fondo es combinación del bono y la acción?",
+  "enun": "En el mercado de la guía, el bono paga (1, 1, 1) y la acción (60, 100, 140). Un fondo paga ({f1|n0}, {f2|n0}, {f3|n0}). Si es una combinación de a bonos y b acciones, ¿cuántas acciones b tiene?",
+  "params": {"a": {"de": [10, 80], "paso": 5}, "b": {"de": [0.1, 1.5], "paso": 0.05}},
+  "base": {"a": 50, "b": 0.5},
+  "calc": {"f1": "a+60*b", "f2": "a+100*b", "f3": "a+140*b", "bb": "(a+140*b-(a+60*b))/80", "aa": "a+60*b-60*(a+140*b-(a+60*b))/80"},
+  "resp": "bb", "fmt": "n2", "tol": 0.01,
+  "pasos": [
+   "Plantea a + 60b = {f1|n0} y a + 140b = {f3|n0}. Restando: 80b = {f3|n0} − {f1|n0}.",
+   "b = <b>{bb|n2}</b> acciones, y a = {f1|n0} − 60 × {bb|n2} = {aa|n2} bonos.",
+   "Verifica el estado normal: {aa|n2} + 100 × {bb|n2} = {f2|n0}. Las tres ecuaciones se cumplen: el fondo es combinación lineal y no aumenta el rango."
+  ]
+ },
+ {
+  "id": "e-wsw", "parte": "p3", "titulo": "Ahora tú · Varianza como w′Σw",
+  "enun": "Σ = [[{s11|n4}, {s12|n4}], [{s12|n4}, {s22|n4}]] y los pesos son ({w|n2}; {w2|n2}). Calcula primero Σw y luego w′Σw.",
+  "params": {"s11": {"de": [0.02, 0.1], "paso": 0.005}, "s22": {"de": [0.02, 0.1], "paso": 0.005}, "s12": {"de": [-0.02, 0.03], "paso": 0.0025}, "w": {"de": [0.1, 0.9], "paso": 0.05}},
+  "base": {"s11": 0.075, "s22": 0.055, "s12": 0.0175, "w": 0.5},
+  "calc": {"w2": "1-w", "a1": "s11*w+s12*(1-w)", "a2": "s12*w+s22*(1-w)", "vp": "w*(s11*w+s12*(1-w))+(1-w)*(s12*w+s22*(1-w))", "sd": "Math.sqrt(w*(s11*w+s12*(1-w))+(1-w)*(s12*w+s22*(1-w)))"},
+  "si": "s12*s12<s11*s22",
+  "resp": "vp", "fmt": "n4", "tol": 0.00006,
+  "pasos": [
+   "Σw = ({s11|n4} × {w|n2} + {s12|n4} × {w2|n2}; {s12|n4} × {w|n2} + {s22|n4} × {w2|n2}) = ({a1|n4}; {a2|n4}).",
+   "w′(Σw) = {w|n2} × {a1|n4} + {w2|n2} × {a2|n4} = <b>{vp|n4}</b>.",
+   "La volatilidad es √{vp|n4} = {sd|pct2}."
+  ]
+ },
+ {
+  "id": "e-det", "parte": "p4", "titulo": "Ahora tú · Inversa y mínima varianza",
+  "enun": "Σ = [[{a|n4}, {b|n4}], [{b|n4}, {d|n4}]]. Calcula el determinante, la inversa y el peso del activo 1 en la cartera de mínima varianza, Σ⁻¹1 normalizado.",
+  "params": {"a": {"de": [0.02, 0.1], "paso": 0.005}, "d": {"de": [0.02, 0.1], "paso": 0.005}, "b": {"de": [-0.02, 0.03], "paso": 0.0025}},
+  "base": {"a": 0.075, "d": 0.055, "b": 0.0175},
+  "calc": {"det": "a*d-b*b", "j11": "d/(a*d-b*b)", "j12": "-b/(a*d-b*b)", "j22": "a/(a*d-b*b)", "r1": "(d-b)/(a*d-b*b)", "r2": "(a-b)/(a*d-b*b)", "wm": "(d-b)/(a+d-2*b)"},
+  "si": "a*d-b*b>0.0004",
+  "resp": "wm", "fmt": "pct1", "tol": 0.002,
+  "pasos": [
+   "det Σ = {a|n4} × {d|n4} − {b|n4}² = {det|n4}.",
+   "Σ⁻¹ = [[{j11|n2}, {j12|n2}], [{j12|n2}, {j22|n2}]]. Sumando cada fila, Σ⁻¹1 = ({r1|n2}; {r2|n2}).",
+   "Normalizando para que sumen 1: w₁ = {r1|n2}/({r1|n2} + {r2|n2}) = <b>{wm|pct1}</b>."
+  ]
+ },
+ {
+  "id": "e-replica", "parte": "p5", "titulo": "Ahora tú · Replicar y valorar en dos estados",
+  "enun": "Un bono paga (1, 1) y cuesta {pb|n2}. Una acción paga ({lo|n0}, {hi|n0}) y cuesta {pa|n2}. ¿Cuánto vale un producto que paga ({y1|n0}, {y2|n0})?",
+  "params": {"pb": {"de": [0.9, 0.99], "paso": 0.01}, "lo": {"de": [40, 90], "paso": 5}, "hi": {"de": [110, 180], "paso": 5}, "pa": {"de": [70, 110], "paso": 1}, "y1": {"de": [50, 150], "paso": 5}, "y2": {"de": [50, 250], "paso": 5}},
+  "base": {"pb": 0.95, "lo": 60, "hi": 140, "pa": 95, "y1": 90, "y2": 130},
+  "calc": {"x2": "(y2-y1)/(hi-lo)", "x1": "y1-lo*(y2-y1)/(hi-lo)", "v": "(y1-lo*(y2-y1)/(hi-lo))*pb+(y2-y1)/(hi-lo)*pa"},
+  "si": "pa>pb*lo+0.5 && pa<pb*hi-0.5",
+  "resp": "v", "fmt": "n2", "tol": 0.02,
+  "pasos": [
+   "Sistema: x₁ + {lo|n0}x₂ = {y1|n0} y x₁ + {hi|n0}x₂ = {y2|n0}. Restando: x₂ = ({y2|n0} − {y1|n0})/({hi|n0} − {lo|n0}) = {x2|n4} acciones.",
+   "x₁ = {y1|n0} − {lo|n0} × {x2|n4} = {x1|n2} bonos (si es negativo, es deuda).",
+   "Precio = {x1|n2} × {pb|n2} + {x2|n4} × {pa|n2} = <b>{v|n2}</b>."
+  ]
+ }
+]

@@ -1,0 +1,754 @@
+{
+ "cal": [
+  {
+   "q": "Una acción tiene covarianza de 0,03 con el mercado y el mercado tiene varianza de 0,02. ¿Cuál es su beta?",
+   "o": [
+    [
+     "1,50",
+     1,
+     "Correcto: β = Cov/Var = 0,03/0,02 = 1,50 (Unidad 2, Guía 3, parte 3)."
+    ],
+    [
+     "0,67",
+     0,
+     "Dividiste al revés: la beta es Cov/Var del mercado (Unidad 2, Guía 3, parte 3)."
+    ],
+    [
+     "0,03",
+     0,
+     "Esa es la covarianza; falta dividir por la varianza del mercado (Unidad 2, Guía 3, parte 3)."
+    ]
+   ]
+  },
+  {
+   "q": "Calculas la varianza de un portafolio de dos activos con correlación positiva y olvidas el término 2w₁w₂Cov. ¿Tu resultado cómo queda?",
+   "o": [
+    [
+     "Subestima el riesgo real",
+     1,
+     "Correcto: con covarianza positiva ese término suma (Unidad 2, Guía 3, parte 2)."
+    ],
+    [
+     "Sobrestima el riesgo real",
+     0,
+     "Sería así solo con covarianza negativa (Unidad 2, Guía 3, parte 2)."
+    ],
+    [
+     "Da igual: ese término es chico",
+     0,
+     "Con muchos activos, las covarianzas dominan la varianza (Unidad 2, Guía 3, parte 2)."
+    ]
+   ]
+  },
+  {
+   "q": "Pasas una serie de precios de miles de pesos a pesos (la multiplicas por 1.000). ¿Qué le pasa a su correlación con otra serie?",
+   "o": [
+    [
+     "No cambia: no depende de la escala",
+     1,
+     "Correcto: la covarianza se multiplica por 1.000 y la desviación también (Unidad 2, Guía 3, parte 1)."
+    ],
+    [
+     "Se multiplica por 1.000",
+     0,
+     "Eso le pasa a la covarianza, no a la correlación (Unidad 2, Guía 3, parte 1)."
+    ],
+    [
+     "Se divide por 1.000",
+     0,
+     "La correlación no tiene unidades: no cambia con la escala (Unidad 2, Guía 3, parte 1)."
+    ]
+   ]
+  },
+  {
+   "q": "Dos activos tienen la misma volatilidad y correlación de 0,3. ¿Cómo es el riesgo de un portafolio mitad y mitad?",
+   "o": [
+    [
+     "Menor que el de cada activo",
+     1,
+     "Correcto: con correlación menor que 1 hay diversificación (Unidad 2, Guía 3, parte 2)."
+    ],
+    [
+     "Igual al de cada activo",
+     0,
+     "Eso solo pasa con correlación 1 (Unidad 2, Guía 3, parte 2)."
+    ],
+    [
+     "Mayor que el de cada activo",
+     0,
+     "Mezclar activos con correlación menor que 1 nunca sube el riesgo por encima del promedio (Unidad 2, Guía 3, parte 2)."
+    ]
+   ]
+  }
+ ],
+ "pre": [
+  {
+   "q": "Tienes un bono, una acción y un fondo que es mitad bono y mitad acción. Comparado con tener solo el bono y la acción, ¿qué pagos nuevos puedes construir?",
+   "o": [
+    [
+     "Ninguno: el fondo ya era construible",
+     1,
+     "Bien razonado."
+    ],
+    [
+     "Uno más, porque hay un activo más",
+     0,
+     "Un activo más no siempre agrega algo."
+    ],
+    [
+     "El triple de combinaciones",
+     0,
+     "El fondo no es un activo distinto de verdad."
+    ]
+   ],
+   "w": "Ninguno: el fondo es combinación lineal del bono y la acción, así que el rango no cambia. Lo explica la <a href='#u3g1-p2'>parte 2</a>."
+  },
+  {
+   "q": "Reordenas la matriz de covarianzas poniendo JPM primero, y reordenas igual el vector de pesos. ¿Qué pasa con la varianza del portafolio?",
+   "o": [
+    [
+     "No cambia, es la misma",
+     1,
+     "Bien razonado."
+    ],
+    [
+     "Cambia un poco el resultado",
+     0,
+     "El orden de los activos no altera el riesgo."
+    ],
+    [
+     "Ya no se puede calcular",
+     0,
+     "Sí se puede, si pesos y matriz siguen el mismo orden."
+    ]
+   ],
+   "w": "No cambia: w′Σw suma los mismos nueve términos en otro orden. Lo que sí importa es que pesos y matriz usen el mismo orden. Lo explica la <a href='#u3g1-p3'>parte 3</a>."
+  },
+  {
+   "q": "Dos activos tienen la misma volatilidad y correlación exactamente 1. ¿Puedes calcular sus pesos de mínima varianza con la fórmula que usa Σ⁻¹?",
+   "o": [
+    [
+     "No: Σ no tiene inversa",
+     1,
+     "Bien razonado."
+    ],
+    [
+     "Sí: sale mitad y mitad",
+     0,
+     "La fórmula necesita la inversa."
+    ],
+    [
+     "Sí: todo en uno de los dos",
+     0,
+     "La fórmula necesita la inversa."
+    ]
+   ],
+   "w": "No: con correlación 1 y la misma volatilidad, las dos filas de Σ son iguales, el determinante es cero y no existe Σ⁻¹. Cualquier mezcla tiene el mismo riesgo. Lo explica la <a href='#u3g1-p4'>parte 4</a>."
+  },
+  {
+   "q": "Un producto paga lo mismo que una cartera de bonos, acciones y calls. El producto cuesta 101 y la cartera 99. ¿Qué harías?",
+   "o": [
+    [
+     "Vendo el producto y compro la cartera",
+     1,
+     "Bien razonado."
+    ],
+    [
+     "Compro el producto y vendo la cartera",
+     0,
+     "Eso compra lo caro y vende lo barato."
+    ],
+    [
+     "Nada: dos de diferencia son ruido",
+     0,
+     "Con pagos idénticos, la diferencia es ganancia segura."
+    ]
+   ],
+   "w": "Vender el producto a 101 y comprar la réplica a 99 deja 2 hoy y ningún pago neto mañana: es arbitraje. Por eso el precio debe ser el costo de la réplica. Lo explica la <a href='#u3g1-p5'>parte 5</a>."
+  }
+ ],
+ "comp": {
+  "p1": [
+   {
+    "q": "Tienes pesos (0,6; 0,4) y retornos esperados (10%; 20%). ¿Cuánto vale w′μ?",
+    "o": [
+     [
+      "14%",
+      1,
+      "Correcto: 0,6 × 10% + 0,4 × 20% = 14% (parte 1)."
+     ],
+     [
+      "15%",
+      0,
+      "Ese es el promedio simple; cada retorno se pondera por su peso (parte 1)."
+     ],
+     [
+      "30%",
+      0,
+      "Sumaste los retornos; el producto punto los pondera (parte 1)."
+     ]
+    ]
+   },
+   {
+    "q": "Un vector de pesos es (0,7; 0,5; −0,2). ¿Es un portafolio que invierte todo el presupuesto?",
+    "o": [
+     [
+      "Sí: 1′w = 1, aunque haya una venta en corto",
+      1,
+      "Correcto: 0,7 + 0,5 − 0,2 = 1; el peso negativo es una venta en corto (parte 1)."
+     ],
+     [
+      "No: los pesos negativos no se permiten",
+      0,
+      "Se permiten: son ventas en corto. La restricción es que sumen 1 (parte 1)."
+     ],
+     [
+      "No: la norma del vector debe ser 1",
+      0,
+      "La norma mide concentración; el presupuesto es la suma 1′w (parte 1)."
+     ]
+    ]
+   }
+  ],
+  "p2": [
+   {
+    "q": "Agregas al mercado de la guía un activo que paga 2 en cada estado. ¿Cuál es el rango de [bono, acción, activo nuevo]?",
+    "o": [
+     [
+      "2: el nuevo son dos bonos",
+      1,
+      "Correcto: (2, 2, 2) = 2 × bono, así que no agrega dimensión (parte 2)."
+     ],
+     [
+      "3: es un activo distinto",
+      0,
+      "Tiene otro nombre, pero su pago es combinación del bono (parte 2)."
+     ],
+     [
+      "1: todos pagan igual",
+      0,
+      "La acción no paga igual en todos los estados: el rango es al menos 2 (parte 2)."
+     ]
+    ]
+   },
+   {
+    "q": "Tienes 10 acciones y agregas un ETF que es exactamente un portafolio de esas 10. ¿Qué le pasa al rango de la matriz de retornos?",
+    "o": [
+     [
+      "No cambia: el ETF es combinación de ellas",
+      1,
+      "Correcto: su columna es combinación lineal de las otras 10 (parte 2)."
+     ],
+     [
+      "Sube en uno: hay un activo más",
+      0,
+      "Una columna nueva solo sube el rango si es independiente (parte 2)."
+     ],
+     [
+      "Baja en uno: hay información repetida",
+      0,
+      "El rango nunca baja al agregar columnas (parte 2)."
+     ]
+    ]
+   }
+  ],
+  "p3": [
+   {
+    "q": "A es de 2 × 3 y B es de 3 × 4. ¿Qué dimensión tiene AB, y existe BA?",
+    "o": [
+     [
+      "2 × 4; BA no existe",
+      1,
+      "Correcto: (2 × 3)(3 × 4) = 2 × 4, y (3 × 4)(2 × 3) no encaja (parte 3)."
+     ],
+     [
+      "3 × 3; BA es 4 × 2",
+      0,
+      "La dimensión del producto sale de las filas de A y las columnas de B (parte 3)."
+     ],
+     [
+      "2 × 4; BA es 4 × 2",
+      0,
+      "BA pide que B tenga tantas columnas como filas tiene A: 4 frente a 2 (parte 3)."
+     ]
+    ]
+   },
+   {
+    "q": "Con pesos iguales, Σw del Caso 4 es ({{Sw1|n4}}; {{Sw2|n4}}; {{Sw3|n4}}). ¿Qué activo aporta más al riesgo del portafolio?",
+    "o": [
+     [
+      "MSFT: su covarianza con la cartera es mayor",
+      1,
+      "Correcto: con pesos iguales, el aporte de cada activo es proporcional a su componente de Σw (parte 3)."
+     ],
+     [
+      "JPM: es el que más rinde en el período",
+      0,
+      "El retorno no entra en el riesgo; mira Σw (parte 3)."
+     ],
+     [
+      "CVX: es el de menor covarianza",
+      0,
+      "Menor covarianza con la cartera significa que aporta menos (parte 3)."
+     ]
+    ]
+   }
+  ],
+  "p4": [
+   {
+    "q": "¿Cuánto vale el determinante de [[2, 1], [4, 2]] y qué implica?",
+    "o": [
+     [
+      "0: la matriz no tiene inversa",
+      1,
+      "Correcto: 2 × 2 − 1 × 4 = 0; la segunda fila es el doble de la primera (parte 4)."
+     ],
+     [
+      "8: la matriz es invertible",
+      0,
+      "Multiplicaste la diagonal y no restaste el producto cruzado (parte 4)."
+     ],
+     [
+      "4: la inversa lleva 1/4",
+      0,
+      "El determinante es ad − bc = 4 − 4 (parte 4)."
+     ]
+    ]
+   },
+   {
+    "q": "Tu matriz de covarianzas anuales tiene determinante de 0,0002. Un colega dice que está casi singular. ¿Qué respondes?",
+    "o": [
+     [
+      "No se sabe: el determinante depende de la escala",
+      1,
+      "Correcto: las covarianzas anuales son números chicos y su determinante también; para juzgar se usan los autovalores (parte 4)."
+     ],
+     [
+      "Tiene razón: está muy cerca de cero",
+      0,
+      "Un determinante chico no implica casi singular; depende de las unidades (parte 4)."
+     ],
+     [
+      "Está mal: es imposible un número tan bajo",
+      0,
+      "Es normal con covarianzas de este tamaño (parte 4)."
+     ]
+    ]
+   }
+  ],
+  "p5": [
+   {
+    "q": "En el mercado de la guía, el producto que paga (90, 100, 130) se vende a 97 y su réplica cuesta {{precio_obj|n0}}. ¿Qué harías?",
+    "o": [
+     [
+      "Compro el producto y vendo la réplica",
+      1,
+      "Correcto: pagas 97, recibes 99 y los pagos futuros se cancelan: 2 de ganancia segura (parte 5)."
+     ],
+     [
+      "Vendo el producto y compro la réplica",
+      0,
+      "Así vendes lo barato y compras lo caro: pierdes 2 (parte 5)."
+     ],
+     [
+      "Nada: el precio sin arbitraje es 97",
+      0,
+      "El precio sin arbitraje es el costo de la réplica, {{precio_obj|n0}} (parte 5)."
+     ]
+    ]
+   },
+   {
+    "q": "Con bono, acción y fondo (rango 2) quieres replicar el pago (0, 0, 40) de la call. ¿Qué te dice el sistema?",
+    "o": [
+     [
+      "No tiene solución: falta una dimensión",
+      1,
+      "Correcto: el pago de la call no está en el plano que generan esos activos (parte 5)."
+     ],
+     [
+      "Tiene una única solución exacta",
+      0,
+      "Para eso la matriz debería tener rango 3 (parte 5)."
+     ],
+     [
+      "Tiene infinitas soluciones exactas",
+      0,
+      "Habría infinitas si el pago sí estuviera en el plano (parte 5)."
+     ]
+    ]
+   }
+  ]
+ },
+ "pc": [
+  {
+   "q": "Pesos (0,5; 0,5) y retornos del día (2%; −1%). ¿Cuánto rindió el portafolio?",
+   "p": "p1",
+   "o": [
+    [
+     "0,5%",
+     1,
+     "Correcto: 0,5 × 2% + 0,5 × (−1%) = 0,5% (parte 1)."
+    ],
+    [
+     "1,5%",
+     0,
+     "Restaste mal el retorno negativo (parte 1)."
+    ],
+    [
+     "3,0%",
+     0,
+     "Sumaste los valores absolutos sin ponderar (parte 1)."
+    ]
+   ]
+  },
+  {
+   "q": "Tres activos pagan (1, 1, 1), (1, 2, 3) y (2, 3, 4) en tres estados. ¿Cuál es el rango?",
+   "p": "p2",
+   "o": [
+    [
+     "2: el tercero es la suma de los otros",
+     1,
+     "Correcto: (1, 1, 1) + (1, 2, 3) = (2, 3, 4) (parte 2)."
+    ],
+    [
+     "3: los tres pagos son distintos",
+     0,
+     "Distintos no es lo mismo que independientes (parte 2)."
+    ],
+    [
+     "1: todos crecen con el estado",
+     0,
+     "El bono no crece; el rango es al menos 2 (parte 2)."
+    ]
+   ]
+  },
+  {
+   "q": "Escribiste la varianza como wΣwᵀ con w como columna de 3 × 1. ¿Qué pasa al calcularla?",
+   "p": "p3",
+   "o": [
+    [
+     "Error: las dimensiones no encajan",
+     1,
+     "Correcto: (3 × 1)(3 × 3) no se puede multiplicar (parte 3)."
+    ],
+    [
+     "Da lo mismo que wᵀΣw",
+     0,
+     "El orden importa: el producto de matrices no es conmutativo (parte 3)."
+    ],
+    [
+     "Da una matriz de 3 × 3",
+     0,
+     "Ni siquiera llega a calcularse: las dimensiones no encajan (parte 3)."
+    ]
+   ]
+  },
+  {
+   "q": "Te pasan una «matriz de covarianzas» con el elemento (1, 2) igual a 0,02 y el (2, 1) igual a 0,03. ¿Qué concluyes?",
+   "p": "p3",
+   "o": [
+    [
+     "Tiene un error: Cov(X, Y) = Cov(Y, X)",
+     1,
+     "Correcto: una matriz de covarianzas es simétrica (parte 3)."
+    ],
+    [
+     "Nada raro: el orden de los activos importa",
+     0,
+     "La covarianza no depende del orden: la matriz debe ser simétrica (parte 3)."
+    ],
+    [
+     "Que X depende más de Y que Y de X",
+     0,
+     "La covarianza es simétrica; no mide una dirección (parte 3)."
+    ]
+   ]
+  }
+ ],
+ "dom": [
+  {
+   "q": "Retornos esperados (10%; 6%; 14%) y pesos (0,2; 0,5; 0,3). ¿Cuánto vale w′μ?",
+   "p": "p1",
+   "obj": 1,
+   "o": [
+    [
+     "9,2%",
+     1,
+     "Correcto: 2% + 3% + 4,2% = 9,2% (parte 1)."
+    ],
+    [
+     "10,0%",
+     0,
+     "Ese es el promedio simple de los retornos (parte 1)."
+    ],
+    [
+     "30,0%",
+     0,
+     "Sumaste los retornos sin ponderarlos (parte 1)."
+    ]
+   ]
+  },
+  {
+   "q": "Tienes 120% en un activo y −20% en otro. ¿Cumple la restricción 1′w = 1?",
+   "p": "p1",
+   "obj": 1,
+   "o": [
+    [
+     "Sí: 1,2 − 0,2 = 1",
+     1,
+     "Correcto: el −20% es una venta en corto que financia el exceso (parte 1)."
+    ],
+    [
+     "No: un peso pasa de 100%",
+     0,
+     "Un peso puede pasar de 100% si otro es negativo (parte 1)."
+    ],
+    [
+     "No: hay un peso negativo",
+     0,
+     "Los pesos negativos son ventas en corto; la restricción es la suma (parte 1)."
+    ]
+   ]
+  },
+  {
+   "q": "En un mercado de dos estados hay un bono que paga (1, 1) y una acción que paga (50, 150). ¿Es completo?",
+   "p": "p2",
+   "obj": 2,
+   "o": [
+    [
+     "Sí: rango 2, igual al número de estados",
+     1,
+     "Correcto: los dos pagos son independientes y generan todo el plano (parte 2)."
+    ],
+    [
+     "No: hacen falta opciones",
+     0,
+     "Con dos estados, dos activos independientes bastan (parte 2)."
+    ],
+    [
+     "No: hacen falta tres activos",
+     0,
+     "Hacen falta tantos activos independientes como estados: dos (parte 2)."
+    ]
+   ]
+  },
+  {
+   "q": "Estimas la matriz de covarianzas de 300 acciones con 120 días de retornos. ¿Qué esperas de su rango?",
+   "p": "p2",
+   "obj": 2,
+   "o": [
+    [
+     "Menor que 300: hay menos días que activos",
+     1,
+     "Correcto: el rango no puede superar el número de observaciones (menos uno), así que la matriz es singular (parte 2)."
+    ],
+    [
+     "Exactamente 300: una por acción",
+     0,
+     "Con 120 días no alcanzan los datos para 300 dimensiones (parte 2)."
+    ],
+    [
+     "Mayor que 300 por las covarianzas",
+     0,
+     "El rango nunca supera el número de columnas (parte 2)."
+    ]
+   ]
+  },
+  {
+   "q": "Σ = [[0,04; 0,01], [0,01; 0,09]] y w = (0,5; 0,5). ¿Cuánto vale w′Σw?",
+   "p": "p3",
+   "obj": 3,
+   "o": [
+    [
+     "0,0375",
+     1,
+     "Correcto: 0,25 × 0,04 + 0,25 × 0,09 + 2 × 0,25 × 0,01 = 0,0375 (parte 3)."
+    ],
+    [
+     "0,0325",
+     0,
+     "Olvidaste los términos de covarianza (parte 3)."
+    ],
+    [
+     "0,0650",
+     0,
+     "Promediaste las varianzas; los pesos van al cuadrado (parte 3)."
+    ]
+   ]
+  },
+  {
+   "q": "Con pesos iguales de 1/3, Σw = (0,03; 0,02; 0,04). ¿Cuánto vale la varianza del portafolio?",
+   "p": "p3",
+   "obj": 3,
+   "o": [
+    [
+     "0,0300",
+     1,
+     "Correcto: w′(Σw) = (0,03 + 0,02 + 0,04)/3 = 0,0300 (parte 3)."
+    ],
+    [
+     "0,0900",
+     0,
+     "Sumaste Σw sin multiplicar por los pesos (parte 3)."
+    ],
+    [
+     "0,0100",
+     0,
+     "Dividiste por 9 en lugar de por 3 (parte 3)."
+    ]
+   ]
+  },
+  {
+   "q": "Σ = [[0,04; 0,02], [0,02; 0,04]]. ¿Cuánto vale su determinante?",
+   "p": "p4",
+   "obj": 4,
+   "o": [
+    [
+     "0,0012",
+     1,
+     "Correcto: 0,04 × 0,04 − 0,02 × 0,02 = 0,0012 (parte 4)."
+    ],
+    [
+     "0,0020",
+     0,
+     "Restaste mal: el producto cruzado es 0,0004 (parte 4)."
+    ],
+    [
+     "0,0016",
+     0,
+     "Falta restar el producto de las covarianzas (parte 4)."
+    ]
+   ]
+  },
+  {
+   "q": "Dos activos tienen correlación 1 y la misma volatilidad. ¿Qué pasa si aplicas la fórmula de mínima varianza con Σ⁻¹?",
+   "p": "p4",
+   "obj": 4,
+   "o": [
+    [
+     "Falla: Σ es singular y no se invierte",
+     1,
+     "Correcto: det Σ = 0; además cualquier mezcla tiene el mismo riesgo (parte 4)."
+    ],
+    [
+     "Da mitad y mitad, sin problema",
+     0,
+     "La fórmula necesita Σ⁻¹, que no existe aquí (parte 4)."
+    ],
+    [
+     "Da todo en el de menor retorno",
+     0,
+     "El retorno no entra; y la inversa no existe (parte 4)."
+    ]
+   ]
+  },
+  {
+   "q": "Un bono paga (1, 1) y cuesta 0,9; una acción paga (50, 150) y cuesta 90. ¿Cuánto vale un pago de (100, 200)?",
+   "p": "p5",
+   "obj": 5,
+   "o": [
+    [
+     "135",
+     1,
+     "Correcto: la réplica es 50 bonos y 1 acción: 50 × 0,9 + 90 = 135 (parte 5)."
+    ],
+    [
+     "150",
+     0,
+     "Ese es el promedio de los pagos, sin descontar (parte 5)."
+    ],
+    [
+     "290",
+     0,
+     "Sumaste pagos y precios; hay que resolver el sistema (parte 5)."
+    ]
+   ]
+  },
+  {
+   "q": "Un sistema de tres ecuaciones tiene una matriz de rango 2 y b está en el espacio de sus columnas. ¿Cuántas soluciones tiene?",
+   "p": "p5",
+   "obj": 5,
+   "o": [
+    [
+     "Infinitas soluciones",
+     1,
+     "Correcto: hay una columna redundante, así que hay muchas réplicas (parte 5)."
+    ],
+    [
+     "Exactamente una",
+     0,
+     "Una sola solución pide rango completo (parte 5)."
+    ],
+    [
+     "Ninguna solución",
+     0,
+     "Ninguna sería si b estuviera fuera del espacio (parte 5)."
+    ]
+   ]
+  }
+ ],
+ "tarjetas": [
+  [
+   "Producto punto",
+   "w′μ = Σw<sub>i</sub>μ<sub>i</sub>: retorno esperado del portafolio. Pesos (0,5; 0,3; 0,2) en el Caso 4: {{w2_mu|pct2}}."
+  ],
+  [
+   "Combinación lineal",
+   "Suma de vectores multiplicados por escalares. Un portafolio es una combinación lineal de los activos."
+  ],
+  [
+   "Independencia lineal",
+   "Ningún vector del conjunto es combinación lineal de los otros."
+  ],
+  [
+   "Rango",
+   "Número de columnas linealmente independientes. Bono, acción y fondo: {{rank2|int}}; bono, acción y call: {{rank3|int}}."
+  ],
+  [
+   "Mercado completo",
+   "Rango de la matriz de pagos igual al número de estados: cualquier pago se replica."
+  ],
+  [
+   "Transpuesta y simetría",
+   "A′ intercambia filas y columnas; (AB)′ = B′A′. Σ es simétrica: Σ′ = Σ."
+  ],
+  [
+   "Varianza del portafolio",
+   "σ²<sub>p</sub> = w′Σw. Pesos iguales en el Caso 4: {{var_p|n4}}, volatilidad {{sd_p|pct2}}."
+  ],
+  [
+   "Determinante de 2 × 2",
+   "ad − bc. Si es cero, la matriz es singular: no tiene inversa."
+  ],
+  [
+   "Inversa de 2 × 2",
+   "(1/det) [[d, −b], [−c, a]]. Cumple AA⁻¹ = I."
+  ],
+  [
+   "Sistema Ax = b",
+   "Con A invertible, x = A⁻¹b. Con rango deficiente: ninguna o infinitas soluciones."
+  ],
+  [
+   "Precios de estado",
+   "Resuelven A′q = p. Su suma es el precio de 1 seguro: 1/(1 + r<sub>f</sub>)."
+  ]
+ ],
+ "abiertas": [
+  {
+   "q": "Explica por qué un fondo que es mitad bono y mitad acción no agrega nada a un mercado que ya tiene el bono y la acción, pero una call sí.",
+   "a": "Porque el fondo es una combinación lineal del bono y la acción: cualquier pago que construyas con él lo puedes construir sin él, así que el rango de la matriz de pagos sigue siendo 2. La call tiene un pago no lineal en la acción (cero en recesión y normal, 40 en auge), que ninguna mezcla de un pago constante y uno lineal puede producir. Con ella el rango sube a 3, igual al número de estados, y el mercado queda completo (parte 2)."
+  },
+  {
+   "q": "Explica por qué el precio de un producto que se puede replicar debe ser el costo de su réplica.",
+   "a": "Si el producto y la réplica pagan exactamente lo mismo en cada estado, cualquier diferencia de precio permite comprar el barato y vender el caro: se gana la diferencia hoy y los pagos futuros se cancelan. Esa ganancia segura sin riesgo (arbitraje) desaparece solo si los dos precios son iguales. En la guía, la réplica de (90, 100, 130) son 75 bonos, 0,25 acciones y 0,5 calls, que cuestan 99 (parte 5)."
+  },
+  {
+   "q": "Explica qué significa que una matriz de covarianzas sea singular y en qué situaciones reales pasa.",
+   "a": "Que su determinante es cero: hay una combinación de activos con varianza cero, porque un activo es combinación exacta de otros, y no existe la inversa. Pasa cuando un activo es un portafolio de los demás (un ETF y sus componentes), cuando dos activos tienen correlación 1 y la misma escala, o cuando hay más activos que observaciones (300 acciones con 120 días). En esos casos fórmulas como la de mínima varianza, que usan Σ⁻¹, fallan (partes 2 y 4)."
+  }
+ ],
+ "explica": {
+  "q": "Explica en tres o cuatro frases cómo se usan los vectores, el rango y los sistemas de ecuaciones en un portafolio y en la valoración.",
+  "a": "Un portafolio es un vector de pesos: su retorno es el producto punto w′μ y su varianza la forma cuadrática w′Σw. El rango de la matriz de pagos o de retornos dice cuántos activos son de verdad distintos; si es igual al número de estados, el mercado es completo. Replicar un pago es resolver Ax = b, y su precio sin arbitraje es el costo de la réplica, o la suma de los pagos por los precios de estado. Si la matriz es singular (determinante cero), no hay inversa y el sistema tiene ninguna o infinitas soluciones (partes 1 a 5)."
+ }
+}

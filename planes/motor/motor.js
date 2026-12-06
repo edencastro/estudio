@@ -484,11 +484,34 @@ const TOOLS = {
     f: [['P0', 'Precio de compra', 50, 'num'], ['P1', 'Precio final', 54, 'num'], ['mi', 'Margen inicial (%)', 20, 'num'], ['mm', 'Margen de mantenimiento (%)', 9.09, 'num']],
     run(v, out) { const mi = v.mi / 100, mm = v.mm / 100, pc = FIN.margenCall(v.P0, mi, mm); out.innerHTML = kp([['Rendimiento sobre tu capital', FIN.fmt(FIN.retApal(v.P0, v.P1, mi), 'pct2'), 1], ['Apalancamiento', FIN.num(1 / mi, 2) + ' veces'], ['Precio de llamado al margen', FIN.num(pc, 2)], ['Caída que lo activa', FIN.fmt(pc / v.P0 - 1, 'pct2')]]) } },
 };
+// herramientas de Matemáticas Financieras (Unidad 1)
+TOOLS.tasas = { t: 'Conversor de tasas', d: 'Convierte una tasa nominal, periódica, anticipada o continua a sus equivalentes.', u: 'u1',
+  f: [['r', 'Tasa (%)', 12, 'num'], ['tipo', 'Cómo está expresada', 'E.A.', 'sel', ['E.A.', 'NAMV', 'NATV', 'NASV', 'NAMA', 'NATA', 'MV', 'TV', 'Continua']]],
+  run(v, out) {
+    const r = v.r / 100, per = { NAMV: 12, NATV: 4, NASV: 2, NAMA: 12, NATA: 4, MV: 12, TV: 4 }[v.tipo];
+    let ea;
+    if (v.tipo === 'E.A.') ea = r;
+    else if (v.tipo === 'Continua') ea = Math.exp(r) - 1;
+    else { const ip = /^NA/.test(v.tipo) ? r / per : r, ant = ['NAMA', 'NATA'].includes(v.tipo); ea = ant && ip >= 1 ? NaN : (1 + (ant ? ip / (1 - ip) : ip)) ** per - 1 }
+    if (!(ea > -1) || !isFinite(ea)) { out.innerHTML = '<p class="small">Esa tasa no tiene equivalente: una tasa anticipada debe ser menor que 100% por período.</p>'; return }
+    const mv = (1 + ea) ** (1 / 12) - 1, tv = (1 + ea) ** (1 / 4) - 1, ta = tv / (1 + tv);
+    out.innerHTML = kp([['Efectiva anual', FIN.fmt(ea, 'pct3'), 1], ['Mes vencido (MV)', FIN.fmt(mv, 'pct3')], ['NAMV', FIN.fmt(mv * 12, 'pct3')], ['NATV', FIN.fmt(tv * 4, 'pct3')], ['NATA', FIN.fmt(ta * 4, 'pct3')], ['Continua anual', FIN.fmt(Math.log(1 + ea), 'pct3')]]);
+  } };
+TOOLS.anualidad = { t: 'Cuota de una anualidad', d: 'Cuota fija, intereses totales y valor futuro de una serie de pagos iguales.', u: 'u1',
+  f: [['va', 'Valor presente', 500000000, 'num'], ['r', 'Tasa (% E.A.)', 12, 'num'], ['n', 'Plazo (años)', 5, 'num'], ['m', 'Pagos al año', 1, 'sel', [1, 2, 4, 12]]],
+  run(v, out) {
+    const i = (1 + v.r / 100) ** (1 / v.m) - 1, n = Math.round(v.n * v.m);
+    if (n < 1) { out.innerHTML = '<p class="small">El plazo debe tener al menos un pago.</p>'; return }
+    const c = Math.abs(i) < 1e-12 ? v.va / n : v.va * i / (1 - (1 + i) ** -n);
+    out.innerHTML = kp([['Cuota', FIN.fmt(c, 'cop'), 1], ['Tasa por período', FIN.fmt(i, 'pct3')], ['Número de pagos', FIN.num(n, 0)], ['Intereses totales', FIN.fmt(c * n - v.va, 'cop')], ['Valor futuro de las cuotas', FIN.fmt(v.va * (1 + i) ** n, 'cop')]]);
+  } };
+const TOOLS_ON = C.herramientas || ['bono', 'forward', 'opcion', 'apal'];
 const kp = (xs) => '<div class="out">' + xs.map(([k, v, m]) => `<div class="kpi ${m ? 'main' : ''}"><div class="k">${k}</div><div class="v">${v}</div></div>`).join('') + '</div>';
 function renderTools() {
   const el = $('#tools'); if (el.dataset.ok) return; el.dataset.ok = 1;
-  el.innerHTML = Object.entries(TOOLS).map(([k, t]) => `<div class="tool" data-t="${k}"><h3>${t.t}</h3><p class="small">${t.d} ${t.u ? `Se usa en la unidad ${t.u.slice(1)}.` : ''}</p><div class="ctrls">${t.f.map(([id, l, v, ty, opts]) => `<div class="ctrl"><label for="t-${k}-${id}">${l}</label>${ty === 'sel' ? `<select id="t-${k}-${id}">${opts.map((o) => `<option ${o === v ? 'selected' : ''}>${o}</option>`).join('')}</select>` : `<input id="t-${k}-${id}" type="number" step="any" value="${v}">`}</div>`).join('')}</div><div class="o"></div>${['bono', 'opcion'].includes(k) ? '<div class="fig"></div>' : ''}</div>`).join('');
-  Object.entries(TOOLS).forEach(([k, t]) => {
+  const T = Object.entries(TOOLS).filter(([k]) => TOOLS_ON.includes(k));
+  el.innerHTML = T.map(([k, t]) => `<div class="tool" data-t="${k}"><h3>${t.t}</h3><p class="small">${t.d} ${t.u ? `Se usa en la unidad ${t.u.slice(1)}.` : ''}</p><div class="ctrls">${t.f.map(([id, l, v, ty, opts]) => `<div class="ctrl"><label for="t-${k}-${id}">${l}</label>${ty === 'sel' ? `<select id="t-${k}-${id}">${opts.map((o) => `<option ${o === v ? 'selected' : ''}>${o}</option>`).join('')}</select>` : `<input id="t-${k}-${id}" type="number" step="any" value="${v}">`}</div>`).join('')}</div><div class="o"></div>${['bono', 'opcion'].includes(k) ? '<div class="fig"></div>' : ''}</div>`).join('');
+  T.forEach(([k, t]) => {
     const box = $(`[data-t="${k}"]`, el);
     const go = () => { const v = {}; t.f.forEach(([id, , , ty]) => { const x = $(`#t-${k}-${id}`, box).value; v[id] = ty === 'sel' && isNaN(+x) ? x : +x }); if (Object.values(v).some((x) => typeof x === 'number' && !isFinite(x))) return; t.run(v, $('.o', box), $('.fig', box)) };
     $$('input,select', box).forEach((i) => i.oninput = go); go();

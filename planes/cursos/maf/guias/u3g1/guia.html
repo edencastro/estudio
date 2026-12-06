@@ -1,0 +1,264 @@
+<header class="gtop">
+ <div class="eyebrow">Unidad 3 · Álgebra lineal · Guía 1</div>
+ <h1>Matrices y sistemas lineales</h1>
+ <p class="lead">El lenguaje con el que se escriben los portafolios: vectores de pesos, matrices de covarianzas, bases y rango, determinantes, inversas y sistemas de ecuaciones para replicar un pago y encontrar precios de estado.</p>
+ <div class="time">Unas 3 horas en total · 5 partes · Fuente: programa de la asignatura (Unidad 3.1); Trefethen y Bau (1997), lecciones 1 a 6; covarianzas del Caso 4 (Datos 2026-2).</div>
+ <div class="figs">
+  <div><b>{{sd_p|pct2}}</b><div class="k">w′Σw en una línea</div><div class="d">Volatilidad del portafolio de pesos iguales en MSFT, JPM y CVX</div></div>
+  <div><b>Rango {{rank3|int}}</b><div class="k">Mercado completo</div><div class="d">Bono, acción y una call bastan para replicar cualquier pago en tres estados</div></div>
+  <div><b>{{precio_obj|n2}}</b><div class="k">Precio por replicación</div><div class="d">Lo que vale el pago (90, 100, 130) resolviendo un sistema de 3 × 3</div></div>
+ </div>
+</header>
+
+<h2 id="objetivos" data-nav="Objetivos">Lo que vas a poder hacer</h2>
+<ol>
+ <li data-obj>Escribir un portafolio y sus retornos con vectores y calcular su retorno con un producto punto.</li>
+ <li data-obj>Decidir si un conjunto de activos es linealmente independiente y calcular el rango de una matriz de pagos.</li>
+ <li data-obj>Multiplicar matrices y calcular la varianza de un portafolio como w′Σw, usando la transpuesta.</li>
+ <li data-obj>Calcular el determinante y la inversa de una matriz de 2 × 2 y explicar qué significa que una matriz sea singular.</li>
+ <li data-obj>Resolver un sistema Ax = b para replicar un pago o encontrar pesos, y reconocer cuándo no tiene solución o tiene infinitas.</li>
+</ol>
+
+<h2 id="cal" data-nav="Calentamiento">Calentamiento</h2>
+<p class="small">Unos 5 minutos · Preguntas de concepto sobre la Unidad 2. No hay cálculos: razona el porqué. Si fallas, la explicación te dice a qué volver.</p>
+<div class="quiz" data-q="cal"></div>
+
+<h2 id="pre" data-nav="Pre-preguntas">Pre-preguntas</h2>
+<p>Respóndelas sin saber. No cuentan para nada: equivocarte aquí hace que lo que viene se fije mejor. Al final de su parte vuelves a cada una.</p>
+<div class="quiz" data-q="pre"></div>
+
+<h2 id="idea" data-nav="La idea central">La idea central</h2>
+<p class="say">Un portafolio es un vector, el riesgo es una forma cuadrática y valorar por replicación es resolver un sistema; si la matriz pierde rango, hay activos que sobran o pagos que no se pueden construir.</p>
+<ol>
+ <li><b>Pesos y retornos son vectores</b>: el retorno del portafolio es su producto punto (parte 1).</li>
+ <li><b>El rango cuenta cuántos activos son de verdad distintos</b>: un fondo que mezcla otros dos no agrega nada (parte 2).</li>
+ <li><b>La varianza de un portafolio es w′Σw</b>: una multiplicación de matrices (parte 3).</li>
+ <li><b>Una matriz se invierte si su determinante no es cero</b>: si es cero, hay información repetida (parte 4).</li>
+ <li><b>Replicar un pago es resolver Ax = b</b>: con rango completo hay una sola solución y un solo precio (parte 5).</li>
+</ol>
+
+<h2 id="simbolos" data-nav="Símbolos">Símbolos</h2>
+<div class="scroll"><table>
+ <tr><th>Símbolo</th><th>Qué es</th><th>Ejemplo</th></tr>
+ <tr><td><b>w</b>, <b>μ</b></td><td>Vectores columna de pesos y de retornos esperados.</td><td class="r">(1/3, 1/3, 1/3)</td></tr>
+ <tr><td><b>w</b><sup>T</sup> o <b>w</b>′</td><td>Transpuesta: la columna convertida en fila.</td><td class="r"></td></tr>
+ <tr><td>Σ</td><td>Matriz de varianzas y covarianzas.</td><td class="r">3 × 3</td></tr>
+ <tr><td>rango(<i>A</i>)</td><td>Número de columnas (o filas) linealmente independientes.</td><td class="r">{{rank2|int}} o {{rank3|int}}</td></tr>
+ <tr><td>det(<i>A</i>), <i>A</i><sup>−1</sup></td><td>Determinante e inversa.</td><td class="r"></td></tr>
+ <tr><td><i>I</i></td><td>Matriz identidad: unos en la diagonal y ceros fuera.</td><td class="r"></td></tr>
+ <tr><td><i>A</i><b>x</b> = <b>b</b></td><td>Sistema de ecuaciones lineales.</td><td class="r"></td></tr>
+</table></div>
+
+<!-- ===================== PARTE 1 ===================== -->
+<div class="part"></div>
+<h2 id="p1" data-nav="1. Vectores">1. Vectores: pesos, retornos y producto punto</h2>
+<div class="time">Unos 30 minutos · Procedimental</div>
+<div class="q-lead">Tienes 50% en Microsoft, 30% en JPMorgan y 20% en Chevron. ¿Cómo escribirías el retorno del portafolio de forma que sirva igual para 3 o para 300 acciones?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Escribe la cuenta con números para tres activos. ¿Qué tienen en común cada uno de los términos que sumas?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>1.1 Vectores y combinaciones lineales</h4>
+<p>Un <b>vector</b> es una lista ordenada de números: los pesos de un portafolio, los retornos de un día o los retornos esperados. Se suman componente a componente y se multiplican por un número (escalar) multiplicando cada componente. Una <b>combinación lineal</b> de vectores es una suma de vectores multiplicados por escalares: un portafolio es una combinación lineal de los activos.</p>
+<h4>1.2 Producto punto</h4>
+<p>El <b>producto punto</b> multiplica componente a componente y suma. Es la media ponderada de la Unidad 2 escrita en una línea:</p>
+<div class="formula"><b>w</b><sup>T</sup><b>μ</b> = Σ<i>w</i><sub><i>i</i></sub><i>μ</i><sub><i>i</i></sub>  ·  ‖<b>w</b>‖ = √(<b>w</b><sup>T</sup><b>w</b>)<span class="fn">Producto punto y norma (longitud) de un vector</span></div>
+<p>Con los retornos esperados del Caso 4, medidos como media del retorno logarítmico diario por 252 (<b>μ</b> = ({{mu_m|pct2}}, {{mu_j|pct2}}, {{mu_c|pct2}})), los pesos (0,5; 0,3; 0,2) dan <b>w</b><sup>T</sup><b>μ</b> = <b>{{w2_mu|pct2}}</b>, y los pesos iguales, {{w_mu|pct2}}. Un día en que los retornos fueron (1,2%; −0,4%; 2,0%), el portafolio rindió 0,5 × 1,2% + 0,3 × (−0,4%) + 0,2 × 2,0% = {{r1_p|pct2}}.</p>
+<details class="porque"><summary>¿Por qué se escribe w<sup>T</sup>μ y no wμ?</summary><p>Porque por convención los vectores son columnas. Para que la multiplicación de matrices dé un número, la primera tiene que ser una fila (1 × 3) y la segunda una columna (3 × 1). La transpuesta convierte la columna <b>w</b> en fila.</p></details>
+<h4>1.3 La restricción presupuestal</h4>
+<p>Que los pesos sumen 1 también es un producto punto: <b>1</b><sup>T</sup><b>w</b> = 1, con <b>1</b> el vector de unos. Esta forma de escribir es la que usa la Unidad 4 para optimizar con muchos activos.</p>
+</div>
+<div class="trampa"><p>Confundir la norma del vector de pesos con la suma de los pesos. Los pesos iguales de 1/3 suman 1, pero su norma es {{norm_w|n3}}; la norma mide la concentración, no el presupuesto.</p></div>
+<div class="lab" data-lab="vectores"></div>
+<div class="ej" data-e="e-punto"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p1"></div>
+
+<!-- ===================== PARTE 2 ===================== -->
+<div class="part"></div>
+<h2 id="p2" data-nav="2. Rango">2. Independencia, bases, dimensión y rango</h2>
+<div class="time">Unos 35 minutos · Conceptual</div>
+<div class="q-lead">En un mercado con tres estados del mundo (recesión, normal, auge) hay un bono, una acción y un fondo que es mitad bono y mitad acción. ¿Tienes tres activos distintos?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Si ya tienes el bono y la acción, ¿qué pago podrías construir con el fondo que no puedas construir sin él?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>2.1 Independencia lineal</h4>
+<p>Un conjunto de vectores es <b>linealmente independiente</b> si ninguno se puede escribir como combinación lineal de los otros. Si alguno sí se puede, el conjunto es dependiente y ese vector «sobra». Los pagos por estado son: bono (1, 1, 1), acción (60, 100, 140) y fondo 50 × bono + 0,5 × acción = ({{fondo1|n0}}, {{fondo2|n0}}, {{fondo3|n0}}). El fondo es combinación del bono y la acción: el conjunto es dependiente.</p>
+<h4>2.2 Base, dimensión y rango</h4>
+<p>Una <b>base</b> de un espacio es un conjunto independiente que genera todo el espacio; su número de vectores es la <b>dimensión</b>. Los pagos en tres estados viven en un espacio de dimensión 3. El <b>rango</b> de una matriz es el número de columnas independientes: la dimensión del espacio que generan.</p>
+<div class="scroll"><table>
+ <tr><th>Estado</th><th class="r">Bono</th><th class="r">Acción</th><th class="r">Fondo</th><th class="r">Call (strike 100)</th></tr>
+ <tr><td>Recesión</td><td class="r">1</td><td class="r">60</td><td class="r">{{fondo1|n0}}</td><td class="r">0</td></tr>
+ <tr><td>Normal</td><td class="r">1</td><td class="r">100</td><td class="r">{{fondo2|n0}}</td><td class="r">0</td></tr>
+ <tr><td>Auge</td><td class="r">1</td><td class="r">140</td><td class="r">{{fondo3|n0}}</td><td class="r">{{call3|n0}}</td></tr>
+</table></div>
+<p>La matriz [bono, acción, fondo] tiene rango <b>{{rank2|int}}</b>: con esos tres activos solo se construyen pagos en un plano. Cambiar el fondo por una <b>call</b> sobre la acción con strike 100 (que paga lo que la acción supere 100) da rango <b>{{rank3|int}}</b>: los tres activos son una base, y cualquier pago en los tres estados se puede construir. Un mercado así se llama <b>completo</b>.</p>
+<details class="porque"><summary>¿Por qué la call agrega una dimensión y el fondo no?</summary><p>Porque el pago de la call no es lineal en el de la acción: es cero en dos estados y positivo en el otro. Ninguna combinación de un pago constante (el bono) y uno que crece en línea recta (la acción) produce esa forma. El fondo, en cambio, es una mezcla lineal de los dos.</p></details>
+<p>En finanzas, el rango deficiente aparece cuando un activo es un portafolio de otros (un ETF y sus componentes) o cuando hay más activos que datos: la matriz de covarianzas de 500 acciones estimada con 250 días tiene rango menor que 500.</p>
+</div>
+<div class="trampa"><p>Creer que más activos siempre dan más posibilidades. Si el activo nuevo es combinación lineal de los que ya tienes, no agrega ninguna: el rango no cambia.</p></div>
+<div class="lab" data-lab="rango"></div>
+<div class="ej" data-e="e-rango"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p2"></div>
+<div class="prerev" data-pre="0"></div>
+
+<!-- ===================== PARTE 3 ===================== -->
+<div class="part"></div>
+<h2 id="p3" data-nav="3. Producto">3. Producto de matrices, transpuesta y w′Σw</h2>
+<div class="time">Unos 35 minutos · Procedimental</div>
+<div class="q-lead">La varianza de un portafolio de tres activos tiene 9 términos. ¿Cómo se escribe en una sola operación que Excel (MMULT) o R (%*%) calculen?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Recuerda la fórmula de dos activos de la Unidad 2. Escribe los 9 términos para tres activos: ¿qué patrón ves entre los pesos y las celdas de la matriz Σ?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>3.1 Producto de matrices</h4>
+<p>El producto <i>AB</i> existe si <i>A</i> tiene tantas columnas como filas tiene <i>B</i>: (<i>m</i> × <i>n</i>)(<i>n</i> × <i>p</i>) da <i>m</i> × <i>p</i>. Cada elemento del resultado es el producto punto de una fila de <i>A</i> con una columna de <i>B</i>. No es conmutativo: <i>AB</i> en general no es <i>BA</i>.</p>
+<div class="formula">(<i>AB</i>)<sub><i>ij</i></sub> = Σ<sub><i>k</i></sub><i>a</i><sub><i>ik</i></sub><i>b</i><sub><i>kj</i></sub>  ·  (<i>AB</i>)<sup>T</sup> = <i>B</i><sup>T</sup><i>A</i><sup>T</sup><span class="fn">Producto de matrices y transpuesta de un producto</span></div>
+<p>La <b>transpuesta</b> <i>A</i><sup>T</sup> intercambia filas y columnas. Una matriz es <b>simétrica</b> si <i>A</i><sup>T</sup> = <i>A</i>: la matriz de covarianzas lo es, porque Cov(<i>X</i>, <i>Y</i>) = Cov(<i>Y</i>, <i>X</i>).</p>
+<h4>3.2 Ejemplo resuelto: w′Σw del Caso 4</h4>
+<p>La matriz de covarianzas anualizada de MSFT, JPM y CVX es:</p>
+<div class="scroll"><table>
+ <tr><th>Σ</th><th class="r">MSFT</th><th class="r">JPM</th><th class="r">CVX</th></tr>
+ <tr><td>MSFT</td><td class="r">{{S_mm|n4}}</td><td class="r">{{S_mj|n4}}</td><td class="r">{{S_mc|n4}}</td></tr>
+ <tr><td>JPM</td><td class="r">{{S_jm|n4}}</td><td class="r">{{S_jj|n4}}</td><td class="r">{{S_jc|n4}}</td></tr>
+ <tr><td>CVX</td><td class="r">{{S_cm|n4}}</td><td class="r">{{S_cj|n4}}</td><td class="r">{{S_cc|n4}}</td></tr>
+</table></div>
+<p>Con pesos iguales, primero Σ<b>w</b> = ({{Sw1|n4}}; {{Sw2|n4}}; {{Sw3|n4}}): cada componente es la covarianza de un activo con el portafolio. Luego <b>w</b><sup>T</sup>(Σ<b>w</b>) = (1/3)({{Sw1|n4}} + {{Sw2|n4}} + {{Sw3|n4}}) = <b>{{var_p|n4}}</b>, y la volatilidad es √{{var_p|n4}} = <b>{{sd_p|pct2}}</b>, la misma de la Unidad 2. Con pesos (0,5; 0,3; 0,2) da {{sd_p2|pct2}}.</p>
+<details class="porque"><summary>¿Por qué cada componente de Σw es la covarianza del activo con el portafolio?</summary><p>Porque la fila <i>i</i> de Σ tiene las covarianzas del activo <i>i</i> con todos, y al multiplicarla por los pesos queda Σ<sub><i>j</i></sub><i>w</i><sub><i>j</i></sub>Cov(<i>R</i><sub><i>i</i></sub>, <i>R</i><sub><i>j</i></sub>) = Cov(<i>R</i><sub><i>i</i></sub>, Σ<i>w</i><sub><i>j</i></sub><i>R</i><sub><i>j</i></sub>). Ese número es la base de la contribución al riesgo de cada activo.</p></details>
+<p>La varianza <b>w</b><sup>T</sup>Σ<b>w</b> es una <b>forma cuadrática</b>: un número que sale de un vector y una matriz simétrica. La Guía 2 estudia cuándo es siempre positiva.</p>
+</div>
+<div class="trampa"><p>Escribir <b>w</b>Σ<b>w</b><sup>T</sup> con <b>w</b> como columna: las dimensiones no encajan ((3 × 1)(3 × 3)). El orden es fila × matriz × columna.</p></div>
+<div class="lab" data-lab="cuadratica"></div>
+<div class="ej" data-e="e-wsw"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p3"></div>
+<div class="prerev" data-pre="1"></div>
+
+<h2 id="control" data-nav="Punto de control">Punto de control</h2>
+<p>Vas en la mitad. Cuatro preguntas sobre vectores, rango y producto de matrices: si aciertas tres o más, sigue.</p>
+<div class="quiz" data-q="pc"></div>
+
+<!-- ===================== PARTE 4 ===================== -->
+<div class="part"></div>
+<h2 id="p4" data-nav="4. Inversa">4. Determinante e inversa</h2>
+<div class="time">Unos 30 minutos · Procedimental</div>
+<div class="q-lead">Dos activos tienen la misma volatilidad y correlación exactamente 1. Si intentas invertir su matriz de covarianzas, ¿qué pasa?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Escribe la matriz de 2 × 2 con varianzas 0,04 y covarianza 0,04. ¿Sus dos filas dan información distinta?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>4.1 Determinante</h4>
+<p>El <b>determinante</b> de una matriz cuadrada es un número que mide cuánto «estira» el espacio la matriz. Si es cero, la matriz aplasta el espacio a una dimensión menor: sus columnas son dependientes y la matriz es <b>singular</b>. Para 2 × 2:</p>
+<div class="formula">det [[<i>a</i>, <i>b</i>], [<i>c</i>, <i>d</i>]] = <i>ad</i> − <i>bc</i>  ·  <i>A</i><sup>−1</sup> = (1/det <i>A</i>) [[<i>d</i>, −<i>b</i>], [−<i>c</i>, <i>a</i>]]<span class="fn">Determinante e inversa de 2 × 2; la inversa existe si det A ≠ 0</span></div>
+<p>La matriz del reto tiene det = 0,04 × 0,04 − 0,04 × 0,04 = 0: no tiene inversa. Los dos activos son, para efectos de riesgo, el mismo.</p>
+<h4>4.2 La inversa</h4>
+<p>La <b>inversa</b> <i>A</i><sup>−1</sup> cumple <i>AA</i><sup>−1</sup> = <i>I</i>: deshace lo que hace <i>A</i>. Con MSFT y JPM:</p>
+<div class="formula"><i>Σ</i> = [[{{S_mm|n4}}, {{S_mj|n4}}], [{{S_jm|n4}}, {{S_jj|n4}}]]  ·  det <i>Σ</i> = {{S_mm|n4}} × {{S_jj|n4}} − {{S_mj|n4}}<sup>2</sup> = {{det2|n4}}<span class="fn">Covarianzas anualizadas del Caso 4</span></div>
+<p>La inversa es Σ<sup>−1</sup> = [[{{i11|n2}}, {{i12|n2}}], [{{i21|n2}}, {{i22|n2}}]]. Un uso inmediato: los pesos de mínima varianza son proporcionales a Σ<sup>−1</sup><b>1</b>, normalizados para sumar 1. Con estos dos activos, <b>{{wm1|pct1}}</b> en MSFT y <b>{{wm2|pct1}}</b> en JPM, con volatilidad de {{wm_sd|pct2}}. La Unidad 4 deriva esa fórmula.</p>
+<details class="porque"><summary>¿Por qué JPM pesa más en la cartera de mínima varianza?</summary><p>Porque esa cartera solo mira el riesgo: JPM tiene menor varianza ({{S_jj|n4}} frente a {{S_mm|n4}}), así que recibe más peso. Que JPM también haya rendido más en el período es casualidad para esta fórmula: los retornos esperados no entran en ella.</p></details>
+<p>Para matrices grandes la inversa no se calcula a mano: se usa eliminación (la base de solve en R o MINVERSA en Excel). El determinante de la matriz de 3 × 3 del Caso 4 es {{det3|n4}}: pequeño pero no cero, así que es invertible.</p>
+</div>
+<div class="trampa"><p>Concluir que una matriz es casi singular porque su determinante es pequeño. El determinante depende de la escala: una matriz de covarianzas anuales tiene determinantes chiquitos y es perfectamente invertible. Para medir qué tan cerca está de ser singular se usan los autovalores (Guía 2).</p></div>
+<div class="lab" data-lab="inversa"></div>
+<div class="ej" data-e="e-det"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p4"></div>
+<div class="prerev" data-pre="2"></div>
+
+<!-- ===================== PARTE 5 ===================== -->
+<div class="part"></div>
+<h2 id="p5" data-nav="5. Sistemas">5. Sistemas de ecuaciones: replicar y valorar</h2>
+<div class="time">Unos 35 minutos · Procedimental</div>
+<div class="q-lead">Un cliente quiere un producto que pague 90 en recesión, 100 en normal y 130 en auge. Con el bono, la acción y la call del mercado, ¿cómo lo armas y cuánto debería costar?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Llama <i>x</i><sub>1</sub>, <i>x</i><sub>2</sub> y <i>x</i><sub>3</sub> a las cantidades de bono, acción y call. Escribe una ecuación por estado.</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>5.1 Sistemas lineales</h4>
+<p>Un <b>sistema de ecuaciones lineales</b> se escribe <i>A</i><b>x</b> = <b>b</b>. Si <i>A</i> es cuadrada e invertible, tiene una única solución <b>x</b> = <i>A</i><sup>−1</sup><b>b</b>. Si no, según el rango, puede no tener solución o tener infinitas:</p>
+<div class="scroll"><table>
+ <tr><th>Caso</th><th>Condición</th><th>En el mercado</th></tr>
+ <tr><td>Una solución</td><td>rango(<i>A</i>) = número de incógnitas = número de ecuaciones</td><td>Mercado completo: cada pago tiene una sola réplica</td></tr>
+ <tr><td>Ninguna</td><td><b>b</b> no está en el espacio que generan las columnas</td><td>El pago no se puede construir con esos activos</td></tr>
+ <tr><td>Infinitas</td><td>Columnas dependientes y <b>b</b> sí está en su espacio</td><td>Hay activos redundantes: varias réplicas</td></tr>
+</table></div>
+<h4>5.2 Ejemplo resuelto: replicar el pago</h4>
+<div class="formula"><i>x</i><sub>1</sub> + 60<i>x</i><sub>2</sub> + 0<i>x</i><sub>3</sub> = 90  ·  <i>x</i><sub>1</sub> + 100<i>x</i><sub>2</sub> + 0<i>x</i><sub>3</sub> = 100  ·  <i>x</i><sub>1</sub> + 140<i>x</i><sub>2</sub> + 40<i>x</i><sub>3</sub> = 130<span class="fn">Una ecuación por estado: recesión, normal y auge</span></div>
+<p>Restando la primera de la segunda: 40<i>x</i><sub>2</sub> = 10, así que <i>x</i><sub>2</sub> = <b>{{x_a|n2}}</b> acciones. En la primera, <i>x</i><sub>1</sub> = 90 − 15 = <b>{{x_b|n0}}</b> bonos. En la tercera, 75 + 35 + 40<i>x</i><sub>3</sub> = 130, así que <i>x</i><sub>3</sub> = <b>{{x_c|n2}}</b> calls.</p>
+<details class="porque"><summary>¿Por qué se puede restar una ecuación de otra?</summary><p>Porque si dos igualdades son ciertas, su diferencia también lo es. Así se elimina una incógnita: es el método de eliminación de Gauss, el que hacen por dentro solve en R y MINVERSA en Excel.</p></details>
+<h4>5.3 Precio por replicación y precios de estado</h4>
+<p>Si el bono cuesta {{p_b|n2}}, la acción {{p_a|n2}} y la call {{p_c|n2}}, la réplica cuesta 75 × 0,95 + 0,25 × 95 + 0,5 × 8 = <b>{{precio_obj|n2}}</b>. Ese es el único precio sin arbitraje: a otro precio, comprar uno y vender el otro daría ganancia segura.</p>
+<p>Otra forma: los <b>precios de estado</b> <i>q</i><sub><i>s</i></sub> (lo que hoy cuesta recibir 1 solo en el estado <i>s</i>) resuelven <i>A</i><sup>T</sup><b>q</b> = <b>p</b>. Aquí <b>q</b> = ({{q1|n2}}; {{q2|n2}}; {{q3|n2}}), y el producto vale <b>q</b><sup>T</sup><b>b</b> = 0,20 × 90 + 0,55 × 100 + 0,20 × 130 = {{precio_obj_q|n2}}. Además, la suma de los precios de estado, {{q_sum|n2}}, es el precio de recibir 1 seguro: implica una tasa libre de riesgo de {{rf_imp|pct2}}.</p>
+<h4>5.4 Un sistema sin solución y uno de pesos</h4>
+<p>Con el bono, la acción y el fondo (rango 2), el pago (0, 0, 40) de la call no se puede construir: el sistema no tiene solución. Y un sistema útil de portafolios: pesos que sumen 1, rindan 18% con los retornos del Caso 4 y tengan igual peso en MSFT y CVX. Resolviéndolo: MSFT {{wo1|pct1}}, JPM {{wo2|pct1}} y CVX {{wo3|pct1}}.</p>
+</div>
+<div class="trampa"><p>Usar la inversa cuando la matriz es singular o no es cuadrada. Antes de resolver, revisa el rango: si es deficiente, el sistema no tiene solución o tiene infinitas, y el software dará error o un número sin sentido.</p></div>
+<div class="lab" data-lab="sistema"></div>
+<div class="ej" data-e="e-replica"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p5"></div>
+<div class="prerev" data-pre="3"></div>
+
+<!-- ===================== CIERRE ===================== -->
+<h2 id="receta" data-nav="Receta">La receta</h2>
+<ol>
+ <li><b>Escribe el problema en vectores</b>: pesos <b>w</b>, retornos <b>μ</b>, pagos por estado como columnas de <i>A</i>.</li>
+ <li><b>Revisa las dimensiones</b> antes de multiplicar: (<i>m</i> × <i>n</i>)(<i>n</i> × <i>p</i>).</li>
+ <li><b>Calcula el rango</b>: ¿hay activos redundantes?, ¿el mercado es completo?</li>
+ <li><b>Si la matriz es cuadrada</b>, mira el determinante: distinto de cero, hay inversa.</li>
+ <li><b>Resuelve <i>A</i><b>x</b> = <b>b</b></b> por eliminación (o con solve/MINVERSA) y verifica sustituyendo.</li>
+ <li><b>Para valorar</b>, multiplica la réplica por los precios, o usa los precios de estado.</li>
+</ol>
+
+<h3>Errores frecuentes</h3>
+<div class="scroll"><table>
+ <tr><th>Error</th><th>Por qué está mal</th><th>Parte</th></tr>
+ <tr><td>Multiplicar matrices cuyas dimensiones no encajan</td><td>Columnas de la primera = filas de la segunda</td><td><a href="#p3">3</a></td></tr>
+ <tr><td>Suponer que AB = BA</td><td>El producto de matrices no es conmutativo</td><td><a href="#p3">3</a></td></tr>
+ <tr><td>Creer que un activo redundante agrega posibilidades</td><td>No cambia el rango</td><td><a href="#p2">2</a></td></tr>
+ <tr><td>Invertir una matriz singular</td><td>det = 0: no existe la inversa</td><td><a href="#p4">4</a></td></tr>
+ <tr><td>Juzgar la singularidad por el tamaño del determinante</td><td>Depende de la escala</td><td><a href="#p4">4</a></td></tr>
+</table></div>
+
+<h2 id="llevas" data-nav="Lo que te llevas">Lo que te llevas</h2>
+<ul class="llevas">
+ <li>El retorno de un portafolio es el producto punto w′μ; el presupuesto es 1′w = 1.</li>
+ <li>El rango cuenta los activos de verdad distintos; un mercado con rango igual al número de estados es completo.</li>
+ <li>La varianza del portafolio es la forma cuadrática w′Σw, con Σ simétrica.</li>
+ <li>Una matriz cuadrada es invertible si su determinante no es cero.</li>
+ <li>Replicar un pago es resolver Ax = b; su precio sin arbitraje es el costo de la réplica.</li>
+ <li>Los precios de estado resuelven A′q = p y su suma descuenta a la tasa libre de riesgo.</li>
+</ul>
+
+<h2 id="formulas" data-nav="Fórmulas">Fórmulas</h2>
+<div class="scroll"><table class="form">
+<tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
+<tr><td class="fx"><b>w</b><sup>T</sup><b>μ</b> = Σ<i>w</i><sub><i>i</i></sub><i>μ</i><sub><i>i</i></sub></td><td>Retorno esperado del portafolio</td><td>(0,5; 0,3; 0,2): {{w2_mu|pct2}}</td><td><a href="#p1">1.2</a></td></tr>
+<tr><td class="fx">(<i>AB</i>)<sup>T</sup> = <i>B</i><sup>T</sup><i>A</i><sup>T</sup></td><td>Transpuesta de un producto</td><td>Σ simétrica: Σ<sup>T</sup> = Σ</td><td><a href="#p3">3.1</a></td></tr>
+<tr><td class="fx"><i>σ</i><sup>2</sup><sub><i>p</i></sub> = <b>w</b><sup>T</sup><i>Σ</i><b>w</b></td><td>Varianza del portafolio</td><td>Pesos iguales: {{var_p|n4}}</td><td><a href="#p3">3.2</a></td></tr>
+<tr><td class="fx">det = <i>ad</i> − <i>bc</i></td><td>Determinante de 2 × 2</td><td>MSFT y JPM: {{det2|n4}}</td><td><a href="#p4">4.1</a></td></tr>
+<tr><td class="fx"><i>A</i><sup>−1</sup> = (1/det) [[<i>d</i>, −<i>b</i>], [−<i>c</i>, <i>a</i>]]</td><td>Inversa de 2 × 2</td><td>Σ<sup>−1</sup><sub>11</sub> = {{i11|n2}}</td><td><a href="#p4">4.2</a></td></tr>
+<tr><td class="fx"><b>x</b> = <i>A</i><sup>−1</sup><b>b</b></td><td>Solución de un sistema con A invertible</td><td>Réplica: 75 bonos, 0,25 acciones, 0,5 calls</td><td><a href="#p5">5.2</a></td></tr>
+<tr><td class="fx"><i>A</i><sup>T</sup><b>q</b> = <b>p</b></td><td>Precios de estado</td><td><b>q</b> = (0,20; 0,55; 0,20)</td><td><a href="#p5">5.3</a></td></tr>
+</table></div>
+
+<h2 id="dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
+<p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
+<div class="quiz" data-q="dom"></div>
+
+<h2 id="explica" data-nav="Explícamelo">Explícamelo</h2>
+<p>Cierra la guía y explica la idea central en tres o cuatro frases, como se la contarías a un compañero. Claude te dice qué está bien, qué falta y a qué parte volver.</p>
+<div class="ab" data-a="x"></div>
+
+<h2 id="abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
+<p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>
+<div class="ab" data-a="0"></div>
+<div class="ab" data-a="1"></div>
+<div class="ab" data-a="2"></div>
+
+<h2 id="prof" data-nav="Profundización">Profundización · Lecturas para ir más allá</h2>
+<ul>
+ <li>Trefethen, L. N. y Bau, D. (1997), <i>Numerical Linear Algebra</i>, lecciones 1 a 3: producto matriz-vector, ortogonalidad y normas, desde el punto de vista de las columnas.</li>
+ <li>Arrow, K. J. (1964), «The Role of Securities in the Optimal Allocation of Risk-bearing», <i>Review of Economic Studies</i>, 31(2): el origen de los precios de estado y los mercados completos.</li>
+ <li>Strang, G., <i>Introduction to Linear Algebra</i>, capítulos 2 y 3: eliminación, inversa, rango y los cuatro subespacios fundamentales.</li>
+</ul>
+
+<h2 id="bib" data-nav="Bibliografía">Bibliografía</h2>
+<ul>
+ <li>Trefethen, L. N. y Bau, D. (1997). <i>Numerical Linear Algebra</i>. SIAM.</li>
+ <li>Matemáticas Avanzadas para Finanzas (2026). Programa de la asignatura y Datos 2026-2 (Caso 4). MFAC, Universidad EAFIT.</li>
+ <li>Strang, G. <i>Introduction to Linear Algebra</i>. Wellesley-Cambridge Press.</li>
+</ul>
+<div class="navp"><a href="#u2g3">← Unidad 2 · Guía 3</a><a href="#u3g2">Unidad 3 · Guía 2 →</a></div>

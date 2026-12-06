@@ -1,0 +1,82 @@
+[
+ {
+  "id": "e-tabla", "parte": "p1", "titulo": "Ahora tú · Primera fila de la tabla",
+  "enun": "Un crédito de {P|cop} a {n} meses al {ea|pct2} E.A. se paga con cuota fija. ¿Cuál es el saldo después de la primera cuota?",
+  "params": {"P": {"de": [20000000, 800000000], "paso": 10000000}, "n": {"de": [6, 60], "paso": 1}, "ea": {"de": [0.08, 0.30], "paso": 0.005}},
+  "base": {"P": 350000000, "n": 10, "ea": 0.15},
+  "calc": {"i": "(1+ea)**(1/12)-1", "C": "P*i/(1-(1+i)**(-n))", "I1": "P*i", "K1": "C-I1", "S1": "P-K1"},
+  "resp": "S1", "fmt": "cop",
+  "pasos": [
+   "Tasa mensual: (1 + {ea|pct2})<sup>1/12</sup> − 1 = {i|pct3}. Cuota: PAGO({i|pct3}; {n}; −{P|cop}) = {C|cop}.",
+   "Interés del mes 1: {P|cop} × {i|pct3} = {I1|cop}. Abono a capital: {C|cop} − {I1|cop} = {K1|cop}.",
+   "Saldo: {P|cop} − {K1|cop} = <b>{S1|cop}</b>."
+  ]
+ },
+ {
+  "id": "e-abono", "parte": "p2", "titulo": "Ahora tú · Cuota después de un abono",
+  "enun": "Te quedan {m} cuotas mensuales de un crédito con saldo de {S|cop} y tasa de {i|pct2} mensual. Abonas {A|cop} y escoges bajar la cuota. ¿Cuál es la cuota nueva?",
+  "params": {"S": {"de": [50000000, 600000000], "paso": 10000000}, "m": {"de": [3, 48], "paso": 1}, "i": {"de": [0.005, 0.02], "paso": 0.0005}, "fa": {"de": [0.1, 0.5], "paso": 0.05}},
+  "base": {"S": 430000000, "m": 6, "i": 0.0095, "fa": 0.25},
+  "calc": {"A": "Math.round(S*fa/1000000)*1000000", "S2": "S-A", "C0": "S*i/(1-(1+i)**(-m))", "C": "S2*i/(1-(1+i)**(-m))"},
+  "resp": "C", "fmt": "cop",
+  "pasos": [
+   "El abono se resta del saldo: {S|cop} − {A|cop} = {S2|cop}.",
+   "Quedan {m} cuotas, así que la cuota nueva es PAGO({i|pct2}; {m}; −{S2|cop}).",
+   "Cuota nueva: <b>{C|cop}</b>, frente a {C0|cop} sin el abono."
+  ]
+ },
+ {
+  "id": "e-gracia", "parte": "p3", "titulo": "Ahora tú · Cuota después de una gracia total",
+  "enun": "Un crédito de {P|cop} al {i|pct2} mensual a {n} meses tiene {g} meses de gracia total (no se paga nada). ¿De cuánto son las cuotas restantes?",
+  "params": {"P": {"de": [50000000, 900000000], "paso": 10000000}, "i": {"de": [0.005, 0.02], "paso": 0.0005}, "n": {"de": [8, 60], "paso": 1}, "g": {"de": [1, 6], "paso": 1}},
+  "base": {"P": 300000000, "i": 0.008734593823551906, "n": 10, "g": 3},
+  "calc": {"Sg": "P*(1+i)**g", "m": "n-g", "C": "Sg*i/(1-(1+i)**(-(n-g)))", "C0": "P*i/(1-(1+i)**(-n))"},
+  "resp": "C", "fmt": "cop",
+  "pasos": [
+   "Durante la gracia el saldo crece con los intereses: {P|cop} × (1 + {i|pct3})<sup>{g}</sup> = {Sg|cop}.",
+   "Quedan {m} cuotas: PAGO({i|pct3}; {m}; −{Sg|cop}).",
+   "Cuota: <b>{C|cop}</b>. Sin gracia habría sido {C0|cop} durante {n} meses."
+  ]
+ },
+ {
+  "id": "e-vpn", "parte": "p4", "titulo": "Ahora tú · VPN de un proyecto",
+  "enun": "Un proyecto cuesta {I0} y paga {F1} en el año 1, {F2} en el año 2 y {F3} en el año 3. Con un costo de capital de {k|pct1}, ¿cuál es su VPN?",
+  "params": {"I0": {"de": [500, 3000], "paso": 50}, "F1": {"de": [100, 1500], "paso": 25}, "F2": {"de": [100, 1500], "paso": 25}, "F3": {"de": [100, 1800], "paso": 25}, "k": {"de": [0.05, 0.20], "paso": 0.005}},
+  "base": {"I0": 1000, "F1": 400, "F2": 400, "F3": 400, "k": 0.10},
+  "calc": {"v1": "F1/(1+k)", "v2": "F2/(1+k)**2", "v3": "F3/(1+k)**3", "VPN": "v1+v2+v3-I0"},
+  "texto": {"dec": "VPN>0?'crea valor: acéptalo':'destruye valor: recházalo'"},
+  "resp": "VPN", "fmt": "n2", "tol": 0.0005,
+  "pasos": [
+   "Valor presente de cada flujo: {F1}/(1 + {k|pct1}) = {v1|n2}; {F2}/(1 + {k|pct1})<sup>2</sup> = {v2|n2}; {F3}/(1 + {k|pct1})<sup>3</sup> = {v3|n2}.",
+   "Suma: {v1|n2} + {v2|n2} + {v3|n2}, y se resta la inversión de {I0}.",
+   "VPN = <b>{VPN|n2}</b>: el proyecto {dec}."
+  ]
+ },
+ {
+  "id": "e-tirm", "parte": "p5", "titulo": "Ahora tú · TIRM",
+  "enun": "Inviertes {P} hoy y recibes {C} al final de cada uno de los próximos 3 años. Si reinviertes esos flujos al {r|pct1} anual, ¿cuál es la TIRM?",
+  "params": {"P": {"de": [500, 5000], "paso": 100}, "fc": {"de": [0.3, 0.6], "paso": 0.01}, "r": {"de": [0.02, 0.15], "paso": 0.005}},
+  "base": {"P": 1000, "fc": 0.45, "r": 0.06},
+  "calc": {"C": "Math.round(P*fc)", "VF": "C*(1+r)**2+C*(1+r)+C", "TIRM": "(VF/P)**(1/3)-1"},
+  "resp": "TIRM", "fmt": "pct2",
+  "pasos": [
+   "Llevas cada flujo al año 3 a la tasa de reinversión: {C} × (1 + {r|pct1})<sup>2</sup> + {C} × (1 + {r|pct1}) + {C} = {VF|n2}.",
+   "La inversión ya está en el año 0: no se mueve.",
+   "TIRM = ({VF|n2}/{P})<sup>1/3</sup> − 1 = <b>{TIRM|pct2}</b>."
+  ]
+ },
+ {
+  "id": "e-gordon", "parte": "p6", "titulo": "Ahora tú · Modelo de Gordon",
+  "enun": "Un activo pagará {D|cop} dentro de un año y ese flujo crecerá {g|pct1} anual para siempre. Si exiges {k|pct1}, ¿cuánto vale hoy?",
+  "params": {"D": {"de": [500, 20000], "paso": 100}, "k": {"de": [0.07, 0.18], "paso": 0.005}, "g": {"de": [0.0, 0.06], "paso": 0.005}},
+  "base": {"D": 12000000, "k": 0.08, "g": 0.03},
+  "calc": {"V": "D/(k-g)", "V0": "D/k"},
+  "si": "k-g>=0.02",
+  "resp": "V", "fmt": "cop",
+  "pasos": [
+   "Es una perpetuidad que crece: VA = D₁/(k − g), con g &lt; k.",
+   "k − g = {k|pct1} − {g|pct1}.",
+   "VA = {D|cop}/({k|n3} − {g|n3}) = <b>{V|cop}</b>. Sin crecimiento valdría {V0|cop}."
+  ]
+ }
+]

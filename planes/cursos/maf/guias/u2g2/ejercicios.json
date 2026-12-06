@@ -1,0 +1,71 @@
+[
+ {
+  "id": "e-esperado", "parte": "p1", "titulo": "Ahora tú · Valor esperado y desviación",
+  "enun": "Una inversión gana {a} dólares con probabilidad {pa|pct0}, gana {b} con probabilidad {pb|pct0} y pierde {c} con probabilidad {pc|pct0}. ¿Cuál es su desviación estándar?",
+  "params": {"a": {"de": [50, 300], "paso": 10}, "b": {"de": [0, 100], "paso": 10}, "c": {"de": [20, 200], "paso": 10}, "pa": {"de": [0.1, 0.5], "paso": 0.05}, "pc": {"de": [0.05, 0.3], "paso": 0.05}},
+  "base": {"a": 200, "b": 50, "c": 100, "pa": 0.3, "pc": 0.2},
+  "calc": {"pb": "1-pa-pc", "mu": "pa*a+pb*b-pc*c", "v": "pa*(a-mu)**2+pb*(b-mu)**2+pc*(-c-mu)**2", "sd": "Math.sqrt(v)"},
+  "si": "1-pa-pc>=0.1",
+  "resp": "sd", "fmt": "n2",
+  "pasos": [
+   "Valor esperado: {pa|n2} × {a} + {pb|n2} × {b} − {pc|n2} × {c} = {mu|n2}.",
+   "Varianza: cada desviación al cuadrado por su probabilidad, Σ(x − μ)² f(x) = {v|n2}.",
+   "Desviación: √{v|n2} = <b>{sd|n2}</b> dólares."
+  ]
+ },
+ {
+  "id": "e-normal", "parte": "p2", "titulo": "Ahora tú · Probabilidad con la normal",
+  "enun": "Los retornos diarios de un activo son normales con media {m|pct2} y desviación {s|pct2}. ¿Cuál es la probabilidad de que mañana caiga más de {x|pct1}?",
+  "params": {"m": {"de": [0, 0.001], "paso": 0.0005}, "s": {"de": [0.008, 0.03], "paso": 0.001}, "x": {"de": [0.01, 0.06], "paso": 0.005}},
+  "base": {"m": 0.0005, "s": 0.0178, "x": 0.05},
+  "calc": {"z": "(-x-m)/s", "p": "F.ncdf((-x-m)/s)"},
+  "resp": "p", "fmt": "pct2", "tol": 0.0002,
+  "pasos": [
+   "Caer más de {x|pct1} es R &lt; −{x|pct1}. Se estandariza: z = (−{x|pct1} − {m|pct2})/{s|pct2} = {z|n2}.",
+   "Se busca Φ({z|n2}) en la tabla de la normal estándar (en Excel, DISTR.NORM.ESTAND.N; en R, pnorm).",
+   "P = <b>{p|pct2}</b>. Si los retornos reales tienen colas gruesas, la probabilidad verdadera es mayor."
+  ]
+ },
+ {
+  "id": "e-aic", "parte": "p3", "titulo": "Ahora tú · Comparar con AIC",
+  "enun": "Ajustas dos distribuciones a {n} retornos. La normal (2 parámetros) tiene log-verosimilitud {Ln} y la t (3 parámetros) tiene {Lt}. ¿Cuál es el AIC de la que escogerías?",
+  "params": {"n": {"de": [500, 2000], "paso": 50}, "Ln": {"de": [1200, 3500], "paso": 10}, "d": {"de": [-15, 120], "paso": 1}},
+  "base": {"n": 1132, "Ln": 2953, "d": 87},
+  "calc": {"Lt": "Ln+d", "an": "4-2*Ln", "at": "6-2*(Ln+d)", "best": "Math.min(4-2*Ln,6-2*(Ln+d))"},
+  "texto": {"cual": "6-2*(Ln+d)<4-2*Ln?'la t':'la normal'"},
+  "si": "Math.abs((6-2*(Ln+d))-(4-2*Ln))>0.5",
+  "resp": "best", "fmt": "n1", "tol": 0.0001,
+  "pasos": [
+   "AIC = 2k − 2 ln L. Normal: 2 × 2 − 2 × {Ln} = {an|n1}.",
+   "t: 2 × 3 − 2 × {Lt} = {at|n1}.",
+   "Gana el menor: {cual}, con AIC = <b>{best|n1}</b>."
+  ]
+ },
+ {
+  "id": "e-var", "parte": "p4", "titulo": "Ahora tú · VaR paramétrico en dinero",
+  "enun": "Tienes US${V|n0} millones en un activo con retornos diarios normales de media 0 y volatilidad {s|pct2}. ¿Cuál es el VaR diario al {c|pct0}, en millones de dólares?",
+  "params": {"V": {"de": [5, 200], "paso": 5}, "s": {"de": [0.005, 0.04], "paso": 0.001}, "c": {"lista": [0.95, 0.99]}},
+  "base": {"V": 100, "s": 0.0178, "c": 0.95},
+  "calc": {"z": "-F.nppf(1-c)", "vr": "-F.nppf(1-c)*s", "usd": "V*(1-Math.exp(F.nppf(1-c)*s))"},
+  "resp": "usd", "fmt": "n2", "tol": 0.003,
+  "pasos": [
+   "Cuantil de la normal al {c|pct0}: z = {z|n3}.",
+   "VaR en retorno logarítmico: {z|n3} × {s|pct2} = {vr|pct2}.",
+   "En dinero: {V|n0} × (1 − e<sup>−{vr|n4}</sup>) = <b>{usd|n2}</b> millones de dólares."
+  ]
+ },
+ {
+  "id": "e-ewma", "parte": "p5", "titulo": "Ahora tú · Pronóstico EWMA",
+  "enun": "Con λ = {l|n2}, la volatilidad EWMA de hoy es {s|pct2} y el retorno de hoy fue {r|pct2}. ¿Cuál es la volatilidad pronosticada para mañana?",
+  "params": {"l": {"lista": [0.94, 0.94, 0.97, 0.9]}, "s": {"de": [0.005, 0.03], "paso": 0.001}, "r": {"de": [-0.06, 0.06], "paso": 0.005}},
+  "base": {"l": 0.94, "s": 0.023, "r": -0.0163},
+  "calc": {"v": "l*s*s+(1-l)*r*r", "v2": "(l*s*s+(1-l)*r*r)*10000", "s1": "Math.sqrt(l*s*s+(1-l)*r*r)"},
+  "texto": {"dir": "Math.sqrt(l*s*s+(1-l)*r*r)>s?'sube, porque el retorno de hoy fue grande frente a la volatilidad':'baja, porque el retorno de hoy fue pequeño frente a la volatilidad'"},
+  "resp": "s1", "fmt": "pct2", "tol": 0.0001,
+  "pasos": [
+   "Se promedian varianzas, no volatilidades: σ²<sub>t+1</sub> = {l|n2} × ({s|pct2})² + (1 − {l|n2}) × ({r|pct2})².",
+   "Varianza de mañana en porcentaje al cuadrado: {v2|n4}; su raíz es la volatilidad.",
+   "σ<sub>t+1</sub> = <b>{s1|pct2}</b>: {dir}."
+  ]
+ }
+]

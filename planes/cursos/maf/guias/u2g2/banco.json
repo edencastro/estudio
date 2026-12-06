@@ -1,0 +1,169 @@
+{
+ "cal": [
+  {"q": "Los retornos de un activo tienen curtosis de 9. Frente a una normal con la misma volatilidad, ¿qué esperas de sus pérdidas extremas?", "o": [
+   ["Que sean más frecuentes", 1, "Correcto: curtosis mayor que 3 significa colas más gruesas (Unidad 2, Guía 1, parte 5)."],
+   ["Que sean menos frecuentes", 0, "Es al revés: las colas gruesas traen más extremos (Unidad 2, Guía 1, parte 5)."],
+   ["Que sean igual de frecuentes", 0, "Con la misma volatilidad, la forma cambia la frecuencia de los extremos (Unidad 2, Guía 1, parte 5)."]]},
+  {"q": "El percentil 5 de los retornos diarios de un activo es −2,9%. En 200 días, ¿cuántos días esperas que caiga más de 2,9%?", "o": [
+   ["Unos 10 días de los 200", 1, "Correcto: 5% de 200 (Unidad 2, Guía 1, parte 4)."],
+   ["Unos 5 días de los 200", 0, "El percentil 5 deja 5% de los días por debajo: 5% de 200 son 10 (Unidad 2, Guía 1, parte 4)."],
+   ["Ninguno: es la peor caída", 0, "El percentil 5 no es el mínimo (Unidad 2, Guía 1, parte 4)."]]},
+  {"q": "Una acción tiene volatilidad diaria de 2%. ¿Cuál es su volatilidad anual con 252 días?", "o": [
+   ["Cerca de 504%", 0, "Multiplicaste por 252; la desviación crece con la raíz del tiempo (Unidad 2, Guía 1, parte 2)."],
+   ["Cerca de 31,7%", 1, "Correcto: 2% × √252 (Unidad 2, Guía 1, parte 2)."],
+   ["Cerca de 2,0%", 0, "La volatilidad crece con el horizonte (Unidad 2, Guía 1, parte 2)."]]},
+  {"q": "Con la regla empírica estimas cuántos días un activo de colas gruesas cae a más de 3 desviaciones. ¿Qué tan bien te va?", "o": [
+   ["Te quedas corto", 1, "Correcto: la regla supone una normal, que subestima las colas (Unidad 2, Guía 1, parte 4)."],
+   ["Aciertas casi exacto", 0, "Solo si los retornos fueran normales (Unidad 2, Guía 1, parte 4)."],
+   ["Te pasas de largo", 0, "Con colas gruesas hay más extremos, no menos (Unidad 2, Guía 1, parte 4)."]]}
+ ],
+ "pre": [
+  {"q": "Una normal con la media y la volatilidad de Apple le da 0,23% de probabilidad a caer más de 5% en un día. En los datos, ¿esa fracción fue mayor o menor?", "o": [
+   ["Menor que 0,23%", 0, "Es al revés."],
+   ["Mayor que 0,23%", 1, "Bien razonado."],
+   ["Casi igual, 0,23%", 0, "Los datos tienen colas gruesas."]], "w": "Mayor: {{p_e5|pct2}} de los días, {{ratio5|n1}} veces lo que dice la normal. Lo explica la <a href='#u2g2-p2'>parte 2</a>."},
+  {"q": "¿Qué tipo de distribución describe mejor los retornos diarios de Apple?", "o": [
+   ["Una normal con su media y volatilidad", 0, "Se rechaza con los datos."],
+   ["Una uniforme entre su mínimo y su máximo", 0, "No tiene forma de campana."],
+   ["Una con colas más gruesas que la normal", 1, "Bien razonado."]], "w": "Una t de Student con unos {{t_df|n1}} grados de libertad: KS no la rechaza y tiene menor AIC que la normal. Lo explica la <a href='#u2g2-p3'>parte 3</a>."},
+  {"q": "El VaR diario al 95% de una posición es US$2,9 millones. ¿Qué significa?", "o": [
+   ["Que es lo máximo que se puede perder", 0, "No: se puede perder más."],
+   ["Que 1 de cada 20 días se pierde más", 1, "Bien razonado."],
+   ["Que se pierde eso cada 20 días", 0, "No es una pérdida segura."]], "w": "Que en el 95% de los días la pérdida no supera US$2,9 millones; en el 5% restante sí, y el CVaR dice cuánto en promedio ({{cvar_h_usd|cop}} en el caso de Apple). Lo explica la <a href='#u2g2-p4'>parte 4</a>."},
+  {"q": "Después de un mes muy agitado, ¿cómo es la volatilidad que EWMA pronostica para mañana frente a la histórica de cuatro años?", "o": [
+   ["Mayor que la histórica", 1, "Bien razonado."],
+   ["Menor que la histórica", 0, "Es al revés."],
+   ["Igual a la histórica", 0, "EWMA pesa más lo reciente."]], "w": "Mayor: EWMA le da más peso a los días recientes. En Apple da {{ewma|pct2}} frente a {{s|pct2}} histórica. Lo explica la <a href='#u2g2-p5'>parte 5</a>."}
+ ],
+ "comp": {
+  "p1": [
+   {"q": "En el Caso 5, el título Y rinde 220, 140, 60 o −80 dólares con probabilidades 15%, 35%, 35% y 15%. ¿Cuál es su valor esperado?", "o": [
+    ["US$91", 1, "Correcto: 0,15(220) + 0,35(140) + 0,35(60) + 0,15(−80) = {{c5_ey|n0}} (parte 1)."],
+    ["US$85", 0, "Ese es el promedio simple; cada resultado pesa según su probabilidad (parte 1)."],
+    ["US$140", 0, "Ese es un resultado posible, no el esperado (parte 1)."]]},
+   {"q": "Cada día hay 50% de probabilidad de cerrar en rojo, de forma independiente. ¿Cuál es la probabilidad de dos días seguidos en rojo?", "o": [
+    ["25% de probabilidad", 1, "Correcto: binomial con n = 2: 0,5 × 0,5 (parte 1)."],
+    ["50% de probabilidad", 0, "Esa es la de un día; dos independientes se multiplican (parte 1)."],
+    ["100% de probabilidad", 0, "Sumaste las probabilidades; con independencia se multiplican (parte 1)."]]}
+  ],
+  "p2": [
+   {"q": "Unos retornos normales tienen media 0 y desviación de 2%. ¿Cuál es la probabilidad de caer más de 4%?", "o": [
+    ["2,28% de probabilidad", 1, "Correcto: z = −2 y Φ(−2) = {{q_p2a|pct2}} (parte 2)."],
+    ["4,55% de probabilidad", 0, "Esa es la de las dos colas; caer más de 4% es solo la izquierda (parte 2)."],
+    ["5,00% de probabilidad", 0, "z = −2 no es el percentil 5; ese está en −1,645 (parte 2)."]]},
+   {"q": "Modelas el precio de una acción en un año con una lognormal. ¿Cómo son su media y su mediana?", "o": [
+    ["La media es mayor que la mediana", 1, "Correcto: la cola derecha sube la media (parte 2)."],
+    ["La mediana es mayor que la media", 0, "Es al revés: la lognormal tiene cola a la derecha (parte 2)."],
+    ["Son iguales, como en la normal", 0, "La lognormal no es simétrica (parte 2)."]]}
+  ],
+  "p3": [
+   {"q": "Para unos retornos, el AIC de la normal es −5.903 y el de la t es −6.077. ¿Cuál escoges?", "o": [
+    ["La normal, por tener el AIC mayor", 0, "Con AIC gana el menor: −6.077 es menor (parte 3)."],
+    ["La t, por tener el AIC menor", 1, "Correcto: −6.077 &lt; −5.903 (parte 3)."],
+    ["Ninguna: los dos AIC son negativos", 0, "El signo no importa; se comparan entre sí (parte 3)."]]},
+   {"q": "La prueba de Kolmogorov-Smirnov contra la normal da un valor p de 0,00002. ¿Qué concluyes?", "o": [
+    ["Se rechaza que los datos sean normales", 1, "Correcto: con un valor p tan pequeño, se rechaza la hipótesis nula (parte 3)."],
+    ["Los datos son normales con 99,998%", 0, "El valor p no es la probabilidad de que la hipótesis sea cierta (parte 3)."],
+    ["La prueba no sirve con tantos datos", 0, "Sirve; con muchos datos detecta mejor las diferencias (parte 3)."]]}
+  ],
+  "p4": [
+   {"q": "Una posición tiene un VaR diario al 95% de US$200.000. En 20 días hábiles, ¿cuántos días esperas perder más de eso?", "o": [
+    ["Ningún día", 0, "El VaR se supera, por definición, el 5% de los días (parte 4)."],
+    ["Un día", 1, "Correcto: 5% de 20 (parte 4)."],
+    ["Cinco días", 0, "5% de 20 es uno (parte 4)."]]},
+   {"q": "Dos activos tienen el mismo VaR al 95%, pero el CVaR de uno es 4% y el del otro 7%. ¿Cuál es más riesgoso en la cola?", "o": [
+    ["El de CVaR de 7%", 1, "Correcto: cuando supera el VaR, pierde mucho más en promedio (parte 4)."],
+    ["El de CVaR de 4%", 0, "Un CVaR menor significa pérdidas menores en la cola (parte 4)."],
+    ["Son iguales: mismo VaR", 0, "El VaR no dice nada de lo que pasa más allá (parte 4)."]]}
+  ],
+  "p5": [
+   {"q": "Con λ = 0,94, la volatilidad de hoy es 1% y el retorno de hoy fue 3%. ¿Cuál es la volatilidad EWMA de mañana?", "o": [
+    ["1,22% diaria", 1, "Correcto: √(0,94 × 0,01² + 0,06 × 0,03²) = {{q_p5a|pct2}} (parte 5)."],
+    ["1,12% diaria", 0, "Promediaste las volatilidades; EWMA promedia varianzas (parte 5)."],
+    ["3,00% diaria", 0, "El retorno de hoy pesa solo 6% (parte 5)."]]},
+   {"q": "Si bajas λ de 0,94 a 0,80, ¿qué le pasa al pronóstico de volatilidad EWMA?", "o": [
+    ["Reacciona más rápido a lo reciente", 1, "Correcto: el retorno de ayer pesa 20% en vez de 6% (parte 5)."],
+    ["Se vuelve más estable", 0, "Es al revés: con λ menor, lo reciente pesa más (parte 5)."],
+    ["Se acerca a la volatilidad histórica", 0, "Eso pasa con λ cercano a 1 (parte 5)."]]}
+  ]
+ },
+ "pc": [
+  {"q": "Un activo paga 0 o 100 con probabilidad 50% cada uno. ¿Cuál es su desviación estándar?", "p": "p1", "o": [
+   ["50 dólares", 1, "Correcto: media 50; varianza 0,5(−50)² + 0,5(50)² = 2.500; raíz 50 (parte 1)."],
+   ["100 dólares", 0, "Ese es el rango, no la desviación (parte 1)."],
+   ["2.500 dólares", 0, "Esa es la varianza; falta la raíz (parte 1)."]]},
+  {"q": "Las caídas extremas de un índice ocurren a un ritmo de 2 por año (Poisson). ¿Cuál es la probabilidad de un año sin ninguna?", "p": "p1", "o": [
+   ["13,53% de probabilidad", 1, "Correcto: e<sup>−2</sup> = {{q_pc2|pct2}} (parte 1)."],
+   ["0,00% de probabilidad", 0, "Con Poisson siempre hay probabilidad de cero eventos (parte 1)."],
+   ["50,00% de probabilidad", 0, "No es una moneda: P(0) = e<sup>−λ</sup> (parte 1)."]]},
+  {"q": "Unos retornos mensuales son normales con media de 1% y desviación de 4%. ¿Cuál es la probabilidad de un mes con retorno menor que −7%?", "p": "p2", "o": [
+   ["2,28% de probabilidad", 1, "Correcto: z = (−7% − 1%)/4% = −2 (parte 2)."],
+   ["4,55% de probabilidad", 0, "Esa es la de las dos colas (parte 2)."],
+   ["5,00% de probabilidad", 0, "z = −2 no es el percentil 5 (parte 2)."]]},
+  {"q": "En un gráfico Q-Q contra la normal, los puntos de los extremos se curvan hacia afuera en forma de S. ¿Qué indica?", "p": "p3", "o": [
+   ["Colas más gruesas que la normal", 1, "Correcto: los extremos de los datos están más lejos que los de la normal (parte 3)."],
+   ["Colas más delgadas que la normal", 0, "Sería al revés: los extremos se curvarían hacia adentro (parte 3)."],
+   ["Que los datos son exactamente normales", 0, "Con datos normales, los puntos siguen la diagonal (parte 3)."]]}
+ ],
+ "dom": [
+  {"q": "Un proyecto gana 200 con probabilidad 0,3, gana 50 con 0,5 y pierde 100 con 0,2. ¿Cuál es su valor esperado?", "p": "p1", "obj": 1, "o": [
+   ["65", 1, "Correcto: 60 + 25 − 20 (parte 1)."],
+   ["50", 0, "Ese es el promedio simple de los resultados (parte 1)."],
+   ["85", 0, "Olvidaste restar la pérdida: 60 + 25 (parte 1)."]]},
+  {"q": "Cinco créditos independientes tienen cada uno 10% de probabilidad de incumplir. ¿Cuál es la probabilidad de que al menos uno incumpla?", "p": "p1", "obj": 1, "o": [
+   ["50,00%", 0, "Sumaste las probabilidades; con independencia se usa 1 − (0,9)⁵ (parte 1)."],
+   ["40,95%", 1, "Correcto: 1 − 0,9⁵ = {{q_d2|pct2}} (parte 1)."],
+   ["10,00%", 0, "Esa es la de un solo crédito (parte 1)."]]},
+  {"q": "Unos retornos diarios normales tienen media de 0,05% y desviación de 1,5%. ¿Cuál es la probabilidad de caer más de 3% en un día?", "p": "p2", "obj": 2, "o": [
+   ["2,10% de probabilidad", 1, "Correcto: z = (−3% − 0,05%)/1,5% = −2,03 y Φ(−2,03) = {{q_d3|pct2}} (parte 2)."],
+   ["4,20% de probabilidad", 0, "Sumaste las dos colas (parte 2)."],
+   ["15,87% de probabilidad", 0, "Usaste z = −1: el 3% está a unas dos desviaciones (parte 2)."]]},
+  {"q": "Un precio de 100 sigue una lognormal: su retorno logarítmico anual es normal con media 0 y volatilidad de 30%. ¿Cuál es la mediana del precio en un año?", "p": "p2", "obj": 2, "o": [
+   ["100,00", 1, "Correcto: la mediana es 100 × e<sup>0</sup> (parte 2)."],
+   ["104,60", 0, "Esa es la media, 100 × e<sup>0,045</sup>; la mediana no tiene el ajuste σ²/2 (parte 2)."],
+   ["95,60", 0, "Restaste el ajuste; la mediana es P₀ × e<sup>μ</sup> (parte 2)."]]},
+  {"q": "Tres distribuciones ajustadas a unos retornos tienen BIC de −5.893 (normal), −6.062 (t) y −6.050 (GED). ¿Cuál escoges?", "p": "p3", "obj": 3, "o": [
+   ["La normal: mayor BIC", 0, "Con BIC gana el menor (parte 3)."],
+   ["La GED: está en el medio", 0, "No se escoge la del medio; gana la de BIC menor (parte 3)."],
+   ["La t: menor BIC", 1, "Correcto: −6.062 es el menor (parte 3)."]]},
+  {"q": "¿Qué t de Student tiene colas más gruesas: una con 30 grados de libertad o una con 3?", "p": "p3", "obj": 3, "o": [
+   ["La de 3 grados de libertad", 1, "Correcto: con pocos grados de libertad las colas son más pesadas (parte 3)."],
+   ["La de 30 grados de libertad", 0, "Con 30 ya se parece a la normal (parte 3)."],
+   ["Iguales: las dos son t", 0, "Los grados de libertad controlan el grosor de las colas (parte 3)."]]},
+  {"q": "El VaR diario al 99% de un activo es 5,0% por simulación histórica y 4,1% con la normal. ¿Qué concluyes?", "p": "p4", "obj": 4, "o": [
+   ["La normal subestima la cola", 1, "Correcto: en la cola, los datos son peores que la normal (parte 4)."],
+   ["La historia exagera el riesgo", 0, "La historia es lo que pasó; la normal es un supuesto (parte 4)."],
+   ["Son iguales en la práctica", 0, "Casi un punto de diferencia al 99% es mucho (parte 4)."]]},
+  {"q": "Una posición de US$20 millones tiene retornos diarios normales con media 0 y volatilidad de 2%. ¿Cuál es su VaR diario al 95% en dólares?", "p": "p4", "obj": 4, "o": [
+   ["Unos US$0,65 millones", 1, "Correcto: 1,645 × 2% = 3,29% y 20 × (1 − e<sup>−0,0329</sup>) = {{q_d8|n2}} millones (parte 4)."],
+   ["Unos US$0,40 millones", 0, "Usaste una desviación; al 95% son 1,645 (parte 4)."],
+   ["Unos US$0,91 millones", 0, "Usaste 2,326: ese es el VaR al 99% (parte 4)."]]},
+  {"q": "Con λ = 0,94, la volatilidad de hoy es 2% y el retorno de hoy fue 0%. ¿Cuál es la volatilidad EWMA de mañana?", "p": "p5", "obj": 5, "o": [
+   ["2,00% diaria", 0, "Si el retorno fue cero, la varianza baja: 0,94 × (2%)² (parte 5)."],
+   ["1,94% diaria", 1, "Correcto: √0,94 × 2% = {{q_d9|pct2}} (parte 5)."],
+   ["1,88% diaria", 0, "Multiplicaste la volatilidad por 0,94; se multiplica la varianza (parte 5)."]]},
+  {"q": "¿Qué hace la simulación histórica filtrada que no hace la simulación histórica simple?", "p": "p5", "obj": 5, "o": [
+   ["Reescala los choques con la volatilidad de mañana", 1, "Correcto: conserva la forma de las colas y reacciona al mercado (parte 5)."],
+   ["Supone que los retornos son normales", 0, "Usa los choques históricos, sin suponer normalidad (parte 5)."],
+   ["Descarta los días más extremos", 0, "Los conserva; solo los reescala (parte 5)."]]}
+ ],
+ "tarjetas": [
+  ["Valor esperado y varianza discretos", "E(X) = Σx f(x); V(X) = Σ(x − μ)² f(x) = E(X²) − μ². Caso 5: X 58 y 5.086."],
+  ["Binomial", "Éxitos en n ensayos independientes con probabilidad p: C(n, k) p<sup>k</sup>(1 − p)<sup>n−k</sup>; media np."],
+  ["Poisson", "Eventos raros con tasa λ: e<sup>−λ</sup>λ<sup>k</sup>/k!. P(0) = e<sup>−λ</sup>."],
+  ["Estandarizar", "Z = (X − μ)/σ; P(X &lt; x) = Φ((x − μ)/σ)."],
+  ["Lognormal", "P<sub>T</sub> = P<sub>0</sub>e<sup>R</sup> con R normal. Mediana P<sub>0</sub>e<sup>μ</sup>; media P<sub>0</sub>e<sup>μ+σ²/2</sup>."],
+  ["t de Student", "Campana con colas gruesas; ν grados de libertad. Menos ν, colas más pesadas. Apple: ν ≈ {{t_df|n1}}."],
+  ["AIC y BIC", "2k − 2 ln L y k ln n − 2 ln L. Gana el menor."],
+  ["VaR", "Pérdida que no se supera con confianza α: −P<sub>1−α</sub> de los retornos. Normal: −(μ + z<sub>α</sub>σ)."],
+  ["CVaR", "Pérdida promedio cuando se supera el VaR. Mide la cola."],
+  ["EWMA", "σ²<sub>t</sub> = λσ²<sub>t−1</sub> + (1 − λ)r²<sub>t−1</sub>, con λ = 0,94."],
+  ["Simulación histórica filtrada", "Choques históricos divididos por su volatilidad EWMA y reescalados con la volatilidad de mañana."]
+ ],
+ "abiertas": [
+  {"q": "Explica por qué el VaR al 95% de Apple casi coincide entre la normal y la historia, pero el CVaR y el VaR al 99% no.", "a": "Al 95%, el percentil 5 está todavía cerca del centro de la distribución, donde la normal describe bien los datos. Más adentro de la cola la normal se queda corta: Apple tiene curtosis alta y colas gruesas, así que sus pérdidas extremas son más frecuentes y más grandes. El CVaR promedia justamente esas pérdidas, y el VaR al 99% está más lejos en la cola, por eso con la normal salen menores que con los datos (parte 4)."},
+  {"q": "Explica cómo decidirías qué distribución usar para simular los retornos de un activo, con al menos dos criterios.", "a": "Primero describiría los retornos (asimetría, curtosis, histograma) y ajustaría varias candidatas por máxima verosimilitud, al menos la normal y la t. Luego compararía: el gráfico Q-Q, que muestra si las colas se separan de la diagonal; la prueba de Kolmogorov-Smirnov, que no debe rechazar la distribución; y los criterios AIC y BIC, que premian el ajuste y castigan los parámetros, escogiendo el menor. Para Apple, la normal se rechaza y la t gana en todos los criterios (parte 3)."},
+  {"q": "Explica qué hace el modelo EWMA, por qué le da más peso a los datos recientes y cómo cambia el VaR de mañana.", "a": "EWMA actualiza la varianza cada día como un promedio ponderado de la varianza de ayer y el retorno al cuadrado de ayer, con pesos que caen geométricamente (λ = 0,94). Lo hace porque la volatilidad viene en clústeres: un día agitado anuncia otros. Así el pronóstico reacciona al mercado: después de días agitados la volatilidad pronosticada sube por encima de la histórica, y el VaR de mañana también, como en Apple, con 2,27% frente a 1,78% (parte 5)."}
+ ],
+ "explica": {"q": "Explica en tres o cuatro frases cómo medirías cuánto puede perder mañana una posición en una acción.", "a": "Primero escogería una distribución para los retornos: la normal es cómoda, pero con colas gruesas conviene la t o los datos históricos, y lo verificaría con Q-Q, KS y AIC. Luego estimaría la volatilidad de mañana con EWMA, porque la volatilidad cambia en el tiempo. Con eso calcularía el VaR (el percentil de pérdidas, por ejemplo al 95%) y el CVaR (la pérdida promedio más allá del VaR), por varios métodos, y los pasaría a dinero con el tamaño de la posición (partes 3, 4 y 5)."}
+}

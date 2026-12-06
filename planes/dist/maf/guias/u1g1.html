@@ -1,0 +1,359 @@
+<header class="gtop">
+ <div class="eyebrow">Unidad 1 · Matemáticas financieras · Guía 1</div>
+ <h1>Valor del dinero y tasas de interés</h1>
+ <p class="lead">Cuánto vale hoy un peso de mañana, cómo se valora una serie de pagos y cómo se comparan dos tasas que están escritas distinto: nominal o efectiva, vencida o anticipada, en pesos o en dólares.</p>
+ <div class="time">Unas 3 horas y media en total · 6 partes · Fuente: Matemáticas Financieras, clases 1 y 2 (archivos de Excel de la clase); Agudelo y Fernández (2019).</div>
+ <div class="figs">
+  <div><b>$688.502.975</b><div class="k">Precio en 10 años</div><div class="d">Un apartamento de $350 millones que sube con una inflación de 7% E.A.</div></div>
+  <div><b>12,68%</b><div class="k">Lo que de verdad cobra un 1% mensual</div><div class="d">El 12% nominal se queda corto: los intereses también ganan intereses</div></div>
+  <div><b>16,88%</b><div class="k">DTF + 5 puntos NATA</div><div class="d">Sumar 11% + 5% da 16%: el error cuesta 88 pb</div></div>
+ </div>
+</header>
+
+<h2 id="u1g1-objetivos" data-nav="Objetivos">Lo que vas a poder hacer</h2>
+<ol>
+ <li data-obj>Llevar un monto de hoy al futuro y al revés, y despejar la tasa o el plazo que hacen equivalentes dos montos.</li>
+ <li data-obj>Valorar varios flujos, una anualidad y un gradiente, y comprobar el resultado con las funciones financieras de Excel.</li>
+ <li data-obj>Convertir una tasa nominal en efectiva y en otra nominal con distinta capitalización, sin confundir la periodicidad con la forma de pago.</li>
+ <li data-obj>Pasar de una tasa discreta a una continua y explicar por qué la tasa continua es la que se suma en el tiempo.</li>
+ <li data-obj>Convertir tasas anticipadas en vencidas y calcular la tasa efectiva de un crédito pactado como DTF o IBR más un spread.</li>
+ <li data-obj>Componer dos tasas (devaluación e interés, inflación y rentabilidad) en vez de sumarlas o restarlas.</li>
+</ol>
+
+<h2 id="u1g1-cal" data-nav="Calentamiento">Calentamiento</h2>
+<p class="small">Unos 5 minutos · Preguntas de concepto. No hay cálculos: razona el porqué. Si fallas, la explicación te dice a qué volver.</p>
+<div class="quiz" data-q="cal"></div>
+
+<h2 id="u1g1-pre" data-nav="Pre-preguntas">Pre-preguntas</h2>
+<p>Respóndelas sin saber. No cuentan para nada: equivocarte aquí hace que lo que viene se fije mejor. Al final de su parte vuelves a cada una.</p>
+<div class="quiz" data-q="pre"></div>
+
+<h2 id="u1g1-idea" data-nav="La idea central">La idea central</h2>
+<p class="say">Un peso de hoy y un peso de mañana son monedas distintas, y la tasa es el tipo de cambio entre ellas; para comparar dos tasas hay que llevarlas a la misma moneda: una tasa efectiva en el mismo período.</p>
+<p>Esa frase tiene seis ideas, una por parte:</p>
+<ol>
+ <li><b>Equivalencia</b>: un monto de hoy y uno futuro son iguales si los une la tasa, y de esa ecuación salen el VF, el VP, la tasa y el plazo (parte 1).</li>
+ <li><b>Varios flujos se valoran uno a uno</b>, y cuando son iguales o crecen con una regla, la suma tiene fórmula cerrada (parte 2).</li>
+ <li><b>Una tasa nominal no se puede usar tal cual</b>: primero se divide por los períodos y después se compone (parte 3).</li>
+ <li><b>Capitalizar cada vez más seguido tiene un techo</b>: la tasa continua, que es la que se suma en el tiempo (parte 4).</li>
+ <li><b>Una tasa anticipada cobra más de lo que dice</b>, y los créditos indexados a la DTF o a la IBR se convierten paso a paso (parte 5).</li>
+ <li><b>Las tasas se componen, no se suman</b>: dólar más interés, o rentabilidad menos inflación (parte 6).</li>
+</ol>
+
+<h2 id="u1g1-simbolos" data-nav="Símbolos">Símbolos</h2>
+<div class="scroll"><table>
+ <tr><th>Símbolo</th><th>Qué es</th><th>Ejemplo de la guía</th></tr>
+ <tr><td><i>VA</i> o <i>VP</i></td><td>Valor actual o presente: lo que vale hoy un monto.</td><td class="r">$350.000.000</td></tr>
+ <tr><td><i>VF</i></td><td>Valor futuro: lo que vale ese monto al final del plazo.</td><td class="r">$688.502.975</td></tr>
+ <tr><td><i>i</i></td><td>Tasa efectiva por período. Si no se dice otra cosa, es efectiva anual (E.A.).</td><td class="r">7% E.A.</td></tr>
+ <tr><td><i>n</i></td><td>Número de períodos, en la misma unidad que la tasa.</td><td class="r">10 años</td></tr>
+ <tr><td><i>j</i></td><td>Tasa nominal anual: una tasa periódica multiplicada por el número de períodos del año.</td><td class="r">12% NAMV</td></tr>
+ <tr><td><i>m</i></td><td>Períodos de capitalización en el año (12 si es mensual, 4 si es trimestral).</td><td class="r">12</td></tr>
+ <tr><td><i>C</i></td><td>Cuota o pago de una serie.</td><td class="r">$138.704.866</td></tr>
+ <tr><td><i>g</i>, <i>G</i></td><td>Crecimiento de una serie: porcentual (<i>g</i>, gradiente geométrico) o en pesos (<i>G</i>, gradiente aritmético).</td><td class="r">5% · $200.000</td></tr>
+ <tr><td><i>r</i></td><td>Tasa continua (capitalización instantánea), igual a ln(1 + <i>i</i>).</td><td class="r">9,531%</td></tr>
+</table></div>
+<p class="small">Siglas de las tasas: la primera letra dice si es nominal (N) o efectiva; luego viene la periodicidad (A anual, S semestral, T trimestral, M mensual, D diaria) y al final si se paga vencida (V) o anticipada (A). NAMV es «nominal anual, mes vencido»; NATA es «nominal anual, trimestre anticipado»; MV es la tasa efectiva de un mes, pagada al final del mes.</p>
+
+<!-- ===================== PARTE 1 ===================== -->
+<div class="part"></div>
+<h2 id="u1g1-p1" data-nav="1. VP y VF">1. Equivalencia: valor presente y valor futuro</h2>
+<div class="time">Unos 30 minutos · Procedimental</div>
+<div class="q-lead">Un apartamento cuesta hoy $350 millones y su precio sube con la inflación, de 7% al año. ¿Cuánto costará dentro de 10 años: más o menos del doble?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Antes de leer, haz la cuenta rápida: 7% por 10 años da 70%. ¿El resultado real será mayor o menor que $595 millones (350 + 70%)? Piensa sobre qué valor se calcula el 7% del segundo año.</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>1.1 Por qué el dinero tiene valor en el tiempo</h4>
+<p>Un peso hoy vale más que un peso dentro de un año por tres razones: lo puedes invertir y ganar intereses, la inflación le quita poder de compra y el futuro es incierto. La <b>tasa de interés</b> mide cuánto más hay que recibir mañana para que te dé lo mismo que recibir hoy. Dos montos en fechas distintas son <b>financieramente equivalentes</b> si la tasa los une.</p>
+<h4>1.2 Interés compuesto: la ecuación de equivalencia</h4>
+<p>Si inviertes <i>VA</i> a una tasa <i>i</i> por período, al final del primer período tienes <i>VA</i>(1 + <i>i</i>). En el segundo, el interés se calcula sobre ese saldo, no sobre el monto inicial: tienes <i>VA</i>(1 + <i>i</i>)(1 + <i>i</i>). Repitiendo <i>n</i> veces:</p>
+<div class="formula m"><math display="block"><mi mathvariant="italic">VF</mi><mo>=</mo><mi mathvariant="italic">VA</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi><mo stretchy="false">)</mo></mrow><mrow><mi>n</mi></mrow></msup></math><math display="block"><mi mathvariant="italic">VA</mi><mo>=</mo><mfrac><mrow><mi mathvariant="italic">VF</mi></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi><mo stretchy="false">)</mo></mrow><mrow><mi>n</mi></mrow></msup></mrow></mfrac></math><span class="fn">Equivalencia financiera con interés compuesto; i y n en la misma unidad de tiempo</span></div>
+<p>De la misma ecuación salen las otras dos incógnitas. Despejando, la tasa es la raíz <i>n</i>-ésima del crecimiento total y el plazo sale con logaritmos:</p>
+<div class="formula m"><math display="block"><mi>i</mi><mo>=</mo><msup><mrow><mo stretchy="true">(</mo><mfrac><mrow><mi mathvariant="italic">VF</mi></mrow><mrow><mi mathvariant="italic">VA</mi></mrow></mfrac><mo stretchy="true">)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>n</mi></mrow></msup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></math><math display="block"><mi>n</mi><mo>=</mo><mfrac><mrow><mtext>ln</mtext><mfrac><mrow><mi mathvariant="italic">VF</mi></mrow><mrow><mi mathvariant="italic">VA</mi></mrow></mfrac></mrow><mrow><mtext>ln</mtext><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi><mo stretchy="false">)</mo></mrow></mrow></mfrac></math><span class="fn">Tasa y plazo implícitos</span></div>
+<h4>1.3 Ejemplo resuelto: el apartamento de la clase</h4>
+<p>Con <i>VA</i> = $350.000.000, <i>i</i> = 7% E.A. y <i>n</i> = 10 años, el factor de crecimiento es (1,07)<sup>10</sup> = 1,9672, y el precio futuro es 350.000.000 × 1,9672 = <b>$688.502.975</b>. Es más del doble: los $595 millones de la cuenta rápida se quedan cortos por $93.502.975, porque cada año el 7% se calcula sobre un precio más alto.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué se multiplica 10 veces por 1,07 y no se suma 10 veces el 7%?</summary><p>Porque el 7% de cada año se aplica al precio de ese año, que ya incluye los aumentos anteriores. Sumar 10 × 7% supone que el aumento siempre se calcula sobre los $350 millones iniciales: eso es interés simple, y aquí el crecimiento es compuesto.</p></details>
+<p>Al revés: si sabes que el apartamento costará $688.502.975 y que pasarán 10 años, la tasa implícita es (1,9672)<sup>1/10</sup> − 1 = 7,00%, y si sabes la tasa, el plazo es ln(1,9672)/ln(1,07) = 10,00 años. Las tres cuentas son la misma ecuación vista desde otra incógnita.</p>
+<h4>1.4 Plazos que no son años enteros</h4>
+<p>Si la tasa es efectiva anual y el plazo es de 10 meses, el exponente es la fracción del año: 350.000.000 × (1,07)<sup>10/12</sup> = <b>$370.300.694</b>. Lo mismo con días: el archivo de la clase calcula la tasa de una inversión que pasa de $950 millones a $1.050 millones en 194 días.</p>
+<div class="scroll"><table>
+ <tr><th>Tasa</th><th>Cálculo</th><th class="r">Resultado</th></tr>
+ <tr><td>Del período de 194 días</td><td>1.050/950 − 1</td><td class="r">10,53%</td></tr>
+ <tr><td>Efectiva diaria</td><td>(1.050/950)<sup>1/194</sup> − 1</td><td class="r">0,052%</td></tr>
+ <tr><td>Efectiva anual, año de 360 días</td><td>(1.050/950)<sup>360/194</sup> − 1</td><td class="r">20,41%</td></tr>
+ <tr><td>Efectiva anual, año de 365 días</td><td>(1.050/950)<sup>365/194</sup> − 1</td><td class="r">20,72%</td></tr>
+</table></div>
+<div class="atento"><div class="lbl">Un detalle para el lector atento</div><p>El archivo de la clase anualiza con años de 360 días (comercial). En renta fija colombiana, como en la Unidad 5 de Mercados Financieros, se usa 365. La diferencia en este caso es de 20,72% frente a 20,41%: unos 30 pb. En un ejercicio, usa la base que pida el enunciado y dila siempre.</p></div>
+<h4>1.5 Una regla para calcular de cabeza</h4>
+<p>¿Cuánto tarda en duplicarse un monto? Con la fórmula del plazo, al 7% son ln 2/ln 1,07 = 10,24 años. La <b>regla del 72</b> lo aproxima dividiendo 72 entre la tasa en puntos: 72/7 ≈ 10,3 años. Funciona bien entre 4% y 15%.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Usar una tasa anual con un plazo en meses (o al revés). La tasa y el exponente deben hablar del mismo período: si la tasa es E.A. y el plazo es de 10 meses, el exponente es 10/12, no 10.</p></div>
+<div class="lab" data-lab="equivalencia"></div>
+<div class="ej" data-e="e-vf"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p1"></div>
+
+<!-- ===================== PARTE 2 ===================== -->
+<div class="part"></div>
+<h2 id="u1g1-p2" data-nav="2. Series">2. Flujos múltiples, anualidades y gradientes</h2>
+<div class="time">Unos 40 minutos · Procedimental</div>
+<div class="q-lead">Te prestan $500 millones a 5 años al 12% E.A. y pagas una cuota igual cada año. ¿La cuota es $100 millones más intereses, o hay otra forma de calcularla?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Si la cuota fuera $100 millones de capital más el 12% de $500 millones, ¿pagarías lo mismo cada año? Piensa qué pasa con los intereses a medida que el saldo baja.</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>2.1 Varios flujos: cada uno con su plazo</h4>
+<p>Cuando hay varios montos en fechas distintas, cada uno se lleva a la fecha que te interesa con su propio exponente, y luego se suman. Solo se pueden sumar montos que están en la misma fecha. Ejemplo: recibir $100, $200 y $300 millones en los años 1, 3 y 5, descontados a 12% E.A.</p>
+<div class="scroll"><table>
+ <tr><th>Año</th><th class="r">Flujo</th><th>Hoy (VP)</th><th class="r">Valor</th></tr>
+ <tr><td>1</td><td class="r">$100.000.000</td><td>100/(1,12)<sup>1</sup></td><td class="r">$89.285.714</td></tr>
+ <tr><td>3</td><td class="r">$200.000.000</td><td>200/(1,12)<sup>3</sup></td><td class="r">$142.356.050</td></tr>
+ <tr><td>5</td><td class="r">$300.000.000</td><td>300/(1,12)<sup>5</sup></td><td class="r">$170.228.057</td></tr>
+ <tr><td><b>Total</b></td><td class="r">$600.000.000</td><td></td><td class="r"><b>$401.869.821</b></td></tr>
+</table></div>
+<p>El mismo paquete, llevado al año 5, vale $708.231.936, que es $401.869.821 × (1,12)<sup>5</sup>. VP y VF de una serie son equivalentes entre sí: no hay que volver a sumar flujo por flujo.</p>
+<h4>2.2 Anualidades: una serie geométrica</h4>
+<p>Una <b>anualidad</b> es una serie de pagos iguales <i>C</i> al final de cada período. Su valor presente es <i>C</i>/(1 + <i>i</i>) + <i>C</i>/(1 + <i>i</i>)<sup>2</sup> + … + <i>C</i>/(1 + <i>i</i>)<sup><i>n</i></sup>: una serie geométrica de razón 1/(1 + <i>i</i>). Sumándola queda una fórmula cerrada, y despejando <i>C</i> sale la cuota:</p>
+<div class="formula m"><math display="block"><mi mathvariant="italic">VP</mi><mo>=</mo><mi>C</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mfrac><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup></mrow><mrow><mi>i</mi></mrow></mfrac></math><math display="block"><mi>C</mi><mo>=</mo><mi mathvariant="italic">VP</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mfrac><mrow><mi>i</mi></mrow><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup></mrow></mfrac></math><span class="fn">Anualidad vencida de n pagos iguales; en Excel, VA y PAGO</span></div>
+<h4>2.3 Ejemplo resuelto: la cuota de la clase</h4>
+<p>Con <i>VP</i> = $500.000.000, <i>i</i> = 12% y <i>n</i> = 5: (1,12)<sup>−5</sup> = 0,5674, así que 1 − 0,5674 = 0,4326, y el factor de la anualidad es 0,4326/0,12 = 3,6048. La cuota es 500.000.000/3,6048 = <b>$138.704.866</b>.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué no es $100 millones de capital más el 12% de $500 millones?</summary><p>Porque esa cuenta cobra intereses sobre los $500 millones todos los años, aunque cada pago va bajando el saldo. Con cuota fija, los intereses de cada año se calculan sobre lo que todavía debes: al principio la cuota es casi todo interés y al final casi todo capital. La Guía 2 arma esa tabla de amortización completa.</p></details>
+<p>En total pagas $693.524.330: $193.524.330 de intereses. Y una comprobación útil: el valor futuro de las cinco cuotas en el año 5 es $881.170.842, exactamente lo que valdrían los $500 millones invertidos al 12% por 5 años. El crédito es justo: lo que recibes y lo que pagas son equivalentes a la tasa pactada.</p>
+<h4>2.4 Gradientes: cuando la serie crece</h4>
+<p>Si los pagos crecen, la serie sigue teniendo fórmula. Hay dos tipos:</p>
+<ul>
+ <li><b>Gradiente aritmético</b>: cada pago aumenta un monto fijo <i>G</i>. El archivo de la clase lo usa para abonos extra de $0, $200.000, $400.000… durante 10 meses a 11% E.A. (tasa mensual 0,873%).</li>
+ <li><b>Gradiente geométrico</b>: cada pago crece un porcentaje fijo <i>g</i>, como un arriendo que sube con la inflación.</li>
+</ul>
+<div class="formula m"><math display="block"><msub><mi mathvariant="italic">VP</mi><mrow><mi>G</mi></mrow></msub><mo>=</mo><mfrac><mrow><mi>G</mi></mrow><mrow><mi>i</mi></mrow></mfrac><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mrow><mo stretchy="true">(</mo><mfrac><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup></mrow><mrow><mi>i</mi></mrow></mfrac><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mfrac><mrow><mi>n</mi></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi><mo stretchy="false">)</mo></mrow><mrow><mi>n</mi></mrow></msup></mrow></mfrac><mo stretchy="true">)</mo></mrow></math><math display="block"><msub><mi mathvariant="italic">VP</mi><mrow><mi>g</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mrow><mn>1</mn></mrow></msub></mrow><mrow><mi>i</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>g</mi></mrow></mfrac><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mrow><mo stretchy="true">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msup><mrow><mo stretchy="true">(</mo><mfrac><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>g</mi></mrow><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi></mrow></mfrac><mo stretchy="true">)</mo></mrow><mrow><mi>n</mi></mrow></msup><mo stretchy="true">)</mo></mrow></math><span class="fn">Gradiente aritmético que empieza en cero y gradiente geométrico con primer pago C₁ (i ≠ g)</span></div>
+<p>Los abonos de la clase suman $9.000.000, pero hoy valen <b>$8.445.507</b>: la fórmula y la función VNA de Excel dan lo mismo. Un arriendo de $30 millones al año que sube 5% durante 10 años, descontado a 12%, vale <b>$203.802.654</b>; si no creciera valdría $169.506.691. El último pago ya es de $46.539.846.</p>
+<h4>2.5 Las funciones financieras de Excel</h4>
+<div class="scroll"><table>
+ <tr><th>Función (en inglés)</th><th>Qué calcula</th><th>Con el ejemplo de la clase</th></tr>
+ <tr><td>VF (FV)</td><td>Valor futuro de un monto o una serie</td><td>VF(5%; 2; ; −100) = 110,25</td></tr>
+ <tr><td>VA (PV)</td><td>Valor presente</td><td>VA(5%; 2; ; −110,25) = 100</td></tr>
+ <tr><td>PAGO (PMT)</td><td>Cuota de una anualidad</td><td>PAGO(12%; 5; −500.000.000) = $138.704.866</td></tr>
+ <tr><td>TASA (RATE)</td><td>Tasa implícita</td><td>TASA(2; ; −100; 110,25) = 5%</td></tr>
+ <tr><td>NPER (NPER)</td><td>Número de períodos</td><td>NPER(5%; ; 100; −110,25) = 2</td></tr>
+ <tr><td>VNA (NPV)</td><td>Valor presente de flujos desde el período 1</td><td>VNA(tasa mensual; abonos) = $8.445.507</td></tr>
+ <tr><td>TIR (IRR)</td><td>Tasa que hace cero el valor de los flujos</td><td>TIR(−500.000.000; 5 cuotas) = 12%</td></tr>
+</table></div>
+<p class="small">En Colombia Excel separa los argumentos con punto y coma. El signo importa: Excel trata el dinero que recibes y el que entregas con signos contrarios, por eso el VA va negativo para que el pago salga positivo.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Usar VNA con el flujo del período 0 adentro. VNA descuenta desde el período 1: la inversión inicial se suma por fuera, o el resultado queda dividido una vez de más por (1 + <i>i</i>).</p></div>
+<div class="lab" data-lab="anualidad"></div>
+<div class="ej" data-e="e-cuota"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p2"></div>
+
+<!-- ===================== PARTE 3 ===================== -->
+<div class="part"></div>
+<h2 id="u1g1-p3" data-nav="3. Nominal y efectiva">3. Tasas nominales y efectivas</h2>
+<div class="time">Unos 35 minutos · Conceptual</div>
+<div class="q-lead">Un prestamista informal cobra «el 1% mensual» y te dice que es lo mismo que un banco al 12% anual. ¿Tiene razón?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Piensa en un préstamo de $1.000.000 en el que no pagas nada durante un año. ¿Sobre qué saldo se calcula el 1% del segundo mes? ¿Y el del mes doce?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>3.1 Tasa efectiva y tasa nominal</h4>
+<p>Una <b>tasa efectiva</b> es la que de verdad se aplica en un período: el 1% de cada mes, o el 12,68% de todo un año. Una <b>tasa nominal</b> es una forma de escribir una tasa periódica en términos anuales, multiplicándola por el número de períodos: 1% mensual × 12 = 12% NAMV. La nominal no se compone, es solo una convención de lenguaje. Para calcular siempre hay que volver a la efectiva del período.</p>
+<div class="formula m"><math display="block"><msub><mi>i</mi><mrow><mtext>per</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mi>j</mi></mrow><mrow><mi>m</mi></mrow></mfrac></math><math display="block"><msub><mi>i</mi><mrow><mtext>EA</mtext></mrow></msub><mo>=</mo><msup><mrow><mo stretchy="true">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mfrac><mrow><mi>j</mi></mrow><mrow><mi>m</mi></mrow></mfrac><mo stretchy="true">)</mo></mrow><mrow><mi>m</mi></mrow></msup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></math><math display="block"><msub><mi>i</mi><mrow><mtext>per</mtext></mrow></msub><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msub><mi>i</mi><mrow><mtext>EA</mtext></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>m</mi></mrow></msup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></math><span class="fn">j: tasa nominal anual; m: períodos de capitalización por año</span></div>
+<h4>3.2 Ejemplo resuelto: el 1% mensual</h4>
+<p>El 1% MV compuesto 12 meses da (1,01)<sup>12</sup> − 1 = <b>12,68% E.A.</b> El prestamista exagera a su favor: su «12% anual» es un 12% NAMV, que cobra 12,68% efectivo, unos 68 pb más que un crédito al 12% E.A. La diferencia se dispara con tasas altas: un 40% mensual (el «gota a gota») equivale a 5.569% E.A., frente a un nominal de 480%.</p>
+<p>Al revés, un crédito al 12% E.A. cobra cada mes (1,12)<sup>1/12</sup> − 1 = <b>0,949%</b>, y su nominal es 0,949% × 12 = 11,39% NAMV. Ningún banco te miente si te dice 12% E.A. o 11,39% NAMV: son la misma tasa.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué se saca la raíz duodécima de 1,12 y no se divide 12% entre 12?</summary><p>Porque buscas una tasa mensual que, compuesta 12 veces, dé el 12% del año. Dividir entre 12 daría 1% mensual, y ya viste que 1% compuesto llega a 12,68%. Dividir solo es correcto para pasar de nominal a periódica; para pasar de efectiva anual a efectiva mensual hay que sacar raíz.</p></details>
+<h4>3.3 De una nominal a otra</h4>
+<p>Para pasar de 15% NATV a NAMV no hay atajo: se va por la efectiva. Primero, la periódica: 15%/4 = 3,75% trimestral. Luego, la mensual equivalente: (1 + 3,75%)<sup>1/3</sup> − 1 = 1,235%. Y por último, la nominal: 1,235% × 12 = <b>14,82% NAMV</b>. Las dos equivalen a 15,87% E.A.</p>
+<h4>3.4 Qué pasa al capitalizar más seguido</h4>
+<p>La misma tasa efectiva de 12% E.A. escrita como nominal con distintas capitalizaciones:</p>
+<div class="scroll"><table>
+ <tr><th>Capitalización</th><th class="r"><i>m</i></th><th class="r">Nominal equivalente a 12% E.A.</th></tr>
+ <tr><td>Anual</td><td class="r">1</td><td class="r">12,000%</td></tr>
+ <tr><td>Semestral</td><td class="r">2</td><td class="r">11,660%</td></tr>
+ <tr><td>Trimestral</td><td class="r">4</td><td class="r">11,495%</td></tr>
+ <tr><td>Mensual</td><td class="r">12</td><td class="r">11,387%</td></tr>
+ <tr><td>Diaria (365)</td><td class="r">365</td><td class="r">11,335%</td></tr>
+</table></div>
+<p>Cuanto más seguido se capitaliza, menor es la nominal que hace falta para el mismo efectivo, pero la caída se frena: la nominal tiende a un límite. Ese límite es la tasa continua de la parte 4.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Comparar tasas nominales con capitalizaciones distintas. Un 14% NATV y un 13,8% NAMV no se ordenan por el número: hay que pasar las dos a efectiva anual y comparar ahí.</p></div>
+<div class="lab" data-lab="nominal"></div>
+<div class="ej" data-e="e-conv"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p3"></div>
+<div class="prerev" data-pre="0"></div>
+
+<h2 id="u1g1-control" data-nav="Punto de control">Punto de control</h2>
+<p>Vas en la mitad. Cuatro preguntas sobre las partes 1 a 3: si aciertas tres o más, sigue con la parte 4. Si no, rehaz el «Ahora tú» de la parte que falló.</p>
+<div class="quiz" data-q="pc"></div>
+
+<!-- ===================== PARTE 4 ===================== -->
+<div class="part"></div>
+<h2 id="u1g1-p4" data-nav="4. Interés continuo">4. Interés continuo</h2>
+<div class="time">Unos 25 minutos · Conceptual</div>
+<div class="q-lead">Un banco te ofrece 10% nominal capitalizable cada mes; otro, 10% capitalizable cada día. Si alguien capitalizara cada segundo, ¿podría hacerte rico con la misma tasa nominal?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Adivina un número: con 10% nominal y capitalización cada vez más frecuente, ¿la tasa efectiva anual crece sin límite, o se acerca a algún valor? Escribe tu apuesta.</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>4.1 El límite de capitalizar cada vez más seguido</h4>
+<p>Con una nominal de 10% capitalizada <i>m</i> veces al año, la efectiva es (1 + 0,10/<i>m</i>)<sup><i>m</i></sup> − 1. Anual da 10,00%, mensual 10,471% y diaria 10,516%. La efectiva crece, pero cada vez menos: tiende a <i>e</i><sup>0,10</sup> − 1 = <b>10,517%</b>. El número <i>e</i> = 2,71828… aparece justo así: la clase lo calcula con (1 + 1/20.000.000)<sup>20.000.000</sup> = 2,7183.</p>
+<div class="formula m"><math display="block"><mi mathvariant="italic">VF</mi><mo>=</mo><mi mathvariant="italic">VA</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msup><mi>e</mi><mrow><mi>r</mi><mi>n</mi></mrow></msup></math><math display="block"><mi>r</mi><mo>=</mo><mtext>ln</mtext><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi><mo stretchy="false">)</mo></mrow></math><math display="block"><mi>i</mi><mo>=</mo><msup><mi>e</mi><mrow><mi>r</mi></mrow></msup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></math><span class="fn">r: tasa continua por período; i: tasa efectiva del mismo período</span></div>
+<h4>4.2 Ejemplo resuelto: cuatro caminos al mismo valor futuro</h4>
+<p>La clase toma $25.000.000 a 12 años con 10% E.A. La tasa continua equivalente es ln(1,10) = 9,531% y la mensual es 0,797%, con tasa continua mensual ln(1 + 0,797%) = 0,794%. Los cuatro cálculos dan lo mismo:</p>
+<div class="scroll"><table>
+ <tr><th>Camino</th><th>Cálculo</th><th class="r">VF</th></tr>
+ <tr><td>Efectiva anual</td><td>25 × (1,10)<sup>12</sup></td><td class="r">$78.460.709</td></tr>
+ <tr><td>Continua anual</td><td>25 × <i>e</i><sup>0,09531 × 12</sup></td><td class="r">$78.460.709</td></tr>
+ <tr><td>Efectiva mensual</td><td>25 × (1,007974)<sup>144</sup></td><td class="r">$78.460.709</td></tr>
+ <tr><td>Continua mensual</td><td>25 × <i>e</i><sup>0,0079425 × 144</sup></td><td class="r">$78.460.709</td></tr>
+</table></div>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué la tasa continua se puede multiplicar por el plazo y la efectiva no?</summary><p>Porque los exponentes se suman: <i>e</i><sup><i>r</i></sup> × <i>e</i><sup><i>r</i></sup> = <i>e</i><sup>2<i>r</i></sup>. Con la continua, la tasa de 12 años es 12 × <i>r</i> y la mensual es <i>r</i>/12. Con la efectiva hay que componer: (1 + <i>i</i>)<sup>12</sup>, nunca 12 × <i>i</i>.</p></details>
+<h4>4.3 Por qué importa en finanzas</h4>
+<p>La tasa continua es la base del <b>retorno logarítmico</b>, ln(<i>P</i><sub><i>t</i></sub>/<i>P</i><sub><i>t</i>−1</sub>), que usarás en toda la Unidad 2: los retornos log de varios días se suman para dar el del período completo, y el modelo de precios <i>P</i><sub><i>T</i>+1</sub> = <i>P</i><sub><i>T</i></sub> × <i>e</i><sup><i>R</i></sup> de la simulación de precios sale de aquí. Para pasar de un retorno log a uno simple, usa <i>e</i><sup><i>r</i></sup> − 1, igual que con las tasas.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Tratar una tasa continua como si fuera efectiva. Si te dicen 10% continuo, la efectiva anual es 10,52%, no 10%. Y al revés: 10% E.A. es 9,53% continua.</p></div>
+<div class="lab" data-lab="continuo"></div>
+<div class="ej" data-e="e-cont"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p4"></div>
+
+<!-- ===================== PARTE 5 ===================== -->
+<div class="part"></div>
+<h2 id="u1g1-p5" data-nav="5. Anticipadas, DTF e IBR">5. Tasas anticipadas, DTF e IBR</h2>
+<div class="time">Unos 40 minutos · Procedimental</div>
+<div class="q-lead">Un banco te presta a «DTF + 5 puntos, trimestre anticipado» y la DTF está en 11% E.A. ¿Pagas 16% efectivo anual, más o menos?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Si te cobran los intereses al principio del trimestre, ¿cuánto dinero recibes de verdad al desembolso? ¿Eso hace la tasa efectiva mayor o menor de lo que parece?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>5.1 Vencida y anticipada</h4>
+<p>Una tasa <b>vencida</b> cobra los intereses al final del período, sobre el saldo que tenías. Una <b>anticipada</b> los cobra al principio: si pides $100 al 2% mes anticipado, te descuentan $2 y recibes $98, pero al final del mes devuelves $100. Pagaste $2 por usar $98, así que el costo vencido es 2/98 = 2,04%.</p>
+<div class="formula m"><math display="block"><msub><mi>i</mi><mrow><mtext>V</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>i</mi><mrow><mtext>A</mtext></mrow></msub></mrow><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msub><mi>i</mi><mrow><mtext>A</mtext></mrow></msub></mrow></mfrac></math><math display="block"><msub><mi>i</mi><mrow><mtext>A</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>i</mi><mrow><mtext>V</mtext></mrow></msub></mrow><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msub><mi>i</mi><mrow><mtext>V</mtext></mrow></msub></mrow></mfrac></math><span class="fn">Tasas del mismo período; solo se convierten tasas periódicas, nunca nominales</span></div>
+<p>El archivo de la clase lo muestra en las dos direcciones: 2% MV equivale a 2/1,02 = <b>1,961% MA</b>, y ese 1,961% anticipado vuelve a dar 2,00% vencido. La anticipada siempre es menor que su vencida equivalente, porque se calcula sobre un monto mayor.</p>
+<h4>5.2 Un crédito a DTF + spread NATA, en seis pasos</h4>
+<p>La <b>DTF</b> es la tasa promedio de captación de CDT a 90 días, publicada como efectiva anual. Muchos créditos comerciales se pactan como «DTF + puntos» en forma nominal trimestre anticipado: el spread se suma a la DTF escrita en la misma forma. La clase lo hace con DTF de 11% E.A. y spread de 5 puntos:</p>
+<div class="scroll"><table>
+ <tr><th>Paso</th><th>Qué haces</th><th>Cálculo</th><th class="r">Resultado</th></tr>
+ <tr><td>1. Periodicidad</td><td>De E.A. a efectiva trimestral</td><td>(1,11)<sup>3/12</sup> − 1</td><td class="r">2,643% TV</td></tr>
+ <tr><td>2. Anticipar</td><td>De vencida a anticipada</td><td>TV/(1 + TV)</td><td class="r">2,575% TA</td></tr>
+ <tr><td>3. Nominal</td><td>Por 4 trimestres</td><td>TA × 4</td><td class="r">10,301% NATA</td></tr>
+ <tr><td>4. Sumar el spread</td><td>Ahora sí, en la misma forma</td><td>NATA + 5%</td><td class="r">15,301% NATA</td></tr>
+ <tr><td>5. Quitar la nominal</td><td>Entre 4</td><td>NATA/4</td><td class="r">3,825% TA</td></tr>
+ <tr><td>6. Quitar la anticipada</td><td>De anticipada a vencida, y componer</td><td>TA/(1 − TA), luego (1 + TV)<sup>4</sup> − 1</td><td class="r"><b>16,884% E.A.</b></td></tr>
+</table></div>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué el spread no se suma directo a la DTF de 11% E.A.?</summary><p>Porque el contrato dice que los 5 puntos son nominales trimestre anticipado. Solo se pueden sumar tasas escritas en la misma forma: primero hay que llevar la DTF a NATA (pasos 1 a 3), sumar ahí y después deshacer el camino. Sumar 11% + 5% da 16% y subestima el costo en 88 pb.</p></details>
+<h4>5.3 El IBR</h4>
+<p>El <b>IBR</b> (Indicador Bancario de Referencia) es la tasa a la que los bancos están dispuestos a prestar en el mercado interbancario, y se publica como tasa <b>nominal anual mes vencido</b>. Los créditos indexados al IBR se pactan como «IBR + puntos NAMV»: como los dos están en la misma forma, el spread se suma directo y después se pasa a efectiva. Con números ilustrativos, IBR de 9% NAMV más 4 puntos: (9% + 4%)/12 = 1,083% mensual, que equivale a <b>13,80% E.A.</b> La IBR sola, 9% NAMV, equivale a 9,38% E.A.</p>
+<div class="box"><div class="lbl">Sobre los números</div><p>La DTF de 11% es la del archivo de la clase y el IBR de 9% es ilustrativo: los dos cambian cada semana. El Banco de la República publica los valores vigentes. El método no cambia con el nivel de la tasa.</p></div>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Convertir una nominal anticipada con la fórmula de anticipada a vencida. La fórmula <i>i</i><sub>A</sub>/(1 − <i>i</i><sub>A</sub>) solo sirve para tasas periódicas: primero divide la NATA entre 4 y después conviértela.</p></div>
+<div class="lab" data-lab="dtf"></div>
+<div class="ej" data-e="e-nata"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p5"></div>
+<div class="prerev" data-pre="1"></div>
+<div class="prerev" data-pre="2"></div>
+
+<!-- ===================== PARTE 6 ===================== -->
+<div class="part"></div>
+<h2 id="u1g1-p6" data-nav="6. Tasas compuestas">6. Tasas compuestas: dólares e inflación</h2>
+<div class="time">Unos 30 minutos · Conceptual</div>
+<div class="q-lead">Conviertes $300 millones a dólares con la TRM en $3.000, los inviertes al 5% E.A. en dólares y en 10 meses la TRM sube a $3.500. ¿Ganaste 16,67% + 4,15%?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Piensa en el interés en dólares: ¿lo recibes en dólares que valen $3.000 o en dólares que valen $3.500? ¿Eso agrega algo a la suma?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>6.1 Dos rendimientos seguidos se multiplican</h4>
+<p>Cuando un resultado depende de dos efectos que se aplican uno sobre otro, los factores de crecimiento se multiplican. Una inversión en dólares crece por el interés en dólares y por la devaluación del peso. La clase lo muestra paso a paso:</p>
+<div class="scroll"><table>
+ <tr><th>Paso</th><th>Cálculo</th><th class="r">Resultado</th></tr>
+ <tr><td>Dólares comprados</td><td>300.000.000/3.000</td><td class="r">US$100.000</td></tr>
+ <tr><td>Dólares a los 10 meses</td><td>100.000 × (1,05)<sup>10/12</sup></td><td class="r">US$104.149,63</td></tr>
+ <tr><td>Pesos al vender a $3.500</td><td>104.149,63 × 3.500</td><td class="r">$364.523.720</td></tr>
+ <tr><td><b>Rentabilidad en pesos (10 meses)</b></td><td>$364.523.720/300.000.000 − 1</td><td class="r"><b>21,51%</b></td></tr>
+</table></div>
+<p>La devaluación del período fue 3.500/3.000 − 1 = 16,67% y el interés en dólares de 10 meses fue 4,15%. Sumarlos da 20,82%, la «tasa total mala» del archivo de la clase. Lo correcto es componer:</p>
+<div class="formula m"><math display="block"><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msub><mi>i</mi><mrow><mtext>total</mtext></mrow></msub><mo stretchy="false">)</mo></mrow><mo>=</mo><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msub><mi>i</mi><mrow><mtext>USD</mtext></mrow></msub><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>d</mi><mo stretchy="false">)</mo></mrow></math><math display="block"><msub><mi>i</mi><mrow><mtext>total</mtext></mrow></msub><mo>=</mo><mrow><mo stretchy="false">(</mo><mn>1,0415</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mn>1,1667</mn><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn><mo>=</mo><mrow class="mb"><mn>21,51%</mn></mrow></math><span class="fn">d: devaluación del peso frente al dólar en el mismo período</span></div>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué la suma se queda corta?</summary><p>Porque el interés en dólares también se beneficia de la devaluación: los US$4.150 de interés se venden a $3.500, no a $3.000. Ese término cruzado, 4,15% × 16,67% ≈ 0,69%, es la diferencia entre 21,51% y 20,82%.</p></details>
+<p>En efectiva anual: (364,52/300)<sup>12/10</sup> − 1 = <b>26,34% E.A.</b> Si anualizas la devaluación (16,67% en 10 meses equivale a 20,32% E.A.) y la compones con el 5% en dólares, llegas al mismo 26,34%. Pero el riesgo va en las dos direcciones: si la TRM hubiera bajado a $2.800, habrías perdido 2,79% en pesos aunque ganaste intereses en dólares.</p>
+<h4>6.2 Tasa real: descontar la inflación</h4>
+<p>La misma lógica sirve para quitar la inflación. Si una inversión rinde 14% E.A. y la inflación es 8%, tu poder de compra crece:</p>
+<div class="formula m"><math display="block"><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msub><mi>i</mi><mrow><mtext>real</mtext></mrow></msub><mo stretchy="false">)</mo></mrow><mo>=</mo><mfrac><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msub><mi>i</mi><mrow><mtext>nominal</mtext></mrow></msub></mrow><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>π</mi></mrow></mfrac></math><math display="block"><msub><mi>i</mi><mrow><mtext>real</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mn>1,14</mn></mrow><mrow><mn>1,08</mn></mrow></mfrac><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn><mo>=</mo><mrow class="mb"><mn>5,56%</mn></mrow></math><span class="fn">π: inflación del mismo período; «tasa deflactada» en el archivo de la clase</span></div>
+<p>Restar 14% − 8% da 6%, una aproximación que funciona con tasas bajas y se va dañando con tasas altas. Con inflación de 8%, la diferencia ya es de 6,00% frente a 5,56%.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Sumar o restar tasas de efectos que se aplican uno sobre otro: devaluación e interés, inflación y rentabilidad, IPC y spread de un bono UVR. Se componen los factores (1 + <i>i</i>), no las tasas.</p></div>
+<div class="lab" data-lab="dolares"></div>
+<div class="ej" data-e="e-usd"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p6"></div>
+<div class="prerev" data-pre="3"></div>
+
+<!-- ===================== CIERRE ===================== -->
+<h2 id="u1g1-receta" data-nav="Receta">La receta</h2>
+<ol>
+ <li><b>Lee la tasa completa</b>: ¿es nominal o efectiva?, ¿qué periodicidad?, ¿vencida o anticipada?, ¿base 360 o 365?</li>
+ <li><b>Llévala a una efectiva periódica vencida</b>: divide la nominal entre <i>m</i> y, si es anticipada, conviértela a vencida.</li>
+ <li><b>Iguala la unidad de tiempo</b> de la tasa con la del plazo, sacando raíz o elevando a la potencia.</li>
+ <li><b>Si hay spread</b>, súmalo solo cuando esté escrito en la misma forma que la tasa de referencia.</li>
+ <li><b>Si hay varios flujos</b>, llévalos todos a la misma fecha antes de sumar; si son iguales o crecen con una regla, usa la fórmula de la serie.</li>
+ <li><b>Si hay dos efectos</b> (moneda e interés, inflación y rentabilidad), multiplica los factores (1 + <i>i</i>).</li>
+ <li><b>Comprueba</b> con la función de Excel o con el camino inverso: el VF de las cuotas debe ser el VF del préstamo.</li>
+</ol>
+
+<h3>Errores frecuentes</h3>
+<div class="scroll"><table>
+ <tr><th>Error</th><th>Por qué está mal</th><th>Parte</th></tr>
+ <tr><td>Multiplicar la tasa por el número de años</td><td>Eso es interés simple; con capitalización el crecimiento es compuesto</td><td><a href="#u1g1-p1">1</a></td></tr>
+ <tr><td>Exponente en meses con tasa anual</td><td>Tasa y plazo deben estar en la misma unidad</td><td><a href="#u1g1-p1">1</a></td></tr>
+ <tr><td>Incluir el período 0 en VNA</td><td>VNA descuenta desde el período 1</td><td><a href="#u1g1-p2">2</a></td></tr>
+ <tr><td>Dividir una E.A. entre 12 para la mensual</td><td>Dividir es solo para nominales; para efectivas, raíz</td><td><a href="#u1g1-p3">3</a></td></tr>
+ <tr><td>Convertir una NATA con la fórmula de anticipada</td><td>Primero se pasa a periódica</td><td><a href="#u1g1-p5">5</a></td></tr>
+ <tr><td>Sumar el spread a la DTF efectiva</td><td>El spread está en NATA: se suma en NATA</td><td><a href="#u1g1-p5">5</a></td></tr>
+ <tr><td>Sumar devaluación e interés en dólares</td><td>Se omite el término cruzado; hay que componer</td><td><a href="#u1g1-p6">6</a></td></tr>
+</table></div>
+
+<h2 id="u1g1-llevas" data-nav="Lo que te llevas">Lo que te llevas</h2>
+<ul class="llevas">
+ <li>VF = VA × (1 + i)<sup>n</sup> une los cuatro datos: de ahí salen el valor futuro, el presente, la tasa y el plazo.</li>
+ <li>Una serie de pagos iguales es una serie geométrica: su VP tiene fórmula cerrada y su cuota también.</li>
+ <li>La nominal se divide entre <i>m</i> para tener la periódica; la efectiva se convierte con raíces y potencias.</li>
+ <li>Capitalizar más seguido tiene un techo, <i>e</i><sup><i>r</i></sup> − 1; la tasa continua es la que se suma en el tiempo.</li>
+ <li>Una tasa anticipada cuesta más que su número: <i>i</i><sub>V</sub> = <i>i</i><sub>A</sub>/(1 − <i>i</i><sub>A</sub>).</li>
+ <li>El spread se suma en la forma del contrato: NATA para la DTF y NAMV para el IBR.</li>
+ <li>Los efectos que se aplican uno sobre otro se componen: devaluación con interés e inflación con rentabilidad.</li>
+</ul>
+
+<h2 id="u1g1-formulas" data-nav="Fórmulas">Fórmulas</h2>
+<div class="scroll"><table class="form">
+<tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
+<tr><td class="fx"><math displaystyle="true"><mi mathvariant="italic">VF</mi><mo>=</mo><mi mathvariant="italic">VA</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi><mo stretchy="false">)</mo></mrow><mrow><mi>n</mi></mrow></msup></math></td><td>Valor futuro con interés compuesto</td><td>350 millones al 7% por 10 años: $688.502.975</td><td><a href="#u1g1-p1">1.2</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>i</mi><mo>=</mo><msup><mrow><mo stretchy="true">(</mo><mfrac><mrow><mi mathvariant="italic">VF</mi></mrow><mrow><mi mathvariant="italic">VA</mi></mrow></mfrac><mo stretchy="true">)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>n</mi></mrow></msup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></math></td><td>Tasa implícita entre dos montos</td><td>950 a 1.050 millones en 194 días: 20,41% E.A. (base 360)</td><td><a href="#u1g1-p1">1.4</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>C</mi><mo>=</mo><mi mathvariant="italic">VP</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mfrac><mrow><mi>i</mi></mrow><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>n</mi></mrow></msup></mrow></mfrac></math></td><td>Cuota de una anualidad vencida</td><td>500 millones, 12%, 5 años: $138.704.866</td><td><a href="#u1g1-p2">2.2</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msub><mi mathvariant="italic">VP</mi><mrow><mi>g</mi></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>C</mi><mrow><mn>1</mn></mrow></msub></mrow><mrow><mi>i</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>g</mi></mrow></mfrac><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mrow><mo stretchy="true">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msup><mrow><mo stretchy="true">(</mo><mfrac><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>g</mi></mrow><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi></mrow></mfrac><mo stretchy="true">)</mo></mrow><mrow><mi>n</mi></mrow></msup><mo stretchy="true">)</mo></mrow></math></td><td>Valor presente de un gradiente geométrico</td><td>Arriendo de 30 millones que crece 5%: $203.802.654</td><td><a href="#u1g1-p2">2.4</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msub><mi>i</mi><mrow><mtext>EA</mtext></mrow></msub><mo>=</mo><msup><mrow><mo stretchy="true">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mfrac><mrow><mi>j</mi></mrow><mrow><mi>m</mi></mrow></mfrac><mo stretchy="true">)</mo></mrow><mrow><mi>m</mi></mrow></msup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></math></td><td>Efectiva anual de una nominal</td><td>12% NAMV: 12,68% E.A.</td><td><a href="#u1g1-p3">3.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msub><mi>i</mi><mrow><mtext>per</mtext></mrow></msub><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msub><mi>i</mi><mrow><mtext>EA</mtext></mrow></msub><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>m</mi></mrow></msup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></math></td><td>Efectiva periódica de una efectiva anual</td><td>12% E.A.: 0,949% MV</td><td><a href="#u1g1-p3">3.2</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>r</mi><mo>=</mo><mtext>ln</mtext><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi><mo stretchy="false">)</mo></mrow></math></td><td>Tasa continua equivalente</td><td>10% E.A.: 9,531%</td><td><a href="#u1g1-p4">4.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msub><mi>i</mi><mrow><mtext>V</mtext></mrow></msub><mo>=</mo><mfrac><mrow><msub><mi>i</mi><mrow><mtext>A</mtext></mrow></msub></mrow><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msub><mi>i</mi><mrow><mtext>A</mtext></mrow></msub></mrow></mfrac></math></td><td>Vencida equivalente a una anticipada del mismo período</td><td>1,961% MA: 2% MV</td><td><a href="#u1g1-p5">5.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msub><mi>i</mi><mrow><mtext>total</mtext></mrow></msub><mo stretchy="false">)</mo></mrow><mo>=</mo><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msub><mi>i</mi><mrow><mtext>USD</mtext></mrow></msub><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>d</mi><mo stretchy="false">)</mo></mrow></math></td><td>Rentabilidad en pesos de una inversión en dólares</td><td>5% y TRM de 3.000 a 3.500: 21,51% en 10 meses</td><td><a href="#u1g1-p6">6.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msub><mi>i</mi><mrow><mtext>real</mtext></mrow></msub><mo>=</mo><mfrac><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi></mrow><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>π</mi></mrow></mfrac><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></math></td><td>Tasa real (deflactada)</td><td>14% con inflación de 8%: 5,56%</td><td><a href="#u1g1-p6">6.2</a></td></tr>
+</table></div>
+
+<h2 id="u1g1-dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
+<p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
+<div class="quiz" data-q="dom"></div>
+
+<h2 id="u1g1-explica" data-nav="Explícamelo">Explícamelo</h2>
+<p>Cierra la guía y explica la idea central en tres o cuatro frases, como se la contarías a un compañero. Claude te dice qué está bien, qué falta y a qué parte volver.</p>
+<div class="ab" data-a="x"></div>
+
+<h2 id="u1g1-abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
+<p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>
+<div class="ab" data-a="0"></div>
+<div class="ab" data-a="1"></div>
+<div class="ab" data-a="2"></div>
+
+<h2 id="u1g1-prof" data-nav="Profundización">Profundización · Lecturas para ir más allá</h2>
+<ul>
+ <li>Agudelo, D. y Fernández, A. (2019), <i>Fundamentos de matemáticas financieras</i>, capítulos de equivalencia, tasas y series: el texto base del programa, con ejemplos del mercado colombiano. Léelo para practicar conversiones con DTF e IBR.</li>
+ <li>Banco de la República, metodología del IBR y de la DTF: cómo se calculan y en qué forma se publican. Responde de dónde salen las tasas que indexan los créditos de la parte 5.</li>
+ <li>Hull, J. C., <i>Options, Futures, and Other Derivatives</i>, capítulo 4 (Interest Rates), sección de capitalización continua: la misma idea de la parte 4, con la notación que verás en derivados.</li>
+</ul>
+
+<h2 id="u1g1-bib" data-nav="Bibliografía">Bibliografía</h2>
+<ul>
+ <li>Matemáticas Avanzadas para Finanzas (2026). Clase 1 y Clase 2: archivos de Excel de Matemáticas Financieras, parte 1. MFAC, Universidad EAFIT.</li>
+ <li>Agudelo, D. y Fernández, A. (2019). <i>Fundamentos de matemáticas financieras: conceptos y aplicaciones</i> (3.ª ed.).</li>
+ <li>Álvarez Arango, A. <i>Matemáticas financieras</i> (3.ª ed.). McGraw-Hill.</li>
+ <li>Baca, G. (2007). <i>Ingeniería económica</i> (8.ª ed.). Fondo Educativo Panamericano.</li>
+</ul>
+<div class="navp"><span></span><a href="#u1g2">Unidad 1 · Guía 2 →</a></div>

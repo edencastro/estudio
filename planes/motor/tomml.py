@@ -42,6 +42,8 @@ def text_tokens(t, italic):
             v = m.group(); i = m.end()
             if i < len(t) and t[i] == '%': v += '%'; i += 1
             out.append(('num', v)); continue
+        if c == 'Σ' and italic:  # <i>Σ</i>: la matriz de covarianzas, no la sumatoria
+            out.append(('id', 'Σ', False)); i += 1; continue
         if c in GREEK and not (i + 1 < len(t) and (t[i+1].isalpha() and t[i+1] not in GREEK)):
             g = c; i += 1
             while i < len(t) and t[i] in '̂̄': g += t[i]; i += 1

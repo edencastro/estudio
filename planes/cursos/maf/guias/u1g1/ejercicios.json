@@ -1,0 +1,81 @@
+[
+ {
+  "id": "e-vf", "parte": "p1", "titulo": "Ahora tú · Valor futuro",
+  "enun": "Un activo vale hoy {VA|cop} y su precio sube {i|pct2} efectivo anual. ¿Cuánto valdrá dentro de {n} años?",
+  "params": {"VA": {"de": [20000000, 900000000], "paso": 10000000}, "i": {"de": [0.03, 0.15], "paso": 0.0025}, "n": {"de": [2, 25], "paso": 1}},
+  "base": {"VA": 350000000, "i": 0.07, "n": 10},
+  "calc": {"fac": "(1+i)**n", "VF": "VA*fac", "simple": "VA*(1+i*n)"},
+  "resp": "VF", "fmt": "cop",
+  "pasos": [
+   "Tasa y plazo están en años, así que se aplica directo VF = VA × (1 + i)<sup>n</sup>.",
+   "Factor de crecimiento: (1 + {i|pct2})<sup>{n}</sup> = {fac|n4}.",
+   "VF = {VA|cop} × {fac|n4} = <b>{VF|cop}</b>. Con interés simple habría dado {simple|cop}: la diferencia es el interés sobre el interés."
+  ]
+ },
+ {
+  "id": "e-cuota", "parte": "p2", "titulo": "Ahora tú · Cuota de una anualidad",
+  "enun": "Te prestan {VP|cop} a {n} años con una tasa de {i|pct2} E.A. y pagas una cuota igual al final de cada año. ¿De cuánto es la cuota?",
+  "params": {"VP": {"de": [10000000, 900000000], "paso": 10000000}, "i": {"de": [0.06, 0.24], "paso": 0.005}, "n": {"de": [2, 15], "paso": 1}},
+  "base": {"VP": 500000000, "i": 0.12, "n": 5},
+  "calc": {"desc": "(1+i)**(-n)", "fa": "(1-desc)/i", "C": "VP/fa", "tot": "C*n", "inte": "C*n-VP"},
+  "resp": "C", "fmt": "cop",
+  "pasos": [
+   "La cuota sale de VP = C × (1 − (1 + i)<sup>−n</sup>)/i, despejando C.",
+   "(1 + {i|pct2})<sup>−{n}</sup> = {desc|n4}, así que el factor de la anualidad es (1 − {desc|n4})/{i|n4} = {fa|n4}.",
+   "C = {VP|cop}/{fa|n4} = <b>{C|cop}</b>. En total pagas {tot|cop}, de los cuales {inte|cop} son intereses. En Excel: PAGO({i|pct2}; {n}; −{VP|cop})."
+  ]
+ },
+ {
+  "id": "e-conv", "parte": "p3", "titulo": "Ahora tú · De efectiva a nominal",
+  "enun": "Un banco anuncia un crédito al {ea|pct2} E.A. ¿Cuál es la tasa nominal equivalente con capitalización {nom}?",
+  "params": {"ea": {"de": [0.06, 0.36], "paso": 0.005}, "m": {"lista": [2, 4, 12]}},
+  "base": {"ea": 0.12, "m": 12},
+  "calc": {"ip": "(1+ea)**(1/m)-1", "j": "ip*m"},
+  "texto": {"nom": "m===12?'mensual (NAMV)':m===4?'trimestral (NATV)':'semestral (NASV)'", "per": "m===12?'mes':m===4?'trimestre':'semestre'"},
+  "resp": "j", "fmt": "pct2",
+  "pasos": [
+   "De efectiva anual a efectiva del {per}: se saca la raíz, no se divide. i<sub>per</sub> = (1 + {ea|pct2})<sup>1/{m}</sup> − 1 = {ip|pct3}.",
+   "La nominal es la periódica por el número de períodos del año: {ip|pct3} × {m}.",
+   "j = <b>{j|pct2}</b> nominal. Es menor que {ea|pct2} porque la nominal no incluye la capitalización."
+  ]
+ },
+ {
+  "id": "e-cont", "parte": "p4", "titulo": "Ahora tú · Tasa continua",
+  "enun": "Un modelo trabaja con tasas continuas y tu inversión rinde {i|pct2} E.A. ¿Cuál es la tasa continua anual equivalente?",
+  "params": {"i": {"de": [0.02, 0.30], "paso": 0.0025}},
+  "base": {"i": 0.10},
+  "calc": {"r": "Math.log(1+i)", "back": "Math.exp(r)-1"},
+  "resp": "r", "fmt": "pct3", "tol": 0.00005,
+  "pasos": [
+   "La continua equivalente cumple e<sup>r</sup> = 1 + i, así que r = ln(1 + i).",
+   "r = ln(1 + {i|pct2}) = <b>{r|pct3}</b>.",
+   "Comprueba al revés: e<sup>{r|n4}</sup> − 1 = {back|pct2}. La continua siempre es menor que la efectiva."
+  ]
+ },
+ {
+  "id": "e-nata", "parte": "p5", "titulo": "Ahora tú · DTF + spread NATA",
+  "enun": "Un crédito se pacta a DTF + {s|pct2} NATA y la DTF está en {d|pct2} E.A. ¿Cuál es su tasa efectiva anual?",
+  "params": {"d": {"de": [0.04, 0.15], "paso": 0.0025}, "s": {"de": [0.01, 0.10], "paso": 0.0025}},
+  "base": {"d": 0.11, "s": 0.05},
+  "calc": {"tv": "(1+d)**0.25-1", "ta": "tv/(1+tv)", "nata": "ta*4", "nata2": "nata+s", "ta2": "nata2/4", "tv2": "ta2/(1-ta2)", "ea": "(1+tv2)**4-1", "mala": "d+s"},
+  "resp": "ea", "fmt": "pct2",
+  "pasos": [
+   "DTF a trimestral vencida: (1 + {d|pct2})<sup>3/12</sup> − 1 = {tv|pct3}. A anticipada: {tv|pct3}/(1 + {tv|pct3}) = {ta|pct3}. A nominal: × 4 = {nata|pct3} NATA.",
+   "Sumas el spread en la misma forma: {nata|pct3} + {s|pct2} = {nata2|pct3} NATA.",
+   "Deshaces el camino: /4 = {ta2|pct3} TA; a vencida, {ta2|pct3}/(1 − {ta2|pct3}) = {tv2|pct3} TV; y compones: (1 + {tv2|pct3})<sup>4</sup> − 1 = <b>{ea|pct2}</b> E.A. Sumar {d|pct2} + {s|pct2} habría dado {mala|pct2}."
+  ]
+ },
+ {
+  "id": "e-usd", "parte": "p6", "titulo": "Ahora tú · Rentabilidad en pesos de una inversión en dólares",
+  "enun": "Conviertes {cop|cop} a dólares con la TRM en {s0|cop}, inviertes al {iu|pct2} E.A. en dólares y a los {mes} meses vendes con la TRM en {s1|cop}. ¿Cuál fue tu rentabilidad en pesos en esos {mes} meses?",
+  "params": {"cop": {"de": [10000000, 500000000], "paso": 10000000}, "s0": {"de": [3400, 4400], "paso": 50}, "dv": {"de": [-0.15, 0.20], "paso": 0.01}, "iu": {"de": [0.01, 0.08], "paso": 0.0025}, "mes": {"de": [2, 24], "paso": 1}},
+  "base": {"cop": 300000000, "s0": 3000, "dv": 0.1666666666666667, "iu": 0.05, "mes": 10},
+  "calc": {"s1": "Math.round(s0*(1+dv))", "usd": "cop/s0", "fi": "(1+iu)**(mes/12)", "vfu": "usd*fi", "vfc": "vfu*s1", "tot": "vfc/cop-1", "dev": "s1/s0-1", "iper": "fi-1", "mala": "dev+iper"},
+  "resp": "tot", "fmt": "pct2",
+  "pasos": [
+   "Compras {cop|cop}/{s0|cop} = US${usd|n2}, que en {mes} meses crecen a US${usd|n2} × (1 + {iu|pct2})<sup>{mes}/12</sup> = US${vfu|n2}.",
+   "Al vender recibes {vfu|n2} × {s1|cop} = {vfc|cop}.",
+   "Rentabilidad: {vfc|cop}/{cop|cop} − 1 = <b>{tot|pct2}</b>. Es (1 + {iper|pct2}) × (1 + {dev|pct2}) − 1; sumar {iper|pct2} + {dev|pct2} daría {mala|pct2}."
+  ]
+ }
+]

@@ -1,0 +1,284 @@
+<header class="gtop">
+ <div class="eyebrow">Unidad 2 · Fundamentos estadísticos · Guía 1</div>
+ <h1>Describir un activo</h1>
+ <p class="lead">Cuánto rinde un activo, cuánto varía y qué forma tienen sus retornos: la media que de verdad acumulas, la volatilidad, el riesgo relativo y las colas que la campana de Gauss no ve.</p>
+ <div class="time">Unas 3 horas en total · 5 partes · Fuente: Fundamentos Estadísticos para Finanzas Analíticas (diapositivas 1 a 29), script de R de la clase y Datos 2026-2 (Caso 1, Caso 2 y precios de Apple).</div>
+ <div class="figs">
+  <div><b>28,3%</b><div class="k">Volatilidad anual de Apple</div><div class="d">1,78% diaria por √252, con 1.132 retornos de feb-2022 a ago-2026</div></div>
+  <div><b>8,93</b><div class="k">Curtosis de sus retornos</div><div class="d">Una normal tiene 3: Apple tiene colas mucho más gruesas</div></div>
+  <div><b>14 días</b><div class="k">Más allá de 3 desviaciones</div><div class="d">Una normal esperaría unos 3 en el mismo período</div></div>
+ </div>
+</header>
+
+<h2 id="u2g1-objetivos" data-nav="Objetivos">Lo que vas a poder hacer</h2>
+<ol>
+ <li data-obj>Calcular e interpretar la media aritmética, la ponderada, la mediana y la media geométrica de unos retornos, y explicar por qué la geométrica es menor.</li>
+ <li data-obj>Medir el riesgo de un activo con la varianza y la desviación estándar, y llevar la volatilidad diaria a anual.</li>
+ <li data-obj>Comparar activos con distinto nivel de retorno usando el coeficiente de variación.</li>
+ <li data-obj>Usar percentiles, la regla empírica y Chebyshev para acotar dónde caen los retornos.</li>
+ <li data-obj>Leer la asimetría y la curtosis de unos retornos y explicar qué dicen sobre el riesgo de pérdidas grandes.</li>
+</ol>
+
+<h2 id="u2g1-cal" data-nav="Calentamiento">Calentamiento</h2>
+<p class="small">Unos 5 minutos · Preguntas de concepto sobre la Unidad 1. No hay cálculos: razona el porqué. Si fallas, la explicación te dice a qué volver.</p>
+<div class="quiz" data-q="cal"></div>
+
+<h2 id="u2g1-pre" data-nav="Pre-preguntas">Pre-preguntas</h2>
+<p>Respóndelas sin saber. No cuentan para nada: equivocarte aquí hace que lo que viene se fije mejor. Al final de su parte vuelves a cada una.</p>
+<div class="quiz" data-q="pre"></div>
+
+<h2 id="u2g1-idea" data-nav="La idea central">La idea central</h2>
+<p class="say">Un activo se describe con tres preguntas: dónde se centran sus retornos, cuánto se alejan de ese centro y con qué forma; quedarse con la media y la desviación esconde lo que más duele, las colas.</p>
+<ol>
+ <li><b>El centro tiene varias medidas</b>, y la que acumulas en el tiempo es la geométrica, menor que la aritmética (parte 1).</li>
+ <li><b>La dispersión es el riesgo</b>: la desviación estándar, y crece con la raíz del tiempo (parte 2).</li>
+ <li><b>El riesgo se compara en relación con el retorno</b>: el coeficiente de variación (parte 3).</li>
+ <li><b>Los percentiles y Chebyshev acotan los retornos</b> sin suponer una forma; la regla empírica sí la supone (parte 4).</li>
+ <li><b>La forma importa</b>: asimetría y curtosis dicen si las pérdidas grandes son más frecuentes de lo que la normal promete (parte 5).</li>
+</ol>
+
+<h2 id="u2g1-simbolos" data-nav="Símbolos">Símbolos</h2>
+<div class="scroll"><table>
+ <tr><th>Símbolo</th><th>Qué es</th><th>En Apple</th></tr>
+ <tr><td><i>R</i><sub><i>t</i></sub></td><td>Retorno logarítmico del día <i>t</i>: ln(<i>P</i><sub><i>t</i></sub>/<i>P</i><sub><i>t</i>−1</sub>), la tasa continua de la Unidad 1.</td><td class="r">1.132 datos</td></tr>
+ <tr><td><i>x̄</i>, μ</td><td>Media muestral y media poblacional (o esperada).</td><td class="r">0,050% diario</td></tr>
+ <tr><td><i>s</i>, σ</td><td>Desviación estándar muestral y poblacional: la volatilidad.</td><td class="r">1,78% diario</td></tr>
+ <tr><td>CV</td><td>Coeficiente de variación: <i>s</i>/<i>x̄</i>.</td><td class="r">1,39 (S&amp;P 500 anual)</td></tr>
+ <tr><td><i>P</i><sub><i>p</i></sub></td><td>Percentil <i>p</i>: el valor que deja <i>p</i>% de los datos por debajo.</td><td class="r"><i>P</i><sub>5</sub> = −2,90%</td></tr>
+ <tr><td><i>A</i>, <i>k</i></td><td>Coeficiente de asimetría y de curtosis.</td><td class="r">0,15 y 8,93</td></tr>
+</table></div>
+<p class="small">Datos de la clase: precios de cierre de Apple (AAPL) del 2022-02-02 al 2026-08-10, hoja CA 2 del archivo Datos 2026-2. En el script de R de la clase el mismo análisis se repite con cualquier activo cambiando ACTIVO_ANALISIS.</p>
+
+<!-- ===================== PARTE 1 ===================== -->
+<div class="part"></div>
+<h2 id="u2g1-p1" data-nav="1. El centro">1. El centro: media, mediana y media geométrica</h2>
+<div class="time">Unos 35 minutos · Conceptual</div>
+<div class="q-lead">Una acción sube 50% un año y cae 50% el siguiente. Su retorno promedio es 0%. ¿Quedaste igual?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Empieza con $100 y haz las dos cuentas. Luego piensa qué «promedio» habría descrito bien lo que te pasó.</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>1.1 Medidas de tendencia central</h4>
+<p>Una medida de tendencia central ubica el punto alrededor del cual se agrupan los datos. Las diapositivas de la clase usan cuatro:</p>
+<ul>
+ <li><b>Media muestral</b>: la suma de los datos sobre su número. Es el punto más cercano a todos, pero es sensible a valores extremos.</li>
+ <li><b>Media ponderada</b>: cada dato pesa según su importancia. El retorno de un portafolio con 50%, 30% y 20% en activos que rinden 12%, 8% y 20% es 0,5 × 12% + 0,3 × 8% + 0,2 × 20% = 12,4%, no el promedio simple de 13,3%.</li>
+ <li><b>Mediana</b>: el dato del centro cuando se ordenan. No le importan los extremos.</li>
+ <li><b>Moda</b>: el valor más frecuente. Con retornos continuos casi no se usa.</li>
+</ul>
+<div class="formula m"><math display="block"><mi>x̄</mi><mo>=</mo><mo>∑</mo><mfrac><mrow><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub></mrow><mrow><mi>n</mi></mrow></mfrac></math><math display="block"><msub><mi>x̄</mi><mrow><mi>w</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo>∑</mo><msub><mi>w</mi><mrow><mi>i</mi></mrow></msub><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub></mrow><mrow><mo>∑</mo><msub><mi>w</mi><mrow><mi>i</mi></mrow></msub></mrow></mfrac></math><span class="fn">Media aritmética y media ponderada</span></div>
+<h4>1.2 Ejemplo resuelto: Apple</h4>
+<p>Con 1.132 retornos logarítmicos diarios, la media es 0,050% diario (12,50% al año, multiplicando por 252 días hábiles) y la mediana es 0,114%. La mediana es mayor que la media: 53% de los días fueron positivos, pero los días negativos, aunque menos, fueron en promedio un poco más grandes (−1,30% frente a +1,23%) y bajan la media.</p>
+<h4>1.3 La media que acumulas: la geométrica</h4>
+<p>El caso del reto: subir 50% y bajar 50% deja $100 × 1,5 × 0,5 = $75. El promedio aritmético de los retornos, 0%, no describe lo que pasó. La <b>media geométrica</b> sí: es la tasa constante que, compuesta, da el mismo resultado, (1,5 × 0,5)<sup>1/2</sup> − 1 = −13,4% por año. Es la tasa efectiva de la Unidad 1 aplicada a una serie de retornos.</p>
+<div class="formula m"><math display="block"><msub><mi>R</mi><mrow><mi>g</mi></mrow></msub><mo>=</mo><msup><mrow><mo stretchy="false">(</mo><mi>Π</mi><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><msub><mi>r</mi><mrow><mi>t</mi></mrow></msub><mo stretchy="false">)</mo></mrow><mo stretchy="false">)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>n</mi></mrow></msup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></math><math display="block"><mo>≈</mo></math><math display="block"><mi>r̄</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mfrac><mrow><msup><mi>s</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac></math><span class="fn">Media geométrica de retornos simples y su aproximación del programa</span></div>
+<p>La aproximación dice que la volatilidad le cobra al crecimiento: cuanto más varían los retornos, más se separa la geométrica de la aritmética. En Apple, el retorno simple diario promedio es 0,065%, la geométrica es 0,050% y la aproximación 0,065% − 0,016% (la mitad de la varianza) da 0,050%. Compuesta 1.132 días, la geométrica reproduce el crecimiento total del precio, de $175,84 a $308,26: 75,3%.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué la media de los retornos logarítmicos ya es la geométrica?</summary><p>Porque los retornos logarítmicos se suman (Unidad 1, Guía 1, parte 4): su suma es ln(<i>P</i><sub><i>T</i></sub>/<i>P</i><sub>0</sub>), y su media por día, llevada de vuelta con <i>e</i><sup><i>x̄</i></sup> − 1, es la tasa diaria constante que une el primer y el último precio. Por eso 0,050% log es 0,050% simple.</p></details>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Anunciar el retorno aritmético promedio como lo que «rinde» un activo. Con volatilidad alta, el promedio aritmético sobreestima lo que de verdad acumulas; para el crecimiento de tu dinero, usa la geométrica.</p></div>
+<div class="lab" data-lab="centro"></div>
+<div class="ej" data-e="e-geo"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p1"></div>
+<div class="prerev" data-pre="0"></div>
+
+<!-- ===================== PARTE 2 ===================== -->
+<div class="part"></div>
+<h2 id="u2g1-p2" data-nav="2. Dispersión">2. La dispersión: varianza y volatilidad</h2>
+<div class="time">Unos 35 minutos · Procedimental</div>
+<div class="q-lead">Las inversiones A y B del Caso 1 tienen el mismo rendimiento promedio, 23,01%. ¿Son igual de buenas?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Si solo te dan la media, ¿qué otro número le pedirías al área financiera antes de escoger? Escribe cómo lo calcularías.</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>2.1 Varianza y desviación estándar</h4>
+<p>La <b>varianza</b> es el promedio de los cuadrados de las desviaciones respecto a la media; mide qué tan lejos caen los datos del centro. Como está en unidades al cuadrado (porcentaje al cuadrado), se usa su raíz, la <b>desviación estándar</b>, que vuelve a las unidades de los datos. En finanzas, la desviación de los retornos es la <b>volatilidad</b>, la medida de riesgo más usada.</p>
+<div class="formula m"><math display="block"><msup><mi>s</mi><mrow><mn>2</mn></mrow></msup><mo>=</mo><mo>∑</mo><mfrac><mrow><msup><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>x̄</mi><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>n</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></mrow></mfrac></math><math display="block"><mi>s</mi><mo>=</mo><msqrt><msup><mi>s</mi><mrow><mn>2</mn></mrow></msup></msqrt></math><span class="fn">Varianza y desviación muestrales (dividen por n − 1)</span></div>
+<p>Las diapositivas también nombran el <b>rango</b> (máximo menos mínimo) y el <b>rango intercuartílico</b> (<i>P</i><sub>75</sub> − <i>P</i><sub>25</sub>). El rango depende solo de dos datos extremos; el intercuartílico ignora las colas.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué se divide por n − 1 y no por n?</summary><p>Porque las desviaciones se miden respecto a la media de la propia muestra, que ya está «ajustada» a esos datos: suman cero y quedan un poco más cerca de lo que estarían de la media verdadera. Dividir por <i>n</i> − 1 corrige ese sesgo. Con 40 datos la diferencia es pequeña: la desviación de B es 7,999 con <i>n</i> − 1 y 7,898 con <i>n</i>.</p></details>
+<h4>2.2 Ejemplo resuelto: el Caso 1</h4>
+<div class="scroll"><table>
+ <tr><th>Medida</th><th class="r">Inversión A</th><th class="r">Inversión B</th></tr>
+ <tr><td>Media (%)</td><td class="r">23,01</td><td class="r">23,01</td></tr>
+ <tr><td>Mediana (%)</td><td class="r">23,05</td><td class="r">23,12</td></tr>
+ <tr><td>Desviación estándar (%)</td><td class="r">2,00</td><td class="r">8,00</td></tr>
+ <tr><td>Mínimo y máximo (%)</td><td class="r">18,56 a 26,28</td><td class="r">7,31 a 44,53</td></tr>
+</table></div>
+<p>Las dos rinden lo mismo en promedio, pero B es 4,0 veces más volátil: en un registro dio 7,31% y en otro 44,53%. Para la empresa, A da el mismo retorno con mucho menos riesgo: es la mejor relación riesgo-retorno. B solo tendría sentido si alguien busca exposición a escenarios extremos o si su riesgo se diversifica dentro de un portafolio (Guía 3).</p>
+<h4>2.3 De diaria a anual: la raíz del tiempo</h4>
+<p>Si los retornos de días distintos son independientes, sus varianzas se suman: la varianza de 252 días es 252 veces la diaria, y la volatilidad es √252 ≈ 15,87 veces la diaria. La media, en cambio, se multiplica por 252.</p>
+<div class="formula m"><math display="block"><msub><mi>μ</mi><mrow><mtext>anual</mtext></mrow></msub><mo>=</mo><mn>252</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msub><mi>μ</mi><mrow><mtext>diaria</mtext></mrow></msub></math><math display="block"><msub><mi>σ</mi><mrow><mtext>anual</mtext></mrow></msub><mo>=</mo><msqrt><mn>252</mn></msqrt><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msub><mi>σ</mi><mrow><mtext>diaria</mtext></mrow></msub></math><span class="fn">Anualización con 252 días hábiles, suponiendo retornos independientes</span></div>
+<p>Apple: 1,781% diaria × 15,87 = <b>28,28%</b> anual. El S&amp;P 500, con los datos de la clase, tiene 16,79%.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Multiplicar la volatilidad diaria por 252. La varianza crece con el tiempo y la desviación con su raíz: 1,78% diario no es 449% anual, es 28,3%.</p></div>
+<div class="lab" data-lab="dispersion"></div>
+<div class="ej" data-e="e-desv"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p2"></div>
+
+<!-- ===================== PARTE 3 ===================== -->
+<div class="part"></div>
+<h2 id="u2g1-p3" data-nav="3. Riesgo relativo">3. Riesgo relativo: el coeficiente de variación</h2>
+<div class="time">Unos 25 minutos · Conceptual</div>
+<div class="q-lead">En el Caso 2, la acción X vale en promedio US$500 con desviación de US$45, y la Y vale US$180 con desviación de US$36. ¿Cuál es más riesgosa?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Mirando solo las desviaciones, X varía más. Pero 45 dólares sobre 500 no pesan lo mismo que 36 sobre 180. ¿Cómo lo pondrías en la misma escala?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>3.1 Desviación relativa a la media</h4>
+<p>El <b>coeficiente de variación</b> divide la desviación entre la media: mide cuánta variabilidad hay por cada unidad de retorno (o de precio). Sirve para comparar activos de distinto nivel. Cuanto mayor, más riesgo por unidad de retorno.</p>
+<div class="formula m"><math display="block"><mtext>CV</mtext><mo>=</mo><mfrac><mrow><mi>s</mi></mrow><mrow><mi>x̄</mi></mrow></mfrac></math><math display="block"><mtext>con</mtext><mspace width="0.35em"/><mi>x̄</mi><mspace width="0.35em"/><mtext>≠</mtext><mspace width="0.35em"/><mn>0</mn></math><span class="fn">Coeficiente de variación</span></div>
+<p>En el Caso 2: CV de X = 45/500 = <b>0,09</b> y CV de Y = 36/180 = <b>0,20</b>. La desviación dice que X es más riesgosa; el CV dice lo contrario: Y varía 20% de su nivel y X solo 9%. Para comparar alternativas de distinto tamaño, manda el CV. En el Caso 1, con medias iguales, la desviación y el CV dan la misma conclusión: 0,087 para A y 0,348 para B.</p>
+<h4>3.2 El CV depende del horizonte</h4>
+<p>Con retornos, la media crece con <i>T</i> y la desviación con √<i>T</i>, así que el CV cae con el horizonte: CV<sub>anual</sub> = CV<sub>diario</sub>/√252. El script de R de la clase lo calcula para cinco índices:</p>
+<div class="scroll"><table>
+ <tr><th>Índice</th><th class="r">Media anual</th><th class="r">Volatilidad anual</th><th class="r">CV diario</th><th class="r">CV anual</th></tr>
+ <tr><td>S&amp;P 500</td><td class="r">12,05%</td><td class="r">16,79%</td><td class="r">22,1</td><td class="r">1,39</td></tr>
+ <tr><td>FTSE 100</td><td class="r">9,77%</td><td class="r">12,51%</td><td class="r">20,3</td><td class="r">1,28</td></tr>
+ <tr><td>Ibovespa</td><td class="r">9,00%</td><td class="r">17,79%</td><td class="r">31,4</td><td class="r">1,98</td></tr>
+ <tr><td>COLCAP</td><td class="r">8,89%</td><td class="r">17,73%</td><td class="r">31,6</td><td class="r">1,99</td></tr>
+ <tr><td>Nikkei 225</td><td class="r">15,22%</td><td class="r">21,31%</td><td class="r">22,2</td><td class="r">1,40</td></tr>
+</table></div>
+<p class="small">Retornos logarítmicos diarios de ene-2021 a feb-2026, hoja INDICES de Datos 2026-2 (en monedas locales).</p>
+<p>El orden entre índices no cambia con el horizonte, pero el nivel sí: un CV de 22 diario no es alarmante, porque en un día el ruido domina a la tendencia. El COLCAP y el Ibovespa tienen el CV más alto: casi la misma volatilidad que el S&amp;P 500 con un retorno menor.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué el CV no sirve cuando la media es cercana a cero o negativa?</summary><p>Porque divide por la media: si es casi cero, el CV se dispara aunque el riesgo sea normal, y si es negativa, el signo cambia y el orden se invierte. Con medias muy pequeñas o negativas, compara volatilidades o usa una razón como la de Sharpe con la tasa libre de riesgo.</p></details>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Comparar el CV de un índice calculado con datos diarios con el de otro calculado con datos anuales. El CV cambia con el horizonte: compáralos siempre en la misma frecuencia.</p></div>
+<div class="lab" data-lab="cv"></div>
+<div class="ej" data-e="e-cv"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p3"></div>
+<div class="prerev" data-pre="1"></div>
+
+<h2 id="u2g1-control" data-nav="Punto de control">Punto de control</h2>
+<p>Vas en la mitad. Cuatro preguntas sobre el centro, la dispersión y el CV: si aciertas tres o más, sigue con las colas.</p>
+<div class="quiz" data-q="pc"></div>
+
+<!-- ===================== PARTE 4 ===================== -->
+<div class="part"></div>
+<h2 id="u2g1-p4" data-nav="4. Posición">4. Percentiles, Chebyshev y la regla empírica</h2>
+<div class="time">Unos 30 minutos · Procedimental</div>
+<div class="q-lead">¿Qué fracción de los días de Apple cayó a más de dos desviaciones de su media? La campana de Gauss dice 4,55%. ¿Y los datos?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Apuesta: ¿más, menos o igual que 4,55%? Y si en vez de dos desviaciones fueran tres, ¿tu respuesta cambia?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>4.1 Medidas de posición</h4>
+<p>Los <b>cuartiles</b>, <b>deciles</b> y <b>percentiles</b> dividen los datos ordenados en partes iguales. El percentil <i>p</i> deja el <i>p</i>% de los datos por debajo; para una variable continua es el valor <i>P</i><sub><i>p</i></sub> tal que <i>F</i>(<i>P</i><sub><i>p</i></sub>) = <i>p</i>, con <i>F</i> la función de distribución acumulada. En riesgo, los percentiles bajos son la base del VaR histórico de la Guía 2.</p>
+<div class="scroll"><table>
+ <tr><th>Percentil de Apple</th><th class="r"><i>P</i><sub>1</sub></th><th class="r"><i>P</i><sub>3</sub></th><th class="r"><i>P</i><sub>5</sub></th><th class="r"><i>P</i><sub>25</sub></th><th class="r"><i>P</i><sub>50</sub></th><th class="r"><i>P</i><sub>75</sub></th><th class="r"><i>P</i><sub>95</sub></th><th class="r"><i>P</i><sub>98</sub></th></tr>
+ <tr><td>Retorno diario</td><td class="r">−4,96%</td><td class="r">−3,65%</td><td class="r">−2,90%</td><td class="r">−0,80%</td><td class="r">0,11%</td><td class="r">0,95%</td><td class="r">2,73%</td><td class="r">3,74%</td></tr>
+</table></div>
+<p>Lectura: en 3 de cada 100 días Apple cayó más de −3,65%, y en 2 de cada 100 subió más de 3,74%. El rango intercuartílico es 1,75%: la mitad central de los días se movió en una franja de ese ancho.</p>
+<h4>4.2 Chebyshev y la regla empírica</h4>
+<p>El <b>teorema de Chebyshev</b> vale para cualquier conjunto de datos, sin importar su forma: al menos 1 − 1/<i>k</i><sup>2</sup> de las observaciones están a menos de <i>k</i> desviaciones de la media. Con <i>k</i> = 2, al menos 75%; con <i>k</i> = 3, al menos 88,9%. La <b>regla empírica</b> solo vale si los datos tienen forma de campana: 68,27%, 95,45% y 99,73% a 1, 2 y 3 desviaciones.</p>
+<div class="formula m"><math display="block"><mi>P</mi><mrow><mo stretchy="false">(</mo><mo>|</mo><mi>X</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>μ</mi><mo>|</mo><mo>&lt;</mo><mi>k</mi><mi>σ</mi><mo stretchy="false">)</mo></mrow><mo>≥</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>k</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math><span class="fn">Teorema de Chebyshev, para k &gt; 1</span></div>
+<div class="scroll"><table>
+ <tr><th>Intervalo</th><th class="r">Chebyshev (mínimo)</th><th class="r">Regla empírica (normal)</th><th class="r">Apple (real)</th></tr>
+ <tr><td><i>x̄</i> ± 1<i>s</i></td><td class="r">—</td><td class="r">68,27%</td><td class="r">75,71%</td></tr>
+ <tr><td><i>x̄</i> ± 2<i>s</i> (de −3,51% a 3,61%)</td><td class="r">75,00%</td><td class="r">95,45%</td><td class="r">94,35%</td></tr>
+ <tr><td><i>x̄</i> ± 3<i>s</i></td><td class="r">88,89%</td><td class="r">99,73%</td><td class="r">98,76%</td></tr>
+</table></div>
+<p>Apple tiene <b>más</b> días cerca de la media que una normal (75,7% frente a 68,3%) y <b>menos</b> dentro de 3 desviaciones (98,76% frente a 99,73%): 14 días fuera, cuando la normal esperaría unos 3. Chebyshev se cumple siempre, pero es tan conservador que no ayuda mucho; la normal es precisa en el centro y optimista en las colas.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué Chebyshev no dice nada para k = 1?</summary><p>Porque 1 − 1/1<sup>2</sup> = 0: «al menos 0% de los datos» es cierto para cualquier conjunto. La cota solo es útil desde <i>k</i> &gt; 1.</p></details>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Usar la regla empírica para decir que una pérdida de más de 3 desviaciones «casi nunca pasa». Con retornos de acciones pasa varias veces más de lo que la normal predice.</p></div>
+<div class="lab" data-lab="cobertura"></div>
+<div class="ej" data-e="e-cheb"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p4"></div>
+<div class="prerev" data-pre="2"></div>
+
+<!-- ===================== PARTE 5 ===================== -->
+<div class="part"></div>
+<h2 id="u2g1-p5" data-nav="5. Forma">5. La forma: asimetría y curtosis</h2>
+<div class="time">Unos 30 minutos · Conceptual</div>
+<div class="q-lead">Dos activos tienen la misma media y la misma volatilidad. Uno tiene curtosis de 3 y el otro de 9. ¿Cuál te puede dar el peor día?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Si dos activos tienen igual varianza pero uno concentra más días cerca de la media, ¿dónde tiene que estar el resto de su varianza?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>5.1 Asimetría</h4>
+<p>El <b>coeficiente de asimetría</b> mide si la distribución se estira más hacia un lado. Es el tercer momento estandarizado: eleva las desviaciones al cubo, así que conserva el signo y premia los extremos.</p>
+<div class="formula m"><math display="block"><mi>A</mi><mo>=</mo><mfrac><mrow><mi>E</mi><mrow><mo stretchy="false">[</mo><msup><mrow><mo stretchy="false">(</mo><mi>X</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>μ</mi><mo stretchy="false">)</mo></mrow><mrow><mn>3</mn></mrow></msup><mo stretchy="false">]</mo></mrow></mrow><mrow><msup><mi>σ</mi><mrow><mn>3</mn></mrow></msup></mrow></mfrac></math><math display="block"><mi>k</mi><mo>=</mo><mfrac><mrow><mi>E</mi><mrow><mo stretchy="false">[</mo><msup><mrow><mo stretchy="false">(</mo><mi>X</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>μ</mi><mo stretchy="false">)</mo></mrow><mrow><mn>4</mn></mrow></msup><mo stretchy="false">]</mo></mrow></mrow><mrow><msup><mi>σ</mi><mrow><mn>4</mn></mrow></msup></mrow></mfrac></math><span class="fn">Coeficientes de asimetría y de curtosis (la normal tiene A = 0 y k = 3)</span></div>
+<ul>
+ <li><i>A</i> = 0: simétrica. <i>A</i> &gt; 0: cola larga a la derecha (algunas ganancias grandes). <i>A</i> &lt; 0: cola larga a la izquierda (algunas pérdidas grandes), la que más preocupa en riesgo.</li>
+ <li>Apple: <i>A</i> = 0,149, casi simétrica, con una leve cola a la derecha por el 14,26% del 2025-04-09.</li>
+</ul>
+<h4>5.2 Curtosis</h4>
+<p>La <b>curtosis</b> eleva las desviaciones a la cuarta: los datos lejanos pesan muchísimo. Mide la concentración en el centro y el peso de las colas a la vez. Con <i>k</i> = 3 la distribución es mesocúrtica (como la normal); con <i>k</i> &gt; 3, <b>leptocúrtica</b>: más picuda en el centro y con colas más gruesas; con <i>k</i> &lt; 3, platicúrtica. Muchos programas reportan el <b>exceso de curtosis</b>, <i>k</i> − 3.</p>
+<p>Apple tiene <i>k</i> = 8,93 (exceso 5,93): fuertemente leptocúrtica. Su peor día de la muestra, −9,70% el 2025-04-03, fue una caída de más de 9% el día siguiente al anuncio de aranceles generales de EE. UU. en abril de 2025; a la semana siguiente, la pausa de esos aranceles le dio su mayor alza en décadas. Con una normal de la misma volatilidad, un día así sería a 5,5 desviaciones: prácticamente imposible.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué la curtosis alta va con más días cerca de la media y no solo con colas gruesas?</summary><p>Porque la varianza es fija: si una parte de ella se va a unos pocos días extremos, el resto de los días tiene que estar más cerca del centro para que el promedio de los cuadrados sea el mismo. Por eso Apple tiene 75,7% de días a menos de una desviación, más que la normal, y a la vez más días a más de tres.</p></details>
+<h4>5.3 Histograma y semidesviación</h4>
+<p>El <b>histograma</b> cuenta cuántos retornos caen en cada intervalo y aproxima la función de densidad cuando no la conocemos: es la primera vista de la forma. El script de la clase agrega la <b>semidesviación</b>, que solo cuenta las desviaciones por debajo de la media: mide el riesgo de bajada. En Apple es 1,27% diaria, frente a una desviación de 1,78%.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Leer el exceso de curtosis como si fuera la curtosis. Si un programa reporta 5,93, puede ser el exceso: la curtosis sería 8,93. Revisa cuál calcula (en R, por ejemplo, moments::kurtosis da la curtosis y otros paquetes dan el exceso).</p></div>
+<div class="lab" data-lab="forma"></div>
+<div class="ej" data-e="e-z"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p5"></div>
+<div class="prerev" data-pre="3"></div>
+
+<!-- ===================== CIERRE ===================== -->
+<h2 id="u2g1-receta" data-nav="Receta">La receta</h2>
+<ol>
+ <li><b>Calcula los retornos</b>: logarítmicos, ln(<i>P</i><sub><i>t</i></sub>/<i>P</i><sub><i>t</i>−1</sub>), si vas a sumarlos o anualizarlos.</li>
+ <li><b>Centro</b>: media y mediana; si importa el crecimiento acumulado, la geométrica.</li>
+ <li><b>Dispersión</b>: desviación estándar muestral; anualiza la media × 252 y la volatilidad × √252.</li>
+ <li><b>Riesgo relativo</b>: CV, en la misma frecuencia para todos los activos y con medias positivas.</li>
+ <li><b>Posición</b>: percentiles (sobre todo los bajos) y la comparación con la regla empírica.</li>
+ <li><b>Forma</b>: histograma, asimetría y curtosis. Si la curtosis supera 3, no confíes en la normal para las colas.</li>
+</ol>
+
+<h3>Errores frecuentes</h3>
+<div class="scroll"><table>
+ <tr><th>Error</th><th>Por qué está mal</th><th>Parte</th></tr>
+ <tr><td>Reportar la media aritmética como lo que rinde</td><td>Lo que acumulas es la geométrica, menor</td><td><a href="#u2g1-p1">1</a></td></tr>
+ <tr><td>Anualizar la volatilidad por 252</td><td>Se multiplica por √252</td><td><a href="#u2g1-p2">2</a></td></tr>
+ <tr><td>Comparar riesgo por la desviación con niveles distintos</td><td>Se usa el CV</td><td><a href="#u2g1-p3">3</a></td></tr>
+ <tr><td>Usar CV con medias negativas o cercanas a cero</td><td>Se dispara o cambia de signo</td><td><a href="#u2g1-p3">3</a></td></tr>
+ <tr><td>Aplicar la regla empírica a las colas de acciones</td><td>Las colas reales son más gruesas</td><td><a href="#u2g1-p4">4</a></td></tr>
+ <tr><td>Confundir curtosis con exceso de curtosis</td><td>Difieren en 3</td><td><a href="#u2g1-p5">5</a></td></tr>
+</table></div>
+
+<h2 id="u2g1-llevas" data-nav="Lo que te llevas">Lo que te llevas</h2>
+<ul class="llevas">
+ <li>La media aritmética describe un día típico; la geométrica, lo que acumulas: <i>r̄</i> − <i>s</i><sup>2</sup>/2.</li>
+ <li>La volatilidad es la desviación estándar de los retornos y crece con la raíz del tiempo.</li>
+ <li>Para comparar activos de distinto nivel, el CV; siempre en la misma frecuencia.</li>
+ <li>Chebyshev vale siempre pero es flojo; la regla empírica es precisa en el centro y optimista en las colas.</li>
+ <li>Asimetría negativa y curtosis mayor que 3 avisan de pérdidas grandes más frecuentes que en una normal.</li>
+ <li>Apple: volatilidad de 28,3% anual, curtosis de 8,9 y 14 días fuera de 3 desviaciones.</li>
+</ul>
+
+<h2 id="u2g1-formulas" data-nav="Fórmulas">Fórmulas</h2>
+<div class="scroll"><table class="form">
+<tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
+<tr><td class="fx"><math displaystyle="true"><msub><mi>x̄</mi><mrow><mi>w</mi></mrow></msub><mo>=</mo><mfrac><mrow><mo>∑</mo><msub><mi>w</mi><mrow><mi>i</mi></mrow></msub><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub></mrow><mrow><mo>∑</mo><msub><mi>w</mi><mrow><mi>i</mi></mrow></msub></mrow></mfrac></math></td><td>Media ponderada</td><td>Portafolio 50/30/20: 12,4%</td><td><a href="#u2g1-p1">1.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msub><mi>R</mi><mrow><mi>g</mi></mrow></msub><mo>≈</mo><mi>r̄</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mfrac><mrow><msup><mi>s</mi><mrow><mn>2</mn></mrow></msup></mrow><mrow><mn>2</mn></mrow></mfrac></math></td><td>Media geométrica aproximada</td><td>Apple: 0,050% diario</td><td><a href="#u2g1-p1">1.3</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>s</mi><mo>=</mo><msqrt><mo>∑</mo><mfrac><mrow><msup><mrow><mo stretchy="false">(</mo><msub><mi>x</mi><mrow><mi>i</mi></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>x̄</mi><mo stretchy="false">)</mo></mrow><mrow><mn>2</mn></mrow></msup></mrow><mrow><mi>n</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></mrow></mfrac></msqrt></math></td><td>Desviación estándar muestral</td><td>Caso 1: A 2,00, B 8,00</td><td><a href="#u2g1-p2">2.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msub><mi>σ</mi><mrow><mtext>anual</mtext></mrow></msub><mo>=</mo><msqrt><mn>252</mn></msqrt><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msub><mi>σ</mi><mrow><mtext>diaria</mtext></mrow></msub></math></td><td>Volatilidad anual</td><td>Apple: 28,28%</td><td><a href="#u2g1-p2">2.3</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>CV</mtext><mo>=</mo><mfrac><mrow><mi>s</mi></mrow><mrow><mi>x̄</mi></mrow></mfrac></math></td><td>Riesgo por unidad de retorno</td><td>Caso 2: X 0,09, Y 0,20</td><td><a href="#u2g1-p3">3.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mfrac><mrow><mn>1</mn></mrow><mrow><msup><mi>k</mi><mrow><mn>2</mn></mrow></msup></mrow></mfrac></math></td><td>Fracción mínima a menos de k desviaciones</td><td><i>k</i> = 2: 75%</td><td><a href="#u2g1-p4">4.2</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>A</mi><mo>=</mo><mfrac><mrow><mi>E</mi><mrow><mo stretchy="false">[</mo><msup><mrow><mo stretchy="false">(</mo><mi>X</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>μ</mi><mo stretchy="false">)</mo></mrow><mrow><mn>3</mn></mrow></msup><mo stretchy="false">]</mo></mrow></mrow><mrow><msup><mi>σ</mi><mrow><mn>3</mn></mrow></msup></mrow></mfrac></math></td><td>Asimetría</td><td>Apple: 0,15</td><td><a href="#u2g1-p5">5.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>k</mi><mo>=</mo><mfrac><mrow><mi>E</mi><mrow><mo stretchy="false">[</mo><msup><mrow><mo stretchy="false">(</mo><mi>X</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>μ</mi><mo stretchy="false">)</mo></mrow><mrow><mn>4</mn></mrow></msup><mo stretchy="false">]</mo></mrow></mrow><mrow><msup><mi>σ</mi><mrow><mn>4</mn></mrow></msup></mrow></mfrac></math></td><td>Curtosis</td><td>Apple: 8,93</td><td><a href="#u2g1-p5">5.2</a></td></tr>
+</table></div>
+
+<h2 id="u2g1-dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
+<p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
+<div class="quiz" data-q="dom"></div>
+
+<h2 id="u2g1-explica" data-nav="Explícamelo">Explícamelo</h2>
+<p>Cierra la guía y explica la idea central en tres o cuatro frases, como se la contarías a un compañero. Claude te dice qué está bien, qué falta y a qué parte volver.</p>
+<div class="ab" data-a="x"></div>
+
+<h2 id="u2g1-abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
+<p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>
+<div class="ab" data-a="0"></div>
+<div class="ab" data-a="1"></div>
+<div class="ab" data-a="2"></div>
+
+<h2 id="u2g1-prof" data-nav="Profundización">Profundización · Lecturas para ir más allá</h2>
+<ul>
+ <li>Cont, R. (2001), «Empirical properties of asset returns: stylized facts and statistical issues», <i>Quantitative Finance</i>, 1(2): las colas gruesas, la asimetría y los clústeres de volatilidad documentados en muchos mercados. Responde por qué Apple no es una excepción.</li>
+ <li>Mandelbrot, B. (1963), «The Variation of Certain Speculative Prices», <i>Journal of Business</i>, 36(4): el primer trabajo que mostró que los precios no siguen una normal.</li>
+ <li>Brooks, C. (2014), <i>Introductory Econometrics for Finance</i>, capítulo 2: repaso de los momentos de una distribución con datos financieros.</li>
+</ul>
+
+<h2 id="u2g1-bib" data-nav="Bibliografía">Bibliografía</h2>
+<ul>
+ <li>Pérez Ramírez, F. O. (2026). <i>Fundamentos Estadísticos para Finanzas Analíticas</i> (diapositivas), script de R y archivo Datos 2026-2. MFAC, Universidad EAFIT.</li>
+ <li>Walpole, R. E., Myers, R. H. y Myers, S. L. (2012). <i>Probabilidad y estadística para ingeniería y ciencias</i> (9.ª ed.), capítulos 1 y 4. Pearson.</li>
+ <li>Brooks, C. (2014). <i>Introductory Econometrics for Finance</i> (3.ª ed.). Cambridge University Press.</li>
+</ul>
+<div class="navp"><a href="#u1g2">← Unidad 1 · Guía 2</a><a href="#u2g2">Unidad 2 · Guía 2 →</a></div>

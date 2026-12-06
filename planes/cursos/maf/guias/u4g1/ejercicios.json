@@ -1,0 +1,70 @@
+[
+ {
+  "id": "e-parcial", "parte": "p1", "titulo": "Ahora tú · Varianza marginal",
+  "enun": "Dos activos tienen volatilidades {s1|pct0} y {s2|pct0} y correlación {r|n2}. Tienes pesos w₁ = {w1|n2} y w₂ = {w2|n2}. ¿Cuánto vale ∂σ²/∂w₁?",
+  "params": {"s1": {"de": [0.12, 0.45], "paso": 0.01}, "s2": {"de": [0.12, 0.45], "paso": 0.01}, "r": {"de": [-0.6, 0.9], "paso": 0.05}, "w1": {"de": [0.1, 0.9], "paso": 0.05}},
+  "base": {"s1": 0.27, "s2": 0.24, "r": 0.25, "w1": 0.5},
+  "calc": {"w2": "1-w1", "v1": "s1*s1", "cv": "r*s1*s2", "t1": "2*w1*s1*s1", "t2": "2*(1-w1)*r*s1*s2", "dv": "2*w1*s1*s1+2*(1-w1)*r*s1*s2"},
+  "resp": "dv", "fmt": "n4", "tol": 0.00006,
+  "pasos": [
+   "σ₁² = {v1|n4} y σ₁₂ = ρσ₁σ₂ = {cv|n4}.",
+   "∂σ²/∂w₁ = 2w₁σ₁² + 2w₂σ₁₂ = {t1|n4} + {t2|n4}.",
+   "Resultado: <b>{dv|n4}</b>. Es la pendiente de la varianza si subes solo w₁."
+  ]
+ },
+ {
+  "id": "e-grad", "parte": "p2", "titulo": "Ahora tú · Cambio de varianza con Taylor",
+  "enun": "Σ = [[{a|n4}, {b|n4}], [{b|n4}, {d|n4}]] y tienes w = ({w|n2}; {w2|n2}). Pasas {dl|pct0} del activo 1 al activo 2. ¿Cuánto cambia la varianza? Respóndelo en unidades de 10⁻⁴.",
+  "params": {"a": {"de": [0.03, 0.1], "paso": 0.005}, "d": {"de": [0.03, 0.1], "paso": 0.005}, "b": {"de": [-0.01, 0.03], "paso": 0.0025}, "w": {"de": [0.3, 0.8], "paso": 0.05}, "dl": {"de": [0.01, 0.05], "paso": 0.01}},
+  "base": {"a": 0.075, "d": 0.055, "b": 0.0175, "w": 0.5, "dl": 0.02},
+  "calc": {"w2": "1-w", "g1": "2*(a*w+b*(1-w))", "g2": "2*(b*w+d*(1-w))", "li": "1e4*dl*(2*(b*w+d*(1-w))-2*(a*w+b*(1-w)))", "qu": "1e4*dl*dl*(a+d-2*b)", "ch": "1e4*(dl*(2*(b*w+d*(1-w))-2*(a*w+b*(1-w)))+dl*dl*(a+d-2*b))"},
+  "si": "a*d-b*b>0.0005",
+  "resp": "ch", "fmt": "n2", "tol": 0.02,
+  "pasos": [
+   "Gradiente 2Σw = ({g1|n4}; {g2|n4}) y cambio d = (−{dl|n2}; {dl|n2}).",
+   "Término lineal: ∇′d = {dl|n2} × ({g2|n4} − {g1|n4}) = {li|n2} × 10⁻⁴. Término cuadrático: d′Σd = {dl|n2}² × (a + d − 2b) = {qu|n2} × 10⁻⁴.",
+   "Cambio total (exacto, porque la varianza es cuadrática): <b>{ch|n2}</b> × 10⁻⁴."
+  ]
+ },
+ {
+  "id": "e-convexa", "parte": "p3", "titulo": "Ahora tú · ¿Es convexa esta función?",
+  "enun": "f(x, y) = {a|n1}x² + {b|n1}xy + {c|n1}y². Calcula el determinante de su Hessiana.",
+  "params": {"a": {"de": [-2, 4], "paso": 0.5}, "b": {"de": [-4, 4], "paso": 0.5}, "c": {"de": [-2, 4], "paso": 0.5}},
+  "base": {"a": 1, "b": 1, "c": 2},
+  "calc": {"h11": "2*a", "h22": "2*c", "dt": "4*a*c-b*b"},
+  "resp": "dt", "fmt": "n2", "tol": 0.01,
+  "pasos": [
+   "La Hessiana es [[2a, b], [b, 2c]] = [[{h11|n1}, {b|n1}], [{b|n1}, {h22|n1}]].",
+   "det H = 4ac − b² = <b>{dt|n2}</b>.",
+   "Es convexa si det H ≥ 0 y la diagonal es ≥ 0; cóncava si det H ≥ 0 y la diagonal es ≤ 0; si det H &lt; 0, no es ni una ni otra (tiene forma de silla)."
+  ]
+ },
+ {
+  "id": "e-cpo", "parte": "p4", "titulo": "Ahora tú · Cuánto invertir en un activo riesgoso",
+  "enun": "Un activo riesgoso tiene retorno esperado {m|pct1} y volatilidad {s|pct0}; la tasa libre es {rf|pct1} y tu aversión al riesgo es A = {A|n1}. ¿Qué fracción inviertes en el activo riesgoso?",
+  "params": {"m": {"de": [0.06, 0.2], "paso": 0.005}, "s": {"de": [0.1, 0.4], "paso": 0.01}, "rf": {"de": [0.02, 0.06], "paso": 0.005}, "A": {"de": [1, 10], "paso": 0.5}},
+  "base": {"m": 0.1, "s": 0.2, "rf": 0.04, "A": 3},
+  "calc": {"pr": "m-rf", "v": "s*s", "ws": "(m-rf)/(A*s*s)", "wf": "1-(m-rf)/(A*s*s)"},
+  "si": "m>rf+0.01",
+  "resp": "ws", "fmt": "pct1", "tol": 0.002,
+  "pasos": [
+   "CPO de U(w) = r<sub>f</sub> + w(μ − r<sub>f</sub>) − (A/2)w²σ²: (μ − r<sub>f</sub>) − Awσ² = 0.",
+   "w* = {pr|pct1}/({A|n1} × {v|n4}) = <b>{ws|pct1}</b>; la segunda derivada −Aσ² es negativa: es un máximo.",
+   "En el activo libre queda {wf|pct1} (si es negativo, te endeudas a la tasa libre)."
+  ]
+ },
+ {
+  "id": "e-newton", "parte": "p5", "titulo": "Ahora tú · Un paso de ascenso de gradiente",
+  "enun": "Maximizas U(w) = r<sub>f</sub> + w(μ − r<sub>f</sub>) − (A/2)w²σ² con μ − r<sub>f</sub> = {pr|pct1}, σ = {s|pct0} y A = {A|n0}. Empiezas en w₀ = {w0|pct0} y das un paso de ascenso con η = {eta|n1}. ¿Dónde quedas?",
+  "params": {"pr": {"de": [0.03, 0.12], "paso": 0.005}, "s": {"de": [0.15, 0.35], "paso": 0.01}, "A": {"de": [2, 8], "paso": 1}, "w0": {"de": [0, 1], "paso": 0.1}, "eta": {"de": [1, 8], "paso": 0.5}},
+  "base": {"pr": 0.06, "s": 0.2, "A": 3, "w0": 1, "eta": 4},
+  "calc": {"g": "pr-A*w0*s*s", "w1": "w0+eta*(pr-A*w0*s*s)", "wn": "pr/(A*s*s)"},
+  "si": "eta*A*s*s<1.9",
+  "resp": "w1", "fmt": "pct1", "tol": 0.002,
+  "pasos": [
+   "Gradiente en w₀: U′(w₀) = (μ − r<sub>f</sub>) − Aw₀σ² = {g|n4}.",
+   "w₁ = w₀ + η × U′(w₀) = <b>{w1|pct1}</b>.",
+   "Newton llegaría en un paso al óptimo exacto, w* = {wn|pct1}, porque U es cuadrática."
+  ]
+ }
+]

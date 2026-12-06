@@ -1,0 +1,323 @@
+<header class="gtop">
+ <div class="eyebrow">Unidad 1 · Matemáticas financieras · Guía 2</div>
+ <h1>Créditos y decisiones de inversión</h1>
+ <p class="lead">Cómo se arma un crédito mes a mes, qué pasa cuando abonas, cambias de tasa o pides gracia, y cómo se decide si una inversión vale la pena con el VPN, la TIR y sus parientes.</p>
+ <div class="time">Unas 3 horas y media en total · 6 partes · Fuente: Matemáticas Financieras, clases 1 y 2 (archivos de Excel de la clase); Agudelo y Fernández (2019).</div>
+ <div class="figs">
+  <div><b>$5.528.089</b><div class="k">Intereses que te ahorras</div><div class="d">Abonando $100 millones en el mes 4 y manteniendo la cuota de un crédito de $700 millones</div></div>
+  <div><b>680,62</b><div class="k">VPN del proyecto de la clase</div><div class="d">Inversión de 1.000 al 10%; sin el valor terminal sería −252,39</div></div>
+  <div><b>21,79%</b><div class="k">TIR del apartamento</div><div class="d">Arriendo de 1,2% mensual y valorización de 6% en un año</div></div>
+ </div>
+</header>
+
+<h2 id="u1g2-objetivos" data-nav="Objetivos">Lo que vas a poder hacer</h2>
+<ol>
+ <li data-obj>Armar la tabla de amortización de un crédito con cuota fija o con abono constante a capital y explicar cómo cambia la composición de la cuota.</li>
+ <li data-obj>Recalcular un crédito después de un abono extraordinario, decidiendo entre bajar la cuota o bajar el plazo, y valorar un abono programado.</li>
+ <li data-obj>Calcular la cuota con períodos de gracia y el efecto de un cambio de tasa o una compra de cartera, incluido un crédito indexado al IBR.</li>
+ <li data-obj>Calcular el VPN y la TIR de un proyecto y usarlos para aceptarlo o rechazarlo.</li>
+ <li data-obj>Reconocer cuándo la TIR engaña (escala, varias TIR, reinversión) y calcular la TIRM.</li>
+ <li data-obj>Valorar perpetuidades con y sin crecimiento y conectar VPN, ROIC, WACC y EVA.</li>
+</ol>
+
+<h2 id="u1g2-cal" data-nav="Calentamiento">Calentamiento</h2>
+<p class="small">Unos 5 minutos · Preguntas de concepto sobre la Guía 1. No hay cálculos: razona el porqué. Si fallas, la explicación te dice a qué volver.</p>
+<div class="quiz" data-q="cal"></div>
+
+<h2 id="u1g2-pre" data-nav="Pre-preguntas">Pre-preguntas</h2>
+<p>Respóndelas sin saber. No cuentan para nada: equivocarte aquí hace que lo que viene se fije mejor. Al final de su parte vuelves a cada una.</p>
+<div class="quiz" data-q="pre"></div>
+
+<h2 id="u1g2-idea" data-nav="La idea central">La idea central</h2>
+<p class="say">Un crédito y un proyecto son la misma cuenta vista desde lados opuestos: una serie de flujos que, descontada a la tasa correcta, vale cero o algo más; todo lo demás es decidir cómo se reparten esos flujos en el tiempo.</p>
+<p>Seis ideas, una por parte:</p>
+<ol>
+ <li><b>La cuota se reparte entre interés y capital</b>, y el interés siempre se calcula sobre el saldo (parte 1).</li>
+ <li><b>Abonar baja los intereses</b>; bajar el plazo ahorra más que bajar la cuota (parte 2).</li>
+ <li><b>La gracia no es gratis</b> y un cambio de tasa solo actúa sobre el saldo que queda (parte 3).</li>
+ <li><b>El VPN dice cuánto valor crea un proyecto</b> y la TIR, a qué tasa rinde (parte 4).</li>
+ <li><b>La TIR puede engañar</b>: con proyectos de distinto tamaño, con flujos que cambian de signo o con supuestos de reinversión (parte 5).</li>
+ <li><b>Un flujo perpetuo vale I/i</b>, y crear valor es ganar un ROIC mayor que el WACC (parte 6).</li>
+</ol>
+
+<h2 id="u1g2-simbolos" data-nav="Símbolos">Símbolos</h2>
+<div class="scroll"><table>
+ <tr><th>Símbolo</th><th>Qué es</th><th>Ejemplo de la guía</th></tr>
+ <tr><td><i>S</i><sub><i>t</i></sub></td><td>Saldo del crédito después del pago del período <i>t</i>.</td><td class="r">$316.805.711</td></tr>
+ <tr><td><i>I</i><sub><i>t</i></sub></td><td>Interés del período: <i>S</i><sub><i>t</i>−1</sub> × <i>i</i>.</td><td class="r">$4.100.221</td></tr>
+ <tr><td><i>K</i><sub><i>t</i></sub></td><td>Abono a capital: cuota menos interés.</td><td class="r">$33.194.289</td></tr>
+ <tr><td><i>FC</i><sub><i>t</i></sub></td><td>Flujo de caja del período <i>t</i> (negativo si sale dinero).</td><td class="r">−1.000 en <i>t</i> = 0</td></tr>
+ <tr><td>VPN</td><td>Valor presente neto: suma de los flujos descontados, incluida la inversión.</td><td class="r">680,62</td></tr>
+ <tr><td>TIR</td><td>Tasa interna de retorno: la tasa que hace VPN = 0.</td><td class="r">19,60%</td></tr>
+ <tr><td><i>g</i></td><td>Crecimiento anual de un flujo perpetuo.</td><td class="r">3%</td></tr>
+ <tr><td>ROIC, WACC</td><td>Retorno sobre el capital invertido; costo promedio ponderado del capital.</td><td class="r">15%, 10%</td></tr>
+</table></div>
+
+<!-- ===================== PARTE 1 ===================== -->
+<div class="part"></div>
+<h2 id="u1g2-p1" data-nav="1. Amortización">1. La tabla de amortización</h2>
+<div class="time">Unos 35 minutos · Procedimental</div>
+<div class="q-lead">Pides $350 millones a 10 meses al 15% E.A. Te ofrecen cuota fija o abono constante a capital. ¿Con cuál pagas menos intereses, y por qué?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Con abono constante pagas más al principio. ¿Eso hace que el saldo baje más rápido o más lento? Decide antes de leer.</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>1.1 La regla de cada fila</h4>
+<p>Una tabla de amortización tiene una fila por período y cuatro columnas que se calculan siempre igual: el <b>interés</b> es el saldo anterior por la tasa del período; el <b>abono a capital</b> es la cuota menos el interés; el <b>saldo</b> nuevo es el anterior menos el abono. Si la tasa es E.A. y los pagos son mensuales, primero se pasa a mensual, como en la Guía 1.</p>
+<div class="formula m"><math display="block"><msub><mi>I</mi><mrow><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>S</mi><mrow><mi>t</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mi>i</mi></math><math display="block"><msub><mi>K</mi><mrow><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>C</mi><mrow><mi>t</mi></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msub><mi>I</mi><mrow><mi>t</mi></mrow></msub></math><math display="block"><msub><mi>S</mi><mrow><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>S</mi><mrow><mi>t</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msub><mi>K</mi><mrow><mi>t</mi></mrow></msub></math><span class="fn">Una fila de la tabla de amortización</span></div>
+<h4>1.2 Cuota fija: la tabla típica de la clase</h4>
+<p>La tasa mensual es (1,15)<sup>1/12</sup> − 1 = 1,171% y la cuota es PAGO(1,171%; 10; −350.000.000) = <b>$37.294.510</b>.</p>
+<div class="scroll"><table>
+ <tr><th>Mes</th><th class="r">Cuota</th><th class="r">Interés</th><th class="r">Abono a capital</th><th class="r">Saldo</th></tr>
+ <tr><td>0</td><td></td><td></td><td></td><td class="r">$350.000.000</td></tr>
+ <tr><td>1</td><td class="r">$37.294.510</td><td class="r">$4.100.221</td><td class="r">$33.194.289</td><td class="r">$316.805.711</td></tr>
+ <tr><td>2</td><td class="r">$37.294.510</td><td class="r">$3.711.353</td><td class="r">$33.583.157</td><td class="r">$283.222.553</td></tr>
+ <tr><td>3</td><td class="r">$37.294.510</td><td class="r">$3.317.929</td><td class="r">$33.976.581</td><td class="r">$249.245.972</td></tr>
+ <tr><td>…</td><td></td><td></td><td></td><td></td></tr>
+ <tr><td>9</td><td class="r">$37.294.510</td><td class="r">$858.686</td><td class="r">$36.435.824</td><td class="r">$36.862.667</td></tr>
+ <tr><td>10</td><td class="r">$37.294.510</td><td class="r">$431.843</td><td class="r">$36.862.667</td><td class="r">$0</td></tr>
+</table></div>
+<p>La cuota no cambia, pero su composición sí: el interés baja con el saldo y el abono a capital sube. En total pagas $22.945.100 de intereses.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué el último abono a capital es exactamente el saldo del mes 9?</summary><p>Porque la cuota se calculó para que el valor presente de las 10 cuotas sea el préstamo. Si la tabla se construye bien, el saldo llega a cero justo en el último mes; si no llega a cero, hay un error en la tasa o en la cuota.</p></details>
+<h4>1.3 Abono constante a capital</h4>
+<p>La otra forma es abonar siempre lo mismo a capital, $350.000.000/10 = $35.000.000, y pagar encima el interés del mes. La cuota empieza alta, $39.100.221, y baja hasta $35.410.022. Como el saldo baja más rápido al principio, los intereses totales son $22.551.215: <b>$393.885 menos</b> que con cuota fija. El archivo de la clase muestra el mismo sistema con $1.500 millones al 11% E.A.: la primera cuota es $163.101.891 y la última $151.310.189.</p>
+<div class="box"><div class="lbl">Qué conviene</div><p>El abono constante cuesta menos en intereses, pero exige más caja al principio. La cuota fija facilita el presupuesto. Las dos cobran la misma tasa: la diferencia de intereses no es un descuento, es que tuviste menos dinero prestado durante menos tiempo.</p></div>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Comparar créditos por los intereses totales. Un crédito con menos intereses no es más barato si su tasa es igual: solo devolviste el capital más rápido. La tasa (o la TIR de los flujos) es lo que mide el costo.</p></div>
+<div class="lab" data-lab="amort"></div>
+<div class="ej" data-e="e-tabla"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p1"></div>
+<div class="prerev" data-pre="0"></div>
+
+<!-- ===================== PARTE 2 ===================== -->
+<div class="part"></div>
+<h2 id="u1g2-p2" data-nav="2. Abonos">2. Abonos extraordinarios y programados</h2>
+<div class="time">Unos 35 minutos · Procedimental</div>
+<div class="q-lead">Tienes un crédito de $700 millones a 10 meses al 12% E.A. y en el mes 4 recibes una prima de $100 millones. ¿Te conviene bajar la cuota o bajar el plazo?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Si bajas el plazo, sigues pagando la cuota alta pero terminas antes. Si bajas la cuota, pagas menos cada mes. ¿Con cuál queda el dinero prestado menos tiempo?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>2.1 El abono va directo al saldo</h4>
+<p>Un abono extraordinario no paga intereses: se resta del saldo después de la cuota de ese mes. A partir de ahí el banco te da dos opciones, y las dos se calculan con lo que ya sabes:</p>
+<ul>
+ <li><b>Bajar la cuota</b>: el plazo no cambia y la cuota se recalcula sobre el nuevo saldo con los meses que faltan, PAGO(<i>i</i>; meses restantes; −saldo).</li>
+ <li><b>Bajar el plazo</b>: la cuota no cambia y el crédito termina antes; el último pago es menor.</li>
+</ul>
+<h4>2.2 Ejemplo resuelto</h4>
+<p>Tasa mensual 0,949%, cuota original $73.704.929. Después de la cuota 4 el saldo es $427.906.626; con el abono de $100 millones queda en <b>$327.906.626</b>.</p>
+<div class="scroll"><table>
+ <tr><th>Opción</th><th>Qué pasa</th><th class="r">Intereses totales</th><th class="r">Ahorro</th></tr>
+ <tr><td>Sin abono</td><td>10 cuotas de $73.704.929</td><td class="r">$37.049.288</td><td class="r">—</td></tr>
+ <tr><td>Bajar la cuota</td><td>6 cuotas nuevas de $56.480.393</td><td class="r">$33.702.075</td><td class="r">$3.347.213</td></tr>
+ <tr><td>Bajar el plazo</td><td>Misma cuota; terminas en el mes 5 después del abono, con un último pago de $41.881.769</td><td class="r">$31.521.199</td><td class="r"><b>$5.528.089</b></td></tr>
+</table></div>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué bajar el plazo ahorra más intereses si la tasa es la misma?</summary><p>Porque con la cuota alta sigues abonando más capital cada mes, y el saldo llega a cero antes. Menos saldo durante menos tiempo es menos interés. Bajar la cuota libera caja, que vale si la necesitas o si la puedes invertir a más de la tasa del crédito.</p></details>
+<div class="atento"><div class="lbl">Un detalle para el lector atento</div><p>El archivo de la clase usa un abono de $100 millones para bajar la cuota y uno de $200 millones para bajar el plazo. Para comparar las dos opciones, aquí se usa el mismo abono en las dos: con montos distintos, la comparación de intereses mezcla dos efectos.</p></div>
+<h4>2.3 Abonos programados</h4>
+<p>Si el abono se pacta desde el desembolso, se descuenta al principio y la cuota se calcula sobre lo que queda. La clase lo hace con $150 millones al 11% E.A. a 10 meses y un abono de $20 millones en el mes 4: su valor presente es 20/(1 + 0,873%)<sup>4</sup> = $19.316.229, así que la cuota se calcula sobre $130.683.771 y queda en <b>$13.704.374</b>, frente a $15.730.003 sin abono. Con abonos crecientes (el gradiente de la Guía 1) se hace igual: se resta el VP de los abonos.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Calcular la cuota nueva con el plazo original completo. Después de un abono en el mes 4 de un crédito a 10 meses, quedan 6 meses: PAGO(<i>i</i>; 6; −saldo), no PAGO(<i>i</i>; 10; −saldo).</p></div>
+<div class="lab" data-lab="abono"></div>
+<div class="ej" data-e="e-abono"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p2"></div>
+
+<!-- ===================== PARTE 3 ===================== -->
+<div class="part"></div>
+<h2 id="u1g2-p3" data-nav="3. Gracia y tasa">3. Períodos de gracia, cambio de tasa e IBR</h2>
+<div class="time">Unos 35 minutos · Procedimental</div>
+<div class="q-lead">Tu empresa pide $300 millones a 10 meses al 11% E.A. y el banco ofrece «3 meses de gracia». ¿Esos tres meses te salen gratis?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Durante la gracia el banco no recibe cuota. ¿Qué pasa con los intereses de esos meses: desaparecen, los pagas o se suman al saldo?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>3.1 Dos tipos de gracia</h4>
+<p>Con tasa mensual 0,873%, el interés de un mes sobre $300 millones es $2.620.378. Hay dos formas de gracia:</p>
+<div class="scroll"><table>
+ <tr><th>Tipo</th><th>Durante la gracia</th><th>Después</th><th class="r">Cuota de los meses 4 a 10</th></tr>
+ <tr><td>Sin gracia</td><td>—</td><td>10 cuotas iguales</td><td class="r">$31.460.006</td></tr>
+ <tr><td>Gracia a capital</td><td>Pagas solo intereses; el saldo sigue en $300 millones</td><td>7 cuotas sobre $300 millones</td><td class="r">$44.367.523</td></tr>
+ <tr><td>Gracia a capital e intereses</td><td>No pagas nada; el saldo crece a $307.929.998</td><td>7 cuotas sobre el saldo capitalizado</td><td class="r">$45.540.304</td></tr>
+</table></div>
+<p>La clase arma la segunda: en los tres primeros meses la cuota es cero, así que el abono a capital es negativo (menos el interés) y el saldo sube $7.929.998. La gracia no regala nada: o pagas los intereses en su momento, o los pagas después con intereses encima.</p>
+<div class="formula m"><math display="block"><msub><mi>S</mi><mrow><mi>g</mi></mrow></msub><mo>=</mo><mi>P</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi><mo stretchy="false">)</mo></mrow><mrow><mi>g</mi></mrow></msup></math><math display="block"><mi>C</mi><mo>=</mo><msub><mi>S</mi><mrow><mi>g</mi></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mfrac><mrow><mi>i</mi></mrow><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mrow><mo stretchy="false">(</mo><mi>n</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>g</mi><mo stretchy="false">)</mo></mrow></mrow></msup></mrow></mfrac></math><span class="fn">Gracia total de g períodos en un crédito a n períodos</span></div>
+<h4>3.2 Cambio de tasa y compra de cartera</h4>
+<p>Cuando la tasa cambia a mitad del crédito, por un ajuste del banco o porque otro banco te compra la deuda, solo cambia el cálculo desde ese momento: se toma el saldo, los meses que faltan y la tasa nueva. La clase lo hace con $900 millones a 10 meses al 18% E.A. (cuota $97.016.962): después de la cuota 6 el saldo es $374.959.085 y, si la tasa baja a 10% E.A., las 4 cuotas restantes son de <b>$95.615.927</b>. Te ahorras $5.604.137 en esas cuatro cuotas.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué la cuota baja tan poco si la tasa cae 8 puntos?</summary><p>Porque en las últimas cuotas casi todo es capital: el saldo de $374.959.085 se tiene que devolver igual. La tasa nueva solo cambia el interés sobre ese saldo durante 4 meses. Una compra de cartera vale más cuanto más pronto se hace y cuanto más largo es el crédito.</p></details>
+<p>El costo efectivo de todo el crédito es la TIR de sus flujos: −900 millones, 6 cuotas de $97.016.962 y 4 de $95.615.927, que da 1,284% mensual, <b>16,55% E.A.</b></p>
+<div class="atento"><div class="lbl">Un detalle para el lector atento</div><p>El archivo de la clase también compone las dos tasas, (1 + 1,389%)<sup>6</sup> × (1 + 0,797%)<sup>4</sup>, las tasas mensuales del 18% y del 10% E.A.,, y obtiene el equivalente de 14,73% E.A. Ese número supone que todo el préstamo estuvo 6 meses a una tasa y 4 a la otra. Pero en los últimos 4 meses ya debías mucho menos, así que el 10% pesa menos: la TIR, 16,55%, es la que mide el costo de verdad.</p></div>
+<h4>3.3 Créditos indexados al IBR</h4>
+<p>Un crédito comercial a IBR + 3,5 puntos NAMV se recalcula cada vez que cambia el IBR. Con números ilustrativos, $400 millones a 24 meses con IBR de 9%: la tasa mensual es (9% + 3,5%)/12 = 1,042% (13,24% E.A.) y la cuota es $18.922.923. Si al mes 12 el IBR baja a 8%, se toma el saldo, $212.419.344, y las 12 cuotas restantes bajan a $18.823.552. Es el mismo cálculo del cambio de tasa, repetido en cada fecha de ajuste.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Creer que la gracia baja el costo del crédito. La tasa es la misma; la gracia solo mueve los pagos en el tiempo, y con gracia total pagas intereses sobre intereses.</p></div>
+<div class="lab" data-lab="gracia"></div>
+<div class="ej" data-e="e-gracia"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p3"></div>
+<div class="prerev" data-pre="1"></div>
+
+<h2 id="u1g2-control" data-nav="Punto de control">Punto de control</h2>
+<p>Vas en la mitad. Cuatro preguntas sobre los créditos de las partes 1 a 3: si aciertas tres o más, sigue con las decisiones de inversión.</p>
+<div class="quiz" data-q="pc"></div>
+
+<!-- ===================== PARTE 4 ===================== -->
+<div class="part"></div>
+<h2 id="u1g2-p4" data-nav="4. VPN y TIR">4. Valor presente neto y tasa interna de retorno</h2>
+<div class="time">Unos 35 minutos · Procedimental</div>
+<div class="q-lead">Un proyecto cuesta 1.000 y promete flujos durante 8 años. Tu costo de capital es 10%. ¿Cómo sabes si te hace más rico?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Suma los flujos de la tabla de abajo sin descontar. ¿Qué te dice esa suma y qué no te dice?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>4.1 El VPN: cuánto valor crea</h4>
+<p>El <b>VPN</b> lleva todos los flujos a hoy con la tasa que te cuesta el dinero (el costo de capital o tasa de descuento) y les resta la inversión. Si es positivo, el proyecto te devuelve tu costo de capital y algo más: crea valor. Si es negativo, destruye valor aunque sus flujos sumen más que la inversión.</p>
+<div class="formula m"><math display="block"><mtext>VPN</mtext><mo>=</mo><mo>∑</mo><mfrac><mrow><msub><mi mathvariant="italic">FC</mi><mrow><mi>t</mi></mrow></msub></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi><mo stretchy="false">)</mo></mrow><mrow><mi>t</mi></mrow></msup></mrow></mfrac></math><math display="block"><mn>0</mn><mo>=</mo><mo>∑</mo><mfrac><mrow><msub><mi mathvariant="italic">FC</mi><mrow><mi>t</mi></mrow></msub></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mtext>TIR</mtext><mo stretchy="false">)</mo></mrow><mrow><mi>t</mi></mrow></msup></mrow></mfrac></math><span class="fn">La suma incluye t = 0 (la inversión, negativa). La TIR es la tasa que hace VPN = 0</span></div>
+<h4>4.2 Ejemplo resuelto: el flujo de caja de la clase</h4>
+<div class="scroll"><table>
+ <tr><th>Año</th><th class="r">Flujo</th><th class="r">Valor presente al 10%</th></tr>
+ <tr><td>0</td><td class="r">−1.000</td><td class="r">−1.000,00</td></tr>
+ <tr><td>1</td><td class="r">150</td><td class="r">136,36</td></tr>
+ <tr><td>2</td><td class="r">100</td><td class="r">82,64</td></tr>
+ <tr><td>3</td><td class="r">0</td><td class="r">0,00</td></tr>
+ <tr><td>4</td><td class="r">25</td><td class="r">17,08</td></tr>
+ <tr><td>5</td><td class="r">500</td><td class="r">310,46</td></tr>
+ <tr><td>6</td><td class="r">100</td><td class="r">56,45</td></tr>
+ <tr><td>7</td><td class="r">100</td><td class="r">51,32</td></tr>
+ <tr><td>8</td><td class="r">200 + 200/0,10 = 2.200</td><td class="r">1.026,32</td></tr>
+ <tr><td><b>VPN</b></td><td></td><td class="r"><b>680,62</b></td></tr>
+</table></div>
+<p>El año 8 trae el flujo de ese año más un <b>valor terminal</b>: el proyecto sigue dando 200 por siempre, y una perpetuidad de 200 al 10% vale 200/0,10 = 2.000 (la parte 6 explica de dónde sale). Ese valor terminal es 56% del valor de todos los flujos: sin él, el VPN sería −252,39. En Excel: VNA(10%; flujos 1 a 8) − 1.000, y la TIR con TIR(flujos 0 a 8) = <b>19,60%</b>.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué la TIR y el VPN dan la misma decisión aquí?</summary><p>Porque el proyecto tiene una inversión al principio y flujos positivos después: su VPN baja a medida que sube la tasa y cruza el cero una sola vez, en la TIR. Si la TIR (19,60%) supera el costo de capital (10%), el VPN al 10% es positivo. A una tasa de 15%, todavía por debajo de la TIR, el VPN sigue positivo: 268,94.</p></details>
+<h4>4.3 Cómo se usan</h4>
+<ul>
+ <li><b>VPN &gt; 0</b>: acepta; el proyecto rinde más que tu costo de capital.</li>
+ <li><b>TIR &gt; costo de capital</b>: acepta, si el proyecto es convencional (un solo cambio de signo).</li>
+ <li><b>El VPN se suma</b>: el valor de dos proyectos es la suma de sus VPN. Las TIR no se suman ni se promedian.</li>
+</ul>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Usar VNA con el flujo del año 0 dentro, o descontar el valor terminal un año menos. El valor terminal está en el año 8 junto con su flujo: se descuenta 8 años, no 9 ni 7.</p></div>
+<div class="lab" data-lab="vpn"></div>
+<div class="ej" data-e="e-vpn"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p4"></div>
+<div class="prerev" data-pre="2"></div>
+
+<!-- ===================== PARTE 5 ===================== -->
+<div class="part"></div>
+<h2 id="u1g2-p5" data-nav="5. Límites de la TIR">5. Cuando la TIR engaña: escala, varias TIR y TIRM</h2>
+<div class="time">Unos 30 minutos · Conceptual</div>
+<div class="q-lead">El proyecto A rinde 30% y el B rinde 20%. Solo puedes hacer uno. ¿Escoges A?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Antes de leer: ¿qué más necesitas saber de los dos proyectos para decidir? Escribe una pregunta que le harías al que te los presenta.</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>5.1 Conflicto de escala</h4>
+<p>A cuesta 100 y paga 130 en un año (TIR de 30%). B cuesta 1.000 y paga 1.200 (TIR de 20%). Con un costo de capital de 10%, el VPN de A es 18,18 y el de B es <b>90,91</b>. Si son excluyentes, B te hace más rico: la TIR es un porcentaje y no ve el tamaño. Cuando VPN y TIR no coinciden en proyectos excluyentes, manda el VPN.</p>
+<h4>5.2 Varias TIR</h4>
+<p>Si los flujos cambian de signo más de una vez, la ecuación del VPN puede tener varias raíces. El proyecto −100, +230, −132 (por ejemplo, una mina con costos de cierre) tiene TIR de 10% y de 20%: su VPN es negativo al 5% (−0,68), positivo al 15% (0,19) y negativo otra vez por encima de 20%. Decir «la TIR es 10%» no significa nada. El VPN a tu costo de capital sí.</p>
+<h4>5.3 El supuesto de reinversión y la TIRM</h4>
+<p>La TIR supone que los flujos intermedios se reinvierten a la misma TIR. La <b>TIRM</b> (TIR modificada) reemplaza ese supuesto por una tasa de reinversión realista: lleva los flujos positivos al final a esa tasa, y la inversión, al principio.</p>
+<div class="formula m"><math display="block"><mtext>TIRM</mtext><mo>=</mo><msup><mrow><mo stretchy="true">(</mo><mfrac><mrow><msub><mi mathvariant="italic">VF</mi><mrow><mtext>positivos</mtext></mrow></msub></mrow><mrow><msub><mi mathvariant="italic">VP</mi><mrow><mtext>negativos</mtext></mrow></msub></mrow></mfrac><mo stretchy="true">)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>n</mi></mrow></msup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></math><span class="fn">VF de los flujos positivos a la tasa de reinversión; VP de los negativos a la tasa de financiación</span></div>
+<p>El caso del apartamento de la clase: compras en $700 millones, arriendas al 1,2% mensual ($8.400.000 al mes) y al año lo vendes con una valorización de 6% en $742.000.000. La TIR mensual es 1,656%, <b>21,79% E.A.</b> Si los arriendos se reinvierten al 0,5% mensual, el valor final de todo es $845.618.724 y la TIRM es 1,587% mensual, <b>20,80% E.A.</b>: más baja, porque reinviertes a menos de lo que supone la TIR. En Excel: TIR.M(flujos; tasa de financiación; tasa de reinversión).</p>
+<div class="atento"><div class="lbl">Un detalle para el lector atento</div><p>El archivo de la clase también calcula una «tasa total» componiendo la renta anual (15,39% E.A.) con la valorización: (1 + 15,39%) × 1,06 − 1 = 22,31%. Es más alta que la TIR porque supone que los arriendos también se valorizan 6%, y no es así: la valorización solo aplica al apartamento. Para el rendimiento del negocio, usa la TIR o la TIRM.</p></div>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué la TIRM casi no cambia con la tasa de reinversión en este caso?</summary><p>Porque casi todo el valor llega al final con la venta. Sin reinversión, el valor final es la suma simple de lo que recibes, $842.800.000, y la TIRM sería 20,40% en el año; reinvirtiendo al 0,5% mensual sube solo a 20,80%. Los arriendos son pequeños frente a la venta, así que su tasa de reinversión pesa poco.</p></details>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Elegir entre proyectos excluyentes por la TIR. La TIR ordena bien proyectos del mismo tamaño y plazo; cuando difieren, decide el VPN.</p></div>
+<div class="lab" data-lab="tirm"></div>
+<div class="ej" data-e="e-tirm"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p5"></div>
+
+<!-- ===================== PARTE 6 ===================== -->
+<div class="part"></div>
+<h2 id="u1g2-p6" data-nav="6. Perpetuidades y EVA">6. Perpetuidades, Gordon y creación de valor</h2>
+<div class="time">Unos 30 minutos · Conceptual</div>
+<div class="q-lead">Un local te deja $12 millones al año para siempre y tu tasa es 8%. ¿Cuánto vale, si una suma infinita de pagos no parece poder valer algo finito?</div>
+<div class="box ambar"><div class="lbl">Tu intento</div><p>Piensa al revés: ¿cuánto dinero tendrías que depositar al 8% para retirar $12 millones cada año sin tocar el capital?</p></div>
+<div class="desarrollo"><div class="lbl">Desarrollo del tema</div>
+<h4>6.1 La perpetuidad desde el enfoque racional</h4>
+<p>Si depositas <i>VA</i> a una tasa <i>i</i>, cada año ganas <i>I</i> = <i>VA</i> × <i>i</i> y el capital queda intacto, para siempre. Al revés: un flujo perpetuo <i>I</i> vale <i>VA</i> = <i>I</i>/<i>i</i>. Es el límite de la anualidad de la Guía 1 cuando <i>n</i> crece sin fin, porque (1 + <i>i</i>)<sup>−<i>n</i></sup> tiende a cero. El local vale 12.000.000/0,08 = <b>$150.000.000</b>.</p>
+<div class="formula m"><math display="block"><mi mathvariant="italic">VA</mi><mo>=</mo><mfrac><mrow><mi>I</mi></mrow><mrow><mi>i</mi></mrow></mfrac></math><math display="block"><mi mathvariant="italic">VA</mi><mo>=</mo><mfrac><mrow><msub><mi>I</mi><mrow><mn>1</mn></mrow></msub></mrow><mrow><mi>i</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>g</mi></mrow></mfrac></math><span class="fn">Perpetuidad y perpetuidad con crecimiento (modelo de Gordon); I₁ es el flujo del primer año y g &lt; i</span></div>
+<h4>6.2 Gordon: perpetuidad que crece</h4>
+<p>Si el arriendo crece 3% al año, el local vale 12.000.000/(0,08 − 0,03) = <b>$240.000.000</b>. El modelo es muy sensible a <i>g</i>: con 4% de crecimiento valdría $300.000.000, un 25% más por un punto de crecimiento. Y si <i>g</i> se acerca a <i>i</i>, el valor se dispara: por eso <i>g</i> tiene que ser un crecimiento que la economía pueda sostener para siempre.</p>
+<details class="porque"><summary><span class="lbl">¿Por qué este paso?</span> ¿Por qué se divide por (i − g) y no por i?</summary><p>Porque cada año el flujo crece g y se descuenta i: es una serie geométrica de razón (1 + g)/(1 + i). Su suma infinita es I₁/(i − g), y solo converge si g &lt; i. Es el gradiente geométrico de la Guía 1 con n infinito.</p></details>
+<h4>6.3 ROIC, WACC, EVA y VPN</h4>
+<p>Una empresa invierte 1.000 de capital y genera cada año una utilidad operativa después de impuestos de 150: su <b>ROIC</b> es 15%. Si el capital le cuesta 10% (su <b>WACC</b>, el costo promedio de su deuda y su patrimonio), cada año gana 5 puntos por encima de lo que cuesta. Eso es el <b>EVA</b>, el valor económico agregado:</p>
+<div class="formula m"><math display="block" style="font-size:.86em"><mtext>EVA</mtext><mo>=</mo><mrow><mo stretchy="false">(</mo><mtext>ROIC</mtext><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mtext>WACC</mtext><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mtext>Capital invertido</mtext><mo>=</mo><mrow><mo stretchy="false">(</mo><mn>0,15</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>0,10</mn><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mn>1.000</mn><mo>=</mo><mrow class="mb"><mn>50</mn></mrow></math><span class="fn">EVA anual; su valor presente es el valor de mercado agregado (MVA)</span></div>
+<p>Si ese EVA es perpetuo, vale 50/0,10 = 500. Y el VPN de invertir 1.000 para recibir 150 al año por siempre es 150/0,10 − 1.000 = 500: lo mismo. El VPN es el valor presente de los EVA. Crear valor es ganar un ROIC mayor que el WACC, y la TIR de este proyecto es justamente su ROIC, 15%: por encima del WACC, la regla de la TIR dice lo mismo.</p>
+</div>
+<div class="box rojo trampa"><div class="lbl">Trampa</div><p>Usar Gordon con un crecimiento cercano o mayor que la tasa. Si <i>g</i> ≥ <i>i</i>, la fórmula da un valor infinito o negativo: no es que el activo valga infinito, es que el supuesto de crecimiento es imposible para siempre.</p></div>
+<div class="lab" data-lab="gordon"></div>
+<div class="ej" data-e="e-gordon"></div>
+<h3>Comprueba</h3>
+<div class="quiz" data-q="comp:p6"></div>
+<div class="prerev" data-pre="3"></div>
+
+<!-- ===================== CIERRE ===================== -->
+<h2 id="u1g2-receta" data-nav="Receta">La receta</h2>
+<ol>
+ <li><b>Pon la tasa en el período de los pagos</b> (mensual si la cuota es mensual), como en la Guía 1.</li>
+ <li><b>Calcula la cuota</b> con PAGO, o el abono constante como capital/<i>n</i>.</li>
+ <li><b>Construye la tabla</b>: interés = saldo anterior × tasa; abono = cuota − interés; saldo = saldo − abono.</li>
+ <li><b>Ante un evento</b> (abono, gracia, cambio de tasa), toma el saldo en esa fecha, los meses que faltan y la tasa vigente, y recalcula.</li>
+ <li><b>Para el costo real</b> de un crédito con eventos, calcula la TIR de todos sus flujos.</li>
+ <li><b>Para un proyecto</b>, descuenta los flujos al costo de capital: VPN &gt; 0 es aceptar. Usa la TIR para comunicar, la TIRM si la reinversión importa y el VPN para decidir entre excluyentes.</li>
+ <li><b>Si el flujo es perpetuo</b>, usa <i>I</i>/<i>i</i> o Gordon, con <i>g</i> sostenible y menor que <i>i</i>.</li>
+</ol>
+
+<h3>Errores frecuentes</h3>
+<div class="scroll"><table>
+ <tr><th>Error</th><th>Por qué está mal</th><th>Parte</th></tr>
+ <tr><td>Calcular el interés sobre el monto inicial todos los meses</td><td>El interés es sobre el saldo</td><td><a href="#u1g2-p1">1</a></td></tr>
+ <tr><td>Recalcular la cuota con el plazo original</td><td>Solo quedan los meses que faltan</td><td><a href="#u1g2-p2">2</a></td></tr>
+ <tr><td>Creer que la gracia es gratis</td><td>Los intereses se pagan o se capitalizan</td><td><a href="#u1g2-p3">3</a></td></tr>
+ <tr><td>Componer tasas para el costo de un crédito con cambio de tasa</td><td>El saldo cambia; la TIR pondera bien</td><td><a href="#u1g2-p3">3</a></td></tr>
+ <tr><td>Escoger entre excluyentes por la TIR</td><td>La TIR no ve la escala</td><td><a href="#u1g2-p5">5</a></td></tr>
+ <tr><td>Usar Gordon con <i>g</i> cercano a <i>i</i></td><td>El valor explota; el supuesto es imposible</td><td><a href="#u1g2-p6">6</a></td></tr>
+</table></div>
+
+<h2 id="u1g2-llevas" data-nav="Lo que te llevas">Lo que te llevas</h2>
+<ul class="llevas">
+ <li>En cada fila: interés sobre el saldo, abono = cuota − interés, saldo nuevo = saldo − abono.</li>
+ <li>Cuota fija o abono constante cobran la misma tasa; el abono constante paga menos intereses porque devuelve antes.</li>
+ <li>Ante un abono, una gracia o un cambio de tasa: saldo, meses que faltan y tasa nueva.</li>
+ <li>El costo real de un crédito con eventos es la TIR de sus flujos.</li>
+ <li>VPN &gt; 0 crea valor; para escoger entre excluyentes, manda el VPN.</li>
+ <li>La TIRM corrige el supuesto de reinversión de la TIR.</li>
+ <li>Perpetuidad: <i>I</i>/<i>i</i>; Gordon: <i>I</i><sub>1</sub>/(<i>i</i> − <i>g</i>); crear valor es ROIC &gt; WACC.</li>
+</ul>
+
+<h2 id="u1g2-formulas" data-nav="Fórmulas">Fórmulas</h2>
+<div class="scroll"><table class="form">
+<tr><th>Fórmula</th><th>Qué calcula</th><th>Ejemplo</th><th>Dónde</th></tr>
+<tr><td class="fx"><math displaystyle="true"><msub><mi>I</mi><mrow><mi>t</mi></mrow></msub><mo>=</mo><msub><mi>S</mi><mrow><mi>t</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></mrow></msub><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mi>i</mi></math></td><td>Interés de cada cuota</td><td>Mes 1: $4.100.221</td><td><a href="#u1g2-p1">1.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi>K</mi><mo>=</mo><mfrac><mrow><mi>P</mi></mrow><mrow><mi>n</mi></mrow></mfrac></math></td><td>Abono constante a capital</td><td>350 millones en 10 meses: $35.000.000</td><td><a href="#u1g2-p1">1.3</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msub><mi>C</mi><mrow><mtext>nueva</mtext></mrow></msub><mo>=</mo><mi>S</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mfrac><mrow><mi>i</mi></mrow><mrow><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi><mo stretchy="false">)</mo></mrow><mrow><mo>−</mo><mi>m</mi></mrow></msup></mrow></mfrac></math></td><td>Cuota después de un abono, con los m meses que faltan</td><td>Abono de 100 millones: $56.480.393</td><td><a href="#u1g2-p2">2.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><msub><mi>S</mi><mrow><mi>g</mi></mrow></msub><mo>=</mo><mi>P</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi><mo stretchy="false">)</mo></mrow><mrow><mi>g</mi></mrow></msup></math></td><td>Saldo después de una gracia total de g meses</td><td>300 millones, 3 meses: $307.929.998</td><td><a href="#u1g2-p3">3.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>VPN</mtext><mo>=</mo><mo>∑</mo><mfrac><mrow><msub><mi mathvariant="italic">FC</mi><mrow><mi>t</mi></mrow></msub></mrow><mrow><msup><mrow><mo stretchy="false">(</mo><mn>1</mn><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">+</mo><mspace width="0.2em"/><mi>i</mi><mo stretchy="false">)</mo></mrow><mrow><mi>t</mi></mrow></msup></mrow></mfrac></math></td><td>Valor que crea un proyecto</td><td>Flujo de la clase al 10%: 680,62</td><td><a href="#u1g2-p4">4.1</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>TIRM</mtext><mo>=</mo><msup><mrow><mo stretchy="true">(</mo><mfrac><mrow><msub><mi mathvariant="italic">VF</mi><mrow><mtext>pos</mtext></mrow></msub></mrow><mrow><msub><mi mathvariant="italic">VP</mi><mrow><mtext>neg</mtext></mrow></msub></mrow></mfrac><mo stretchy="true">)</mo></mrow><mrow><mn>1</mn><mo>/</mo><mi>n</mi></mrow></msup><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mn>1</mn></math></td><td>TIR con una tasa de reinversión realista</td><td>Apartamento, 0,5% mensual: 20,80% E.A.</td><td><a href="#u1g2-p5">5.3</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mi mathvariant="italic">VA</mi><mo>=</mo><mfrac><mrow><mi>I</mi></mrow><mrow><mi>i</mi><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mi>g</mi></mrow></mfrac></math></td><td>Perpetuidad con crecimiento (Gordon)</td><td>12 millones, 8%, 3%: $240.000.000</td><td><a href="#u1g2-p6">6.2</a></td></tr>
+<tr><td class="fx"><math displaystyle="true"><mtext>EVA</mtext><mo>=</mo><mrow><mo stretchy="false">(</mo><mtext>ROIC</mtext><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">−</mo><mspace width="0.2em"/><mtext>WACC</mtext><mo stretchy="false">)</mo></mrow><mspace width="0.2em"/><mo form="infix" lspace="0" rspace="0">×</mo><mspace width="0.2em"/><mi>K</mi></math></td><td>Valor económico agregado de un año</td><td>(15% − 10%) × 1.000 = 50</td><td><a href="#u1g2-p6">6.3</a></td></tr>
+</table></div>
+
+<h2 id="u1g2-dominio" data-nav="Prueba de dominio">Prueba de dominio</h2>
+<p>Diez preguntas, sin abrir la guía. La guía queda dominada con 8 de 10 o más. Lo que falles va al cuaderno de errores.</p>
+<div class="quiz" data-q="dom"></div>
+
+<h2 id="u1g2-explica" data-nav="Explícamelo">Explícamelo</h2>
+<p>Cierra la guía y explica la idea central en tres o cuatro frases, como se la contarías a un compañero. Claude te dice qué está bien, qué falta y a qué parte volver.</p>
+<div class="ab" data-a="x"></div>
+
+<h2 id="u1g2-abiertas" data-nav="Explícalo">Explícalo con tus palabras</h2>
+<p>Tres preguntas abiertas. Escribe tu respuesta y pide la retroalimentación de Claude, o compárala con la respuesta modelo.</p>
+<div class="ab" data-a="0"></div>
+<div class="ab" data-a="1"></div>
+<div class="ab" data-a="2"></div>
+
+<h2 id="u1g2-prof" data-nav="Profundización">Profundización · Lecturas para ir más allá</h2>
+<ul>
+ <li>Brealey, Myers y Allen, <i>Principles of Corporate Finance</i>, capítulo 5 (Net Present Value and Other Investment Criteria): por qué el VPN es el mejor criterio y todos los casos en que la TIR falla. Léelo para ver los conflictos de la parte 5 con más ejemplos.</li>
+ <li>Gordon, M. J. (1959), «Dividends, Earnings, and Stock Prices», <i>Review of Economics and Statistics</i>, 41(2): el artículo que da nombre al modelo de la parte 6.</li>
+ <li>Stewart, G. B. (1991), <i>The Quest for Value</i>: el libro que popularizó el EVA y la relación entre EVA y VPN.</li>
+</ul>
+
+<h2 id="u1g2-bib" data-nav="Bibliografía">Bibliografía</h2>
+<ul>
+ <li>Matemáticas Avanzadas para Finanzas (2026). Clase 1 y Clase 2: archivos de Excel de Matemáticas Financieras, parte 1. MFAC, Universidad EAFIT.</li>
+ <li>Agudelo, D. y Fernández, A. (2019). <i>Fundamentos de matemáticas financieras: conceptos y aplicaciones</i> (3.ª ed.).</li>
+ <li>Baca, G. (2007). <i>Ingeniería económica</i> (8.ª ed.). Fondo Educativo Panamericano.</li>
+ <li>Brealey, R., Myers, S. y Allen, F. <i>Principles of Corporate Finance</i>. McGraw-Hill.</li>
+</ul>
+<div class="navp"><a href="#u1g1">← Unidad 1 · Guía 1</a><a href="#u2g1">Unidad 2 · Guía 1 →</a></div>
